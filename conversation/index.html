@@ -373,6 +373,12 @@ body.page-cv .cv7-related { max-width: 860px; margin: 28px auto 0; color: #3a455
 .cv7-gl .cv7-check li, .cv7-ko .cv7-check li { font-size: 15.5px; line-height: 1.65; }
 .cv7-ko .cv7-check li { font-size: 17.5px; font-weight: 700; color: var(--brand-navy); } /* [483차] 15.5→17.5px · 학습 항목 강조 */
 .cv7-gl .cv7-check li + li, .cv7-ko .cv7-check li + li { margin-top: 8px; }
+/* [633차] 국제학교·해외 생활 카드 안 구분(입학 준비/재학 중 · 업무 소통/자녀 학교 문의·현지 생활) + 영어회화 페이지 연결 */
+.cv7-gl-split { align-self: stretch; display: grid; gap: 14px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cv7-gl-split .cv7-check { margin: 0; padding: 0; border: 0; }
+.cv7-gl-sub { display: block; margin-bottom: 6px; color: var(--brand-gold-text, #8A642D); font-size: 15px; font-weight: 800; }
+.cv7-gl-more { margin: 14px 0 0; text-align: center; }
+.cv7-gl-more .cv7-textlink { min-height: 44px; font-size: 16px; }
 .cv7-ko-sec { padding-bottom: 24px; } /* 다음 후기 영역(흰 배경)과 사이 빈 공간이 두 배가 되지 않게 */
 .cv7-ko { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 48px; align-items: center; max-width: 1000px; margin: 0 auto; padding: 40px 44px; border: 1px solid var(--brand-gold); border-radius: var(--radius-sm); background: var(--brand-cream); }
 .cv7-ko .cv7-3d-ico { margin-left: -4px; } /* [483차] 아이콘 그림 여백만큼 제목 줄에 맞춤 */
@@ -590,16 +596,25 @@ body.page-cv .cv7-hero .cv7-actions .btn-navy, body.page-cv .cv7-hero .cv7-actio
         <img class="cv7-3d-ico" src="../images/conversation-school-3d.svg" width="80" height="80" alt="" loading="lazy" decoding="async">
         <h3>국제학교 준비·재학생</h3>
         <p>국제학교 입학을 준비하거나 재학 중인 학생</p>
-        <ul class="cv7-check"><li>학교생활 의사소통과 수업 참여를 위한 말하기</li><li>발표·토론 등 학습 목적에 맞춘 연습</li></ul>
+        <div class="cv7-gl-split"><!-- [633차] 입학 전 / 재학 중 구분 · 예시는 운영 범위(학교생활 의사소통·수업 참여 말하기·발표·토론 등 학습 목적 연습) 안에서 -->
+          <div class="cv7-gl-part"><strong class="cv7-gl-sub">입학 준비</strong><ul class="cv7-check"><li>영어로 자기소개하기</li><li>학교생활에 필요한 기본 의사소통</li></ul></div>
+          <div class="cv7-gl-part"><strong class="cv7-gl-sub">재학 중</strong><ul class="cv7-check"><li>선생님께 질문하기</li><li>수업에서 의견 말하기</li><li>발표·토론 등 학습 목적에 맞춘 연습</li></ul></div>
+        </div>
       </article>
       <article class="cv7-gl">
         <img class="cv7-3d-ico" src="../images/conversation-abroad-3d.svg" width="80" height="80" alt="" loading="lazy" decoding="async">
         <h3>해외 주재원·동반 가족</h3>
         <p>해외 근무를 준비하거나 현지에 거주하는 주재원과 가족</p>
-        <ul class="cv7-check"><li>업무 소통에 필요한 회화</li><li>현지 생활에 필요한 상황별 표현</li></ul>
+        <div class="cv7-gl-split"><!-- [633차] 업무 소통 / 자녀 학교 문의·현지 생활 구분 -->
+          <div class="cv7-gl-part"><strong class="cv7-gl-sub">업무 소통</strong><ul class="cv7-check"><li>업무 소통에 필요한 회화</li><li>회의·이메일·업무 통화 표현</li></ul></div>
+          <div class="cv7-gl-part"><strong class="cv7-gl-sub">자녀 학교 문의·현지 생활</strong><ul class="cv7-check"><li>자녀 학교에 문의할 때 쓰는 표현</li><li>현지 생활에 필요한 상황별 표현</li></ul></div>
+        </div>
       </article>
     </div>
     <p class="cv7-note">필요한 학습 목적과 수업 방향은 상담에서 함께 확인해 안내드립니다.</p>
+    <!-- [633차] 영어회화 전용 페이지 해당 섹션 연결 · 특목고 영어 말하기는 /english/#school-speaking -->
+    <p class="cv7-gl-more"><a href="../english/#international" class="cv7-textlink">국제학교·해외 생활 영어회화 자세히 보기 <span aria-hidden="true">→</span></a></p>
+    <p class="cv7-note">특목고 학생의 영어 말하기(수업 중 의견 말하기·발표·토론 표현)는 <a href="../english/#school-speaking" class="cv7-inline-link">특목고 학생 영어 말하기 안내</a>에서 확인할 수 있습니다.</p>
   </div>
 </section>
 

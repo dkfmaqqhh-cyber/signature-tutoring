@@ -1225,5 +1225,36 @@
       }
     ],
     "lens": false
+  },
+  "gyeongnam-high-math-naesin-visit": {
+    "palette": "teal",
+    "badge": "지역 학습 · 경남 고등 수학",
+    "title": "경남 고등 수학\n*내신 대비*\n4단계 순서",
+    "keys": [
+      "방문과외",
+      "공통수학"
+    ],
+    "cardTitle": "내신 대비 순서",
+    "cardTag": "단계",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1단계",
+        "text": "시험 범위 확인"
+      },
+      {
+        "label": "2단계",
+        "text": "교과서·프린트"
+      },
+      {
+        "label": "3단계",
+        "text": "유형별 오답"
+      },
+      {
+        "label": "4단계",
+        "text": "서술형 풀이"
+      }
+    ],
+    "lens": false
   }
 }

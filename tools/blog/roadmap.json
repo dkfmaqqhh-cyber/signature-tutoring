@@ -687,7 +687,7 @@
         "검정고시 출신자 수시 지원 일반 원칙(대교협 어디가 등)",
         "학생부 대체서류"
       ],
-      "status": "todo",
+      "status": "done",
       "keywords": [
         "검정고시로대학가기",
         "검정고시수시",
@@ -701,7 +701,8 @@
       "season_until": null,
       "date": "2026-12-01",
       "parent_questions": [],
-      "track": "검정고시"
+      "track": "검정고시",
+      "published": "2026-12-01"
     },
     {
       "no": 24,
@@ -1900,5 +1901,5 @@
     "코딩",
     "회화"
   ],
-  "next_track": "검정고시"
+  "next_track": "코딩"
 }

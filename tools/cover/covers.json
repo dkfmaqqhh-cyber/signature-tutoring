@@ -1256,5 +1256,34 @@
       }
     ],
     "lens": false
+  },
+  "ged-to-university": {
+    "palette": "brown",
+    "badge": "검정고시 · 대학 진학",
+    "title": "검정고시로\n*대학 가기*\n수시·정시",
+    "keys": [
+      "모집요강",
+      "비교내신"
+    ],
+    "cardTitle": "지원 전 확인할 점",
+    "cardTag": "공식 자료 기준",
+    "cardType": "compare",
+    "items": [
+      {
+        "title": "정시",
+        "lines": [
+          "교육감 지정 장소 원서",
+          "수능 성적 중심"
+        ]
+      },
+      {
+        "title": "수시",
+        "lines": [
+          "전형별 지원자격 확인",
+          "대체 서식·최대 6회"
+        ]
+      }
+    ],
+    "lens": false
   }
 }

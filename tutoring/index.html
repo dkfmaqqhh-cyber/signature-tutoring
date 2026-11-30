@@ -216,6 +216,11 @@ body.page-tutoring .vs-hf-text .breadcrumb a:focus-visible { outline: 2px solid 
 }
 /* [435차] /tutoring/#price 직접 진입: 부드러운 스크롤이 웹폰트 적용 전 위치를 목표로 잡아 제목이 헤더 뒤로 지나치던 문제 → 페이지 로드가 끝날 때까지만 즉시 이동(브라우저가 목표 위치를 계속 맞춤), load 뒤 기존 부드러운 스크롤 복원 */
 html:not(.tu-loaded) { scroll-behavior: auto; }
+/* [627차] #choose 방식별 '이런 학생에게 잘 맞아요' 한 줄 + 공통 안내 (이 페이지 전용 · 크림·네이비) */
+.tu-choose-fit { box-sizing: border-box; width: calc(100% - 48px); margin: auto 24px 0; padding: 12px 16px; border-radius: 14px; background: #FBF8F2; color: #28364e; font-size: 16px; font-weight: 700; line-height: 1.6; text-align: center; word-break: keep-all; }
+.tu-choose-fit strong { display: block; margin-bottom: 2px; color: #8A6D2F; font-size: 14px; font-weight: 800; }
+.tu-choose-note { max-width: 1040px; margin: 18px auto 0; color: #4A5568; font-size: 15.5px; line-height: 1.7; text-align: center; word-break: keep-all; }
+@media (max-width: 640px) { .tu-choose-fit { width: calc(100% - 36px); margin: auto 18px 0; font-size: 15px; } .tu-choose-note { font-size: 14.5px; } }
 </style>
 <script>addEventListener('load', function () { document.documentElement.classList.add('tu-loaded'); });</script>
 </head>
@@ -451,6 +456,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
           <li>집중 관리</li>
           <li>익숙한 공간</li>
         </ul>
+        <p class="tu-choose-fit"><strong>이런 학생에게 잘 맞아요</strong>대면 수업에서 집중이 잘 되는 학생</p>
       </article>
       <article class="tu-choose-card is-online" id="online">
         <span class="tu-choose-img"><img src="../images/lesson-online.jpg" alt="노트북으로 실시간 1:1 화상수업을 하는 학생" width="1200" height="900" loading="lazy" decoding="async"></span>
@@ -463,8 +469,10 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
           <li>화면 공유</li>
           <li>디지털 자료 활용</li>
         </ul>
+        <p class="tu-choose-fit"><strong>이런 학생에게 잘 맞아요</strong>이동 시간을 줄이거나 지역에 관계없이 수업을 받고 싶은 학생</p>
       </article>
     </div>
+    <p class="tu-choose-note">학생의 성향과 일정에 맞는 방식은 상담에서 함께 정합니다.</p><!-- [627차] 방식별 추천 대상 = 메인 FAQ '방문과외와 화상과외는 어떤 차이가 있나요?' 답변과 같은 내용 -->
   </div>
 </section>
 

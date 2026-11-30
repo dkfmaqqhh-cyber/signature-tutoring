@@ -250,6 +250,7 @@
 @supports (grid-template-rows: subgrid) {
   .page-cd .cd-pcard { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; justify-items: center; align-content: start; }
   .page-cd .cd-school .cd-pcard { grid-row: span 4; }
+  .page-cd .cd-startpath .cd-pcard { grid-row: span 4; } /* [631차] 시작점 카드 = 아이콘·제목·설명·링크 */
   .page-cd .cd-pcard-check { justify-self: stretch; align-self: stretch; }
 }
 @media (max-width: 860px) {
@@ -299,13 +300,19 @@
 /* [571차] 모바일 다듬기: 이 페이지 전용 버튼·링크 누르기 영역 높이 44px 이상(크게 보기·애니메이션 버튼·부산 안내 링크) */
 .page-cd .cd-img-link, .page-cd .cd-region a { display: inline-flex; align-items: center; min-height: 44px; padding-top: 0; padding-bottom: 0; }
 .page-cd .cd-anim-btn { min-height: 44px; padding: 8px 16px; }
+/* [631차] 대문 아래 시작점 카드 3개(학교급별 카드 디자인 재사용) → 본문 섹션 이동 링크 */
+.page-cd .cd-startpath { padding-top: 48px; padding-bottom: 48px; background: #fff; }
+.page-cd .cd-startpath-link { align-self: start; justify-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; color: #102B4E; font-size: 15.5px; font-weight: 800; text-decoration: underline; text-decoration-color: #C9A45C; text-underline-offset: 5px; }
+.page-cd .cd-startpath-link:hover { color: #1f4f8a; }
+.page-cd .cd-startpath-link:focus-visible { outline: 3px solid #102B4E; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 640px) { .page-cd .cd-startpath { padding-top: 36px; padding-bottom: 36px; } }
 /* [572차] SEO·GEO 보완: 대문 아래 바로가기·자바 시작 안내·성인·직장인 안내·무료 체험 진행 안내 · 앵커 대상은 고정 머리글 아래로 */
 .page-cd .cd-jump { padding: 18px 0 20px; background: #fbf8f3; border-bottom: 1px solid #efe7da; }
 .page-cd .cd-jump ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
 .page-cd .cd-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #dfd3bd; border-radius: 999px; background: #fff; color: #102B4E; font-size: 15px; font-weight: 800; text-decoration: none; }
 .page-cd .cd-jump a:hover { border-color: #102B4E; }
 .page-cd .cd-jump a:focus-visible { outline: 3px solid #102B4E; outline-offset: 2px; }
-.page-cd :is(#app-game-curriculum, #python-curriculum, #faq, #adult-coding, #coding-fee, #java-start, #course-compare, #study-plan) { scroll-margin-top: 92px; } /* [610차] 학습정보 글 카드가 연결하는 #course-compare·#study-plan 추가 */
+.page-cd :is(#app-game-curriculum, #python-curriculum, #faq, #adult-coding, #coding-fee, #java-start, #course-compare, #study-plan, #project, #elementary-coding, #middle-coding) { scroll-margin-top: 92px; } /* [610차] 학습정보 글 카드가 연결하는 #course-compare·#study-plan 추가 */
 .page-cd .cd-note-box { max-width: 860px; margin: 28px auto 0; padding: 22px 26px; background: #f2effc; border: 1px solid #ddd6f3; border-radius: 18px; color: #102D4E; word-break: keep-all; }
 .page-cd .cd-note-box h3 { margin: 0 0 8px; color: #102D4E; font-size: 20px; line-height: 1.4; text-align: center; }
 .page-cd .cd-note-box p { margin: 0; color: #26364d; font-size: 16.5px; line-height: 1.75; }
@@ -559,6 +566,36 @@ html.cd-lt-html { scroll-padding-bottom: calc(var(--cd-lt-sp, 0px) + 16px); } /*
   </div>
 </nav>
 
+<!-- [631차] 시작점 고르기 — 초등 파이썬 → #elementary-coding(629차 초등 파이썬 안내), 중학생 정보 내신 → #middle-coding, 자바·파이썬 프로젝트 → #project · 수행평가는 지원 범위 운영 자료 없음 → 학교 안내 기준 상담 확인만 -->
+<section class="page-section cd-startpath" id="start-path" aria-labelledby="cdStartTitle">
+  <div class="container">
+    <div class="section-head center">
+      <div class="kicker">WHERE TO START</div>
+      <h2 id="cdStartTitle">실시간 1:1 화상 코딩수업, 어디서 시작할까요?</h2>
+    </div>
+    <ul class="cd-three-grid">
+      <li class="cd-pcard p1">
+        <img class="cd-pcard-ico" src="../images/icons/grade-elementary.svg" alt="" width="64" height="64" loading="lazy" decoding="async">
+        <h3>초등 파이썬 첫 수업</h3>
+        <p>사용해 본 도구와 블록코딩 경험을 먼저 확인하고 파이썬 첫 수업의 시작 범위를 정합니다.</p>
+        <a class="cd-startpath-link" href="#elementary-coding">초등학생 코딩 안내 보기 <span aria-hidden="true">↓</span></a>
+      </li>
+      <li class="cd-pcard p2">
+        <img class="cd-pcard-ico" src="../images/icons/grade-middle.svg" alt="" width="64" height="64" loading="lazy" decoding="async">
+        <h3>중학생 정보 내신·수행평가</h3>
+        <p>학교 정보 수업의 언어·교재·단원에 맞춰 내신을 준비하고, 수행평가 범위와 제출 방식은 학교 안내를 기준으로 상담에서 확인합니다.</p>
+        <a class="cd-startpath-link" href="#middle-coding">중학생 코딩 안내 보기 <span aria-hidden="true">↓</span></a>
+      </li>
+      <li class="cd-pcard p3">
+        <img class="cd-pcard-ico" src="../images/icons/field-lang.svg" alt="" width="64" height="64" loading="lazy" decoding="async">
+        <h3>자바·파이썬 프로젝트</h3>
+        <p>앱·게임 과정과 파이썬 과정 모두 아이디어 정하기부터 직접 제작까지 작은 프로그램을 만들며 배웁니다.</p>
+        <a class="cd-startpath-link" href="#project">프로젝트형 수업 과정 보기 <span aria-hidden="true">↓</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <!-- 2. 코딩 수업 소개 (화상전용 실시간 1:1 — 기존 코딩 페이지 기준) -->
 <section class="sj-reach" id="about" aria-labelledby="cdAboutTitle">
   <div class="container">
@@ -779,13 +816,13 @@ html.cd-lt-html { scroll-padding-bottom: calc(var(--cd-lt-sp, 0px) + 16px); } /*
       <h2 id="cdSchoolTitle">초등·중등·고등 코딩수업, 무엇을 확인할까요?</h2>
     </div>
     <ul class="cd-three-grid">
-      <li class="cd-pcard p1">
+      <li class="cd-pcard p1" id="elementary-coding">
         <img class="cd-pcard-ico" src="../images/icons/grade-elementary.svg" alt="" width="64" height="64" loading="lazy" decoding="async">
         <h3>초등학생 코딩</h3>
         <p>초등 코딩수업은 사용해 본 도구와 코딩 경험을 확인한 뒤, 명령의 <span class="cd-nowrap">순서·조건·반복을</span> 이해하는 짧은 활동부터 시작해 학습 방향을 정합니다. 파이썬을 처음 배우려는 초등학생도 1:1 화상수업으로 상담할 수 있으며, 블록코딩 경험이 없다면 순서·반복·조건 개념을 먼저 익히는 방법도 함께 안내합니다.</p><!-- [583차] 초등 시작 범위 명시 · [629차] 초등 파이썬 첫 시작 = 화상 전용 운영·파이썬 기초 과정·info/python-beginner-study.html 안내와 같은 내용 -->
         <div class="cd-pcard-check"><strong>상담에서 확인할 것</strong><span>사용해 본 도구 · 코딩 경험</span></div>
       </li>
-      <li class="cd-pcard p2">
+      <li class="cd-pcard p2" id="middle-coding">
         <img class="cd-pcard-ico" src="../images/icons/grade-middle.svg" alt="" width="64" height="64" loading="lazy" decoding="async">
         <h3>중학생 코딩</h3>
         <p>실제 학교 정보 수업의 언어·교재·배우는 단원을 확인하고, 개념 이해와 직접 작성하는 연습을 연결합니다.</p>

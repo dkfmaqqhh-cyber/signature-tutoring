@@ -308,6 +308,40 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 #free-trial.sj-trial .sj-trial-photo { border: 3px solid rgba(148, 107, 40, 0.45); box-shadow: 0 0 0 10px rgba(169, 199, 179, 0.28), 0 18px 36px rgba(16, 42, 75, 0.16); background: #E6EEE7; }
 #free-trial.sj-trial .sj-trial-photo img { object-position: 50% 30%; }
 </style>
+<style>/* [643차] 우리 동네 찾기(#regions 맨 위) · 방문·화상 카드의 화상수업 링크 — 이 페이지 전용 */
+.ar-find { max-width: 640px; margin: 0 auto 26px; padding: 20px 22px 16px; border: 1px solid #e6dccb; border-radius: 20px; background: #fff; box-shadow: 0 8px 20px rgba(16, 42, 75, 0.06); }
+.ar-find[hidden] { display: none; }
+.ar-find-form { margin: 0; }
+.ar-find-label { display: block; margin: 0 0 8px; color: #102a4b; font-size: 17px; font-weight: 900; }
+.ar-find-row { display: flex; gap: 8px; }
+.ar-find-input { flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 50px; padding: 0 16px; border: 1.5px solid #cfc3ad; border-radius: 14px; background: #fffdf9; color: #102a4b; font: inherit; font-size: 16px; }
+.ar-find-input::placeholder { color: #6b7380; }
+.ar-find-input:focus { outline: 3px solid #f4c84a; outline-offset: 1px; border-color: #102a4b; }
+.ar-find-btn { flex: none; height: 50px; padding: 0 20px; border: 0; border-radius: 14px; background: #102a4b; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.ar-find-btn:focus-visible { outline: 3px solid #f4c84a; outline-offset: 2px; }
+.ar-find-hint { margin: 8px 0 0; color: #5b6472; font-size: 14px; }
+.ar-find-status { margin: 10px 0 0; color: #102a4b; font-size: 14.5px; font-weight: 700; }
+.ar-find-status:empty { display: none; }
+.ar-find-list { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ar-find-list:empty { display: none; }
+.ar-find-list > li { margin: 0; } .ar-find-list > li::before { content: none; display: none; }
+.ar-find-list a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; min-height: 48px; box-sizing: border-box; padding: 10px 16px; border: 1px solid #e6dccb; border-radius: 14px; background: #fffaf2; color: #102a4b; text-decoration: none; word-break: keep-all; }
+.ar-find-list a:hover { border-color: #f4c84a; }
+.ar-find-list a:focus-visible { outline: 3px solid #102a4b; outline-offset: 2px; }
+.ar-find-name { font-size: 16px; font-weight: 700; } .ar-find-name strong { font-weight: 900; }
+.ar-find-list small { color: #b23c17; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.ar-find-alias { display: block; color: #5b6472; font-size: 13.5px; font-weight: 600; }
+.ar-find-empty { margin: 10px 0 0; color: #3a4556; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.ar-find-empty a { display: inline-block; white-space: nowrap; color: #102a4b; font-weight: 800; text-decoration: underline; text-decoration-color: #f4c84a; text-underline-offset: 4px; }
+.ah-sj #nationwide p.ar-online-link { margin-top: 12px; }
+.ah-sj #nationwide .ar-online-link a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #f4c84a; font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
+.ah-sj #nationwide .ar-online-link a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 520px) {
+  .ar-find { margin-bottom: 20px; padding: 16px 14px 14px; border-radius: 16px; }
+  .ar-find-btn { padding: 0 16px; }
+  .ar-find-list a { padding: 10px 12px; }
+}
+</style>
 </head>
 <!-- [134차] page-area-hub = /area/ 허브 전용 클래스(과외수업 통합형 섹션 CSS 범위 제한용 · 지역 페이지는 page-area만 있음) -->
 <body class="page-area page-area-hub">
@@ -383,7 +417,8 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
       </div>
       <div class="sj-reach-item">
         <strong>방문·화상 선택</strong>
-        <p>방문수업 가능 지역은 상담 시 확인해 드리고, 학생에게 맞는 수업 방식을 함께 정합니다.</p>
+        <p>방문 가능 여부는 선생님 배정 상황에 따라 상담에서 안내합니다. 방문이 어려운 지역은 실시간 1:1 화상수업도 상담할 수 있습니다.</p><!-- [643차] 메인 FAQ·/tutoring/ #visit 확정 문구(선생님 배정 상황·방문 어려우면 화상)와 같은 범위 -->
+        <p class="ar-online-link"><a href="../tutoring/#online">실시간 1:1 화상수업 보기 <span aria-hidden="true">→</span></a></p><!-- [643차] /tutoring/ '실시간 화상수업' 카드(article#online)로 직접 이동 -->
       </div>
       <div class="sj-reach-item">
         <strong>시범수업 진행</strong><!-- [64차] 무료수업 가능 → 시범수업 진행, 설명은 안내 문장만 남김 -->
@@ -420,6 +455,21 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
       <div class="kicker">SELECT AREA</div>
       <h2 id="arRegionsTitle">지역을 선택해 주세요</h2>
       <p>17개 시·도 모두 구·시·군별 안내를 확인하실 수 있습니다. 원하는 동네가 목록에 없어도 상담으로 수업 가능 여부를 바로 확인하실 수 있습니다.</p><!-- [302차] '순차적으로 열립니다' → 17개 시·도 모두 연결된 현재 상태로 -->
+    </div>
+    <!-- [643차] 우리 동네 찾기 — js/area-regions.js(상담 지역 자동 입력 표)의 '시·도'·'시·도/시·군·구' 키 = 운영 중인 /area/ 대표·상세 주소를 그대로 사용(새 페이지 없음)
+         · 스크립트가 있을 때만 보임(hidden 해제) → 스크립트가 꺼져 있으면 아래 기존 시·도 목록 링크만 그대로 사용 · 결과는 일반 링크(Tab·Enter) -->
+    <div class="ar-find" id="arFind" hidden>
+      <form class="ar-find-form" id="arFindForm" role="search" action="#regions">
+        <label class="ar-find-label" for="arFindInput">우리 동네 찾기</label>
+        <div class="ar-find-row">
+          <input class="ar-find-input" id="arFindInput" type="search" placeholder="시·군·구 이름을 입력해 주세요" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="arFindHint" aria-controls="arFindList">
+          <button class="ar-find-btn" type="submit">찾기</button>
+        </div>
+        <p class="ar-find-hint" id="arFindHint">예: 부산진구, 해운대, 대구 수성구, 분당</p>
+      </form>
+      <p class="ar-find-status" id="arFindStatus" role="status" aria-live="polite"></p>
+      <ul class="ar-find-list" id="arFindList" aria-label="찾은 지역"></ul>
+      <p class="ar-find-empty" id="arFindEmpty" hidden>찾는 지역이 없나요? 아래 시·도 목록에서 고르시거나 <a href="../consult.html">무료 상담</a>에서 수업 가능 지역을 확인해 주세요.</p>
     </div>
     <ul class="ar-region-grid ar-sido-grid">
       <li><a class="ar-region" href="seoul/"><strong>서울</strong><em>강남 · 송파 · 서초 등</em><small>25개 지역 보기 →</small></a></li><!-- [108차] 서울 페이지 연결 -->
@@ -1329,6 +1379,87 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 </nav>
 
 <script src="../js/script.js"></script>
+<script src="../js/area-regions.js"></script>
+<script>
+/* [643차] 우리 동네 찾기 — window.SIG_AREA_REGIONS(js/area-regions.js)의 '시·도'·'시·도/시·군·구' 키만 사용(코딩·검정고시 등 3칸 키·특수 키 제외) → 주소 = 키 + '/'
+   · 정식 명칭(부산진구)·끝 글자 뺀 이름(해운대)·시·도 줄임말+이름(대구 수성구)·자주 쓰는 구·동네 이름(ALIAS: 분당→성남시 등)으로 찾기 · 띄어쓰기·가운뎃점 무시
+   · 입력칸 값은 바꾸지 않음(한글 조합 유지) · Enter = 첫 결과로 초점 이동 · 결과는 일반 링크라 Tab·Enter로 이동 */
+(function () {
+  var box = document.getElementById('arFind'), data = window.SIG_AREA_REGIONS;
+  if (!box || !data) return;
+  var form = document.getElementById('arFindForm'), input = document.getElementById('arFindInput'), list = document.getElementById('arFindList'),
+    status = document.getElementById('arFindStatus'), empty = document.getElementById('arFindEmpty');
+  var SHORT = { seoul: '서울', busan: '부산', daegu: '대구', incheon: '인천', gwangju: '광주', daejeon: '대전', ulsan: '울산', sejong: '세종', gyeonggi: '경기',
+    gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남', gyeongbuk: '경북', gyeongnam: '경남', jeju: '제주' };
+  /* 시·도 결과 보조 줄 — 광주·전남은 같은 정식 명칭이라 위 시·도 카드 설명(광주권·전남권)으로 구분 */
+  var SIDO_SUB = { gwangju: '전남광주통합특별시 광주권', jeonnam: '전남광주통합특별시 전남권' };
+  /* 시 안의 구·자주 쓰는 동네 이름 → 운영 중인 시 페이지(구별 페이지 없음) */
+  var ALIAS = {
+    'gyeonggi/seongnam': ['분당구', '수정구', '중원구', '판교'], 'gyeonggi/goyang': ['일산동구', '일산서구', '일산', '덕양구'],
+    'gyeonggi/yongin': ['수지구', '기흥구', '처인구'], 'gyeonggi/suwon': ['장안구', '권선구', '팔달구', '영통구'],
+    'gyeonggi/anyang': ['만안구', '동안구', '평촌'], 'gyeonggi/ansan': ['상록구', '단원구'], 'gyeonggi/hwaseong': ['동탄'],
+    'incheon/yeonsu': ['송도'], 'chungbuk/cheongju': ['상당구', '서원구', '흥덕구', '청원구'], 'chungnam/cheonan': ['동남구', '서북구'],
+    'jeonbuk/jeonju': ['완산구', '덕진구'], 'gyeongnam/changwon': ['의창구', '성산구', '마산', '진해']
+  };
+  function norm(s) { return String(s || '').replace(/[\s·.,]/g, '').toLowerCase(); }
+  function stem(s) { return s.length > 2 ? s.replace(/[시군구]$/, '') : s; }
+  var items = [];
+  Object.keys(data).forEach(function (key) {
+    var seg = key.split('/'), sido = seg[0], short = SHORT[sido];
+    if (!short || seg.length > 2 || (seg[1] && /^(coding|ged)$/.test(seg[1]))) return;
+    var full = data[key], parts = full.split(' '), sidoFull = parts[0], name = parts.slice(1).join(' ');
+    var it = { key: key, full: full, sidoFull: sidoFull, name: name, isSido: seg.length === 1, aliases: ALIAS[key] || [], terms: [], fulls: [] };
+    if (it.isSido) { it.terms = [short, sidoFull]; }
+    else {
+      it.terms = [name, stem(name)];
+      it.aliases.forEach(function (a) { it.terms.push(a, stem(a)); });
+      it.terms.forEach(function (t) { it.fulls.push(short + t, sidoFull + t); });
+    }
+    it.terms = it.terms.map(norm); it.fulls = it.fulls.map(norm);
+    items.push(it);
+  });
+  function score(it, q) {
+    var all = it.terms.concat(it.fulls), i, best = 9;
+    for (i = 0; i < all.length; i++) {
+      if (all[i] === q) return 0;
+      if (all[i].indexOf(q) === 0) best = Math.min(best, 1);
+      else if (q.length >= 2 && i < it.terms.length && all[i].indexOf(q) > 0) best = Math.min(best, 2); /* 중간 일치는 이름에서만(시·도 정식 명칭 안의 글자로 넓게 걸리지 않게) */
+    }
+    return best;
+  }
+  function matchedAlias(it, q) {
+    for (var i = 0; i < it.aliases.length; i++) { var a = norm(it.aliases[i]), s = norm(stem(it.aliases[i])); if (q.indexOf(s) >= 0 || a.indexOf(q) === 0) return it.aliases[i]; }
+    return '';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var MAX = 20, last = null;
+  function run() {
+    var raw = input.value, q = norm(raw);
+    if (q === last) return; last = q;
+    if (!q) { list.innerHTML = ''; status.textContent = ''; empty.hidden = true; return; }
+    var hits = [];
+    items.forEach(function (it, i) { var s = score(it, q); if (s < 9) hits.push({ it: it, s: s, i: i }); });
+    hits.sort(function (a, b) { return a.s - b.s || (a.it.isSido - b.it.isSido) || a.i - b.i; });
+    var more = hits.length > MAX; hits = hits.slice(0, MAX);
+    list.innerHTML = hits.map(function (h) {
+      var it = h.it, al = it.isSido ? '' : matchedAlias(it, q);
+      var sub = it.isSido ? (SIDO_SUB[it.key] || '') : (al ? al + ' 포함' : '');
+      var label = it.isSido ? '<strong>' + esc(SHORT[it.key]) + '</strong> 전체' : esc(it.sidoFull) + ' <strong>' + esc(it.name) + '</strong>';
+      return '<li><a href="' + esc(it.key) + '/"><span class="ar-find-name">' + label + (sub ? '<span class="ar-find-alias">' + esc(sub) + '</span>' : '') +
+        '</span><small>' + (it.isSido ? '시·도 안내 보기' : '지역 안내 보기') + ' →</small></a></li>';
+    }).join('');
+    status.textContent = hits.length ? (hits.length + (more ? '개 이상' : '개') + ' 지역을 찾았어요.' + (more ? ' 이름을 더 입력하면 좁혀집니다.' : '')) : '‘' + raw.trim() + '’에 맞는 지역을 찾지 못했어요.';
+    empty.hidden = hits.length > 0;
+  }
+  input.addEventListener('input', run);
+  input.addEventListener('compositionend', run);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); last = null; run();
+    var a = list.querySelector('a'); if (a) a.focus();
+  });
+  box.hidden = false;
+})();
+</script>
 <script>
 /* [548차] 무료 시범·체험수업 배너 — 코딩 [501차] 배너 동작 재사용: 대문(.ar-hero)을 지나면 표시, 마지막 영역(#consult)이 배너 높이만큼 가까워지면 숨김
    · 표시 중: body.tb-on(1024px 이하 하단 상담 띠 숨김) + 실제 배너 높이 --tb-h · 닫기 전까지 --tb-sp(키보드 초점 여백) · 초점이 배너 안에 있는 동안은 숨기지 않음

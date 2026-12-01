@@ -172,6 +172,19 @@
 .page-en .en-fee-more a { display: inline-flex; align-items: center; min-height: 44px; color: #102B4E; font-weight: 800; text-decoration: underline; text-decoration-color: #C9A45C; text-underline-offset: 4px; }
 .page-en .ged-steps.en-steps.en-steps4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .page-en .en-related { max-width: 860px; margin: 24px auto 0; color: #3a4556; font-size: 15.5px; line-height: 1.8; text-align: center; word-break: keep-all; }
+/* [635차] 국제학교 '한 차시 말하기' 수업 예시 · 시범수업 버튼 옆 안내 */
+.page-en .en-example { max-width: 860px; margin: 26px auto 0; padding: 24px 26px 20px; border: 1px solid #ece3d2; border-left: 4px solid var(--brand-gold, #C9A45C); border-radius: 18px; background: #fff; box-shadow: var(--shadow-card); }
+.page-en .en-example-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #f6efe2; color: #7a5a22; font-size: 13.5px; font-weight: 900; }
+.page-en .en-example h3 { margin: 10px 0 14px; color: #102B4E; font-size: 20px; line-height: 1.45; word-break: keep-all; }
+.page-en .en-example ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: enex; }
+.page-en .en-example li { position: relative; padding: 0 0 0 40px; color: var(--text-body, #3a4556); font-size: 16px; line-height: 1.7; word-break: keep-all; counter-increment: enex; }
+.page-en .en-example li::before { content: counter(enex); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #102B4E; color: #fff; font-size: 14px; font-weight: 900; }
+.page-en .en-example li strong { display: block; color: #102B4E; font-size: 16.5px; }
+.page-en .en-example q { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 8px; background: #f3f6fa; color: #102B4E; font-weight: 700; quotes: "\201C" "\201D"; overflow-wrap: anywhere; }
+.page-en .en-example-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #f0e9dd; color: #5a6475; font-size: 14.5px; line-height: 1.7; word-break: keep-all; }
+.page-en .en-cta-note { margin: 10px 0 0; color: #3a4556; font-size: 15px; font-weight: 700; line-height: 1.6; word-break: keep-all; }
+.page-en .en-hero .page-actions .en-cta-note { order: 3; flex: 0 0 100%; margin: 0; }
+.page-en .sj-trial .en-cta-note { margin-top: 10px; color: inherit; opacity: .9; }
 @media (max-width: 980px) {
   .page-en .ged-steps.en-steps.en-steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -184,6 +197,11 @@
   .page-en .en-fee-price { font-size: 30px; }
   .page-en .en-fee ul { grid-template-columns: 1fr; }
   .page-en .en-note, .page-en .en-related { font-size: 15px; text-align: left; }
+  .page-en .en-hero .page-actions .en-cta-note { order: 1; margin: -2px 0 4px; }
+  .page-en .en-hero .page-actions .btn-line { order: 2; }
+  .page-en .en-example { padding: 20px 18px 16px; }
+  .page-en .en-example h3 { font-size: 18.5px; }
+  .page-en .en-example li { font-size: 15.5px; padding-left: 36px; }
 }
 </style>
 </head>
@@ -232,7 +250,7 @@
       </ol>
       <span class="page-kicker">ENGLISH CONVERSATION</span>
       <h1>초등학생부터 성인까지,<br><em>1:1 화상 영어회화</em></h1>
-      <p class="page-lead">초등학생도 화상으로 영어회화를 배울 수 있을까요? 선생님과 화면을 보며 1:1로 직접 말하는 수업이라 초·중·고 학생과 성인 모두 상담할 수 있습니다. 무료 시범수업에서 레벨테스트로 현재 말하기 수준을 먼저 확인합니다.</p>
+      <p class="page-lead">초등학생도 화상으로 영어회화를 배울 수 있을까요? 선생님과 화면을 보며 1:1로 직접 말하는 수업이라 초·중·고 학생과 성인 모두 상담할 수 있습니다.</p><!-- [635차] '무료 시범수업에서 레벨테스트로 현재 말하기 수준을 먼저 확인' 문장 → 신청 버튼 바로 아래 안내(.en-cta-note)로 옮김 -->
       <ul class="en-hero-tags" aria-label="수업 안내">
         <li>화상·전화 1:1</li>
         <li>초·중·고 학생</li>
@@ -242,6 +260,7 @@
       <div class="page-actions">
         <a href="../consult.html" class="btn-navy">영어회화 무료 시범수업 신청</a>
         <a href="../conversation/" class="btn-line">언어별 회화 종합 안내</a>
+        <p class="en-cta-note">무료 시범수업에서 현재 말하기 수준과 학습 목표를 확인합니다.</p><!-- [635차] PC는 두 버튼 아래, 640px 이하는 시범수업 신청 버튼 바로 아래(order) -->
       </div>
     </div>
     <div class="sj-hero-visual en-hero-visual">
@@ -350,6 +369,17 @@
         </ul>
       </article>
     </div>
+    <!-- [635차] 한 차시 말하기 수업 예시 · 흐름 = /conversation/ 운영 안내 범위(필요한 상황을 먼저 정함 #purpose → 직접 말하기 → 피드백 → 다시 말하기 #how) · 예시임을 표시, 수업 시간·순서·효과는 단정하지 않음 -->
+    <div class="en-example" aria-labelledby="enExampleTitle">
+      <span class="en-example-tag">수업 예시 · 한 차시 말하기</span>
+      <h3 id="enExampleTitle">선생님 설명을 놓쳤을 때, 다시 설명해 달라고 부탁하기</h3>
+      <ol>
+        <li><strong>상황 확인</strong>수업 중 선생님 설명을 놓친 상황을 정하고, 이때 어떤 말이 필요한지 함께 확인합니다.</li>
+        <li><strong>학생이 직접 말하기</strong>학생이 먼저 자기 말로 부탁해 봅니다.<br><q lang="en">Again, please.</q></li>
+        <li><strong>표현을 다듬어 다시 말하기</strong>선생님 피드백으로 표현을 다듬고 다시 말해 봅니다.<br><q lang="en">Sorry, could you explain that again?</q></li>
+      </ol>
+      <p class="en-example-note">수업 흐름을 보여 드리기 위한 예시입니다. 실제 수업 주제와 진행은 현재 말하기 수준과 학습 목표에 맞춰 정합니다.</p>
+    </div>
     <p class="en-note">해외에 거주하신다면 거주 국가와 시간대를 알려 주세요. 국내 휴대폰 번호가 없으시면 <a href="https://open.kakao.com/o/sB24cATi" target="_blank" rel="noopener">카카오톡 오픈채팅</a>으로 상담해 주세요. 특정 국제학교 입학이나 성적 향상을 보장하지는 않습니다.</p>
   </div>
 </section>
@@ -444,7 +474,7 @@
     <div class="section-head center">
       <div class="kicker">LESSON MODE &amp; TUITION</div>
       <h2 id="enLessonTitle">수업 방식·선생님·수업료</h2>
-      <p>방문 수업은 하지 않으며, 화상과 전화 중 일정과 목적에 맞는 방식으로 1:1 수업을 진행합니다.</p>
+      <p>방문 수업은 하지 않으며, 화상과 전화 중 일정과 목적에 맞는 방식으로 1:1 수업을 진행합니다. 두 방식은 같은 가격 기준이고, 거주 지역과 가능한 일정에 따라 이용할 수 있는 방식은 상담에서 안내합니다.</p><!-- [635차] /conversation/ 수업 방식 안내([471·481차] 같은 가격·거주 지역·일정에 따라 상담 안내)와 같은 범위 · 방식별 효과·우열·수준별 적합성은 운영 자료 없음 → 쓰지 않음 -->
     </div>
     <div class="ged-course">
       <div class="ged-course-item">
@@ -554,7 +584,7 @@
       <div class="sj-trial-body">
         <span class="sj-trial-badge">FREE TRIAL</span>
         <h2 id="enTrialTitle">영어회화 <em>무료 시범수업</em>으로 시작하세요</h2>
-        <p class="sj-trial-desc">현재 영어 수준과 학습 목적을 상담으로 먼저 확인하고, 무료 시범수업에서 레벨테스트로 현재 말하기 수준과 학습 목표를 확인하고 수업 방식을 경험해 보세요.<br>시범수업 일정은 상담 시 안내드립니다.</p>
+        <p class="sj-trial-desc">현재 영어 수준과 학습 목적을 상담으로 먼저 확인하고, 무료 시범수업에서 화상·전화 수업 방식을 경험해 보세요.<br>시범수업 일정은 상담 시 안내드립니다.</p><!-- [635차] '현재 말하기 수준과 학습 목표 확인'은 신청 버튼 아래 안내로 옮김(중복 제거) -->
         <div class="sj-trial-contacts">
           <a class="sj-trial-contact phone" href="tel:01058701109" aria-label="전화 상담 연결">
             <span class="sj-trial-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
@@ -573,6 +603,7 @@
           </a>
         </div>
         <a href="../consult.html" class="btn-gold sj-trial-btn">영어회화 무료 시범수업 신청</a>
+        <p class="en-cta-note">무료 시범수업에서 현재 말하기 수준과 학습 목표를 확인합니다.</p>
       </div>
       <div class="sj-trial-visual"><!-- [487차] 하단 상담 영역 공통 인물 이미지(첨부 원본 → WebP 800×1000) · 역할 설명 없이 alt만 -->
         <div class="sj-trial-photo"><img src="../images/consult-guide-portrait.webp" alt="상담 안내 인물 이미지" width="800" height="1000" loading="lazy" decoding="async"></div>

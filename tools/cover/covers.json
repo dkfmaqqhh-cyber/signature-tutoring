@@ -1285,5 +1285,40 @@
       }
     ],
     "lens": false
+  },
+  "sejong-elementary-math-visit": {
+    "palette": "green",
+    "badge": "지역 학습 · 세종 초등 수학",
+    "title": "세종 초등 수학\n*개념부터*\n문제풀이까지",
+    "keys": [
+      "방문과외",
+      "개념·연산·문장제"
+    ],
+    "cardTitle": "한 회 수업 흐름",
+    "cardTag": "예시",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "10분",
+        "text": "지난 시간 설명하기"
+      },
+      {
+        "label": "15분",
+        "text": "새 개념 익히기"
+      },
+      {
+        "label": "10분",
+        "text": "연산 연습"
+      },
+      {
+        "label": "15분",
+        "text": "문장제 적용"
+      },
+      {
+        "label": "10분",
+        "text": "정리와 과제"
+      }
+    ],
+    "lens": false
   }
 }

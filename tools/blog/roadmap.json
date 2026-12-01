@@ -1878,7 +1878,7 @@
       "need_check": [
         "세종특별자치시교육청 기초학력 지원 공식 안내"
       ],
-      "status": "todo",
+      "status": "done",
       "parent_questions": [
         "초등 수학 개념은 어떻게 잡나요?",
         "초등 수학 과외는 어떻게 진행되나요?"
@@ -1892,7 +1892,8 @@
       },
       "date": "2026-12-30",
       "track": "지역",
-      "priority": 6
+      "priority": 6,
+      "published": "2026-12-01"
     }
   ],
   "rotation": [

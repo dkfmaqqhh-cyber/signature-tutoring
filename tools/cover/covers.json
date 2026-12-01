@@ -1320,5 +1320,36 @@
       }
     ],
     "lens": false
+  },
+  "middle-school-informatics": {
+    "palette": "indigo",
+    "badge": "코딩 · 정보 교과",
+    "title": "중학교 정보 수업\n*수행평가*\n어떻게 준비할까",
+    "keys": [
+      "배우는 내용",
+      "수행평가 준비"
+    ],
+    "cardTitle": "준비 순서",
+    "cardTag": "예시",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "편성표로 학기 확인"
+      },
+      {
+        "label": "2",
+        "text": "평가 계획 읽기"
+      },
+      {
+        "label": "3",
+        "text": "기본 조작 익히기"
+      },
+      {
+        "label": "4",
+        "text": "만든 것 설명하기"
+      }
+    ],
+    "lens": false
   }
 }

@@ -490,6 +490,42 @@ body.page-cv .cv7-hero .cv7-quick { margin-top: 6px; }
   body.page-cv .cv7-hero .cv7-lang-btns .cv7-kp-btn { padding: 8px 10px; }
   body.page-cv .cv7-hero .cv7-quick { margin-top: 2px; }
 }
+/* [639차] 색상 시안 — 대문(.cv7-hero)과 KEY POINTS(#keypoints)에만 적용 · 크기·배치·문구·주소·638차 움직임 순서 그대로
+   대문: 아이보리 #FCFAF7 배경 · 제목 차콜 #252438 · 강조 줄 보라 #6348C7 · 주 버튼 보라 바탕+흰 글씨 · 영어·일본어 버튼 연라일락 #EEE9FF+진보라 #4B358F
+   KEY POINTS: 흰 카드 · 그림만 색(단계 막대 라일락 · 생활·여행·업무 민트 · 학생 라일락/선생님 피치) · 글자는 진한 색 */
+body.page-cv .cv7-hero { background: #FCFAF7; }
+body.page-cv .cv7-hero h1 { color: #252438; }
+body.page-cv .cv7-hero h1 em { color: #6348C7; }
+body.page-cv .cv7-hero .cv7-actions .btn-navy { background: #6348C7; color: #fff; border: 1px solid #6348C7; box-shadow: 0 6px 16px rgba(99, 72, 199, 0.18); }
+body.page-cv .cv7-hero .cv7-actions .btn-navy:hover { background: #5236B5; border-color: #5236B5; color: #fff; box-shadow: 0 8px 18px rgba(99, 72, 199, 0.24); }
+body.page-cv .cv7-hero .cv7-actions .btn-navy:focus-visible { outline: 3px solid #252438; outline-offset: 3px; }
+body.page-cv .cv7-hero .cv7-lang-btns .cv7-kp-btn { border-color: #DED5FF; background: #EEE9FF; color: #4B358F; }
+body.page-cv .cv7-hero .cv7-lang-btns .cv7-kp-btn:hover { border-color: #CFC2FB; background: #E4DCFF; color: #4B358F; }
+body.page-cv .cv7-hero .cv7-lang-btns .cv7-kp-btn:focus-visible { outline: 3px solid #4B358F; outline-offset: 3px; }
+body.page-cv .cv7-hero .cv7-textlink { color: #252438; text-decoration-color: #6348C7; }
+body.page-cv .cv7-hero .cv7-textlink:hover { color: #6348C7; }
+body.page-cv .cv7-hero .cv7-textlink:focus-visible { outline: 3px solid #4B358F; outline-offset: 2px; border-radius: 4px; }
+#keypoints .cv7-kp h3 { color: #252438; }
+#keypoints .cv7-kp p { color: #3F3D52; }
+#keypoints .cv7-kp .kpa b { color: #252438; }
+#keypoints .kpa-level { background: #F6F3FF; }
+#keypoints .kpa-col:nth-child(1) .kpa-bar { background: #D8CEFB; }
+#keypoints .kpa-col:nth-child(2) .kpa-bar { background: #A893EE; }
+#keypoints .kpa-col:nth-child(3) .kpa-bar { background: #6348C7; }
+#keypoints .kpa-scene { background: #F0FAF6; }
+#keypoints .kpa-bub { border-color: #6CC3A3; background: #fff; color: #17614A; }
+#keypoints .kpa-bub::after { border-color: #6CC3A3; }
+#keypoints .kpa-loop { background: #FAF8FD; }
+#keypoints .is-stu .kpa-say { background: #E4DCFF; box-shadow: inset 0 0 0 1.5px #A893EE; }
+#keypoints .is-stu .kpa-say i { background: #6348C7; }
+#keypoints .is-tch .kpa-say { border: 1.5px solid #F0A27C; background: #FFE9DD; }
+#keypoints .is-tch .kpa-say i { background: #D06A40; }
+#keypoints .kpa-ok { background: #C25B31; }
+#keypoints .is-stu2 .kpa-say { background: #6348C7; box-shadow: 0 0 0 2px #CFC2FB; }
+#keypoints .is-stu2 .kpa-say i { background: #fff; }
+#keypoints .kpa-arw { border-color: #9C8FC4; }
+@keyframes kpa-hl-mint { 0% { opacity: 0; transform: translateY(6px); } 18% { opacity: 1; transform: none; background: #fff; color: #17614A; } 32%, 62% { background: #1F7A5C; color: #fff; transform: scale(1.08); } 82%, 100% { opacity: 1; background: #fff; color: #17614A; transform: none; } }
+#keypoints .cv7-kp.kpa-ready .kpa-bub { animation-name: kpa-hl-mint; }
 @media (max-width: 520px) { .cv7-fee { gap: 12px; } .cv7-fee-price { padding: 22px 18px; } .cv7-fee-amount { font-size: 30px; } .cv7-prep { padding: 20px 18px; } .cv7-prep .cv7-check { grid-template-columns: 1fr; } .cv7-mode-table th, .cv7-mode-table td { padding: 12px 12px; } }
 </style>
 </head>

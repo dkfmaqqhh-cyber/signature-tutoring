@@ -1370,5 +1370,36 @@
       "답을 검산했나요?"
     ],
     "lens": false
+  },
+  "elementary-english-speaking": {
+    "palette": "plum",
+    "badge": "회화 · 초등 영어",
+    "title": "초등 영어 말하기\n*파닉스 다음*\n단계와 연습",
+    "keys": [
+      "표현 덩어리",
+      "요일별 10분"
+    ],
+    "cardTitle": "파닉스 다음 말하기 순서",
+    "cardTag": "제안",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "표현 덩어리 따라 말하기"
+      },
+      {
+        "label": "2",
+        "text": "문장 틀에 단어 바꾸기"
+      },
+      {
+        "label": "3",
+        "text": "그림 보고 말하기"
+      },
+      {
+        "label": "4",
+        "text": "짧게 묻고 답하기"
+      }
+    ],
+    "lens": false
   }
 }

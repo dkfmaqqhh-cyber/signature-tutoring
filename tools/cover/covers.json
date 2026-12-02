@@ -1351,5 +1351,24 @@
       }
     ],
     "lens": false
+  },
+  "daegu-high1-math-applied": {
+    "palette": "indigo",
+    "badge": "지역 학습 · 대구 고1 수학",
+    "title": "대구 고1 수학\n*응용문제*\n막힐 때",
+    "keys": [
+      "공통수학",
+      "방문과외"
+    ],
+    "cardTitle": "어디서 막혔나요?",
+    "cardTag": "점검",
+    "cardType": "checks",
+    "items": [
+      "조건을 읽어 냈나요?",
+      "쓸 개념이 떠올랐나요?",
+      "식으로 옮겼나요?",
+      "답을 검산했나요?"
+    ],
+    "lens": false
   }
 }

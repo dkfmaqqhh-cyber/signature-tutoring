@@ -473,7 +473,7 @@
         "2028학년도 대입제도 개편 확정안(교육부 2023.12)",
         "적용 대상 학년"
       ],
-      "status": "todo",
+      "status": "done",
       "keywords": [
         "2028수능",
         "2028대입개편안",
@@ -487,7 +487,8 @@
       "season_until": null,
       "date": "2026-12-10",
       "parent_questions": [],
-      "track": "학습"
+      "track": "학습",
+      "published": "2026-12-04"
     },
     {
       "no": 17,
@@ -2099,5 +2100,5 @@
     "코딩",
     "회화"
   ],
-  "next_track": "학습"
+  "next_track": "검정고시"
 }

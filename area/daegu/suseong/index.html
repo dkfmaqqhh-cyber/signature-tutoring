@@ -184,6 +184,11 @@ body.page-gu-hub .sbh-intro-box { max-width: 860px; margin: 0 auto; }
 body.page-gu-hub .sbh-intro h2 { margin: 0 0 16px; color: #10233F; font-size: 24px; font-weight: 900; text-align: center; letter-spacing: -0.02em; word-break: keep-all; }
 body.page-gu-hub .sbh-intro p { margin: 0 0 14px; color: #374151; font-size: 16px; line-height: 1.85; word-break: keep-all; }
 body.page-gu-hub .sbh-intro p:last-child { margin-bottom: 0; }
+/* [647차] 안내문 아래 과목·학년 바로가기(같은 페이지 앵커) — 모바일에서 아래쪽 과목·학년 링크를 바로 찾도록 · 이 페이지만 */
+body.page-gu-hub .sbh-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0 0; }
+body.page-gu-hub .sbh-jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1.5px solid #C9A85C; border-radius: 999px; background: #FFFDF8; color: #10233F; font-size: 15.5px; font-weight: 700; text-decoration: none; word-break: keep-all; }
+body.page-gu-hub .sbh-jump a:hover, body.page-gu-hub .sbh-jump a:focus-visible { background: #F8EFD9; }
+body.page-gu-hub #subjects, body.page-gu-hub #grades { scroll-margin-top: 72px; }
 @media (max-width: 768px) {
   body.page-gu-hub .ar-hero.rg-hero-solid { padding-bottom: 40px; }
   body.page-gu-hub .rgs-btns .ar-cta-btn, body.page-gu-hub .rgs-btns .rgs-btn-sub { min-width: 0; }
@@ -349,6 +354,7 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
       <h2 id="sbhIntroTitle">수성구 1:1 과외, 이렇게 상담합니다</h2>
       <p>사는 동과 수업 가능한 요일·시간을 확인해 방문수업 가능 여부를 안내하고, 어려우면 화상수업으로 진행합니다.</p>
       <p>유아와 초·중·고 학생은 물론 성인·시니어도 상담할 수 있고, 국어·영어·수학·사회·한국사·과학 가운데 필요한 과목을 정합니다. 초등은 기초와 공부습관을, 중등은 내신과 시험대비를, 고등은 내신·모의고사와 취약영역을 먼저 살핍니다.</p>
+      <nav class="sbh-jump" aria-label="수성구 과외 바로가기"><a href="#subjects">과목별 과외 보기 <span aria-hidden="true">↓</span></a><a href="#grades">초·중·고 학년별 보기 <span aria-hidden="true">↓</span></a></nav><!-- [647차] 과목(국어~과학 5)·학년(초·중·고 3) 링크 섹션으로 이동 -->
     </div>
   </div>
 </section>

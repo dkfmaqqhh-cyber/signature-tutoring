@@ -35,7 +35,7 @@
       "name": "울산 북구 1:1 맞춤과외",
       "url": "https://signaturetutoring.co.kr/area/ulsan/buk/",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-03",
       "description": "울산 북구 초등·중등·고등 학생을 위한 국어·영어·수학·사회·한국사·과학 1:1 맞춤과외를 안내합니다. 농소·송정·효문·양정·강동동 등 사는 동과 학교, 학년을 확인해 방문과외와 실시간 화상과외 방향을 상담합니다.",
       "isPartOf": {
         "@type": "WebSite",
@@ -184,6 +184,22 @@ body.page-gu-hub .sbh-intro-box { max-width: 860px; margin: 0 auto; }
 body.page-gu-hub .sbh-intro h2 { margin: 0 0 16px; color: #10233F; font-size: 24px; font-weight: 900; text-align: center; letter-spacing: -0.02em; word-break: keep-all; }
 body.page-gu-hub .sbh-intro p { margin: 0 0 14px; color: #374151; font-size: 16px; line-height: 1.85; word-break: keep-all; }
 body.page-gu-hub .sbh-intro p:last-child { margin-bottom: 0; }
+/* [649차] 안내문 안 고1 영어·수학 질문·답 상자 — 이 페이지만 */
+body.page-gu-hub .sbh-qa { margin: 22px 0 0; padding: 22px 22px 20px; border: 1px solid #E8DCC0; border-radius: 16px; background: #FFFBF2; }
+body.page-gu-hub .sbh-qa h3 { margin: 0 0 10px; color: #10233F; font-size: 19px; font-weight: 900; line-height: 1.45; letter-spacing: -0.02em; word-break: keep-all; }
+body.page-gu-hub .sbh-intro .sbh-qa p { margin: 0 0 10px; }
+body.page-gu-hub .sbh-intro .sbh-qa .sbh-qa-cond { color: #10233F; font-weight: 700; }
+body.page-gu-hub .sbh-qa-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+body.page-gu-hub .sbh-qa-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1.5px solid #C9A85C; border-radius: 999px; background: #FFFFFF; color: #10233F; font-size: 15.5px; font-weight: 700; text-decoration: none; word-break: keep-all; }
+body.page-gu-hub .sbh-qa-links a:hover, body.page-gu-hub .sbh-qa-links a:focus-visible { background: #F8EFD9; }
+@media (max-width: 768px) {
+  body.page-gu-hub .sbh-qa { padding: 18px 16px 16px; }
+  body.page-gu-hub .sbh-qa h3 { font-size: 17.5px; }
+}
+@media (max-width: 360px) {
+  body.page-gu-hub .sbh-qa { padding: 16px 12px 14px; }
+  body.page-gu-hub .sbh-qa-links a { padding: 0 12px; font-size: 14.5px; white-space: nowrap; }
+}
 @media (max-width: 768px) {
   body.page-gu-hub .ar-hero.rg-hero-solid { padding-bottom: 40px; }
   body.page-gu-hub .rgs-btns .ar-cta-btn, body.page-gu-hub .rgs-btns .rgs-btn-sub { min-width: 0; }
@@ -346,7 +362,14 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
   <div class="container">
     <div class="sbh-intro-box">
       <h2 id="sbhIntroTitle">북구 1:1 과외, 이렇게 상담합니다</h2>
-      <p>진학하려는 학교나 진로가 정해져 있다면 그 목표에 맞춰 지금 더 시간을 써야 할 과목을 먼저 정합니다. 국어·영어·수학·사회·한국사·과학 가운데 필요한 과목과 방문·화상 수업 방식을 상담에서 정하며, 유아부터 성인·시니어까지 상담할 수 있습니다.</p>
+      <p>진학하려는 학교나 진로가 정해져 있다면 그 목표에 맞춰 지금 더 시간을 써야 할 과목을 먼저 정합니다. 국어·영어·수학·사회·한국사·과학 가운데 필요한 과목을 상담에서 정하며, 유아부터 성인·시니어까지 상담할 수 있습니다.</p>
+      <!-- [649차] 고1 영어·수학 상담 안내 — 질문·답 + 방문/화상 조건 + 과목 카드와 같은 상세 URL(english/·math/) 링크 2개 · 이 페이지만 -->
+      <div class="sbh-qa">
+        <h3>울산 북구 고1 영어·수학 과외, 무엇부터 준비할까요?</h3>
+        <p>진학할 고등학교가 아직 정해지지 않았어도 상담할 수 있습니다. 영어와 수학에서 지금 어려운 부분을 먼저 확인하고, 우선 준비할 과목과 수업 방향을 정합니다.</p>
+        <p class="sbh-qa-cond">방문 가능 여부는 사는 동네와 원하는 시간대를 확인해 안내하며, 화상수업도 함께 상담할 수 있습니다.</p>
+        <div class="sbh-qa-links"><a href="english/">울산 북구 영어과외 보기 <span aria-hidden="true">→</span></a><a href="math/">울산 북구 수학과외 보기 <span aria-hidden="true">→</span></a></div>
+      </div>
     </div>
   </div>
 </section>

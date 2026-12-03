@@ -1432,5 +1432,34 @@
       }
     ],
     "lens": false
+  },
+  "csat-2028-reform": {
+    "palette": "navy",
+    "badge": "입시·내신 · 수능",
+    "title": "2028 수능\n*개편안*\n무엇이 바뀌나",
+    "keys": [
+      "선택과목 폐지",
+      "탐구 40분"
+    ],
+    "cardTitle": "탐구 과목당 비교",
+    "cardTag": "교육부",
+    "cardType": "compare",
+    "items": [
+      {
+        "title": "현행",
+        "lines": [
+          "20문항 30분",
+          "최대 2과목 선택"
+        ]
+      },
+      {
+        "title": "2028학년도",
+        "lines": [
+          "25문항 40분",
+          "통합사회·통합과학"
+        ]
+      }
+    ],
+    "lens": false
   }
 }

@@ -1401,5 +1401,36 @@
       }
     ],
     "lens": false
+  },
+  "suwon-high-english-assessment": {
+    "palette": "navy",
+    "badge": "지역 학습 · 수원 고등 영어",
+    "title": "수원 고등 영어\n*수업 중 수행평가*\n대비 순서",
+    "keys": [
+      "논술형 30% 이상",
+      "평가계획 확인"
+    ],
+    "cardTitle": "수업 중 쓰기 연습",
+    "cardTag": "예시",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1단계",
+        "text": "조건에 밑줄 긋기"
+      },
+      {
+        "label": "2단계",
+        "text": "30초 개요 쓰기"
+      },
+      {
+        "label": "3단계",
+        "text": "시간 안에 문단 완성"
+      },
+      {
+        "label": "4단계",
+        "text": "채점 기준으로 고치기"
+      }
+    ],
+    "lens": false
   }
 }

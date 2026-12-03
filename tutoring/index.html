@@ -69,6 +69,19 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 <!-- [479차] 글꼴 전환 나눠 적용: 화면(위아래 반 화면 여유) 밖 섹션은 pf-later로 잠시 대체 글꼴을 유지하고 프레임마다 한 섹션씩 Pretendard로 바꿈 · 첫 화면 전환 시점은 그대로 · 문서 전체 글자 모양 계산이 한 작업에 몰려 터치가 막히던 시간을 나눔 -->
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="../css/style.css">
+<!-- [653차] 시범수업 CTA(#trial) 안 질문 2개 답 목록 — 이 페이지만 · 공통 css 미수정 -->
+<style>
+.tu-trial-box p { margin-bottom: 18px; }
+.tu-trial-qa { display: grid; gap: 10px; width: 100%; max-width: 640px; margin: 0 0 26px; padding: 0; list-style: none; text-align: left; }
+.tu-trial-qa li { padding: 14px 18px; border: 1px solid rgba(244, 200, 74, 0.35); border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
+.tu-trial-qa strong { display: block; margin-bottom: 4px; color: #F4C84A; font-size: 16px; font-weight: 800; word-break: keep-all; }
+.tu-trial-qa span { display: block; color: rgba(255, 255, 255, 0.88); font-size: 16.5px; line-height: 1.65; word-break: keep-all; }
+@media (max-width: 640px) {
+  .tu-trial-qa li { padding: 13px 15px; }
+  .tu-trial-qa strong { font-size: 15.5px; }
+  .tu-trial-qa span { font-size: 16px; }
+}
+</style>
 <!-- [수업료 시안] 수업료 섹션 전용 스타일(.tu-price*) — 이 페이지에만 적용 · 네이비·골드·크림 · 공통 css 미수정 · 되돌리기: 이 style과 #price 섹션 삭제 -->
 <style>
 .tu-price { background: #fff; }
@@ -724,7 +737,11 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
     <div class="tu-trial-box">
       <span class="tu-trial-kicker">TRIAL CLASS</span>
       <h2 id="tuTrialTitle">우리 아이에게 맞는 수업, <em class="tu-trial-pulse">먼저 경험해보세요.</em></h2><!-- [101차] 강조 문구 "먼저 경험해보세요." 전체를 옐로우 + 2초 주기 부드러운 pulse -->
-      <p>정식 수업 전에 무료 시범수업을 진행합니다. 학년과 학습 수준을 확인한 후 학생에게 맞는 1:1 수업 방향을 안내해드립니다.</p><!-- [315차] 정식 수업 전 무료 시범수업 명시 -->
+      <p>정식 수업 전에 무료 시범수업을 진행합니다.</p><!-- [315차] 정식 수업 전 무료 시범수업 명시 · [653차] 뒤 문장은 아래 '확인하는 것'으로 옮김 -->
+      <ul class="tu-trial-qa"><!-- [653차] 신청 버튼 바로 위에 시범수업 질문 2개의 답 정리 · 문구는 메인 FAQ·#process 5단계에 이미 쓰인 내용만(소요 시간·진단 항목·혜택 추가 없음) -->
+        <li><strong>시범수업에서 확인하는 것</strong><span>학년과 학습 수준을 확인하고, 선생님의 수업 방식이 학생에게 맞는지 먼저 살펴본 뒤 1:1 수업 방향을 안내해드립니다.</span></li>
+        <li><strong>정식 수업 결정</strong><span>시범수업 후 충분히 검토하신 뒤 정식 수업 진행 여부를 결정하시면 됩니다.</span></li>
+      </ul>
       <a class="tu-trial-btn" href="../consult.html">무료 시범수업 신청 <span aria-hidden="true">→</span></a><!-- [321차] 무료 시범수업으로 통일 -->
     </div>
   </div>

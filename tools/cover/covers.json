@@ -1481,5 +1481,32 @@
       "시간 배분"
     ],
     "lens": false
+  },
+  "ged-memorize-subjects": {
+    "palette": "teal",
+    "badge": "검정고시 · 암기 과목",
+    "title": "검정고시\n*한국사·사회·과학*\n공부 순서",
+    "keys": [
+      "흐름표 회독",
+      "기출 반복"
+    ],
+    "cardTitle": "암기 과목 3단계",
+    "cardTag": "제안",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "중졸·고졸 범위 확인"
+      },
+      {
+        "label": "2",
+        "text": "흐름표·용어 카드 1회독"
+      },
+      {
+        "label": "3",
+        "text": "기출로 좁히고 오답 재암기"
+      }
+    ],
+    "lens": false
   }
 }

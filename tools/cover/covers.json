@@ -1461,5 +1461,25 @@
       }
     ],
     "lens": false
+  },
+  "changwon-middle1-english-first-exam": {
+    "palette": "teal",
+    "badge": "지역 학습 · 창원 중1 영어",
+    "title": "창원 중1 영어\n*첫 지필시험*\n점검법",
+    "keys": [
+      "자유학기 뒤",
+      "시험지 원인 분석"
+    ],
+    "cardTitle": "틀린 이유 나누기",
+    "cardTag": "점검",
+    "cardType": "checks",
+    "items": [
+      "어휘·철자",
+      "문장 형태",
+      "본문 이해",
+      "조건 놓침",
+      "시간 배분"
+    ],
+    "lens": false
   }
 }

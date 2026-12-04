@@ -99,6 +99,7 @@
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../css/style.css">
+<style>/* [667차] #region-english 전국 영어과외 접이식 목록 — 이 페이지만 · .faq-list(접이식)·.tu-area-tags(칩) 재사용, 공통 css 미수정 */#region-english .faq-list summary::before{content:none}#region-english .rgn-en-count{margin-left:10px;color:#8f6b2f;font-size:14px;font-weight:700}#region-english .faq-list .faq-answer{padding:0 24px 22px}#region-english .tu-area-tags li{padding:0;white-space:normal}#region-english .tu-area-tags a{display:flex;align-items:center;min-height:40px;padding:6px 14px;color:inherit;text-decoration:none}#region-english .tu-area-tags a:hover,#region-english .tu-area-tags a:focus-visible{text-decoration:underline;text-underline-offset:3px}#region-english .tu-area-tags li.is-hub{background:#fbf6ec;border-color:#e8dcc4}@media (max-width:640px){#region-english .faq-list .faq-answer{padding:0 16px 18px}#region-english .tu-area-tags a{padding:6px 12px}}</style>
 </head>
 <body>
 
@@ -365,19 +366,381 @@
   </div>
 </section>
 
-<!-- [666차] 상담 안내 앞 지역별 영어과외 — 서울·경기·인천·부산은 시·도 영어 전용 주소가 없어 지역 허브로 연결(구·군 허브 → 영어과외) -->
+<!-- [666차→667차] 상담 안내 앞 지역별 영어과외 — /area/ 시·도 순서, 시·군·구 영어과외(canonical 주소) 직접 연결 + 각 시·도 끝에 지역 허브('지역별 과외 안내') · 세종은 시 전체 영어과외 1곳 · 기존 .faq-list·.tu-area-tags 재사용 -->
 <section class="page-section" id="region-english">
   <div class="container">
     <div class="section-head center">
       <div class="kicker">BY REGION</div>
       <h2>지역별 영어과외 보기</h2>
-      <p>서울·경기·인천·부산은 시·도 단위 영어과외 페이지가 따로 없어 지역별 과외 안내로 연결합니다. 안내에서 구·군을 고르면 해당 지역 영어과외 안내를 볼 수 있습니다.</p>
+      <p>시·도를 누르면 시·군·구별 영어과외 안내가 열립니다. 목록 끝의 ‘지역별 과외 안내’는 해당 시·도의 전체 지역 페이지로 연결됩니다. 세종은 시·군·구 구분이 없어 세종 전체 영어과외 안내로 연결합니다.</p>
     </div>
-    <div class="post-related-grid">
-      <a class="post-related-card" href="../area/seoul/"><span class="post-related-cat">서울</span><strong>서울 지역별 과외 안내 <span aria-hidden="true">→</span></strong></a>
-      <a class="post-related-card" href="../area/gyeonggi/"><span class="post-related-cat">경기</span><strong>경기 지역별 과외 안내 <span aria-hidden="true">→</span></strong></a>
-      <a class="post-related-card" href="../area/incheon/"><span class="post-related-cat">인천</span><strong>인천 지역별 과외 안내 <span aria-hidden="true">→</span></strong></a>
-      <a class="post-related-card" href="../area/busan/"><span class="post-related-cat">부산</span><strong>부산 지역별 과외 안내 <span aria-hidden="true">→</span></strong></a>
+    <div class="faq-list rgn-en-list">
+      <details>
+        <summary>서울<span class="rgn-en-count">영어과외 25곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/seoul/gangnam/english/">강남구 영어과외</a></li>
+            <li><a href="../area/seoul/gangdong/english/">강동구 영어과외</a></li>
+            <li><a href="../area/seoul/gangbuk/english/">강북구 영어과외</a></li>
+            <li><a href="../area/seoul/gangseo/english/">강서구 영어과외</a></li>
+            <li><a href="../area/seoul/gwanak/english/">관악구 영어과외</a></li>
+            <li><a href="../area/seoul/gwangjin/english/">광진구 영어과외</a></li>
+            <li><a href="../area/seoul/guro/english/">구로구 영어과외</a></li>
+            <li><a href="../area/seoul/geumcheon/english/">금천구 영어과외</a></li>
+            <li><a href="../area/seoul/nowon/english/">노원구 영어과외</a></li>
+            <li><a href="../area/seoul/dobong/english/">도봉구 영어과외</a></li>
+            <li><a href="../area/seoul/dongdaemun/english/">동대문구 영어과외</a></li>
+            <li><a href="../area/seoul/dongjak/english/">동작구 영어과외</a></li>
+            <li><a href="../area/seoul/mapo/english/">마포구 영어과외</a></li>
+            <li><a href="../area/seoul/seodaemun/english/">서대문구 영어과외</a></li>
+            <li><a href="../area/seoul/seocho/english/">서초구 영어과외</a></li>
+            <li><a href="../area/seoul/seongdong/english/">성동구 영어과외</a></li>
+            <li><a href="../area/seoul/seongbuk/english/">성북구 영어과외</a></li>
+            <li><a href="../area/seoul/songpa/english/">송파구 영어과외</a></li>
+            <li><a href="../area/seoul/yangcheon/english/">양천구 영어과외</a></li>
+            <li><a href="../area/seoul/yeongdeungpo/english/">영등포구 영어과외</a></li>
+            <li><a href="../area/seoul/yongsan/english/">용산구 영어과외</a></li>
+            <li><a href="../area/seoul/eunpyeong/english/">은평구 영어과외</a></li>
+            <li><a href="../area/seoul/jongno/english/">종로구 영어과외</a></li>
+            <li><a href="../area/seoul/jung/english/">중구 영어과외</a></li>
+            <li><a href="../area/seoul/jungnang/english/">중랑구 영어과외</a></li>
+            <li class="is-hub"><a href="../area/seoul/">서울 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>경기<span class="rgn-en-count">영어과외 31곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/gyeonggi/gapyeong/english/">가평군 영어과외</a></li>
+            <li><a href="../area/gyeonggi/goyang/english/">고양시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/gwacheon/english/">과천시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/gwangmyeong/english/">광명시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/gwangju/english/">경기 광주시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/guri/english/">구리시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/gunpo/english/">군포시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/gimpo/english/">김포시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/namyangju/english/">남양주시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/dongducheon/english/">동두천시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/bucheon/english/">부천시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/seongnam/english/">성남시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/suwon/english/">수원시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/siheung/english/">시흥시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/ansan/english/">안산시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/anseong/english/">안성시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/anyang/english/">안양시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/yangju/english/">양주시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/yangpyeong/english/">양평군 영어과외</a></li>
+            <li><a href="../area/gyeonggi/yeoju/english/">여주시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/yeoncheon/english/">연천군 영어과외</a></li>
+            <li><a href="../area/gyeonggi/osan/english/">오산시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/yongin/english/">용인시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/uiwang/english/">의왕시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/uijeongbu/english/">의정부시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/icheon/english/">이천시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/paju/english/">파주시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/pyeongtaek/english/">평택시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/pocheon/english/">포천시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/hanam/english/">하남시 영어과외</a></li>
+            <li><a href="../area/gyeonggi/hwaseong/english/">화성시 영어과외</a></li>
+            <li class="is-hub"><a href="../area/gyeonggi/">경기 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>인천<span class="rgn-en-count">영어과외 11곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/incheon/jemulpo/english/">제물포구 영어과외</a></li>
+            <li><a href="../area/incheon/yeongjong/english/">영종구 영어과외</a></li>
+            <li><a href="../area/incheon/michuhol/english/">미추홀구 영어과외</a></li>
+            <li><a href="../area/incheon/yeonsu/english/">연수구 영어과외</a></li>
+            <li><a href="../area/incheon/namdong/english/">남동구 영어과외</a></li>
+            <li><a href="../area/incheon/bupyeong/english/">부평구 영어과외</a></li>
+            <li><a href="../area/incheon/gyeyang/english/">계양구 영어과외</a></li>
+            <li><a href="../area/incheon/seohae/english/">서해구 영어과외</a></li>
+            <li><a href="../area/incheon/geomdan/english/">검단구 영어과외</a></li>
+            <li><a href="../area/incheon/ganghwa/english/">강화군 영어과외</a></li>
+            <li><a href="../area/incheon/ongjin/english/">옹진군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/incheon/">인천 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>부산<span class="rgn-en-count">영어과외 16곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/busan/gangseo/english/">부산 강서구 영어과외</a></li>
+            <li><a href="../area/busan/geumjeong/english/">금정구 영어과외</a></li>
+            <li><a href="../area/busan/gijang/english/">기장군 영어과외</a></li>
+            <li><a href="../area/busan/nam/english/">남구 영어과외</a></li>
+            <li><a href="../area/busan/dong/english/">동구 영어과외</a></li>
+            <li><a href="../area/busan/dongnae/english/">동래구 영어과외</a></li>
+            <li><a href="../area/busan/busanjin/english/">부산진구 영어과외</a></li>
+            <li><a href="../area/busan/buk/english/">북구 영어과외</a></li>
+            <li><a href="../area/busan/sasang/english/">사상구 영어과외</a></li>
+            <li><a href="../area/busan/saha/english/">사하구 영어과외</a></li>
+            <li><a href="../area/busan/seo/english/">서구 영어과외</a></li>
+            <li><a href="../area/busan/suyeong/english/">수영구 영어과외</a></li>
+            <li><a href="../area/busan/yeonje/english/">연제구 영어과외</a></li>
+            <li><a href="../area/busan/yeongdo/english/">영도구 영어과외</a></li>
+            <li><a href="../area/busan/jung/english/">부산 중구 영어과외</a></li>
+            <li><a href="../area/busan/haeundae/english/">해운대구 영어과외</a></li>
+            <li class="is-hub"><a href="../area/busan/">부산 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>대구<span class="rgn-en-count">영어과외 9곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/daegu/jung/english/">대구 중구 영어과외</a></li>
+            <li><a href="../area/daegu/dong/english/">대구 동구 영어과외</a></li>
+            <li><a href="../area/daegu/seo/english/">대구 서구 영어과외</a></li>
+            <li><a href="../area/daegu/nam/english/">대구 남구 영어과외</a></li>
+            <li><a href="../area/daegu/buk/english/">대구 북구 영어과외</a></li>
+            <li><a href="../area/daegu/suseong/english/">수성구 영어과외</a></li>
+            <li><a href="../area/daegu/dalseo/english/">달서구 영어과외</a></li>
+            <li><a href="../area/daegu/dalseong/english/">달성군 영어과외</a></li>
+            <li><a href="../area/daegu/gunwi/english/">군위군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/daegu/">대구 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>대전<span class="rgn-en-count">영어과외 5곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/daejeon/dong/english/">대전 동구 영어과외</a></li>
+            <li><a href="../area/daejeon/jung/english/">대전 중구 영어과외</a></li>
+            <li><a href="../area/daejeon/seo/english/">대전 서구 영어과외</a></li>
+            <li><a href="../area/daejeon/yuseong/english/">유성구 영어과외</a></li>
+            <li><a href="../area/daejeon/daedeok/english/">대덕구 영어과외</a></li>
+            <li class="is-hub"><a href="../area/daejeon/">대전 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>광주<span class="rgn-en-count">영어과외 5곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/gwangju/dong/english/">광주 동구 영어과외</a></li>
+            <li><a href="../area/gwangju/seo/english/">광주 서구 영어과외</a></li>
+            <li><a href="../area/gwangju/nam/english/">광주 남구 영어과외</a></li>
+            <li><a href="../area/gwangju/buk/english/">광주 북구 영어과외</a></li>
+            <li><a href="../area/gwangju/gwangsan/english/">광산구 영어과외</a></li>
+            <li class="is-hub"><a href="../area/gwangju/">광주 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>울산<span class="rgn-en-count">영어과외 5곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/ulsan/jung/english/">울산 중구 영어과외</a></li>
+            <li><a href="../area/ulsan/nam/english/">울산 남구 영어과외</a></li>
+            <li><a href="../area/ulsan/dong/english/">울산 동구 영어과외</a></li>
+            <li><a href="../area/ulsan/buk/english/">울산 북구 영어과외</a></li>
+            <li><a href="../area/ulsan/ulju/english/">울주군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/ulsan/">울산 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>세종<span class="rgn-en-count">영어과외 1곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/sejong/english/">세종 영어과외</a></li>
+            <li class="is-hub"><a href="../area/sejong/">세종 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>강원<span class="rgn-en-count">영어과외 18곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/gangwon/chuncheon/english/">춘천시 영어과외</a></li>
+            <li><a href="../area/gangwon/wonju/english/">원주시 영어과외</a></li>
+            <li><a href="../area/gangwon/gangneung/english/">강릉시 영어과외</a></li>
+            <li><a href="../area/gangwon/donghae/english/">동해시 영어과외</a></li>
+            <li><a href="../area/gangwon/taebaek/english/">태백시 영어과외</a></li>
+            <li><a href="../area/gangwon/sokcho/english/">속초시 영어과외</a></li>
+            <li><a href="../area/gangwon/samcheok/english/">삼척시 영어과외</a></li>
+            <li><a href="../area/gangwon/hongcheon/english/">홍천군 영어과외</a></li>
+            <li><a href="../area/gangwon/hoengseong/english/">횡성군 영어과외</a></li>
+            <li><a href="../area/gangwon/yeongwol/english/">영월군 영어과외</a></li>
+            <li><a href="../area/gangwon/pyeongchang/english/">평창군 영어과외</a></li>
+            <li><a href="../area/gangwon/jeongseon/english/">정선군 영어과외</a></li>
+            <li><a href="../area/gangwon/cheorwon/english/">철원군 영어과외</a></li>
+            <li><a href="../area/gangwon/hwacheon/english/">화천군 영어과외</a></li>
+            <li><a href="../area/gangwon/yanggu/english/">양구군 영어과외</a></li>
+            <li><a href="../area/gangwon/inje/english/">인제군 영어과외</a></li>
+            <li><a href="../area/gangwon/goseong/english/">강원 고성군 영어과외</a></li>
+            <li><a href="../area/gangwon/yangyang/english/">양양군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/gangwon/">강원 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>충북<span class="rgn-en-count">영어과외 11곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/chungbuk/cheongju/english/">청주시 영어과외</a></li>
+            <li><a href="../area/chungbuk/chungju/english/">충주시 영어과외</a></li>
+            <li><a href="../area/chungbuk/jecheon/english/">제천시 영어과외</a></li>
+            <li><a href="../area/chungbuk/boeun/english/">보은군 영어과외</a></li>
+            <li><a href="../area/chungbuk/okcheon/english/">옥천군 영어과외</a></li>
+            <li><a href="../area/chungbuk/yeongdong/english/">영동군 영어과외</a></li>
+            <li><a href="../area/chungbuk/jeungpyeong/english/">증평군 영어과외</a></li>
+            <li><a href="../area/chungbuk/jincheon/english/">진천군 영어과외</a></li>
+            <li><a href="../area/chungbuk/goesan/english/">괴산군 영어과외</a></li>
+            <li><a href="../area/chungbuk/eumseong/english/">음성군 영어과외</a></li>
+            <li><a href="../area/chungbuk/danyang/english/">단양군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/chungbuk/">충북 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>충남<span class="rgn-en-count">영어과외 15곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/chungnam/cheonan/english/">천안시 영어과외</a></li>
+            <li><a href="../area/chungnam/gongju/english/">공주시 영어과외</a></li>
+            <li><a href="../area/chungnam/boryeong/english/">보령시 영어과외</a></li>
+            <li><a href="../area/chungnam/asan/english/">아산시 영어과외</a></li>
+            <li><a href="../area/chungnam/seosan/english/">서산시 영어과외</a></li>
+            <li><a href="../area/chungnam/nonsan/english/">논산시 영어과외</a></li>
+            <li><a href="../area/chungnam/gyeryong/english/">계룡시 영어과외</a></li>
+            <li><a href="../area/chungnam/dangjin/english/">당진시 영어과외</a></li>
+            <li><a href="../area/chungnam/geumsan/english/">금산군 영어과외</a></li>
+            <li><a href="../area/chungnam/buyeo/english/">부여군 영어과외</a></li>
+            <li><a href="../area/chungnam/seocheon/english/">서천군 영어과외</a></li>
+            <li><a href="../area/chungnam/cheongyang/english/">청양군 영어과외</a></li>
+            <li><a href="../area/chungnam/hongseong/english/">홍성군 영어과외</a></li>
+            <li><a href="../area/chungnam/yesan/english/">예산군 영어과외</a></li>
+            <li><a href="../area/chungnam/taean/english/">태안군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/chungnam/">충남 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>전북<span class="rgn-en-count">영어과외 14곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/jeonbuk/jeonju/english/">전주시 영어과외</a></li>
+            <li><a href="../area/jeonbuk/gunsan/english/">군산시 영어과외</a></li>
+            <li><a href="../area/jeonbuk/iksan/english/">익산시 영어과외</a></li>
+            <li><a href="../area/jeonbuk/jeongeup/english/">정읍시 영어과외</a></li>
+            <li><a href="../area/jeonbuk/namwon/english/">남원시 영어과외</a></li>
+            <li><a href="../area/jeonbuk/gimje/english/">김제시 영어과외</a></li>
+            <li><a href="../area/jeonbuk/wanju/english/">완주군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/jinan/english/">진안군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/muju/english/">무주군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/jangsu/english/">장수군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/imsil/english/">임실군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/sunchang/english/">순창군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/gochang/english/">고창군 영어과외</a></li>
+            <li><a href="../area/jeonbuk/buan/english/">부안군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/jeonbuk/">전북 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>전남<span class="rgn-en-count">영어과외 22곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/jeonnam/mokpo/english/">목포시 영어과외</a></li>
+            <li><a href="../area/jeonnam/yeosu/english/">여수시 영어과외</a></li>
+            <li><a href="../area/jeonnam/suncheon/english/">순천시 영어과외</a></li>
+            <li><a href="../area/jeonnam/naju/english/">나주시 영어과외</a></li>
+            <li><a href="../area/jeonnam/gwangyang/english/">광양시 영어과외</a></li>
+            <li><a href="../area/jeonnam/damyang/english/">담양군 영어과외</a></li>
+            <li><a href="../area/jeonnam/gokseong/english/">곡성군 영어과외</a></li>
+            <li><a href="../area/jeonnam/gurye/english/">구례군 영어과외</a></li>
+            <li><a href="../area/jeonnam/goheung/english/">고흥군 영어과외</a></li>
+            <li><a href="../area/jeonnam/boseong/english/">보성군 영어과외</a></li>
+            <li><a href="../area/jeonnam/hwasun/english/">화순군 영어과외</a></li>
+            <li><a href="../area/jeonnam/jangheung/english/">장흥군 영어과외</a></li>
+            <li><a href="../area/jeonnam/gangjin/english/">강진군 영어과외</a></li>
+            <li><a href="../area/jeonnam/haenam/english/">해남군 영어과외</a></li>
+            <li><a href="../area/jeonnam/yeongam/english/">영암군 영어과외</a></li>
+            <li><a href="../area/jeonnam/muan/english/">무안군 영어과외</a></li>
+            <li><a href="../area/jeonnam/hampyeong/english/">함평군 영어과외</a></li>
+            <li><a href="../area/jeonnam/yeonggwang/english/">영광군 영어과외</a></li>
+            <li><a href="../area/jeonnam/jangseong/english/">장성군 영어과외</a></li>
+            <li><a href="../area/jeonnam/wando/english/">완도군 영어과외</a></li>
+            <li><a href="../area/jeonnam/jindo/english/">진도군 영어과외</a></li>
+            <li><a href="../area/jeonnam/sinan/english/">신안군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/jeonnam/">전남 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>경북<span class="rgn-en-count">영어과외 22곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/gyeongbuk/pohang/english/">포항시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/gyeongju/english/">경주시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/gimcheon/english/">김천시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/andong/english/">안동시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/gumi/english/">구미시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/yeongju/english/">영주시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/yeongcheon/english/">영천시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/sangju/english/">상주시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/mungyeong/english/">문경시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/gyeongsan/english/">경산시 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/uiseong/english/">의성군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/cheongsong/english/">청송군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/yeongyang/english/">영양군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/yeongdeok/english/">영덕군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/cheongdo/english/">청도군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/goryeong/english/">고령군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/seongju/english/">성주군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/chilgok/english/">칠곡군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/yecheon/english/">예천군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/bonghwa/english/">봉화군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/uljin/english/">울진군 영어과외</a></li>
+            <li><a href="../area/gyeongbuk/ulleung/english/">울릉군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/gyeongbuk/">경북 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>경남<span class="rgn-en-count">영어과외 18곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/gyeongnam/changwon/english/">창원시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/jinju/english/">진주시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/tongyeong/english/">통영시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/sacheon/english/">사천시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/gimhae/english/">김해시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/miryang/english/">밀양시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/geoje/english/">거제시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/yangsan/english/">양산시 영어과외</a></li>
+            <li><a href="../area/gyeongnam/uiryeong/english/">의령군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/haman/english/">함안군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/changnyeong/english/">창녕군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/goseong/english/">경남 고성군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/namhae/english/">남해군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/hadong/english/">하동군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/sancheong/english/">산청군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/hamyang/english/">함양군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/geochang/english/">거창군 영어과외</a></li>
+            <li><a href="../area/gyeongnam/hapcheon/english/">합천군 영어과외</a></li>
+            <li class="is-hub"><a href="../area/gyeongnam/">경남 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>제주<span class="rgn-en-count">영어과외 2곳</span></summary>
+        <div class="faq-answer">
+          <ul class="tu-area-tags">
+            <li><a href="../area/jeju/jeju-city/english/">제주시 영어과외</a></li>
+            <li><a href="../area/jeju/seogwipo/english/">서귀포시 영어과외</a></li>
+            <li class="is-hub"><a href="../area/jeju/">제주 지역별 과외 안내</a></li>
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 </section>

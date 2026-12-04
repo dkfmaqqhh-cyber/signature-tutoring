@@ -48,7 +48,7 @@
 - 표 1개 이상(비교·정리), 체크리스트나 단계 목록 1개 이상.
 - 본문 분량: 공백 제외 2,500자 이상 (보통 3,000~4,500자).
 - 용어는 처음 나올 때 한 문장으로 정의.
-- 내부 링크 2개 이상: 관련 학습정보 글(`info/*.html`, 같은 폴더라 `파일명.html`)과 서비스 페이지(`../grade/elementary.html`, `../grade/middle.html`, `../grade/high.html`, `../subject/math.html`, `../subject/english.html`, `../subject/korean.html`, `../subject/science.html`, `../tutoring/visit.html`, `../tutoring/online.html`, `../ged/index.html`, `../conversation/index.html`, `../coding/index.html`) 중 자연스러운 곳.
+- 내부 링크 2개 이상: 관련 학습정보 글(`info/*.html`, 같은 폴더라 `파일명.html`)과 서비스 페이지(`../grade/elementary.html`, `../grade/middle.html`, `../grade/high.html`, `../subject/math.html`, `../subject/english.html`, `../subject/korean.html`, `../subject/science.html`, `../tutoring/visit.html`, `../tutoring/online.html`, `../ged/index.html`, `../conversation/index.html`, `/coding/`) 중 자연스러운 곳.
 - FAQ 4~6개: 실제 검색할 법한 질문, 답은 2~4문장 평문(HTML 태그 없이).
 - 마지막에 1:1 수업 언급이 필요하면 "1:1 수업에서는 일반적으로 ~하는 방식으로 진행하는 경우가 많습니다" 수준으로 한 문장만.
 

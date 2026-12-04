@@ -208,7 +208,8 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 #middle-example .mt-mid-example-q{color:#10233F}
 #middle-example .mt-eq{white-space:nowrap}
 #middle-example .mt-mid-example-q strong{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:#FFFFFF;color:#10233F;font-size:14px;font-weight:800}
-@media (max-width:980px){#middle-example{grid-row:auto;grid-column:auto}}
+@media (max-width:980px){#middle-example{grid-row:auto;grid-column:auto}#middle-example .gj-card-link{min-height:44px}}
+/* [664차] 위 980px 이하 #middle-example .gj-card-link min-height 44px = 예시 하단 상담 링크만 터치 높이 44px 이상(공통 css 미수정) */
 @media (max-width:640px){#middle-example .ar-steps.mt-steps{grid-template-columns:minmax(0,1fr)}#middle-example .ar-step{min-width:0}#middle-example .mt-eq{white-space:normal;overflow-wrap:anywhere}}
 </style>
 </head>
@@ -315,7 +316,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
           <li class="ar-step"><span class="ar-step-num" aria-hidden="true">2</span><h3>식 두 개 세우기</h3><p>총 개수와 총금액을 나눠 <span class="mt-eq">x+y=7</span>, <span class="mt-eq">1500x+1000y=8500</span>으로 적어요.</p></li>
           <li class="ar-step"><span class="ar-step-num" aria-hidden="true">3</span><h3>답 넣어 확인하기</h3><p>공책 3개, 볼펜 4개를 두 식에 다시 넣어 맞는지 확인해요.</p></li>
         </ol>
-        <p>시범수업에서는 최근 틀린 문제 한두 개로 조건 읽기, 식 세우기, 계산 중 어디서 막히는지 함께 확인합니다.</p>
+        <p>최근 틀린 문제나 풀이한 노트가 있다면 상담 때 알려주세요. 학생이 문제의 조건을 읽는 단계, 식을 세우는 단계, 계산하는 단계 중 어디에서 어려움을 느끼는지 함께 살펴볼 수 있어요.</p>
         <a class="gj-card-link" href="../../../../consult.html">부산진구 수학과외 무료 상담 신청 <span aria-hidden="true">→</span></a>
       </article>
       <article class="mt-grade is-high">

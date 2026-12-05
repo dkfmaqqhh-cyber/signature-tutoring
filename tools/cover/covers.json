@@ -1508,5 +1508,36 @@
       }
     ],
     "lens": false
+  },
+  "daegu-elementary-reading-korean": {
+    "palette": "brown",
+    "badge": "지역 학습 · 대구 초등 국어",
+    "title": "대구 초등 국어\n읽고도 *모를 때*\n확인할 것",
+    "keys": [
+      "문해력",
+      "방문과외"
+    ],
+    "cardTitle": "어디서 끊길까요?",
+    "cardTag": "점검",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "낱말 뜻 알기"
+      },
+      {
+        "label": "2",
+        "text": "문장 잇기"
+      },
+      {
+        "label": "3",
+        "text": "문단 한 줄"
+      },
+      {
+        "label": "4",
+        "text": "세 문장 요약"
+      }
+    ],
+    "lens": false
   }
 }

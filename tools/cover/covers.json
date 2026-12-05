@@ -1539,5 +1539,24 @@
       }
     ],
     "lens": false
+  },
+  "coding-certificate-students": {
+    "palette": "indigo",
+    "badge": "코딩 · 자격증",
+    "title": "학생 코딩 자격증\n*종류부터*\n확인하기",
+    "keys": [
+      "학생부 기재 기준",
+      "민간자격 조회"
+    ],
+    "cardTitle": "접수 전 확인",
+    "cardTag": "체크",
+    "cardType": "checks",
+    "items": [
+      "등록·폐지 상태 조회",
+      "국가공인·유효기간",
+      "학생부 입력 가능 여부",
+      "시험 언어와 방식"
+    ],
+    "lens": false
   }
 }

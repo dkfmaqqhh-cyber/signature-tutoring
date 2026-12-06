@@ -86,6 +86,180 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 @media (min-width: 1200px) { .tu-hero-actions .tu-hero-trial-note { flex: 0 0 100%; max-width: 520px; margin: 0; } }
 @media (max-width: 640px) { .tu-hero-trial-note { margin-top: 10px; font-size: 15.5px; text-align: center; } }
 </style>
+<!-- [673차 시안] 이 페이지의 두 섹션 전용 스타일 — #areas(가능 수업 PC 4열) · #schoolfit(.scf-*) · 공통 css 미수정
+     · 스쿨핏: 흰 바탕·진한 남색 글자 + 카드별 골드·블루·민트·코랄·인디고 포인트(카드 안에서 --scf-* 변수만 바꿔 미리보기까지 같은 색)
+     · 그래프 등장: #schoolfit.scf-js(스크립트가 붙임)일 때만 빈 상태에서 시작 → 카드가 보이면 .is-in으로 한 번만 채움(transform·clip-path만 사용해 크기·글자 위치 고정) -->
+<style>
+/* ① 과외마루 가능 수업: PC 4열 한 줄 / 태블릿 2열 / 모바일 1열(공통 css 그대로) · 문구·아이콘·카드 색 유지 */
+@media (min-width: 1100px) {
+  body.page-tutoring #areas .tu-area-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: none; }
+  body.page-tutoring #areas .tu-area { padding: 26px 16px 26px 20px; }
+  body.page-tutoring #areas .tu-area > h3 { font-size: 24px; }
+  body.page-tutoring #areas .tu-area-badge { padding: 5px 12px; font-size: 14.5px; }
+  body.page-tutoring #areas .tu-area .tu-area-tags { gap: 6px; }
+  body.page-tutoring #areas .tu-area .tu-area-tags li { padding: 6px 11px; font-size: 14px; }
+}
+
+/* ② 스쿨핏 */
+#schoolfit { --scf-ink: #16233a; --scf-sub: #556072; --scf-navy: #102a4b; background: #fff; }
+#schoolfit .section-head p { max-width: 720px; margin-left: auto; margin-right: auto; word-break: keep-all; }
+/* 제공 대상: 카드 위에 눈에 띄게(네이비 띠 + 골드 라벨) */
+#schoolfit .scf-target { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 900px; margin: 0 auto 12px; padding: 16px 22px; border-radius: 16px; background: var(--scf-navy); color: #fff; font-size: 16.5px; font-weight: 700; line-height: 1.55; text-align: left; word-break: keep-all; box-shadow: 0 12px 28px rgba(16, 42, 75, 0.16); }
+/* [673-3] 이벤트 배지: 제목 위 · 골드 배경 + 진한 남색 글자 */
+#schoolfit .section-head .scf-event { display: inline-flex; align-items: center; gap: 6px; max-width: none; margin: 10px auto 14px; padding: 7px 16px; border-radius: 999px; background: #f4c84a; color: #102a4b; font-size: 15px; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; box-shadow: 0 6px 16px rgba(201, 150, 42, 0.28); }
+#schoolfit .section-head .scf-event::before { content: '★'; font-size: 12px; }
+/* [673-3] 대문 신청 버튼 바로 아래 스쿨핏 안내 링크(네이비 대문 위 골드 글자) · PC(1200~)는 버튼 줄 아래 한 줄 */
+.tu-hero-sf-link { display: block; width: fit-content; margin: 12px 0 0; color: #f4c84a; font-size: 15.5px; font-weight: 800; line-height: 1.5; text-decoration: underline; text-underline-offset: 0.22em; word-break: keep-all; }
+.tu-hero-sf-link:hover { color: #ffe08a; }
+.tu-hero-sf-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+@media (min-width: 1200px) { .tu-hero-actions .tu-hero-sf-link { flex: 0 0 100%; max-width: 520px; margin: 0; } }
+@media (max-width: 640px) { .tu-hero-sf-link { width: auto; margin-top: 12px; font-size: 15px; text-align: center; } }
+#schoolfit .scf-target-lb { flex: none; padding: 4px 12px; border-radius: 999px; background: #f4c84a; color: var(--scf-navy); font-size: 14px; font-weight: 900; }
+#schoolfit .scf-note { margin: 0 0 24px; color: var(--scf-sub); font-size: 13.5px; text-align: center; word-break: keep-all; }
+/* 카드 색 팔레트: deep(진함) · pt(포인트) · pt2(중간) · lt(연함) · pt3(아주 연함) */
+.scf-card { --scf-deep: #8a6416; --scf-pt: #c9962a; --scf-pt2: #e3c26f; --scf-lt: #f0dcaa; --scf-pt3: #fbf3dd; }
+.scf-card.is-blue { --scf-deep: #1f4f9c; --scf-pt: #3d7be0; --scf-pt2: #8db4ef; --scf-lt: #c4d9f7; --scf-pt3: #eaf1fd; }
+.scf-card.is-mint { --scf-deep: #0f6e54; --scf-pt: #1fae86; --scf-pt2: #79d3b8; --scf-lt: #bce9da; --scf-pt3: #e6f7f1; }
+.scf-card.is-coral { --scf-deep: #a9431a; --scf-pt: #f0743f; --scf-pt2: #f6a882; --scf-lt: #fbd2bf; --scf-pt3: #fff1ea; }
+.scf-card.is-indigo { --scf-deep: #3a2f8f; --scf-pt: #5b4fcf; --scf-pt2: #9b92e6; --scf-lt: #cdc8f4; --scf-pt3: #eeedfc; }
+.scf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 0; padding: 0; list-style: none; }
+.scf-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--scf-lt); border-top: 4px solid var(--scf-pt); border-radius: 20px; background: #fff; box-shadow: 0 12px 28px rgba(16, 42, 75, 0.06); }
+.scf-pv { position: relative; height: 172px; padding: 34px 16px 14px; background: linear-gradient(180deg, #fff, var(--scf-pt3)); border-bottom: 1px solid var(--scf-lt); color: var(--scf-ink); font-size: 11px; line-height: 1.35; overflow: hidden; }
+.scf-tag { position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--scf-lt); color: var(--scf-deep); font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; }
+.scf-body { display: flex; flex-direction: column; flex: 1; padding: 18px; }
+.scf-no { color: var(--scf-deep); font-size: 12px; font-weight: 900; letter-spacing: 0.06em; }
+.scf-body h3 { margin: 4px 0 6px; color: var(--scf-ink); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.scf-body > p { margin: 0; color: var(--scf-sub); font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+/* 리포트 예시 보기: details/summary(자바스크립트 없이 동작·키보드 Enter/Space) */
+.scf-more { margin-top: 14px; }
+.scf-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1px solid var(--scf-pt2); border-radius: 999px; color: var(--scf-deep); font-size: 14px; font-weight: 800; cursor: pointer; list-style: none; }
+.scf-more > summary::-webkit-details-marker { display: none; }
+.scf-more > summary::after { content: '▾'; font-size: 12px; transition: transform .2s; }
+.scf-more[open] > summary::after { transform: rotate(180deg); }
+.scf-more > summary:hover { background: var(--scf-pt3); }
+.scf-more > summary:focus-visible { outline: 3px solid #295fe7; outline-offset: 3px; }
+.scf-more .scf-close, .scf-more[open] .scf-open { display: none; }
+.scf-more[open] .scf-close { display: inline; }
+.scf-detail { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--scf-pt3); border: 1px solid var(--scf-lt); color: var(--scf-ink); font-size: 13.5px; line-height: 1.6; }
+.scf-detail .scf-ex { display: inline-block; margin-bottom: 8px; color: var(--scf-deep); font-size: 11.5px; font-weight: 800; }
+.scf-detail ul { margin: 0; padding-left: 17px; }
+.scf-detail li + li { margin-top: 4px; }
+.scf-detail table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.scf-detail th, .scf-detail td { padding: 5px 4px; border-bottom: 1px solid var(--scf-lt); text-align: left; vertical-align: top; }
+.scf-detail th { color: var(--scf-sub); font-weight: 700; white-space: nowrap; }
+.scf-detail p { margin: 8px 0 0; color: var(--scf-sub); font-size: 12.5px; }
+.scf-cta { margin-top: 34px; text-align: center; }
+.scf-cta .btn-navy { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 32px; }
+/* 미리보기 그림(장식용 · 화면 읽기 제외) */
+.scf-pv b { font-weight: 800; }
+.scf-row { display: flex; align-items: center; gap: 6px; }
+.scf-lb { flex: 0 0 26px; color: var(--scf-sub); font-weight: 700; }
+/* 01 우리 학교 한눈에 */
+.scf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.scf-stat { padding: 7px 6px; border-radius: 10px; background: #fff; border: 1px solid var(--scf-lt); text-align: center; }
+.scf-stat b { display: block; font-size: 16px; color: var(--scf-ink); }
+.scf-stat span { color: var(--scf-sub); }
+.scf-trend { display: flex; align-items: flex-end; gap: 10px; height: 52px; margin-top: 10px; padding: 0 10px; }
+.scf-trend i { flex: 1; height: var(--h); border-radius: 6px 6px 2px 2px; background: var(--scf-pt2); position: relative; }
+.scf-trend i:last-child { background: var(--scf-pt); }
+.scf-trend i::after { content: attr(data-y); position: absolute; bottom: -14px; left: 0; right: 0; text-align: center; font-style: normal; color: var(--scf-sub); font-size: 9.5px; }
+/* 02 전과목 비교: A~E 누적 막대 */
+.scf-stack { display: grid; gap: 7px; }
+.scf-bar { flex: 1; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #eef1f5; }
+.scf-bar span { width: var(--w); }
+.scf-bar span:nth-child(1), .scf-legend i.a { background: var(--scf-deep); }
+.scf-bar span:nth-child(2), .scf-legend i.b { background: var(--scf-pt); }
+.scf-bar span:nth-child(3), .scf-legend i.c { background: var(--scf-pt2); }
+.scf-bar span:nth-child(4), .scf-legend i.d { background: var(--scf-lt); }
+.scf-bar span:nth-child(5), .scf-legend i.e { background: var(--scf-pt3); box-shadow: inset 0 0 0 1px var(--scf-lt); }
+.scf-legend { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; color: var(--scf-sub); }
+.scf-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 2px; border-radius: 2px; vertical-align: -1px; }
+/* 03 과목별 분포: 히스토그램 + 평균선 */
+.scf-hist { position: relative; display: flex; align-items: flex-end; gap: 5px; height: 104px; padding: 30px 4px 0; box-sizing: border-box; border-bottom: 1px solid var(--scf-lt); }
+.scf-hist i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: var(--scf-pt2); }
+.scf-hist i.is-on { background: var(--scf-pt); }
+.scf-avg { position: absolute; top: 0; bottom: 0; left: var(--x); border-left: 2px dashed var(--c); }
+.scf-avg em { position: absolute; top: -2px; left: 4px; white-space: nowrap; font-style: normal; font-weight: 800; color: var(--c); font-size: 10px; background: rgba(255,255,255,.85); padding: 0 3px; border-radius: 4px; }
+.scf-avg.is-area em { top: 14px; left: auto; right: 4px; }
+.scf-axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--scf-sub); font-size: 9.5px; }
+/* 04 평가계획: 도넛(지필 60%) + 유형 · --scf-p = 지필 비율(등장 효과에서 0 → 60) */
+@property --scf-p { syntax: '<number>'; inherits: false; initial-value: 60; }
+.scf-plan { display: flex; align-items: center; gap: 14px; }
+.scf-donut { --scf-p: 60; flex: 0 0 92px; height: 92px; border-radius: 50%; background: conic-gradient(var(--scf-pt) 0 calc(var(--scf-p) * 1%), var(--scf-lt) 0 100%); display: grid; place-items: center; }
+.scf-donut > span { width: 56px; height: 56px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; font-size: 10px; color: var(--scf-sub); }
+.scf-donut b { display: block; color: var(--scf-ink); font-size: 13px; }
+.scf-types { display: grid; gap: 6px; }
+.scf-types span { padding: 4px 8px; border-radius: 8px; background: #fff; border: 1px solid var(--scf-lt); white-space: nowrap; }
+.scf-types i { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--scf-pt2); }
+.scf-types i.is-main { background: var(--scf-pt); }
+/* 05 지필 범위: 회차별 표 */
+.scf-range { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--scf-lt); border-radius: 10px; overflow: hidden; }
+.scf-range th, .scf-range td { padding: 6px 7px; border-bottom: 1px solid var(--scf-lt); text-align: left; }
+.scf-range tr:last-child td { border-bottom: 0; }
+.scf-range th { background: var(--scf-pt3); color: var(--scf-ink); font-weight: 800; }
+.scf-range td:first-child { color: var(--scf-deep); font-weight: 800; white-space: nowrap; }
+/* 06 수행평가: 채점 기준 */
+.scf-rubric { display: grid; gap: 6px; }
+.scf-rubric > div { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 9px; background: #fff; border: 1px solid var(--scf-lt); }
+.scf-rubric b { margin-left: auto; color: var(--scf-deep); }
+.scf-ck { flex: 0 0 14px; height: 14px; border-radius: 4px; background: var(--scf-pt); position: relative; }
+.scf-ck::after { content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.scf-rubric .is-minus { border-color: #f3c9c9; background: #fff7f7; }
+.scf-rubric .is-minus .scf-ck { background: #e06666; }
+.scf-rubric .is-minus .scf-ck::after { left: 3px; top: 6px; width: 8px; height: 0; border-width: 0 0 2px 0; transform: none; }
+.scf-rubric .is-minus b { color: #c94a4a; }
+/* 07 유형별 전략 */
+.scf-chips { display: flex; gap: 5px; margin-bottom: 8px; }
+.scf-chips span { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--scf-lt); background: #fff; color: var(--scf-sub); font-weight: 700; }
+.scf-chips span.is-on { background: var(--scf-pt); border-color: var(--scf-pt); color: #fff; }
+.scf-tips { display: grid; gap: 5px; }
+.scf-tips div { display: flex; gap: 6px; padding: 5px 8px; border-radius: 8px; background: #fff; border: 1px solid var(--scf-lt); }
+.scf-tips b { flex: 0 0 26px; color: var(--scf-deep); }
+/* 08 학기 로드맵 */
+.scf-road { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding-top: 4px; }
+.scf-road::before { content: ''; position: absolute; left: 10%; right: 10%; top: 25px; height: 2px; background: var(--scf-lt); }
+.scf-road > div { position: relative; text-align: center; }
+.scf-road .m { display: block; color: var(--scf-sub); font-weight: 800; }
+.scf-road .d { display: block; width: 12px; height: 12px; margin: 6px auto 7px; border-radius: 50%; background: #fff; border: 3px solid var(--scf-pt2); position: relative; z-index: 1; }
+.scf-road .is-exam .d { border-color: var(--scf-pt); background: var(--scf-pt); }
+.scf-road em { display: block; padding: 3px 2px; border-radius: 6px; background: #fff; border: 1px solid var(--scf-lt); font-style: normal; font-size: 10px; line-height: 1.3; word-break: keep-all; }
+.scf-road .is-exam em { border-color: var(--scf-pt2); color: var(--scf-deep); font-weight: 800; }
+
+/* 그래프 등장 효과(한 번만 · 0.7초 안팎) — 시작 상태는 #schoolfit.scf-js .scf-card:not(.is-in)에만 */
+.scf-js .scf-bar, .scf-js .scf-trend i, .scf-js .scf-hist i { transition: clip-path .7s ease-out, transform .7s ease-out; }
+.scf-js .scf-trend i, .scf-js .scf-hist i { transform-origin: 50% 100%; }
+.scf-js .scf-card:not(.is-in) .scf-bar { clip-path: inset(0 100% 0 0 round 6px); }
+.scf-js .scf-card.is-in .scf-bar { clip-path: inset(0 0 0 0 round 6px); }
+.scf-js .scf-card:not(.is-in) .scf-trend i, .scf-js .scf-card:not(.is-in) .scf-hist i { transform: scaleY(0); }
+.scf-js .scf-stack .scf-row:nth-child(2) .scf-bar { transition-delay: .06s; } .scf-js .scf-stack .scf-row:nth-child(3) .scf-bar { transition-delay: .12s; }
+.scf-js .scf-stack .scf-row:nth-child(4) .scf-bar { transition-delay: .18s; } .scf-js .scf-stack .scf-row:nth-child(5) .scf-bar { transition-delay: .24s; }
+.scf-js .scf-hist i:nth-child(n+3) { transition-delay: .05s; } .scf-js .scf-hist i:nth-child(n+5) { transition-delay: .1s; } .scf-js .scf-hist i:nth-child(n+7) { transition-delay: .15s; }
+.scf-js .scf-trend i:nth-child(2) { transition-delay: .08s; } .scf-js .scf-trend i:nth-child(3) { transition-delay: .16s; }
+.scf-js .scf-donut { transition: --scf-p .8s ease-out; }
+.scf-js .scf-card:not(.is-in) .scf-donut { --scf-p: 0; }
+@keyframes scf-dot { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.55); } }
+@keyframes scf-mon { 0%, 100% { background: #fff; } 45% { background: var(--scf-pt3); border-color: var(--scf-pt); } }
+.scf-js .scf-card.is-in .scf-road .d { animation: scf-dot .5s ease-out both; }
+.scf-js .scf-card.is-in .scf-road em { animation: scf-mon .5s ease-out both; }
+.scf-js .scf-card.is-in .scf-road > div:nth-child(2) .d, .scf-js .scf-card.is-in .scf-road > div:nth-child(2) em { animation-delay: .14s; }
+.scf-js .scf-card.is-in .scf-road > div:nth-child(3) .d, .scf-js .scf-card.is-in .scf-road > div:nth-child(3) em { animation-delay: .28s; }
+.scf-js .scf-card.is-in .scf-road > div:nth-child(4) .d, .scf-js .scf-card.is-in .scf-road > div:nth-child(4) em { animation-delay: .42s; }
+.scf-js .scf-card.is-in .scf-road > div:nth-child(5) .d, .scf-js .scf-card.is-in .scf-road > div:nth-child(5) em { animation-delay: .56s; }
+@media (prefers-reduced-motion: reduce) {
+  .scf-js .scf-card .scf-bar { clip-path: none !important; }
+  .scf-js .scf-card .scf-trend i, .scf-js .scf-card .scf-hist i { transform: none !important; }
+  .scf-js .scf-card .scf-donut { --scf-p: 60 !important; }
+  .scf-js .scf-card .scf-road .d, .scf-js .scf-card .scf-road em { animation: none !important; }
+}
+
+@media (max-width: 1099px) { .scf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .scf-grid { grid-template-columns: 1fr; gap: 14px; }
+  .scf-pv { height: auto; min-height: 168px; }
+  #schoolfit .scf-target { flex-direction: column; align-items: flex-start; gap: 8px; padding: 15px 16px; font-size: 15.5px; }
+  .scf-cta .btn-navy { display: flex; width: 100%; padding: 0 16px; }
+}
+</style>
 <!-- [수업료 시안] 수업료 섹션 전용 스타일(.tu-price*) — 이 페이지에만 적용 · 네이비·골드·크림 · 공통 css 미수정 · 되돌리기: 이 style과 #price 섹션 삭제 -->
 <style>
 .tu-price { background: #fff; }
@@ -307,6 +481,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
         <span>무료 시범수업 신청</span><!-- [89차] 시험수업 → 시범수업 · [321차] 무료 시범수업으로 통일 -->
         <svg class="vs-hf-btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
+      <a class="tu-hero-sf-link" href="#schoolfit">스쿨핏 학교별 내신 리포트 · 선착순 300명 무료 제공</a><!-- [673-3 시안] 신청 버튼 바로 아래 스쿨핏 안내(페이지 안 #schoolfit으로 이동) · 버튼의 상담 연결·클릭 기록(js 공통 위임)은 그대로 -->
       <p class="tu-hero-trial-note">무료 시범수업에서 선생님의 수업 방식이 아이에게 맞는지 확인하고, 정식 수업 여부는 그 뒤에 결정하실 수 있습니다.</p><!-- [654차] 신청 버튼 바로 아래 한 줄 안내 · 상세 설명은 하단 #trial(653차) -->
       </div>
       <!-- [190-2차] 근거 자료가 프로젝트에 없는 신뢰 수치(누적 방문자·학부모 만족도·전문 선생님 수) 제거. 원본: backup/190-2차_서울전환신뢰보완수정전/tutoring/index.html -->
@@ -398,6 +573,271 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
     <p class="tu-grade-note">국제학교·특목고 재학생도 수학·과학 등 필요한 교과의 현재 진도와 어려운 단원, 학습 목표를 확인해 1:1 수업을 상담할 수 있습니다. 학교 교재와 수업 언어는 상담에서 함께 확인합니다.</p><!-- [633차] 국제학교·특목고 재학생 교과 상담 안내 -->
   </div>
 </section>
+
+<!-- [673차 시안] 스쿨핏 안내 — [673-3] 과외마루 가능 수업(#areas) 바로 위로 이동(673-2: #areas 아래 · 첫 시안: #support 아래) · 카드 8개(위: HTML/CSS 미리보기 그림 aria-hidden, 아래: 제목·설명·리포트 예시 보기(details))
+     · 카드의 학교·수치·일정은 모두 가상의 '리포트 구성 예시' · 버튼은 기존 상담 폼(../consult.html) · 커밋 전 사용자 시안 검토 중 -->
+<section class="page-section scf" id="schoolfit" aria-labelledby="scfTitle">
+  <div class="container">
+    <div class="section-head center">
+      <div class="kicker">SCHOOL FIT</div>
+      <p class="scf-event">선착순 300명 무료 제공</p><!-- [673-3] 이벤트 배지(골드 배경·진한 남색 글자) -->
+      <h2 id="scfTitle">우리 학교 시험 범위와 수행평가, 한눈에</h2>
+      <p>시험 범위, 수행평가 채점 기준, 학기 일정을 스쿨핏 학교별 내신 리포트에서 확인해 보세요.</p>
+    </div>
+    <p class="scf-target"><span class="scf-target-lb">제공 대상</span><span>무료 시범수업을 신청한 학생과 정규 수업을 시작하는 학생에게 스쿨핏 리포트를 제공합니다.</span></p>
+    <p class="scf-note">※ 아래 카드의 학교·수치·일정은 리포트 구성을 보여 드리기 위한 가상의 예시입니다.</p>
+    <ul class="scf-grid">
+      <li class="scf-card is-gold">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-stats">
+            <div class="scf-stat"><b>612</b><span>학생 수</span></div>
+            <div class="scf-stat"><b>18</b><span>학급 수</span></div>
+            <div class="scf-stat"><b>34</b><span>학급당</span></div>
+          </div>
+          <div class="scf-trend"><i style="--h:70%" data-y="2024"></i><i style="--h:62%" data-y="2025"></i><i style="--h:78%" data-y="2026"></i></div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">01</span>
+          <h3>우리 학교 한눈에</h3>
+          <p>학생 수·학급 규모·신입생 추이</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 학교</span>
+              <table>
+                <tr><th>전체 학생</th><td>612명 (1학년 210 · 2학년 198 · 3학년 204)</td></tr>
+                <tr><th>학급 규모</th><td>18학급 · 학급당 평균 34명</td></tr>
+                <tr><th>신입생 추이</th><td>2024년 205명 → 2025년 198명 → 2026년 210명</td></tr>
+              </table>
+              <p>학년별 인원과 학급 규모를 보면 등급별 인원이 얼마나 되는지 가늠할 수 있어요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-blue">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-stack">
+            <div class="scf-row"><span class="scf-lb">국어</span><div class="scf-bar"><span style="--w:22%"></span><span style="--w:26%"></span><span style="--w:24%"></span><span style="--w:16%"></span><span style="--w:12%"></span></div></div>
+            <div class="scf-row"><span class="scf-lb">영어</span><div class="scf-bar"><span style="--w:30%"></span><span style="--w:22%"></span><span style="--w:20%"></span><span style="--w:15%"></span><span style="--w:13%"></span></div></div>
+            <div class="scf-row"><span class="scf-lb">수학</span><div class="scf-bar"><span style="--w:18%"></span><span style="--w:20%"></span><span style="--w:24%"></span><span style="--w:20%"></span><span style="--w:18%"></span></div></div>
+            <div class="scf-row"><span class="scf-lb">과학</span><div class="scf-bar"><span style="--w:25%"></span><span style="--w:27%"></span><span style="--w:23%"></span><span style="--w:14%"></span><span style="--w:11%"></span></div></div>
+            <div class="scf-row"><span class="scf-lb">사회</span><div class="scf-bar"><span style="--w:28%"></span><span style="--w:25%"></span><span style="--w:22%"></span><span style="--w:15%"></span><span style="--w:10%"></span></div></div>
+          </div>
+          <div class="scf-legend"><span><i class="a"></i>A</span><span><i class="b"></i>B</span><span><i class="c"></i>C</span><span><i class="d"></i>D</span><span><i class="e"></i>E</span></div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">02</span>
+          <h3>전과목 비교</h3>
+          <p>과목별 A~E 비율을 한 화면에</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 수치</span>
+              <table>
+                <tr><th>과목</th><td>A · B · C · D · E 비율(%)</td></tr>
+                <tr><th>국어</th><td>22 · 26 · 24 · 16 · 12</td></tr>
+                <tr><th>영어</th><td>30 · 22 · 20 · 15 · 13</td></tr>
+                <tr><th>수학</th><td>18 · 20 · 24 · 20 · 18</td></tr>
+                <tr><th>과학</th><td>25 · 27 · 23 · 14 · 11</td></tr>
+                <tr><th>사회</th><td>28 · 25 · 22 · 15 · 10</td></tr>
+              </table>
+              <p>과목마다 A 비율이 다르면 같은 점수라도 받는 성취도가 달라질 수 있어요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-mint">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-hist">
+            <i style="--h:14%"></i><i style="--h:26%"></i><i style="--h:44%"></i><i style="--h:70%" class="is-on"></i><i style="--h:92%" class="is-on"></i><i style="--h:60%"></i><i style="--h:34%"></i>
+            <span class="scf-avg" style="--x:52%;--c:var(--scf-deep)"><em>학교 평균 71.4</em></span>
+            <span class="scf-avg is-area" style="--x:48%;--c:#8a94a6"><em>지역 평균 68.9</em></span>
+          </div>
+          <div class="scf-axis"><span>40</span><span>60</span><span>80</span><span>100점</span></div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">03</span>
+          <h3>과목별 분포</h3>
+          <p>평균 점수·지역 평균·등급 인원</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 수치(2학년 수학)</span>
+              <table>
+                <tr><th>학교 평균</th><td>71.4점 (표준편차 17.2)</td></tr>
+                <tr><th>지역 평균</th><td>68.9점</td></tr>
+                <tr><th>성취도 인원</th><td>A 38명 · B 42명 · C 50명 · D 40명 · E 38명</td></tr>
+              </table>
+              <p>점수 분포에서 우리 아이가 어느 구간에 있는지 함께 표시해 드려요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-coral">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-plan">
+            <div class="scf-donut"><span><span><b>60 : 40</b>지필 · 수행</span></span></div>
+            <div class="scf-types">
+              <span><i class="is-main"></i>지필 · 선택형+서술형</span>
+              <span><i></i>수행 · 탐구 보고서</span>
+              <span><i></i>수행 · 발표·토론</span>
+            </div>
+          </div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">04</span>
+          <h3>평가계획</h3>
+          <p>지필·수행 반영 비율과 평가 유형</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 평가계획(2학년 과학)</span>
+              <table>
+                <tr><th>지필 60%</th><td>1회 30% · 2회 30% (선택형 + 서술형)</td></tr>
+                <tr><th>수행 40%</th><td>탐구 보고서 20% · 발표·토론 20%</td></tr>
+              </table>
+              <p>반영 비율이 큰 평가부터 준비 순서를 잡을 수 있게 정리해 드려요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-indigo">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <table class="scf-range">
+            <tr><th>회차</th><th>교과서 범위</th></tr>
+            <tr><td>1회</td><td>Ⅰ. 수와 연산 ~ Ⅱ-2</td></tr>
+            <tr><td>2회</td><td>Ⅱ-3 ~ Ⅲ. 함수</td></tr>
+            <tr><td>공통</td><td>단원 평가 문항 포함</td></tr>
+          </table>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">05</span>
+          <h3>지필 범위</h3>
+          <p>교과서 차례로 본 회차별 범위</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 시험 범위(수학)</span>
+              <table>
+                <tr><th>1회 지필</th><td>Ⅰ. 수와 연산 전체 ~ Ⅱ. 문자와 식 2단원</td></tr>
+                <tr><th>2회 지필</th><td>Ⅱ. 문자와 식 3단원 ~ Ⅲ. 함수</td></tr>
+              </table>
+              <p>교과서 차례 그대로 범위를 표시해 단원별 복습 계획을 세우기 쉬워요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-gold">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-rubric">
+            <div><span class="scf-ck"></span>주제와 근거가 분명함<b>10</b></div>
+            <div><span class="scf-ck"></span>자료 출처를 밝힘<b>5</b></div>
+            <div><span class="scf-ck"></span>분량·형식을 지킴<b>5</b></div>
+            <div class="is-minus"><span class="scf-ck"></span>제출 기한 지남<b>−3</b></div>
+          </div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">06</span>
+          <h3>수행평가</h3>
+          <p>채점 기준·만점 조건·감점되는 곳</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 채점 기준(탐구 보고서 20점)</span>
+              <ul>
+                <li>만점 조건: 주제와 근거가 분명함(10) · 자료 출처 표기(5) · 분량·형식 준수(5)</li>
+                <li>감점되는 곳: 제출 기한을 넘기면 −3점, 출처 누락 시 해당 항목 0점</li>
+              </ul>
+              <p>채점 기준을 미리 알면 무엇을 꼭 넣어야 하는지 놓치지 않을 수 있어요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-blue">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-chips"><span class="is-on">꼼꼼형</span><span>속도형</span><span>몰아치기형</span></div>
+          <div class="scf-tips">
+            <div><b>국어</b>지문 구조를 표로 정리</div>
+            <div><b>수학</b>오답 풀이 줄 단위 비교</div>
+            <div><b>영어</b>본문 문장 바꿔 쓰기</div>
+          </div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">07</span>
+          <h3>유형별 전략</h3>
+          <p>아이 유형에 맞춘 과목별 공부법</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · '꼼꼼형' 학생의 경우</span>
+              <ul>
+                <li>국어: 지문 구조를 표로 정리하고, 시간 안에 푸는 연습을 따로 넣기</li>
+                <li>수학: 틀린 풀이를 줄 단위로 비교해 실수가 나는 단계 찾기</li>
+                <li>영어: 본문 문장을 바꿔 써 보며 서술형 대비</li>
+              </ul>
+              <p>학습 습관 유형에 따라 같은 과목도 공부 순서와 방법이 달라져요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="scf-card is-mint">
+        <div class="scf-pv" aria-hidden="true">
+          <span class="scf-tag">리포트 구성 예시</span>
+          <div class="scf-road">
+            <div><span class="m">3월</span><span class="d"></span><em>진단·계획</em></div>
+            <div class="is-exam"><span class="m">4월</span><span class="d"></span><em>1회 지필</em></div>
+            <div><span class="m">5월</span><span class="d"></span><em>수행 보고서</em></div>
+            <div><span class="m">6월</span><span class="d"></span><em>발표 수행</em></div>
+            <div class="is-exam"><span class="m">7월</span><span class="d"></span><em>2회 지필</em></div>
+          </div>
+        </div>
+        <div class="scf-body">
+          <span class="scf-no">08</span>
+          <h3>학기 로드맵</h3>
+          <p>시험·수행·학사 일정을 달마다</p>
+          <details class="scf-more">
+            <summary><span class="scf-open">리포트 예시 보기</span><span class="scf-close">예시 접기</span></summary>
+            <div class="scf-detail">
+              <span class="scf-ex">리포트 구성 예시 · 가상 1학기 일정</span>
+              <table>
+                <tr><th>3월</th><td>학습 진단 · 학기 계획 세우기</td></tr>
+                <tr><th>4월</th><td>1회 지필평가 (가상 일정 4월 말)</td></tr>
+                <tr><th>5월</th><td>과학 탐구 보고서 제출</td></tr>
+                <tr><th>6월</th><td>사회 발표 수행평가</td></tr>
+                <tr><th>7월</th><td>2회 지필평가 · 방학 전 복습</td></tr>
+              </table>
+              <p>시험과 수행평가가 몰리는 달을 미리 보고 준비 시기를 나눌 수 있어요.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+    </ul>
+    <div class="scf-cta"><a class="btn-navy" href="../consult.html">무료 시범수업 신청하기</a></div>
+  </div>
+</section>
+<script>
+/* [673-2 시안] 스쿨핏 카드가 처음 화면에 들어올 때 막대·도넛을 한 번만 채우고 학기 로드맵 월별 표시를 순서대로 강조
+   · html 대신 #schoolfit에 scf-js 클래스를 붙일 때만 처음 상태(빈 그래프)를 씀 → 자바스크립트 꺼짐·동작 줄이기 = 완성 그래프 · 크기·글자 위치는 transform·clip-path만 써서 고정 */
+(function () {
+  var sec = document.getElementById('schoolfit');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sec.classList.add('scf-js');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.35 });
+  Array.prototype.forEach.call(sec.querySelectorAll('.scf-card'), function (c) { io.observe(c); });
+})();
+</script>
 
 <!-- [100차] 수업 가능 분야 (학년별 1:1 수업 바로 아래 · 과목별 SEO 페이지가 아닌 수업 범위 안내용 · 카드 4개 PC 2×2 / 모바일 1열 · 태그는 pill)
      [101차] 제목 "과외마루 가능 수업"으로 변경 · 설명문 삭제 · 카드 내용 전부 가운데 정렬(아이콘 → 제목 → 강조 배지 → 태그) -->

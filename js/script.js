@@ -551,6 +551,12 @@ window.addEventListener("load", function(){
       if (!s && /^\/english\/(?:index\.html)?$/.test(ref.pathname)) s = '영어회화';
       /* [679차] 일본어 페이지(/conversation/japanese/)에서 오면 '일본어' 버튼 선택 — 회화 종합(/conversation/)·직접 방문은 위 규칙 어디에도 해당하지 않아 선택하지 않음 · 중국어는 버튼만(자동 선택 없음) */
       if (!s && /^\/conversation\/japanese\/(?:index\.html)?$/.test(ref.pathname)) s = '일본어';
+      /* [680차] 회화 종합(/conversation/)은 공용 신청 버튼과 같은 페이지라 주소만으로 구분 불가 → 기존 상담 클릭 기록(sigTrack.journey: 바로 앞 페이지에서 누른 상담 버튼·30분 안)의
+         버튼 문구가 '중국어 입문 상담 신청'일 때만 '중국어' 선택 · 공용 버튼·기록 없음(저장 차단·새 탭)은 선택하지 않음 · 버튼 문구를 바꾸면 conversation/index.html .cv7-zh-btn과 함께 바꿀 것 */
+      if (!s && /^\/conversation\/(?:index\.html)?$/.test(ref.pathname)) {
+        var jz = window.sigTrack && typeof window.sigTrack.journey === 'function' ? window.sigTrack.journey() : null;
+        if (jz && jz.clickStatus === 'ok' && jz.clickLabel === '중국어 입문 상담 신청') s = '중국어';
+      }
       if (!s || !form.querySelector('.cf-chip[data-subject="' + s + '"]')) return;
       f.subject.value = s;
       syncChips();

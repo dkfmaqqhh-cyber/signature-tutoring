@@ -314,6 +314,10 @@ html.jp-lt-html { scroll-padding-bottom: calc(var(--jp-lt-sp, 0px) + 16px); } /*
 @media (max-height: 420px) and (orientation: landscape) { .jp-lt { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); } .jp-lt-inner { flex-direction: row; align-items: center; } .jp-lt-desc, .jp-lt-ico { display: none; } .jp-lt-text { padding-right: 0; } .jp-lt-btn { width: auto; min-height: 42px; } .jp-lt-close { top: 50%; transform: translateY(-50%); } .jp-lt { padding-right: 56px; } } /* 모바일 가로 화면: 한 줄 */
 @media (prefers-reduced-motion: reduce) { .jp-lt, .jp-lt.is-shown { transition: none; } }
 @media print { .jp-lt { display: none; } }
+/* [678차 시안] 대문 안내 아래 '서울·경기에서도 … 실시간 화상수업' 한 줄(영어회화 페이지와 같은 모양) */
+.jp-hero .hero-online-note { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; color: var(--brand-navy, #102a4b); font-size: 16px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+.jp-hero .hero-online-note::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .58em; border-radius: 50%; background: #1fae86; box-shadow: 0 0 0 4px rgba(31, 174, 134, 0.16); }
+@media (max-width: 520px) { .jp-hero .hero-online-note { margin-top: 12px; font-size: 15.5px; } }
 </style>
 </head>
 <body class="page-subject page-jp">
@@ -361,8 +365,10 @@ html.jp-lt-html { scroll-padding-bottom: calc(var(--jp-lt-sp, 0px) + 16px); } /*
       <span class="page-kicker">일본어 회화 1:1</span>
       <h1>처음 배우는 일본어 회화부터,<br><em>내 목적에 맞는 1:1 수업</em></h1>
       <p class="page-lead">히라가나 읽기부터 여행·비즈니스 회화, JLPT·JPT 준비까지 현재 수준과 목적을 확인하고 <span style="white-space:nowrap">화상·전화</span> 1:1로 안내합니다.</p>
+      <p class="hero-online-note">서울·경기에서도 집에서 실시간 화상수업으로 참여할 수 있어요.</p><!-- [678차 시안] 위 안내의 '화상·전화 1:1'과 겹치는 '1:1'만 빼고 다듬음 -->
       <div class="jp-actions">
         <a href="../../consult.html" class="jp-btn jp-btn-navy">일본어 무료 시범수업 상담</a>
+        <a href="#levels" class="jp-textlink">처음이라면 입문 단계부터 보기 <span aria-hidden="true">↓</span></a><!-- [678차 시안] 기존 수준별 안내(#levels) 첫 단계 '입문'으로 바로 이동 · 기존 링크 모양(.jp-textlink) 재사용 -->
         <a href="../" class="jp-textlink">영어·중국어 등 다른 언어 보기 <span aria-hidden="true">→</span></a>
       </div>
     </div>

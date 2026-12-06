@@ -266,6 +266,20 @@ body.page-cv #faq .cv7-faq summary { white-space: normal; word-break: keep-all; 
 @media (max-width: 640px) { body.page-cv #how .section-head h2 { font-size: 28px; } body.page-cv #how .section-head p { font-size: 17px; } }
 /* [634차] 목적 안내 설명 아래 '중국어 입문' 한 줄(같은 문단 안, 줄만 나눔) */
 body.page-cv #purpose .cv7-zh-intro { display: block; margin-top: 8px; word-break: keep-all; }
+/* [680차 시안] 목적 안내 아래 중국어 입문 블록(634차 한 줄 대체) — 흰 카드·민트 왼쪽 선·기존 네이비 버튼(.cv7-kp-btn.is-navy) · 대문 바로가기 도착 시 헤더 가림 방지 */
+body.page-cv #purpose .cv7-zh-box { max-width: 760px; margin: 22px auto 0; padding: 22px 26px 24px; border: 1px solid #dfe7ef; border-left: 5px solid #1fae86; border-radius: 18px; background: #fff; text-align: left; scroll-margin-top: 90px; box-shadow: 0 10px 24px rgba(20, 52, 84, 0.06); }
+body.page-cv #purpose .cv7-zh-box h3 { margin: 0 0 8px; color: #143454; font-size: 20px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+body.page-cv #purpose .cv7-zh-box p { margin: 0; color: #3f4a5a; font-size: 16px; line-height: 1.7; word-break: keep-all; }
+body.page-cv #purpose .cv7-zh-box .cv7-zh-ex { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #eef9f4; }
+body.page-cv #purpose .cv7-zh-box .cv7-zh-ex strong { flex: none; color: #0f6e54; font-weight: 800; }
+body.page-cv #purpose .cv7-zh-box .cv7-zh-btn { margin-top: 16px; }
+@media (max-width: 520px) {
+  body.page-cv #purpose .cv7-zh-box { padding: 18px 16px 20px; border-left-width: 4px; }
+  body.page-cv #purpose .cv7-zh-box h3 { font-size: 18.5px; }
+  body.page-cv #purpose .cv7-zh-box p { font-size: 15.5px; }
+  body.page-cv #purpose .cv7-zh-box .cv7-zh-ex { flex-direction: column; }
+  body.page-cv #purpose .cv7-zh-box .cv7-zh-btn { display: flex; width: 100%; padding: 0 16px; }
+}
 .cv7-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .cv7-levels article { padding: 26px 22px 28px; border-radius: var(--radius-sm); background: #fff; text-align: center; } /* [483차] 가운데 정렬 · 안 여백 확대(높이 고정 없음) */
 .cv7-lv-ico { display: block; width: 48px; height: 48px; margin: 0 auto 14px; object-fit: contain; } /* [468차-2] · [483차] 가로 가운데 */
@@ -622,7 +636,7 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
             <a href="japanese/" class="cv7-kp-btn is-line">일본어 자세히 보기</a>
           </div>
         </div>
-        <p class="cv7-quick"><a href="#how" class="cv7-textlink">수업 과정 보기 <span aria-hidden="true">↓</span></a><a href="#global" class="cv7-textlink">국제학교·해외 생활 안내 <span aria-hidden="true">↓</span></a></p>
+        <p class="cv7-quick"><a href="#how" class="cv7-textlink">수업 과정 보기 <span aria-hidden="true">↓</span></a><a href="#global" class="cv7-textlink">국제학교·해외 생활 안내 <span aria-hidden="true">↓</span></a><a href="#chinese-intro" class="cv7-textlink">중국어 입문 안내 <span aria-hidden="true">↓</span></a></p><!-- [680차 시안] 세 번째 바로가기 → 목적 안내 안 중국어 입문 블록(#chinese-intro) -->
       </div>
     </div>
     <!-- [466차] 대문 이미지 = 운영자 제공 AI 생성 사진(4:3, 원본 1448×1086 PNG → WebP 1200·720) · 기존 만화 일러스트·장식 말풍선 삭제 · 잘리지 않게 비율 그대로 표시 -->
@@ -638,7 +652,15 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
     <div class="section-head center">
       <div class="kicker">PURPOSE</div>
       <h2 id="cvPurposeTitle">어떤 회화가 필요하신가요?</h2>
-      <p><a href="../english/" class="cv7-inline-link">영어</a>·<a href="japanese/" class="cv7-inline-link">일본어</a>·중국어·프랑스어 등 배우려는 언어와 목적에 따라 연습할 주제와 표현이 달라집니다. 필요한 상황을 먼저 정하고 1:1로 진행합니다.<span class="cv7-zh-intro"><strong>중국어 입문</strong> — 중국어를 처음 배우는 학생·성인도 상담에서 시작 수준과 수업 방향을 함께 정할 수 있습니다.</span></p><!-- [634차] 중국어 입문 안내 · 발음·성조 지도·HSK 등 시험 대비 세부 과정은 운영 범위 미확인으로 넣지 않음 -->
+      <p><a href="../english/" class="cv7-inline-link">영어</a>·<a href="japanese/" class="cv7-inline-link">일본어</a>·중국어·프랑스어 등 배우려는 언어와 목적에 따라 연습할 주제와 표현이 달라집니다. 필요한 상황을 먼저 정하고 1:1로 진행합니다.</p><!-- [634차] 중국어 입문 안내 · 발음·성조 지도·HSK 등 시험 대비 세부 과정은 운영 범위 미확인으로 넣지 않음 -->
+      <!-- [680차 시안] 634차 '중국어 입문' 한 줄 → 같은 자리에 짧은 안내 블록(문구는 사용자 제공) · 대문 바로가기 목적지
+           · 버튼 = 기존 상담 신청서(../consult.html) · 신청서는 공통 script.js 상담 클릭 기록의 버튼 문구 '중국어 입문 상담 신청'으로 이 버튼에서 온 경우만 '중국어'를 미리 선택(문구를 바꾸면 script.js 규칙도 함께 바꿀 것) -->
+      <div class="cv7-zh-box" id="chinese-intro" role="group" aria-labelledby="cvZhTitle">
+        <h3 id="cvZhTitle">중국어가 처음이라면, 짧은 인사부터</h3>
+        <p>중국어를 처음 배우는 학생과 성인은 상담에서 현재 수준과 배우려는 목적을 확인하고, 어디부터 시작할지 함께 정합니다.</p>
+        <p class="cv7-zh-ex"><strong>첫 수업 예시</strong><span>인사 표현을 듣고 따라 말한 뒤, 이름을 넣어 짧게 자기소개해 봅니다.</span></p>
+        <a href="../consult.html" class="cv7-kp-btn is-navy cv7-zh-btn">중국어 입문 상담 신청</a>
+      </div>
     </div>
     <div class="cv7-purpose-grid">
       <!-- [459차] 한글 제목 먼저 · 영문 배지는 보조(스크린리더 제외) · [470차] 카드별 언어 배지 삭제 → 카드 아래 언어 안내 1회 · 상단 사진 = .cv7-purpose-media(운영자 제공 4분할 AI 이미지를 3:2 WebP 480·720으로 분리, 지연 로딩) -->

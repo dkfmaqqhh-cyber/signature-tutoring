@@ -1589,5 +1589,36 @@
       }
     ],
     "lens": false
+  },
+  "english-interview-presentation": {
+    "palette": "plum",
+    "badge": "회화 · 영어 면접",
+    "title": "영어 면접\n*답변 구조*\n4주 연습",
+    "keys": [
+      "자기소개",
+      "영어 발표"
+    ],
+    "cardTitle": "답변은 이 순서로",
+    "cardTag": "예시",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "결론 한 문장"
+      },
+      {
+        "label": "2",
+        "text": "이유 한 가지"
+      },
+      {
+        "label": "3",
+        "text": "경험 예시"
+      },
+      {
+        "label": "4",
+        "text": "지원처와 연결"
+      }
+    ],
+    "lens": false
   }
 }

@@ -221,6 +221,15 @@
   .page-en .en-example h3 { font-size: 18.5px; }
   .page-en .en-example li { font-size: 15.5px; padding-left: 36px; }
 }
+/* [678차 시안] 대문 안내 아래 '서울·경기에서도 … 실시간 화상수업' 한 줄 — 초록 점(실시간 표시) + 진한 남색 굵은 글자 */
+.page-en .en-hero .hero-online-note { display: flex; align-items: flex-start; gap: 8px; margin: -4px 0 18px; color: var(--brand-navy, #102a4b); font-size: 16px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+.page-en .en-hero .hero-online-note::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .58em; border-radius: 50%; background: #1fae86; box-shadow: 0 0 0 4px rgba(31, 174, 134, 0.16); }
+@media (max-width: 640px) { .page-en .en-hero .hero-online-note { margin: -2px 0 14px; font-size: 15.5px; } }
+.page-en .en-hero .en-hero-adult-link { display: none; }
+@media (max-width: 640px) {
+  .page-en .en-hero .page-actions .en-hero-adult-link { order: 3; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; color: var(--brand-navy, #102a4b); font-size: 15.5px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand-gold, #c9a15f); text-underline-offset: 5px; }
+  .page-en .en-hero .page-actions .en-hero-adult-link:focus-visible { outline: 3px solid #143454; outline-offset: 3px; border-radius: 4px; }
+}
 </style>
 </head>
 <body class="page-subject page-en">
@@ -269,6 +278,7 @@
       <span class="page-kicker">ENGLISH CONVERSATION</span>
       <h1>초등학생부터 성인까지,<br><em>1:1 화상 영어회화</em></h1>
       <p class="page-lead">초등학생도 화상으로 영어회화를 배울 수 있을까요? 선생님과 화면을 보며 1:1로 직접 말하는 수업이라 초·중·고 학생과 성인 모두 상담할 수 있습니다.</p><!-- [635차] '무료 시범수업에서 레벨테스트로 현재 말하기 수준을 먼저 확인' 문장 → 신청 버튼 바로 아래 안내(.en-cta-note)로 옮김 -->
+      <p class="hero-online-note">서울·경기에서도 집에서 실시간 화상수업으로 참여할 수 있어요.</p><!-- [678차 시안] 요청 문장 '서울·경기에서도 실시간 1:1 화상수업으로…'에서 위 안내·제목과 겹치는 '1:1'만 빼고 '집에서'를 넣음 -->
       <ul class="en-hero-tags" aria-label="수업 안내">
         <li>화상·전화 1:1</li>
         <li>초·중·고 학생</li>
@@ -278,6 +288,7 @@
       <div class="page-actions">
         <a href="../consult.html" class="btn-navy">영어회화 무료 시범수업 신청</a>
         <a href="../conversation/" class="btn-line">언어별 회화 종합 안내</a>
+        <a href="#adult" class="en-hero-adult-link">성인 영어회화 안내 보기 <span aria-hidden="true">↓</span></a><!-- [678차 시안] 모바일(640px 이하)에서만 표시 — 대문 아래 바로가기 '성인 영어회화 안내'(#adult)가 모바일 첫 화면 밖이라 같은 목적지 링크를 버튼 아래에 둠 · PC는 바로가기 줄이 첫 화면에 보여 숨김 -->
         <p class="en-cta-note">무료 시범수업에서 현재 말하기 수준과 학습 목표를 확인합니다.</p><!-- [635차] PC는 두 버튼 아래, 640px 이하는 시범수업 신청 버튼 바로 아래(order) -->
       </div>
     </div>

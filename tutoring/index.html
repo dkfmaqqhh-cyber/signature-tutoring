@@ -114,6 +114,16 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 .tu-hero-sf-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
 @media (min-width: 1200px) { .tu-hero-actions .tu-hero-sf-link { flex: 0 0 100%; max-width: 520px; margin: 0; } }
 @media (max-width: 640px) { .tu-hero-sf-link { width: auto; margin-top: 12px; font-size: 15px; text-align: center; } }
+/* [675차 시안] 모바일(640px 이하) 대문 사진: 4:3 → 16:10 · 같은 사진에서 원본(1672×941) 가로 400~1600 · 세로 80~830 영역만 보여 줌
+   · 사진 왼쪽 위가 원본의 네이비 곡선이라 위 네이비 안내 영역과 바로 이어짐(이전: 사이에 크림색 띠) · 학생 얼굴·가리키는 손은 영역 안 · PC(641px~)는 공통 규칙 그대로 */
+@media (max-width: 640px) {
+  body.page-tutoring .vs-hf-img { aspect-ratio: 16 / 10; overflow: hidden; }
+  body.page-tutoring .vs-hf-img img { width: 139.3333%; max-width: none; height: auto; aspect-ratio: auto; object-fit: fill; margin: -6.6667% 0 0 -33.3333%; }
+}
+/* 360px 이하: 사진이 낮아 위 안내 영역 곡선과 겹치는 18px 비중이 커짐 → 세로 60부터 보여 머리 위 여백 확보(왼쪽 위 크림색은 안내 영역에 덮임) */
+@media (max-width: 360px) {
+  body.page-tutoring .vs-hf-img img { margin-top: -5%; }
+}
 #schoolfit .scf-target-lb { flex: none; padding: 4px 12px; border-radius: 999px; background: #f4c84a; color: var(--scf-navy); font-size: 14px; font-weight: 900; }
 #schoolfit .scf-note { margin: 0 0 24px; color: var(--scf-sub); font-size: 13.5px; text-align: center; word-break: keep-all; }
 /* 카드 색 팔레트: deep(진함) · pt(포인트) · pt2(중간) · lt(연함) · pt3(아주 연함) */

@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('tc-js');</script><!-- [671차] 자바스크립트가 켜진 경우에만 '8명 먼저 보기'·과목 필터를 적용(꺼져 있으면 18명 전체가 그대로 보임) -->
 <!-- [323차] 선생님 소개 페이지 · 구조화 데이터는 BreadcrumbList만 사용 (Person 스키마 만들지 않음) -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://signaturetutoring.co.kr/"},{"@type":"ListItem","position":2,"name":"선생님 소개","item":"https://signaturetutoring.co.kr/teachers.html"}]}
@@ -61,8 +62,20 @@
 .tc-bottom-btn{flex-shrink:0;display:block;min-width:190px;padding:12px 16px;border-radius:9px;background:#102a4b;color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none}
 .tc-bottom-btn:hover{background:#1d3d68}
 /* [323차-3] PC·태블릿(641px 이상): 8명만 먼저 보이고 나머지 10명은 '선생님 더 보기'로 펼침 · 모바일은 버튼 없이 슬라이드로 18명 전체 */
-.tc-grid:not(.is-open) .tc-extra{display:none}
+/* [671차] 'tc-js'(자바스크립트 켜짐)일 때만 접어 둠 · 꺼져 있으면 18명 전체 표시 + 더 보기 버튼 숨김 */
+.tc-js .tc-grid:not(.is-open):not(.is-filtered) .tc-extra{display:none}
+html:not(.tc-js) .tc-more-wrap{display:none}
 .tc-more-wrap{margin:34px 0 0;text-align:center}
+/* [671차] 지도 과목 필터: 프로필에 적힌 지도 과목 기준(data-subjects) · 기존 '선생님 더 보기' 버튼 모양 재사용 */
+.tc-filter{margin:0 0 24px}
+.tc-filter-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tc-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid #d9cdb6;border-radius:999px;background:#fff;color:#102a4b;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.tc-chip:hover{border-color:#102a4b}
+.tc-chip[aria-pressed="true"]{background:#102a4b;border-color:#102a4b;color:#fff}
+.tc-chip:focus-visible{outline:3px solid #295fe7;outline-offset:3px}
+.tc-filter-status{margin:12px 0 0;font-size:14px;color:#536783}
+.tc-filter-status strong{color:#102a4b}
+.tc-card[hidden]{display:none!important}
 .tc-more{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1px solid #d9cdb6;border-radius:999px;background:#fff;color:#102a4b;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:.2s}
 .tc-more:hover{background:#102a4b;border-color:#102a4b;color:#fff}
 .tc-more-ico{display:inline-block;transition:transform .2s}
@@ -89,8 +102,11 @@
   .tc-grid::-webkit-scrollbar{display:none}
   .tc-card{flex:0 0 calc(100% - 4px);scroll-snap-align:start;scroll-snap-stop:always;box-shadow:0 5px 15px rgba(33,59,88,.07)}
   .tc-portrait{height:240px}
-  .tc-grid:not(.is-open) .tc-extra{display:flex}
+  .tc-js .tc-grid:not(.is-open):not(.is-filtered) .tc-extra{display:flex}
   .tc-more-wrap{display:none}
+  .tc-filter{margin-bottom:18px}
+  .tc-filter-list{gap:7px}
+  .tc-chip{min-height:38px;padding:0 14px;font-size:14px}
   .tc-bottom{flex-direction:column;align-items:stretch;text-align:center}
   .tc-bottom-btn{width:100%;min-width:0}
 }
@@ -151,6 +167,21 @@
         <p>과목별 구분 없이 한눈에 살펴보는 전문 선생님 프로필</p>
       </div>
     </div>
+    <!-- [671차] 지도 과목 필터 · 과목 = 각 프로필에 적힌 지도 과목만(카드 data-subjects) · 지도 과목이 적혀 있지 않은 프로필(09·11·12·15)은 '전체'에서만 표시 · 자바스크립트가 꺼져 있으면 hidden 그대로(전체 목록만 보임) -->
+    <div class="tc-filter" id="tcFilter" hidden>
+      <ul class="tc-filter-list" role="group" aria-label="지도 과목으로 선생님 보기">
+        <li><button type="button" class="tc-chip" data-subject="" aria-pressed="true" aria-controls="tcGrid">전체</button></li>
+        <li><button type="button" class="tc-chip" data-subject="국어" aria-pressed="false" aria-controls="tcGrid">국어</button></li>
+        <li><button type="button" class="tc-chip" data-subject="영어" aria-pressed="false" aria-controls="tcGrid">영어</button></li>
+        <li><button type="button" class="tc-chip" data-subject="수학" aria-pressed="false" aria-controls="tcGrid">수학</button></li>
+        <li><button type="button" class="tc-chip" data-subject="과학" aria-pressed="false" aria-controls="tcGrid">과학</button></li>
+        <li><button type="button" class="tc-chip" data-subject="사회" aria-pressed="false" aria-controls="tcGrid">사회</button></li>
+        <li><button type="button" class="tc-chip" data-subject="논술" aria-pressed="false" aria-controls="tcGrid">논술</button></li>
+        <li><button type="button" class="tc-chip" data-subject="회화" aria-pressed="false" aria-controls="tcGrid">회화</button></li>
+        <li><button type="button" class="tc-chip" data-subject="검정고시" aria-pressed="false" aria-controls="tcGrid">검정고시</button></li>
+      </ul>
+      <p class="tc-filter-status" id="tcFilterStatus" role="status" aria-live="polite"><strong>전체</strong> 선생님 프로필을 보고 있어요.</p>
+    </div>
     <div class="tc-controls" role="group" aria-label="선생님 프로필 넘기기">
       <button type="button" class="tc-slide-btn" id="tcPrev" aria-label="이전 선생님" aria-controls="tcGrid">‹</button>
       <span class="tc-pos" id="tcPos" aria-live="polite">1 / 18</span>
@@ -160,7 +191,7 @@
     <!-- [323차-2] 성함은 대표 프로필용 예시 표기(시안 이름 그대로)이며 실제 선생님 이름이 아님 → 상단 안내문에 "예시로 표시" 명시 -->
     <!-- [323차-3] 과목이 섞이도록 재배열(사진·이름·내용은 카드째 이동, 같은 사진이 한 줄·이웃 칸에 겹치지 않게) · 과목 분류 문구 삭제 · PC·태블릿은 8명만 먼저 보이고 9~18번째(tc-extra)는 '선생님 더 보기'로 펼침 · 모바일 슬라이드는 18명 전체 -->
     <div class="tc-grid" id="tcGrid" aria-label="선생님 프로필">
-      <article class="tc-card" aria-label="선생님 프로필 1 / 18">
+      <article class="tc-card" data-subjects="검정고시" aria-label="선생님 프로필 1 / 18">
         <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 01</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">한*서 선생님</h3>
@@ -168,7 +199,7 @@
           <p class="tc-desc">학생 목표에 맞춰 공부 계획과 실전 문제 해결을 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 2 / 18">
+      <article class="tc-card" data-subjects="영어 회화 검정고시" aria-label="선생님 프로필 2 / 18">
         <div class="tc-portrait" style="--bg:#e3eeea"><img src="images/teachers/teacher-ai-03.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 02</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">김*승 선생님</h3>
@@ -176,7 +207,7 @@
           <p class="tc-desc">실제 커뮤니케이션 경험을 바탕으로 영어를 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 3 / 18">
+      <article class="tc-card" data-subjects="국어 논술" aria-label="선생님 프로필 3 / 18">
         <div class="tc-portrait" style="--bg:#f2e5eb"><img src="images/teachers/teacher-ai-02.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 03</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">박*현 선생님</h3>
@@ -184,7 +215,7 @@
           <p class="tc-desc">지문 구조 분석과 오답·요약 노트로 독해력을 기릅니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 4 / 18">
+      <article class="tc-card" data-subjects="수학 과학" aria-label="선생님 프로필 4 / 18">
         <div class="tc-portrait" style="--bg:#f8e9df"><img src="images/teachers/teacher-ai-06.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 04</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">안*영 선생님</h3>
@@ -192,7 +223,7 @@
           <p class="tc-desc">기초 원리부터 응용·심화까지 수준에 맞게 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 5 / 18">
+      <article class="tc-card" data-subjects="국어 영어 수학 검정고시" aria-label="선생님 프로필 5 / 18">
         <div class="tc-portrait" style="--bg:#e5ecf4"><img src="images/teachers/teacher-ai-05.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 05</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">정*윤 선생님</h3>
@@ -200,7 +231,7 @@
           <p class="tc-desc">교과서·기출·모의고사를 토대로 개인별 약점을 보완합니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 6 / 18">
+      <article class="tc-card" data-subjects="영어 회화 검정고시" aria-label="선생님 프로필 6 / 18">
         <div class="tc-portrait" style="--bg:#f2e5eb"><img src="images/teachers/teacher-ai-02.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 06</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">하*선 선생님</h3>
@@ -208,7 +239,7 @@
           <p class="tc-desc">영어의 기초부터 눈높이에 맞춰 단계별로 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 7 / 18">
+      <article class="tc-card" data-subjects="수학" aria-label="선생님 프로필 7 / 18">
         <div class="tc-portrait" style="--bg:#e3eeea"><img src="images/teachers/teacher-ai-03.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 07</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">서*아 선생님</h3>
@@ -216,7 +247,7 @@
           <p class="tc-desc">질문 중심의 쌍방향 수업으로 개념 이해를 돕습니다.</p>
         </div>
       </article>
-      <article class="tc-card" aria-label="선생님 프로필 8 / 18">
+      <article class="tc-card" data-subjects="국어 영어 회화" aria-label="선생님 프로필 8 / 18">
         <div class="tc-portrait" style="--bg:#efe8f8"><img src="images/teachers/teacher-ai-04.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 08</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">최*영 선생님</h3>
@@ -224,7 +255,7 @@
           <p class="tc-desc">수업·과제·피드백을 연결해 꾸준한 학습습관을 돕습니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 9 / 18">
+      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 9 / 18">
         <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 09</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">장*원 선생님</h3>
@@ -232,7 +263,7 @@
           <p class="tc-desc">즐겁게 공부하며 모르는 문제를 끝까지 함께 풉니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 10 / 18">
+      <article class="tc-card tc-extra" data-subjects="영어" aria-label="선생님 프로필 10 / 18">
         <div class="tc-portrait" style="--bg:#e5ecf4"><img src="images/teachers/teacher-ai-05.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 10</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">신*하 선생님</h3>
@@ -240,7 +271,7 @@
           <p class="tc-desc">학부모와 소통하며 내신·학습방향을 함께 관리합니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 11 / 18">
+      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 11 / 18">
         <div class="tc-portrait" style="--bg:#e3eeea"><img src="images/teachers/teacher-ai-03.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 11</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">이*진 선생님</h3>
@@ -248,7 +279,7 @@
           <p class="tc-desc">학생 반응에 맞춰 쉽게 설명하고 학습 현황을 공유합니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 12 / 18">
+      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 12 / 18">
         <div class="tc-portrait" style="--bg:#efe8f8"><img src="images/teachers/teacher-ai-04.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 12</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">윤*희 선생님</h3>
@@ -256,7 +287,7 @@
           <p class="tc-desc">“못 풀겠어요”를 “한번 풀어볼게요”로 바꾸는 수업.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 13 / 18">
+      <article class="tc-card tc-extra" data-subjects="사회 수학" aria-label="선생님 프로필 13 / 18">
         <div class="tc-portrait" style="--bg:#f2e5eb"><img src="images/teachers/teacher-ai-02.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 13</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">오*민 선생님</h3>
@@ -264,7 +295,7 @@
           <p class="tc-desc">개념의 원리와 도표·그래프 해석력을 함께 기릅니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 14 / 18">
+      <article class="tc-card tc-extra" data-subjects="영어 검정고시" aria-label="선생님 프로필 14 / 18">
         <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 14</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">안*민 선생님</h3>
@@ -272,7 +303,7 @@
           <p class="tc-desc">직접 경험한 시험 대비 노하우를 바탕으로 영어·검정고시 학습을 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 15 / 18">
+      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 15 / 18">
         <div class="tc-portrait" style="--bg:#f8e9df"><img src="images/teachers/teacher-ai-06.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 15</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">조*빈 선생님</h3>
@@ -280,7 +311,7 @@
           <p class="tc-desc">학교별 진도와 수행평가, 숙제·학습계획을 관리합니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 16 / 18">
+      <article class="tc-card tc-extra" data-subjects="영어 회화" aria-label="선생님 프로필 16 / 18">
         <div class="tc-portrait" style="--bg:#efe8f8"><img src="images/teachers/teacher-ai-04.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 16</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">권*주 선생님</h3>
@@ -288,7 +319,7 @@
           <p class="tc-desc">독해·어휘·쓰기와 자신 있게 말하는 영어를 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 17 / 18">
+      <article class="tc-card tc-extra" data-subjects="검정고시" aria-label="선생님 프로필 17 / 18">
         <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 17</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">김*은 선생님</h3>
@@ -296,7 +327,7 @@
           <p class="tc-desc">다과목 학습과 수행평가, 학생별 학습 방향을 함께 지도합니다.</p>
         </div>
       </article>
-      <article class="tc-card tc-extra" aria-label="선생님 프로필 18 / 18">
+      <article class="tc-card tc-extra" data-subjects="국어 사회" aria-label="선생님 프로필 18 / 18">
         <div class="tc-portrait" style="--bg:#e5ecf4"><img src="images/teachers/teacher-ai-05.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 18</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
         <div class="tc-body">
           <h3 class="tc-name">임*연 선생님</h3>
@@ -347,7 +378,8 @@
 (function () {
   var track = document.getElementById('tcGrid');
   if (!track) return;
-  var cards = Array.prototype.slice.call(track.querySelectorAll('.tc-card'));
+  var all = Array.prototype.slice.call(track.querySelectorAll('.tc-card'));
+  var cards = all;
   var prev = document.getElementById('tcPrev');
   var next = document.getElementById('tcNext');
   var pos = document.getElementById('tcPos');
@@ -397,8 +429,43 @@
     else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
   });
   track.addEventListener('scroll', settle, { passive: true });
+  /* [671차] 과목 필터가 바뀌면 보이는 카드만 다시 세고 첫 장으로 */
+  track.addEventListener('tc:filter', function () {
+    cards = all.filter(function (c) { return !c.hidden; });
+    setMode();
+  });
   if (mobile.addEventListener) mobile.addEventListener('change', setMode); else mobile.addListener(setMode);
   setMode();
+})();
+/* [671차] 지도 과목 필터: 카드 data-subjects(프로필에 적힌 지도 과목)에 선택 과목이 있으면 표시 · '전체'는 18명 모두(기존 8명 + 더 보기 그대로)
+   · 선택 상태 = aria-pressed + 버튼 색 + 안내 문장(role=status) · 과목 선택 중에는 해당 선생님을 모두 펼쳐 보여 주고 '더 보기' 버튼은 숨김 */
+(function () {
+  var box = document.getElementById('tcFilter');
+  var grid = document.getElementById('tcGrid');
+  if (!box || !grid) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll('.tc-chip'));
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.tc-card'));
+  var status = document.getElementById('tcFilterStatus');
+  var moreWrap = document.querySelector('.tc-more-wrap');
+  function apply(subject) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-subject') === subject ? 'true' : 'false'); });
+    cards.forEach(function (c) {
+      var list = (c.getAttribute('data-subjects') || '').split(' ');
+      c.hidden = !!subject && list.indexOf(subject) < 0;
+    });
+    grid.classList.toggle('is-filtered', !!subject);
+    if (moreWrap) moreWrap.hidden = !!subject;
+    status.innerHTML = subject
+      ? '<strong>' + subject + '</strong> 지도 과목이 적힌 선생님 프로필을 보고 있어요.'
+      : '<strong>전체</strong> 선생님 프로필을 보고 있어요.';
+    var ev;
+    try { ev = new Event('tc:filter'); } catch (e) { ev = document.createEvent('Event'); ev.initEvent('tc:filter', false, false); }
+    grid.dispatchEvent(ev);
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { apply(c.getAttribute('data-subject')); });
+  });
+  box.hidden = false;
 })();
 /* [323차-3] PC·태블릿 '선생님 더 보기' / '접기' · 접을 때는 버튼이 화면의 같은 높이에 남도록 줄어든 만큼 스크롤을 보정 */
 (function () {

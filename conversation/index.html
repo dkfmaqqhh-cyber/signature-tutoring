@@ -280,6 +280,18 @@ body.page-cv #purpose .cv7-zh-box .cv7-zh-btn { margin-top: 16px; }
   body.page-cv #purpose .cv7-zh-box .cv7-zh-ex { flex-direction: column; }
   body.page-cv #purpose .cv7-zh-box .cv7-zh-btn { display: flex; width: 100%; padding: 0 16px; }
 }
+/* [시안] 입문 카드 3장(영어·일본어·중국어) — 680차 카드 디자인 그대로 · 넓은 PC(1100px~) 3열, 그 아래 1열(최대 760px 가운데) · 버튼은 카드 맨 아래 */
+body.page-cv #purpose .cv7-starter-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 760px; margin: -12px auto 34px; }
+body.page-cv #purpose .cv7-starter-grid .cv7-starter { display: flex; flex-direction: column; max-width: none; margin: 0; }
+body.page-cv #purpose .cv7-starter .cv7-zh-btn { align-self: flex-start; margin-top: auto; }
+body.page-cv #purpose .cv7-starter .cv7-zh-ex { margin-bottom: 16px; }
+@media (min-width: 1100px) {
+  body.page-cv #purpose .cv7-starter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+  body.page-cv #purpose .cv7-starter { padding: 22px 22px 24px; }
+  body.page-cv #purpose .cv7-starter .cv7-zh-ex { flex-direction: column; }
+  body.page-cv #purpose .cv7-starter .cv7-zh-btn { align-self: stretch; }
+}
+@media (max-width: 520px) { body.page-cv #purpose .cv7-starter .cv7-zh-btn { align-self: stretch; } }
 .cv7-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .cv7-levels article { padding: 26px 22px 28px; border-radius: var(--radius-sm); background: #fff; text-align: center; } /* [483차] 가운데 정렬 · 안 여백 확대(높이 고정 없음) */
 .cv7-lv-ico { display: block; width: 48px; height: 48px; margin: 0 auto 14px; object-fit: contain; } /* [468차-2] · [483차] 가로 가운데 */
@@ -663,13 +675,29 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
       <div class="kicker">PURPOSE</div>
       <h2 id="cvPurposeTitle">어떤 회화가 필요하신가요?</h2>
       <p><a href="../english/" class="cv7-inline-link">영어</a>·<a href="japanese/" class="cv7-inline-link">일본어</a>·중국어·프랑스어 등 배우려는 언어와 목적에 따라 연습할 주제와 표현이 달라집니다. 필요한 상황을 먼저 정하고 1:1로 진행합니다.</p><!-- [634차] 중국어 입문 안내 · 발음·성조 지도·HSK 등 시험 대비 세부 과정은 운영 범위 미확인으로 넣지 않음 -->
-      <!-- [680차 시안] 634차 '중국어 입문' 한 줄 → 같은 자리에 짧은 안내 블록(문구는 사용자 제공) · 대문 바로가기 목적지
-           · 버튼 = 기존 상담 신청서(../consult.html) · 신청서는 공통 script.js 상담 클릭 기록의 버튼 문구 '중국어 입문 상담 신청'으로 이 버튼에서 온 경우만 '중국어'를 미리 선택(문구를 바꾸면 script.js 규칙도 함께 바꿀 것) -->
-      <div class="cv7-zh-box" id="chinese-intro" role="group" aria-labelledby="cvZhTitle">
+    </div>
+    <!-- [시안] 680차 중국어 입문 카드 자리에 영어 → 일본어 → 중국어 입문 카드 3장(같은 디자인 .cv7-zh-box 재사용) · 넓은 PC 3열 / 좁으면 1열
+         · 카드 구성: 제목 · 짧은 안내 · 첫 수업 예시 · 신청 버튼(../consult.html)
+         · 신청서 과목 미리 선택 = 버튼의 고정 식별값 data-consult-subject(신청서 관심 과목 버튼 값과 같은 글자) → 공통 script.js 상담 클릭 기록에 함께 저장 → 신청서에서 선택 · 버튼 문구를 바꿔도 동작
+         · 중국어 카드 id="chinese-intro"(대문·#global 바로가기 목적지) 그대로 -->
+    <div class="cv7-starter-grid">
+      <div class="cv7-zh-box cv7-starter" id="english-intro" role="group" aria-labelledby="cvEnStarterTitle">
+        <h3 id="cvEnStarterTitle">영어회화 왕초보, 한 문장으로 답하기부터</h3>
+        <p>영어를 알아들어도 바로 답하기 어려운 학생과 성인은 짧은 문장으로 답하는 연습부터 시작합니다.</p>
+        <p class="cv7-zh-ex"><strong>첫 수업 예시</strong><span>“<span lang="en">How are you?</span>”를 듣고 “<span lang="en">I’m good.</span>”처럼 짧게 답한 뒤, 내 기분을 한 문장으로 말해 봅니다.</span></p>
+        <a href="../consult.html" class="cv7-kp-btn is-navy cv7-zh-btn" data-consult-subject="영어회화">영어회화 시범수업 신청</a>
+      </div>
+      <div class="cv7-zh-box cv7-starter" id="japanese-intro" role="group" aria-labelledby="cvJaStarterTitle">
+        <h3 id="cvJaStarterTitle">일본어회화 왕초보, 첫 인사부터</h3>
+        <p>일본어를 처음 배우는 학생과 성인은 기본 인사 표현부터 차례로 연습합니다.</p>
+        <p class="cv7-zh-ex"><strong>첫 수업 예시</strong><span>“<span lang="ja">はじめまして</span>”를 듣고 따라 말한 뒤, 이름을 넣어 짧게 자기소개해 봅니다.</span></p>
+        <a href="../consult.html" class="cv7-kp-btn is-navy cv7-zh-btn" data-consult-subject="일본어">일본어회화 시범수업 신청</a>
+      </div>
+      <div class="cv7-zh-box cv7-starter" id="chinese-intro" role="group" aria-labelledby="cvZhTitle">
         <h3 id="cvZhTitle">중국어가 처음이라면, 짧은 인사부터</h3>
         <p>중국어를 처음 배우는 학생과 성인은 상담에서 현재 수준과 배우려는 목적을 확인하고, 어디부터 시작할지 함께 정합니다.</p>
         <p class="cv7-zh-ex"><strong>첫 수업 예시</strong><span>인사 표현을 듣고 따라 말한 뒤, 이름을 넣어 짧게 자기소개해 봅니다.</span></p>
-        <a href="../consult.html" class="cv7-kp-btn is-navy cv7-zh-btn">중국어 입문 상담 신청</a>
+        <a href="../consult.html" class="cv7-kp-btn is-navy cv7-zh-btn" data-consult-subject="중국어">중국어회화 시범수업 신청</a>
       </div>
     </div>
     <div class="cv7-purpose-grid">

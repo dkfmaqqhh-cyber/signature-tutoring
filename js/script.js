@@ -152,7 +152,10 @@ const JOURNEY_IN_MESSAGE = true;
            · 새 탭·새 창으로 여는 클릭(가운데 버튼·Ctrl/⌘/Shift·target=_blank)은 이어진 신청서인지 확실하지 않아 '새 탭'으로만 표시 */
         if (name === 'click_consult' && !IS_CONSULT) {
           var newTab = !!aux || e.ctrlKey || e.metaKey || e.shiftKey || (a.target && a.target !== '_self');
-          ssSet(KEY_CTA, { page: PAGE, type: type, label: ctaLabel(a), newTab: newTab, t: now });
+          /* [시안] 버튼에 고정된 과목 식별값(data-consult-subject, 신청서 관심 과목 버튼 값과 같은 글자)이 있으면 함께 기록 — 신청서 prefillSubject가 사용 · 한글·영문·가운데점 20자까지만 */
+          var subj = String(a.getAttribute('data-consult-subject') || '').trim();
+          if (!/^[가-힣A-Za-z·]{1,20}$/.test(subj)) subj = '';
+          ssSet(KEY_CTA, { page: PAGE, type: type, label: ctaLabel(a), subject: subj, newTab: newTab, t: now });
         }
         if (!aux) send(name, { cta_type: type, page_path: PAGE, transport_type: 'beacon' });
       } catch (err) {}
@@ -163,13 +166,13 @@ const JOURNEY_IN_MESSAGE = true;
     var JOURNEY_MAX_MS = 30 * 60 * 1000;
     var entry = null;
     if (IS_CONSULT) {
-      entry = { clickPage: '', clickType: '', clickLabel: '', status: 'none' };
+      entry = { clickPage: '', clickType: '', clickLabel: '', clickSubject: '', status: 'none' };
       try {
         var c0 = ssGet(KEY_CTA), refPath = '';
         try { var r0 = new URL(document.referrer); if (r0.origin === location.origin) refPath = cleanPath(r0.pathname); } catch (e) {}
         if (c0 && refPath && c0.page === refPath && Date.now() - (c0.t || 0) < JOURNEY_MAX_MS) {
           if (c0.newTab) entry.status = 'newtab';
-          else entry = { clickPage: c0.page, clickType: c0.type || '', clickLabel: c0.label || '', status: 'ok' };
+          else entry = { clickPage: c0.page, clickType: c0.type || '', clickLabel: c0.label || '', clickSubject: c0.subject || '', status: 'ok' };
         }
       } catch (e) {}
     }
@@ -193,7 +196,7 @@ const JOURNEY_IN_MESSAGE = true;
           /* 탭 기록이 없으면(저장 차단 등) 상담 페이지의 referrer가 다른 사이트일 때만 '이 페이지로 처음 들어옴'으로 봄 */
           var l = ssGet(KEY_LP) || (curRef !== 'internal' && curRef !== 'direct' && curRef !== 'unknown' ? { path: PAGE, ref: curRef } : {});
           return { landingPath: l.path || '', landingRef: l.ref || '', utm_source: l.utm_source || '', utm_medium: l.utm_medium || '', utm_campaign: l.utm_campaign || '',
-            clickPage: entry.clickPage, clickType: entry.clickType, clickLabel: entry.clickLabel, clickStatus: entry.status };
+            clickPage: entry.clickPage, clickType: entry.clickType, clickLabel: entry.clickLabel, clickSubject: entry.clickSubject, clickStatus: entry.status };
         } catch (e) { return null; }
       }
     };
@@ -544,19 +547,17 @@ window.addEventListener("load", function(){
       if (ref.origin !== location.origin) return;
       var m = ref.pathname.match(/^\/area\/(?:[a-z0-9-]+\/)+(korean|english|math|science|social)\/(?:index\.html)?$/) ||
         ref.pathname.match(/^\/subject\/(korean|english|math|science)\.html$/);
-      var s = m && SUBJECT_BY_SLUG[m[1]];
+      /* [시안] 바로 앞 페이지에서 누른 상담 버튼에 고정 과목 식별값(data-consult-subject)이 있으면 가장 먼저 사용(주소 규칙보다 우선) — 상담 클릭 기록(sigTrack.journey, 같은 사이트 바로 앞 페이지·30분 안)
+         · 버튼 문구와 무관 · 식별값 없는 공용 버튼·기록 없음(저장 차단·새 탭)은 아래 기존 주소 규칙대로(회화 종합은 선택 없음) · 680차 '버튼 문구 일치' 규칙은 이것으로 대체 */
+      var jz = window.sigTrack && typeof window.sigTrack.journey === 'function' ? window.sigTrack.journey() : null;
+      var s = (jz && jz.clickStatus === 'ok' && jz.clickSubject) || (m && SUBJECT_BY_SLUG[m[1]]);
       /* [604차] 코딩 페이지(/coding/ · /area/{시도}/coding/ · /area/{시도}/{시·군·구}/coding/)에서 오면 기존 '코딩' 버튼 선택 — 같은 subject 칸·같은 글자 값 */
       if (!s && /^\/(?:area\/[a-z-]+\/(?:[a-z-]+\/)?)?coding\/(?:index\.html)?$/.test(ref.pathname)) s = '코딩';
       /* [642차] 영어회화 페이지(/english/)에서 오면 '영어'가 아닌 기존 '영어회화' 버튼 선택 — 같은 subject 칸·같은 방식(지역 과목 /area/…/english/는 위 규칙대로 '영어') */
       if (!s && /^\/english\/(?:index\.html)?$/.test(ref.pathname)) s = '영어회화';
       /* [679차] 일본어 페이지(/conversation/japanese/)에서 오면 '일본어' 버튼 선택 — 회화 종합(/conversation/)·직접 방문은 위 규칙 어디에도 해당하지 않아 선택하지 않음 · 중국어는 버튼만(자동 선택 없음) */
       if (!s && /^\/conversation\/japanese\/(?:index\.html)?$/.test(ref.pathname)) s = '일본어';
-      /* [680차] 회화 종합(/conversation/)은 공용 신청 버튼과 같은 페이지라 주소만으로 구분 불가 → 기존 상담 클릭 기록(sigTrack.journey: 바로 앞 페이지에서 누른 상담 버튼·30분 안)의
-         버튼 문구가 '중국어 입문 상담 신청'일 때만 '중국어' 선택 · 공용 버튼·기록 없음(저장 차단·새 탭)은 선택하지 않음 · 버튼 문구를 바꾸면 conversation/index.html .cv7-zh-btn과 함께 바꿀 것 */
-      if (!s && /^\/conversation\/(?:index\.html)?$/.test(ref.pathname)) {
-        var jz = window.sigTrack && typeof window.sigTrack.journey === 'function' ? window.sigTrack.journey() : null;
-        if (jz && jz.clickStatus === 'ok' && jz.clickLabel === '중국어 입문 상담 신청') s = '중국어';
-      }
+      /* [680차] 회화 종합의 '중국어 입문 상담 신청' 버튼 문구 일치 규칙 → [시안] 위 data-consult-subject 규칙으로 대체(삭제) */
       if (!s || !form.querySelector('.cf-chip[data-subject="' + s + '"]')) return;
       f.subject.value = s;
       syncChips();

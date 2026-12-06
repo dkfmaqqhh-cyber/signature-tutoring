@@ -1558,5 +1558,36 @@
       "시험 언어와 방식"
     ],
     "lens": false
+  },
+  "sejong-high-science-integrated": {
+    "palette": "plum",
+    "badge": "지역 학습 · 세종 고등 과학",
+    "title": "세종 고1\n*통합과학*\n개념 정리",
+    "keys": [
+      "고1 과학",
+      "개념 연결"
+    ],
+    "cardTitle": "섞인 개념 정리 순서",
+    "cardTag": "순서",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "단원 구조 확인"
+      },
+      {
+        "label": "2",
+        "text": "분야 표시"
+      },
+      {
+        "label": "3",
+        "text": "연결 노트"
+      },
+      {
+        "label": "4",
+        "text": "오답 분류"
+      }
+    ],
+    "lens": false
   }
 }

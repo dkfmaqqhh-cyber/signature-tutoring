@@ -549,6 +549,8 @@ window.addEventListener("load", function(){
       if (!s && /^\/(?:area\/[a-z-]+\/(?:[a-z-]+\/)?)?coding\/(?:index\.html)?$/.test(ref.pathname)) s = '코딩';
       /* [642차] 영어회화 페이지(/english/)에서 오면 '영어'가 아닌 기존 '영어회화' 버튼 선택 — 같은 subject 칸·같은 방식(지역 과목 /area/…/english/는 위 규칙대로 '영어') */
       if (!s && /^\/english\/(?:index\.html)?$/.test(ref.pathname)) s = '영어회화';
+      /* [679차] 일본어 페이지(/conversation/japanese/)에서 오면 '일본어' 버튼 선택 — 회화 종합(/conversation/)·직접 방문은 위 규칙 어디에도 해당하지 않아 선택하지 않음 · 중국어는 버튼만(자동 선택 없음) */
+      if (!s && /^\/conversation\/japanese\/(?:index\.html)?$/.test(ref.pathname)) s = '일본어';
       if (!s || !form.querySelector('.cf-chip[data-subject="' + s + '"]')) return;
       f.subject.value = s;
       syncChips();

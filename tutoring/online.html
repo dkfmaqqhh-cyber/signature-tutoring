@@ -98,6 +98,30 @@
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../css/style.css">
+<style>
+/* [669차] 화상수업 진행 방식 아래 수업 장면(연출 이미지 + 판서 HTML 텍스트) · 이 페이지 전용 */
+.ol-scene { max-width: 760px; margin: 36px auto 0; }
+.ol-scene-media { position: relative; container-type: inline-size; overflow: hidden; border-radius: 20px; border: 1px solid #e9e2d8; box-shadow: 0 14px 34px rgba(21, 31, 53, 0.07); background: #f4f1ec; }
+.ol-scene-media img { display: block; width: 100%; height: auto; }
+.ol-board { position: absolute; left: 27.34%; top: 19.73%; width: 40.04%; height: 44.82%; box-sizing: border-box; padding: 0 3.5%; display: flex; flex-direction: column; justify-content: center; gap: 0.9em; color: #1c2740; font-size: 12px; font-size: 2cqw; line-height: 1.3; white-space: nowrap; }
+.ol-board p { margin: 0; }
+.ol-board .lb, .ol-board-list dt { color: #6b7385; font-weight: 600; }
+.ol-board .eq { font-weight: 800; }
+.ol-hl { padding: 0 0.25em; border: 2px solid #d64545; border-radius: 999px; background: transparent; color: #c53030; font-weight: 900; }
+.ol-board .is-ask .eq, .ol-board-list .is-ask { color: #c2410c; }
+.ol-fix { color: #1d5fbf; text-decoration: underline; text-underline-offset: 0.18em; }
+.ol-board-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ol-scene figcaption { margin-top: 12px; color: #5b6475; font-size: 14px; line-height: 1.6; text-align: center; }
+.ol-scene-tag { display: inline-block; margin-right: 6px; padding: 2px 9px; border-radius: 999px; background: #f3ede3; color: #8a6a35; font-size: 12px; font-weight: 800; vertical-align: 1px; }
+@media (max-width: 640px) {
+  .ol-scene { margin-top: 28px; }
+  .ol-scene-media { border-radius: 16px; }
+  .ol-board-list { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 14px 0 0; padding: 16px 18px; border: 1px solid #e9e2d8; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.5; }
+  .ol-board-list dt { font-size: 14px; padding-top: 1px; }
+  .ol-board-list dd { margin: 0; font-weight: 800; color: #1c2740; }
+  .ol-scene figcaption { text-align: left; }
+}
+</style>
 </head>
 <body>
 
@@ -221,6 +245,25 @@
       <li><strong>무료 시범수업</strong><span>정식 수업 전에 화상으로 접속해 무료 시범수업으로 수업 방식을 먼저 확인합니다.</span></li><!-- [324차] 화상 진행 방식에 무료 시범수업 단계가 빠져 있어 4단계 문구 교체(단계 수 5 유지) -->
       <li><strong>정식 수업 결정</strong><span>시범수업 후 진행 여부를 결정하시면 정한 시간에 실시간 1:1 수업을 진행하며, 진행 상황에 따라 학습 방향을 조정합니다.</span></li><!-- [324차] 기존 4단계(접속 후 수업 진행)·5단계(학습 방향 점검) 내용을 합침 -->
     </ol>
+    <!-- [669차] 수업 장면: AI 연출 이미지(원본 Downloads '노트북으로 듣는 온라인 수학 수업.png') + 흰 판서 영역에 HTML 텍스트 · 640px 이하에서는 같은 수식을 이미지 아래 목록으로 표시 -->
+    <figure class="ol-scene">
+      <div class="ol-scene-media">
+        <img src="../images/online-lesson-feedback-720.webp" srcset="../images/online-lesson-feedback-480.webp 480w, ../images/online-lesson-feedback-720.webp 720w" sizes="(max-width: 640px) calc(100vw - 40px), 720px" width="720" height="480" alt="노트북 화상수업 화면에서 선생님이 학생이 공유한 수학 풀이를 가리키며 설명하는 모습" loading="lazy" decoding="async">
+        <div class="ol-board" aria-hidden="true">
+          <p><span class="lb">문제:</span> <span class="eq">3 − 2(x − 4) = 5x</span></p>
+          <p><span class="lb">학생 풀이:</span> <span class="eq">3 − 2x <mark class="ol-hl">− 8</mark> = 5x</span></p>
+          <p class="is-ask"><span class="lb">선생님 질문:</span> <span class="eq">−2 × (−4) = ?</span></p>
+          <p><span class="lb">고친 풀이:</span> <span class="eq">3 − 2x <span class="ol-fix">+ 8</span> = 5x</span></p>
+        </div>
+      </div>
+      <dl class="ol-board-list">
+        <dt>문제</dt><dd>3 − 2(x − 4) = 5x</dd>
+        <dt>학생 풀이</dt><dd>3 − 2x <mark class="ol-hl">− 8</mark> = 5x</dd>
+        <dt>선생님 질문</dt><dd class="is-ask">−2 × (−4) = ?</dd>
+        <dt>고친 풀이</dt><dd>3 − 2x <span class="ol-fix">+ 8</span> = 5x</dd>
+      </dl>
+      <figcaption><span class="ol-scene-tag">화상수업 연출 이미지</span> 학생이 공유한 풀이를 함께 보며, 괄호를 풀 때 부호가 바뀌는 이유를 확인하는 장면입니다.</figcaption>
+    </figure>
   </div>
 </section>
 

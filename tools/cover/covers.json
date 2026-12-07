@@ -1701,5 +1701,36 @@
       }
     ],
     "lens": false
+  },
+  "cheongju-middle-korean-reading": {
+    "palette": "green",
+    "badge": "지역 학습 · 청주 중등 국어",
+    "title": "청주 중학생 국어\n*비문학 독해*\n연습 순서",
+    "keys": [
+      "문단 요지",
+      "근거 찾기"
+    ],
+    "cardTitle": "약한 곳 먼저 찾기",
+    "cardTag": "점검",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "문단 번호·역할"
+      },
+      {
+        "label": "2",
+        "text": "한 줄 요약"
+      },
+      {
+        "label": "3",
+        "text": "개념어 정리"
+      },
+      {
+        "label": "4",
+        "text": "선지 근거 표시"
+      }
+    ],
+    "lens": false
   }
 }

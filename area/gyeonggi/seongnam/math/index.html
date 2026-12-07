@@ -34,7 +34,7 @@
       "name": "성남시 수학과외",
       "url": "https://signaturetutoring.co.kr/area/gyeonggi/seongnam/math/",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-11-06",
+      "dateModified": "2026-12-07",
       "description": "성남시 분당·정자·서현·위례·태평동 초등·중등·고등 학생의 수학 개념과 유형 풀이, 문제 적용 수준을 먼저 확인하고 학교 내신과 시험대비까지 필요한 1:1 수학과외 방향을 상담하고, 실시간 화상수업과 방문 가능 여부를 함께 안내합니다.",
       "isPartOf": {
         "@type": "WebSite",
@@ -221,6 +221,19 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 body.page-subject .mt-check-grid.gg-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; }
 body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
 @media (max-width: 640px) { body.page-subject .mt-check-grid.gg-flow, body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: 1fr; } }
+</style>
+<!-- [685차] 관련 학습정보 글 카드(#math-posts) — 이 페이지에만 적용 · 되돌리기: 이 style과 #math-posts 섹션 삭제 -->
+<style>
+body.page-subject .mrp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
+body.page-subject .mrp-list.is-one { grid-template-columns: minmax(0, 460px); justify-content: center; }
+body.page-subject .mrp-card { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; height: 100%; padding: 18px 20px; border: 1px solid #E2DACB; border-radius: 14px; background: #fff; color: #102a4b; text-decoration: none; }
+body.page-subject .mrp-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #102a4b; color: #fff; font-size: 13.5px; font-weight: 800; line-height: 1.5; }
+body.page-subject .mrp-title { font-size: 16.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+body.page-subject .mrp-desc { color: #4A5568; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+body.page-subject .mrp-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+body.page-subject .mrp-card:hover .mrp-title { text-decoration: underline; }
+body.page-subject .mrp-card:focus-visible { outline: 2px solid #102a4b; outline-offset: 3px; }
+@media (max-width: 640px) { body.page-subject .mrp-list { grid-template-columns: 1fr; } body.page-subject .mrp-card { padding: 16px; } body.page-subject .mrp-title { font-size: 16px; } }
 </style>
 </head>
 <body class="page-area page-region page-subarea page-subject gu-v2">
@@ -642,6 +655,21 @@ body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3,
       </article>
     </div>
     <p class="tuition-price-link" style="margin:22px 0 0;text-align:center"><a href="../../../../tutoring/#price" style="color:#102a4b;font-weight:700;text-decoration:underline;text-underline-offset:4px">방문과외 수업료 확인하기 <span aria-hidden="true">→</span></a></p><!-- [365차] 362차 부산진구와 같은 형식: 공개 수업료 표(/tutoring/#price) 연결 1곳 · 금액 미기재 · FAQ·JSON-LD 미변경 -->
+  </div>
+</section>
+
+<!-- [685차] 성남시 관련 글 2편(분당·판교 구분) → info/ · FAQ 다음 · 글 쪽에서도 이 페이지로 연결(양방향) -->
+<section class="page-section mt-bg-blue" id="math-posts" aria-labelledby="mrpTitle">
+  <div class="container">
+    <div class="section-head center">
+      <div class="kicker">MATH NOTES</div>
+      <h2 id="mrpTitle">성남시 중등 수학 학습정보</h2>
+      <p>분당과 판교 중2 학생의 수학 고민을 풀이 노트 수업 예시로 정리한 글입니다.</p>
+    </div>
+    <ul class="mrp-list">
+      <li><a class="mrp-card" href="../../../../info/bundang-sunae-jeongja-middle-math-applied.html"><span class="mrp-tag">분당 수내동·정자동 · 중2</span><strong class="mrp-title">분당 수내동·정자동 중등 수학과외, 개념은 아는데 응용문제에서 막힌다면</strong><span class="mrp-desc">연립방정식 활용에서 두 조건을 식으로 옮기는 순서와 풀이 노트 예시</span><span class="mrp-more">글 읽기 <span aria-hidden="true">→</span></span></a></li>
+      <li><a class="mrp-card" href="../../../../info/pangyo-middle-math-sign-errors.html"><span class="mrp-tag">판교 · 중2</span><strong class="mrp-title">판교 중등 수학과외, 시험에서 부호·계산 실수가 반복된다면</strong><span class="mrp-desc">괄호 앞 음수에서 생기는 부호 실수를 틀린 줄부터 찾는 방법</span><span class="mrp-more">글 읽기 <span aria-hidden="true">→</span></span></a></li>
+    </ul>
   </div>
 </section>
 

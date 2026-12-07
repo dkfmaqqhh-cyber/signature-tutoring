@@ -1620,5 +1620,86 @@
       }
     ],
     "lens": false
+  },
+  "bundang-sunae-jeongja-middle-math-applied": {
+    "palette": "blue",
+    "badge": "지역 학습 · 분당 중등 수학",
+    "title": "분당 중2 수학\n*응용문제*\n식 세우기",
+    "keys": [
+      "연립방정식 활용",
+      "풀이 노트"
+    ],
+    "cardTitle": "두 조건을 식으로",
+    "cardTag": "수업 예시",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "미지수 뜻 적기"
+      },
+      {
+        "label": "2",
+        "text": "권수 식 세우기"
+      },
+      {
+        "label": "3",
+        "text": "금액 식 세우기"
+      },
+      {
+        "label": "4",
+        "text": "두 조건에 대입"
+      }
+    ],
+    "lens": false
+  },
+  "pangyo-middle-math-sign-errors": {
+    "palette": "teal",
+    "badge": "지역 학습 · 판교 중등 수학",
+    "title": "판교 중2 수학\n*부호 실수*\n틀린 줄 찾기",
+    "keys": [
+      "다항식 계산",
+      "풀이 노트"
+    ],
+    "cardTitle": "괄호 앞 음수 점검",
+    "cardTag": "수업 예시",
+    "cardType": "checks",
+    "items": [
+      "틀린 줄 표시하기",
+      "두 항에 각각 곱하기",
+      "숫자 넣어 검산",
+      "확인 문제 혼자 풀기"
+    ],
+    "lens": false
+  },
+  "gwangmyeong-cheolsan-high1-math-solo": {
+    "palette": "indigo",
+    "badge": "지역 학습 · 광명 고등 수학",
+    "title": "광명 고1 수학\n*해설 없이*\n첫 줄 쓰기",
+    "keys": [
+      "근과 계수의 관계",
+      "풀이 노트"
+    ],
+    "cardTitle": "해설 vs 혼자 풀기",
+    "cardTag": "수업 예시",
+    "cardType": "compare",
+    "items": [
+      {
+        "title": "해설을 볼 때",
+        "lines": [
+          "첫 줄이 적혀 있음",
+          "순서를 따라감",
+          "읽으면 이해됨"
+        ]
+      },
+      {
+        "title": "혼자 풀 때",
+        "lines": [
+          "첫 줄을 골라야 함",
+          "합과 곱으로 바꾸기",
+          "하루 뒤 다시 쓰기"
+        ]
+      }
+    ],
+    "lens": false
   }
 }

@@ -70,7 +70,10 @@
     ".post-body .mn-steps p{margin:0 0 6px}",
     ".post-body .mn-eq{white-space:nowrap;font-weight:700}",
     ".post-body .mn-x{color:#9b2c25;text-decoration:line-through;text-decoration-thickness:2px}",
-    ".post-body .mn-ok{color:#1f6b4a;font-weight:800}"
+    ".post-body .mn-ok{color:#1f6b4a;font-weight:800}",
+    "/* [686차] #note-example 주소로 들어올 때만: 첫 이동을 즉시 이동으로(부드러운 이동 중 글꼴이 바뀌어 지나치는 문제) · 제목 위 형제 요소는 스크롤 고정 기준에서 빼 글꼴·이미지 로딩 뒤에도 제목 위치 유지 */",
+    "html:has(#note-example:target){scroll-behavior:auto}",
+    ".post-body > :has(~ #note-example:target){overflow-anchor:none}"
   ],
   "cover": {"palette": "blue", "badge": "지역 학습 · 분당 중등 수학", "title": "분당 중2 수학\n*응용문제*\n식 세우기", "keys": ["연립방정식 활용", "풀이 노트"], "cardTitle": "두 조건을 식으로", "cardTag": "수업 예시", "cardType": "steps", "items": [{"label": "1", "text": "미지수 뜻 적기"}, {"label": "2", "text": "권수 식 세우기"}, {"label": "3", "text": "금액 식 세우기"}, {"label": "4", "text": "두 조건에 대입"}], "lens": false}
 }

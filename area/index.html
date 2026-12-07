@@ -76,6 +76,22 @@
         },
         {
           "@type": "Question",
+          "name": "우리 아이에게 맞는 선생님은 어떻게 배정되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "학생의 학년, 과목, 현재 수준, 학습 성향, 목표를 상담한 뒤 그에 맞는 선생님과 수업 방향을 안내해드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시범수업 후 정식수업을 결정할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 상담 후 무료 시범수업으로 수업 방식과 학습 방향을 먼저 확인하신 뒤 정식 수업 여부를 결정하실 수 있습니다. 세부 조건은 상담 시 안내드립니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "수학과 영어처럼 여러 과목을 함께 상담할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -88,14 +104,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "네, 유아·초등학생부터 중학생, 고등학생까지 상담하실 수 있습니다. 학년에 따라 필요한 공부 방향과 수업 목표가 달라지므로, 현재 학습 수준과 목표를 먼저 확인한 뒤 수업 방향을 안내드립니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "우리 아이에게 맞는 선생님은 어떻게 배정되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "학생의 학년, 과목, 현재 수준, 학습 성향, 목표를 상담한 뒤 그에 맞는 선생님과 수업 방향을 안내해드립니다."
           }
         },
         {
@@ -136,14 +144,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "네, 수업을 진행하면서 아이와 잘 맞지 않는다고 느끼시면 선생님 변경을 상담하실 수 있습니다. 어떤 부분이 맞지 않았는지 먼저 확인한 뒤, 학생 상황과 선생님 일정을 고려해 변경 가능 여부와 절차를 안내드립니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "시범수업 후 정식수업을 결정할 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네, 상담 후 무료 시범수업으로 수업 방식과 학습 방향을 먼저 확인하신 뒤 정식 수업 여부를 결정하실 수 있습니다. 세부 조건은 상담 시 안내드립니다."
           }
         },
         {
@@ -196,6 +196,19 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
      · 남색 강조 섹션(전국 1:1·3가지 이유·하단 상담)은 그대로, 전국 1:1·3가지 이유만 아래쪽을 살짝 밝게 · 글자색·카드·여백 미변경 · 되돌리기: 이 style 삭제 -->
 <style>
 body.page-area-hub main .ar-hero { background: linear-gradient(180deg, #FDFBF6 0%, #FFF3EA 100%) !important; border-bottom-color: transparent !important; }
+/* [690차] FAQ 대표 4개 + 나머지 8개 접기(#faq-more) — 버튼은 기존 노란 계열·아코디언 +/− 와 같은 말투, 펼친 목록은 대표 질문과 같은 2열(모바일 1열) */
+body.page-area-hub .ah-faq-more { max-width: 1040px; margin: 18px auto 0; }
+body.page-area-hub .ah-faq-more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 48px; margin: 0 auto; padding: 0 24px; border: 1px solid #E9DCC0; border-radius: 999px; background: #FFFFFF; color: #10233F; font-size: 16px; font-weight: 800; cursor: pointer; list-style: none; }
+body.page-area-hub .ah-faq-more-btn::-webkit-details-marker { display: none; }
+body.page-area-hub .ah-faq-more-btn::after { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #FFF4CC; font-weight: 900; }
+body.page-area-hub .ah-faq-more[open] > .ah-faq-more-btn::after { content: "−"; background: #F4C542; }
+body.page-area-hub .ah-faq-more-btn:hover { border-color: #F4C542; }
+body.page-area-hub .ah-faq-more-btn:focus-visible { outline: 3px solid #F4C542; outline-offset: 2px; }
+body.page-area-hub .ah-faq-more .ah-faq-more-open, body.page-area-hub .ah-faq-more[open] .ah-faq-more-closed { display: none; }
+body.page-area-hub .ah-faq-more[open] .ah-faq-more-open { display: inline; }
+body.page-area-hub .ah-faq-more-grid { margin-top: 14px; }
+@media (max-width: 640px) { body.page-area-hub .ah-faq-more-btn { width: 100%; font-size: 15.5px; } }
+@media (max-width: 380px) { body.page-area-hub .ah-faq-more-btn { gap: 6px; padding: 0 12px; font-size: 14.5px; white-space: nowrap; } }
 /* [689차] /area/ 대문 배경 = 왼쪽 동네 풍경·가운데 아이보리 여백·오른쪽 선생님과 학생(AI 생성 이미지 images/area/area-hub-hero.webp 2056×765, 원본 PNG backup/689차원본) · 글자·버튼은 기존 HTML 그대로 · 이미지가 없으면 기존 아이보리 그라데이션
    PC: 가로를 꽉 채워(cover) 양옆 사진이 보이고 가운데 여백 위에 제목·버튼 · 860px 이하: 오른쪽 사진 쪽으로 위치를 옮긴 뒤 밝은 아이보리 막을 덮어 글자 우선 */
 body.page-area-hub main .ar-hero { background-color: #FDFBF6 !important; background-image: url("../images/area/area-hub-hero.webp"), linear-gradient(180deg, #FDFBF6 0%, #FFF3EA 100%) !important; background-size: cover, auto !important; background-position: center 58%, 0 0 !important; background-repeat: no-repeat !important; }
@@ -1291,45 +1304,52 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
         <p>네, 학생 상황에 맞춰 방문수업과 실시간 화상수업 중에서 선택하실 수 있습니다. 거리와 일정, 학생이 편하게 집중할 수 있는 환경을 함께 고려해 상담에서 알맞은 방식을 안내드립니다.</p>
       </details>
       <details class="rg-faq-item ah-faq">
-        <summary><h3>수학과 영어처럼 여러 과목을 함께 상담할 수 있나요?</h3></summary>
-        <p>네, 수학과 영어처럼 여러 과목을 함께 상담하실 수 있습니다. 한 선생님이 여러 과목을 맡는 방법과 과목별로 선생님을 따로 연결하는 방법이 있어, 학생의 학년과 목표, 주간 일정을 확인한 뒤 함께 정합니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>초등·중등·고등 학생 모두 상담할 수 있나요?</h3></summary>
-        <p>네, 유아·초등학생부터 중학생, 고등학생까지 상담하실 수 있습니다. 학년에 따라 필요한 공부 방향과 수업 목표가 달라지므로, 현재 학습 수준과 목표를 먼저 확인한 뒤 수업 방향을 안내드립니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
         <summary><h3>우리 아이에게 맞는 선생님은 어떻게 배정되나요?</h3></summary>
         <p>학생의 학년, 과목, 현재 수준, 학습 성향, 목표를 상담한 뒤 그에 맞는 선생님과 수업 방향을 안내해드립니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>현재 성적이 낮거나 기초가 부족해도 수업이 가능한가요?</h3></summary>
-        <p>가능합니다. 현재 수준을 먼저 확인한 뒤 기초 개념부터 차근차근 보완하며 학생에게 맞는 학습 방향으로 수업을 진행합니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>특목고·과학고·외고 내신이나 심화수업도 가능한가요?</h3></summary>
-        <p>가능합니다. 학교별 진도와 시험 일정, 내신 유형, 심화 학습 방향에 맞춰 수업을 안내해드립니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>여자 선생님이나 원하는 조건을 요청할 수 있나요?</h3></summary>
-        <p>네, 상담 시 원하시는 선생님 조건을 말씀해 주시면 됩니다. 성별이나 수업 스타일 등 요청하신 조건은 지역과 일정, 선생님 배정 상황에 따라 가능 여부가 달라질 수 있어 확인 후 안내드립니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>수업 요일과 시간은 어떻게 정하나요?</h3></summary>
-        <p>수업 요일과 시간은 상담에서 학생의 학교·학원 일정과 가능한 시간대를 확인한 뒤 선생님 일정과 맞춰 정합니다. 주당 수업 횟수도 학생의 현재 수준과 목표에 따라 함께 상의해 결정합니다.</p>
-      </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>선생님이 아이와 맞지 않으면 변경을 상담할 수 있나요?</h3></summary>
-        <p>네, 수업을 진행하면서 아이와 잘 맞지 않는다고 느끼시면 선생님 변경을 상담하실 수 있습니다. 어떤 부분이 맞지 않았는지 먼저 확인한 뒤, 학생 상황과 선생님 일정을 고려해 변경 가능 여부와 절차를 안내드립니다.</p>
       </details>
       <details class="rg-faq-item ah-faq">
         <summary><h3>시범수업 후 정식수업을 결정할 수 있나요?</h3></summary>
         <p>네, 상담 후 무료 시범수업으로 수업 방식과 학습 방향을 먼저 확인하신 뒤 정식 수업 여부를 결정하실 수 있습니다. 세부 조건은 상담 시 안내드립니다.</p>
       </details>
-      <details class="rg-faq-item ah-faq">
-        <summary><h3>시범수업에서는 어떤 부분을 확인할 수 있나요?</h3></summary>
-        <p>학생의 현재 학습 상태, 수업 방식의 적합도, 보완이 필요한 부분, 앞으로의 학습 방향까지 함께 확인할 수 있습니다.</p>
-      </details>
+    </div>
+    <!-- [690차] 대표 질문 4개 아래 나머지 8개를 접어 둠(기본 details/summary · 펼치면 이 자리에서 아래로 · 질문·답변 문구와 순서는 기존 상대 순서 그대로 · 각 질문은 기존 아코디언처럼 개별로 열고 닫음 · JSON-LD도 화면 순서와 같게) -->
+    <details class="ah-faq-more" id="faq-more">
+      <summary class="ah-faq-more-btn"><span class="ah-faq-more-closed">자주 묻는 질문 8개 더 보기</span><span class="ah-faq-more-open">추가 질문 접기</span></summary>
+      <div class="rg-faq-grid ah-faq-more-grid">
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>수학과 영어처럼 여러 과목을 함께 상담할 수 있나요?</h3></summary>
+          <p>네, 수학과 영어처럼 여러 과목을 함께 상담하실 수 있습니다. 한 선생님이 여러 과목을 맡는 방법과 과목별로 선생님을 따로 연결하는 방법이 있어, 학생의 학년과 목표, 주간 일정을 확인한 뒤 함께 정합니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>초등·중등·고등 학생 모두 상담할 수 있나요?</h3></summary>
+          <p>네, 유아·초등학생부터 중학생, 고등학생까지 상담하실 수 있습니다. 학년에 따라 필요한 공부 방향과 수업 목표가 달라지므로, 현재 학습 수준과 목표를 먼저 확인한 뒤 수업 방향을 안내드립니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>현재 성적이 낮거나 기초가 부족해도 수업이 가능한가요?</h3></summary>
+          <p>가능합니다. 현재 수준을 먼저 확인한 뒤 기초 개념부터 차근차근 보완하며 학생에게 맞는 학습 방향으로 수업을 진행합니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>특목고·과학고·외고 내신이나 심화수업도 가능한가요?</h3></summary>
+          <p>가능합니다. 학교별 진도와 시험 일정, 내신 유형, 심화 학습 방향에 맞춰 수업을 안내해드립니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>여자 선생님이나 원하는 조건을 요청할 수 있나요?</h3></summary>
+          <p>네, 상담 시 원하시는 선생님 조건을 말씀해 주시면 됩니다. 성별이나 수업 스타일 등 요청하신 조건은 지역과 일정, 선생님 배정 상황에 따라 가능 여부가 달라질 수 있어 확인 후 안내드립니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>수업 요일과 시간은 어떻게 정하나요?</h3></summary>
+          <p>수업 요일과 시간은 상담에서 학생의 학교·학원 일정과 가능한 시간대를 확인한 뒤 선생님 일정과 맞춰 정합니다. 주당 수업 횟수도 학생의 현재 수준과 목표에 따라 함께 상의해 결정합니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>선생님이 아이와 맞지 않으면 변경을 상담할 수 있나요?</h3></summary>
+          <p>네, 수업을 진행하면서 아이와 잘 맞지 않는다고 느끼시면 선생님 변경을 상담하실 수 있습니다. 어떤 부분이 맞지 않았는지 먼저 확인한 뒤, 학생 상황과 선생님 일정을 고려해 변경 가능 여부와 절차를 안내드립니다.</p>
+        </details>
+        <details class="rg-faq-item ah-faq">
+          <summary><h3>시범수업에서는 어떤 부분을 확인할 수 있나요?</h3></summary>
+          <p>학생의 현재 학습 상태, 수업 방식의 적합도, 보완이 필요한 부분, 앞으로의 학습 방향까지 함께 확인할 수 있습니다.</p>
+        </details>
+      </div>
+    </details>
     </div>
   </div>
 </section>

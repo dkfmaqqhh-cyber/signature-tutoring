@@ -1732,5 +1732,36 @@
       }
     ],
     "lens": false
+  },
+  "middle3-winter-high-math": {
+    "palette": "indigo",
+    "badge": "예비 고1 · 수학",
+    "title": "예비 고1 수학\n*공통수학1*\n어디까지?",
+    "keys": [
+      "중학 연결 단원",
+      "기간별 배분"
+    ],
+    "cardTitle": "공통수학1 네 영역",
+    "cardTag": "정리",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "다항식"
+      },
+      {
+        "label": "2",
+        "text": "방정식과 부등식"
+      },
+      {
+        "label": "3",
+        "text": "경우의 수"
+      },
+      {
+        "label": "4",
+        "text": "행렬"
+      }
+    ],
+    "lens": false
   }
 }

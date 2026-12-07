@@ -77,6 +77,9 @@
 .post-body .mn-eq{white-space:nowrap;font-weight:700}
 .post-body .mn-x{color:#9b2c25;text-decoration:line-through;text-decoration-thickness:2px}
 .post-body .mn-ok{color:#1f6b4a;font-weight:800}
+/* [686차] #note-example 주소로 들어올 때만: 첫 이동을 즉시 이동으로(부드러운 이동 중 글꼴이 바뀌어 지나치는 문제) · 제목 위 형제 요소는 스크롤 고정 기준에서 빼 글꼴·이미지 로딩 뒤에도 제목 위치 유지 */
+html:has(#note-example:target){scroll-behavior:auto}
+.post-body > :has(~ #note-example:target){overflow-anchor:none}
 </style>
 </head>
 <body>

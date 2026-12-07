@@ -233,6 +233,10 @@ body.page-subject .mrp-desc { color: #4A5568; font-size: 15px; line-height: 1.6;
 body.page-subject .mrp-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 body.page-subject .mrp-card:hover .mrp-title { text-decoration: underline; }
 body.page-subject .mrp-card:focus-visible { outline: 2px solid #102a4b; outline-offset: 3px; }
+body.page-subject .mre-nw { white-space: nowrap; }
+body.page-subject #math-entry { padding: 32px 0 36px; } /* [686차] 대문 아래 짧은 띠 */
+body.page-subject .mre-title { margin: 0 0 16px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+@media (max-width: 640px) { body.page-subject #math-entry { padding: 24px 0 28px; } body.page-subject .mre-title { font-size: 18px; } }
 @media (max-width: 640px) { body.page-subject .mrp-list { grid-template-columns: 1fr; } body.page-subject .mrp-card { padding: 16px; } body.page-subject .mrp-title { font-size: 16px; } }
 </style>
 </head>
@@ -283,10 +287,21 @@ body.page-subject .mrp-card:focus-visible { outline: 2px solid #102a4b; outline-
     <span class="ar-kicker">SEONGNAM MATH TUTORING</span>
     <h1 id="sjTitle" class="rgs-title"><span>성남시</span> <strong>수학과외</strong></h1>
     <p class="rgs-sub">개념·유형·문제 적용·내신까지<br>풀이 습관부터 점검하는 1:1 수학수업</p>
-    <p class="rgs-desc">성남시 수학과외는 다음 시험 날짜에서 거꾸로 남은 기간을 나누고, 개념·유형·문제 적용 가운데 먼저 끝낼 부분부터 수업합니다. 수정·중원·분당구 학생이 상담할 수 있습니다.</p>
+    <p class="rgs-desc">성남시 수학과외는 다음 시험 날짜에서 거꾸로 남은 기간을 나누고, 개념·유형·문제 적용 가운데 먼저 끝낼 부분부터 수업합니다. 풀이를 함께 보며 식을 세우기 어려운지, 계산 중 부호가 바뀌는지 확인합니다. 수정·중원·분당구 학생이 상담할 수 있으며, 방문수업은 <span class="mre-nw">지역·과목·일정에</span> 따라 상담에서 가능 여부를 확인합니다.</p><!-- [686차] 확인 내용·방문 안내 한 문장씩 추가 -->
     <div class="rgs-btns">
       <a class="ar-cta-btn rgs-btn" href="../../../../consult.html">성남시 수학과외 상담 신청 <span aria-hidden="true">→</span></a>
     </div>
+  </div>
+</section>
+
+<!-- [686차] 고민별 수업 예시 바로가기 — 대문 바로 아래 · 카드는 685차 #math-posts의 .mrp-card 재사용(640px 이하 1열) · 각 글의 풀이 노트(#note-example)로 연결 · 새 상담 버튼 없음 -->
+<section class="page-section mt-bg-white" id="math-entry" aria-labelledby="mreTitle">
+  <div class="container">
+    <h2 id="mreTitle" class="mre-title">고민별 수업 예시 바로 보기</h2>
+    <ul class="mrp-list">
+      <li><a class="mrp-card" href="../../../../info/bundang-sunae-jeongja-middle-math-applied.html#note-example"><span class="mrp-tag">분당 수내동·정자동 · 중2 수학</span><strong class="mrp-title">연립방정식 활용 문제에서 식을 어떻게 세울지 막힐 때</strong><span class="mrp-more">풀이 노트 보기 <span aria-hidden="true">→</span></span></a></li>
+      <li><a class="mrp-card" href="../../../../info/pangyo-middle-math-sign-errors.html#note-example"><span class="mrp-tag">판교 · 중2 수학</span><strong class="mrp-title">다항식 계산에서 괄호를 풀 때 부호 실수가 반복될 때</strong><span class="mrp-more">풀이 노트 보기 <span aria-hidden="true">→</span></span></a></li>
+    </ul>
   </div>
 </section>
 

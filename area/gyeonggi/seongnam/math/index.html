@@ -233,7 +233,17 @@ body.page-subject .mrp-desc { color: #4A5568; font-size: 15px; line-height: 1.6;
 body.page-subject .mrp-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 body.page-subject .mrp-card:hover .mrp-title { text-decoration: underline; }
 body.page-subject .mrp-card:focus-visible { outline: 2px solid #102a4b; outline-offset: 3px; }
-body.page-subject .mre-nw { white-space: nowrap; }
+/* [687차] 분당 중학생 방문과외 안내 — 카드 색·테두리는 .mrp-card와 같게, 3칸(PC)→1칸(860px 이하) */
+body.page-subject .bmv-box { max-width: 900px; margin: 0 auto 30px; scroll-margin-top: 92px; }
+body.page-subject .bmv-title { margin: 0 0 14px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+body.page-subject .bmv-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+body.page-subject .bmv-list li { display: flex; flex-direction: column; box-sizing: border-box; padding: 16px 18px; border: 1px solid #E2DACB; border-radius: 14px; background: #FBF8F1; }
+body.page-subject .bmv-lb { display: block; margin-bottom: 6px; color: #102a4b; font-size: 16px; font-weight: 800; }
+body.page-subject .bmv-list p { margin: 0; color: #3d4757; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+body.page-subject .bmv-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-top: 4px; color: #102a4b; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+body.page-subject .bmv-link:focus-visible { outline: 2px solid #102a4b; outline-offset: 3px; }
+@media (max-width: 860px) { body.page-subject .bmv-list { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { body.page-subject .bmv-box { margin-bottom: 24px; } body.page-subject .bmv-title { font-size: 18px; } body.page-subject .bmv-list li { padding: 14px 16px; } }
 body.page-subject #math-entry { padding: 32px 0 36px; } /* [686차] 대문 아래 짧은 띠 */
 body.page-subject .mre-title { margin: 0 0 16px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
 @media (max-width: 640px) { body.page-subject #math-entry { padding: 24px 0 28px; } body.page-subject .mre-title { font-size: 18px; } }
@@ -287,7 +297,7 @@ body.page-subject .mre-title { margin: 0 0 16px; color: #102a4b; font-size: 20px
     <span class="ar-kicker">SEONGNAM MATH TUTORING</span>
     <h1 id="sjTitle" class="rgs-title"><span>성남시</span> <strong>수학과외</strong></h1>
     <p class="rgs-sub">개념·유형·문제 적용·내신까지<br>풀이 습관부터 점검하는 1:1 수학수업</p>
-    <p class="rgs-desc">성남시 수학과외는 다음 시험 날짜에서 거꾸로 남은 기간을 나누고, 개념·유형·문제 적용 가운데 먼저 끝낼 부분부터 수업합니다. 풀이를 함께 보며 식을 세우기 어려운지, 계산 중 부호가 바뀌는지 확인합니다. 수정·중원·분당구 학생이 상담할 수 있으며, 방문수업은 <span class="mre-nw">지역·과목·일정에</span> 따라 상담에서 가능 여부를 확인합니다.</p><!-- [686차] 확인 내용·방문 안내 한 문장씩 추가 -->
+    <p class="rgs-desc">성남시 수학과외는 다음 시험 날짜에서 거꾸로 남은 기간을 나누고, 개념·유형·문제 적용 가운데 먼저 끝낼 부분부터 수업합니다. 풀이를 함께 보며 식을 세우기 어려운지, 계산 중 부호가 바뀌는지 확인합니다. 수정·중원·분당구 학생이 상담할 수 있습니다.</p><!-- [686차] 확인 내용 문장 추가 · [687차] 방문 가능 여부 문장은 대문 아래 #bundang-visit 안내로 옮김(중복 방지) -->
     <div class="rgs-btns">
       <a class="ar-cta-btn rgs-btn" href="../../../../consult.html">성남시 수학과외 상담 신청 <span aria-hidden="true">→</span></a>
     </div>
@@ -297,6 +307,15 @@ body.page-subject .mre-title { margin: 0 0 16px; color: #102a4b; font-size: 20px
 <!-- [686차] 고민별 수업 예시 바로가기 — 대문 바로 아래 · 카드는 685차 #math-posts의 .mrp-card 재사용(640px 이하 1열) · 각 글의 풀이 노트(#note-example)로 연결 · 새 상담 버튼 없음 -->
 <section class="page-section mt-bg-white" id="math-entry" aria-labelledby="mreTitle">
   <div class="container">
+    <!-- [687차] 분당 중학생 수학 방문과외 안내 — 방문은 상담에서 배정 확인(확정 표현 없음) · 시범수업은 FAQ·/tutoring/ 문구 기준 · 수업료는 금액 미기재(365차 방식), 공개 표 링크만 -->
+    <div class="bmv-box" id="bundang-visit">
+      <h2 id="bmvTitle" class="bmv-title">분당 중학생 수학 방문과외 안내</h2>
+      <ul class="bmv-list">
+        <li><strong class="bmv-lb">방문 가능 여부</strong><p>수내동·정자동 등 희망 동네와 학년, 가능한 요일·시간을 알려주시면 방문 배정 가능 여부를 확인해 드립니다. 방문이 어려우면 실시간 화상수업도 안내합니다.</p></li>
+        <li><strong class="bmv-lb">무료 시범수업</strong><p>학생의 수준에 선생님의 설명 방식이 맞는지 확인하고 수업 여부를 결정하세요. 풀이를 어떻게 살펴보는지는 아래 수업 예시에서 볼 수 있습니다.</p></li>
+        <li><strong class="bmv-lb">수업료</strong><p>중학생 방문과외 시작 수업료는 공개 표에서 확인할 수 있습니다. 최종 수업료는 수업 횟수와 시간을 정한 뒤 안내드립니다.</p><a class="bmv-link" href="../../../../tutoring/#price">방문과외 수업료 확인하기 <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
     <h2 id="mreTitle" class="mre-title">고민별 수업 예시 바로 보기</h2>
     <ul class="mrp-list">
       <li><a class="mrp-card" href="../../../../info/bundang-sunae-jeongja-middle-math-applied.html#note-example"><span class="mrp-tag">분당 수내동·정자동 · 중2 수학</span><strong class="mrp-title">연립방정식 활용 문제에서 식을 어떻게 세울지 막힐 때</strong><span class="mrp-more">풀이 노트 보기 <span aria-hidden="true">→</span></span></a></li>

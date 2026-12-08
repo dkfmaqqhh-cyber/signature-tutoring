@@ -1763,5 +1763,36 @@
       }
     ],
     "lens": false
+  },
+  "dongtan-middle2-english-writing-conditions": {
+    "palette": "teal",
+    "badge": "지역 학습 · 동탄 중등 영어",
+    "title": "동탄 중2 영어\n*서술형*\n조건 맞추기",
+    "keys": [
+      "제시어 확인",
+      "시제 맞추기"
+    ],
+    "cardTitle": "조건 영작 순서",
+    "cardTag": "연습문제",
+    "cardType": "steps",
+    "items": [
+      {
+        "label": "1",
+        "text": "주어·동사 찾기"
+      },
+      {
+        "label": "2",
+        "text": "제시어 넣기"
+      },
+      {
+        "label": "3",
+        "text": "시제 맞추기"
+      },
+      {
+        "label": "4",
+        "text": "빠진 조건 확인"
+      }
+    ],
+    "lens": false
   }
 }

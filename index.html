@@ -523,17 +523,13 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
 <script>addEventListener('load', function () { document.documentElement.classList.add('tu-loaded'); });</script>
 
 <style>
-/* [521차] 대문 상담 버튼 아래 시기별 수업 안내 텍스트 링크 (이 페이지 전용 · 520차 #by-grade 아래 링크 묶음을 대문으로 옮김) */
-.hero-season-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; }
-.hero-season-links a { color: #10233F; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.hero-season-links a:hover, .hero-season-links a:focus-visible { text-decoration-color: #F4C542; }
-/* [696차] 대문 방문 확인 안내 + 수업료 텍스트 링크 · 스쿨핏 예시 링크 (기존 시기별 링크와 같은 글자 링크 모양) · 모바일(≤640)은 주 버튼 2개를 한 줄씩 넓게 */
-.hero-visit-note { margin: 12px 0 0; color: #3d4a5c; font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
-.hero-visit-note a, .hero-sf-link a { color: #10233F; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
-.hero-visit-note a:hover, .hero-visit-note a:focus-visible, .hero-sf-link a:hover, .hero-sf-link a:focus-visible { text-decoration-color: #F4C542; }
-.hero-sf-link { margin: 8px 0 0; font-size: 15px; line-height: 1.6; word-break: keep-all; }
-.hero-sf-link a { white-space: normal; }
-.hero-sf-desc { display: block; color: #5d6676; font-size: 13.5px; }
+/* [697차] 대문 버튼 아래 독립 텍스트 링크 '학년별 수업료 보기' 1줄 (이 페이지 전용 · 옛 [521차] 대문 시기별 링크와 같은 글자 링크 모양) · 모바일(≤640)은 주 버튼 2개를 한 줄씩 넓게([696차]) */
+.hero-price-link { margin: 14px 0 0; }
+.hero-price-link a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: #10233F; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.hero-price-link a:hover, .hero-price-link a:focus-visible { text-decoration-color: #F4C542; }
+/* [697차] #by-grade 끝 시기별·스쿨핏 텍스트 링크 = 공통 .tuition-price-link 모양 재사용 · 한 줄에 하나(내신 → 리포트 예시 → 겨울방학) · 44px 터치 영역 */
+.grade-season-links { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 26px; }
+.grade-season-links a { display: inline-flex; align-items: center; min-height: 44px; word-break: keep-all; text-align: center; }
 @media (max-width: 640px) {
   body.page-home .home-hero-cta .hero-cta-row { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
   body.page-home .home-hero-cta .hero-cta-trial { width: 100% !important; min-height: 52px !important; justify-content: center !important; }
@@ -741,11 +737,8 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
       <a href="area/#regions" class="hero-cta-trial">우리 지역 방문과외 찾기</a>
       <a href="consult.html" class="hero-cta-trial hero-cta-secondary">무료 시범수업 신청</a>
     </div>
-    <p class="hero-visit-note">방문 여부는 주소와 희망 시간, 선생님 일정에 따라 상담에서 확인합니다. <a href="#price">학년별 수업료 보기 <span aria-hidden="true">→</span></a></p>
-    <!-- [521차] 시기별 수업 안내 텍스트 링크 줄 (주 상담 버튼 아래 · 520차 #by-grade 아래 링크 묶음을 이 자리로 옮김) -->
-    <p class="hero-season-links"><a href="tutoring/final-exam.html">내신 시험대비 과외 <span aria-hidden="true">→</span></a><a href="tutoring/winter-break.html">겨울방학 과외 <span aria-hidden="true">→</span></a></p>
-    <!-- [696차] 내신 시험대비 바로 아래 스쿨핏 리포트 예시 → /tutoring/#schoolfit (카드는 가상 예시 · 실제 사례 공개 기록 없음) -->
-    <p class="hero-sf-link"><a href="tutoring/#schoolfit">우리 학교 시험 범위·수행평가 리포트 예시 <span aria-hidden="true">→</span></a><span class="hero-sf-desc">시험 범위·수행평가 채점 기준·학기 일정을 어떻게 정리하는지 가상 예시로 볼 수 있습니다.</span></p>
+    <!-- [697차] 첫 화면 정리: 버튼 2개 + 독립 텍스트 링크 '학년별 수업료 보기'(#price) 1줄만 · 방문 확인 안내 → /area/ #regions 지역 선택 안내 문장으로 통합 · 시기별·스쿨핏 링크 → 아래 #by-grade 끝으로 -->
+    <p class="hero-price-link"><a href="#price">학년별 수업료 보기 <span aria-hidden="true">→</span></a></p>
   </div>
 
   <div class="signature-slider-controls" aria-label="대문 슬라이드 이동">
@@ -920,6 +913,8 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
         </div>
       </article>
     </div>
+    <!-- [697차] 대문에서 옮긴 시기별 수업 안내 + 스쿨핏 리포트 예시(내신 안내 바로 아래) — 520차 원래 자리(#by-grade 끝) · 공통 .tuition-price-link 글자 링크 · 가상 예시 설명은 도착 섹션 #schoolfit .scf-note 그대로 -->
+    <p class="tuition-price-link grade-season-links"><a href="tutoring/final-exam.html">내신 시험대비 과외 →</a><a href="tutoring/#schoolfit">우리 학교 시험 범위·수행평가 리포트 예시 →</a><a href="tutoring/winter-break.html">겨울방학 과외 →</a></p>
   </div>
 </section>
 

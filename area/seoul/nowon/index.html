@@ -35,7 +35,7 @@
       "name": "노원구 1:1 맞춤과외",
       "url": "https://signaturetutoring.co.kr/area/seoul/nowon/",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-08",
       "description": "서울 노원구 초등·중등·고등 학생을 위한 국어·영어·수학·사회·한국사·과학 1:1 맞춤과외를 안내합니다. 월계·공릉·하계·중계·상계동 등 사는 동과 학교, 학년을 확인해 방문과외와 실시간 화상과외 방향을 상담합니다.",
       "isPartOf": {
         "@type": "WebSite",
@@ -273,6 +273,22 @@ body.page-gu-hub .sbs-num.is-word { font-size: 28px; line-height: 1.25; word-bre
 body.page-region .rg-field .rg-field-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: #10233F; font-size: 15.5px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-field-link:focus-visible { text-decoration-color: #F4C542; }
 </style>
+<style>
+/* [700차] #study-guide 아래 중계동 방문과외 상담 전 확인(#junggye) — 이 페이지만 · 지역 과목 페이지 [691차] 상자와 같은 색·모양, 3칸(PC)→1칸(860px 이하) · 링크 44px */
+body.page-gu-hub .jgh-box { max-width: 980px; margin: 32px auto 0; padding: 22px 24px; box-sizing: border-box; border: 1px solid #E2DACB; border-radius: 14px; background: #fff; scroll-margin-top: 92px; }
+body.page-gu-hub .jgh-title { margin: 0 0 10px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+body.page-gu-hub .jgh-lead, body.page-gu-hub .jgh-note { margin: 0 0 14px; color: #3d4757; font-size: 15.5px; line-height: 1.7; word-break: keep-all; }
+body.page-gu-hub .jgh-note { margin: 14px 0 0; font-size: 15px; }
+body.page-gu-hub .jgh-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+body.page-gu-hub .jgh-list li { box-sizing: border-box; padding: 16px 18px; border: 1px solid #E2DACB; border-radius: 14px; background: #FBF8F1; }
+body.page-gu-hub .jgh-lb { display: block; margin-bottom: 6px; color: #102a4b; font-size: 16px; font-weight: 800; word-break: keep-all; }
+body.page-gu-hub .jgh-list p { margin: 0; color: #3d4757; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+body.page-gu-hub .jgh-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 12px 0 0; }
+body.page-gu-hub .jgh-links a { display: inline-flex; align-items: center; min-height: 44px; color: #102a4b; font-size: 15.5px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+body.page-gu-hub .jgh-links a:hover, body.page-gu-hub .jgh-links a:focus-visible { text-decoration-color: #F4C542; }
+@media (max-width: 860px) { body.page-gu-hub .jgh-list { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { body.page-gu-hub .jgh-box { padding: 18px 16px; } body.page-gu-hub .jgh-title { font-size: 18px; } body.page-gu-hub .jgh-list li { padding: 14px 16px; } body.page-gu-hub .jgh-links { flex-direction: column; align-items: flex-start; } }
+</style>
 </head>
 <!-- [186차] page-gu-hub = 구 단위 허브 전용 클래스(147·150·155차 CSS 재사용) -->
 <body class="page-area page-region page-subarea page-gu-hub gu-v2">
@@ -476,6 +492,18 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
         </ul>
       </li>
     </ol>
+    <!-- [700차] 중계동 방문과외 상담 전 확인 — 노원구 전체 대표 페이지 성격 유지(블록 1개) · 학습 상태·취약 단원·학습 방향 · 선생님 배정·즉시 방문 보장 없음 · 수학·영어 페이지 중계동 안내로 연결 -->
+    <div class="jgh-box" id="junggye">
+      <h3 class="jgh-title">중계동 방문과외, 상담 전에 정리하면 좋은 세 가지</h3>
+      <p class="jgh-lead">중계동에서 방문과외를 알아보실 때는 과목을 고르기 전에 아이의 지금 학습 상태와 흔들리는 단원, 앞으로의 학습 방향을 함께 정리해 두시면 상담에서 수업 순서를 빨리 정할 수 있습니다.</p>
+      <ol class="jgh-list">
+        <li><strong class="jgh-lb">현재 학습 상태</strong><p>최근 시험지나 과제에서 맞힌 문제와 틀린 문제를 나눠 보고, 학교 진도를 제때 따라가고 있는지 확인합니다.</p></li>
+        <li><strong class="jgh-lb">취약 단원</strong><p>틀린 문제가 특정 단원에 몰려 있는지, 그 단원에 필요한 이전 학년 개념이 비어 있지는 않은지 살펴봅니다.</p></li>
+        <li><strong class="jgh-lb">학습 방향</strong><p>다음 시험 대비, 지난 단원 보완, 다음 학기 준비 가운데 무엇을 먼저 할지 우선순위를 정합니다.</p></li>
+      </ol>
+      <p class="jgh-note">중계동 방문수업 가능 여부는 주소와 희망 요일·시간, 선생님 일정에 따라 상담에서 확인해 안내드립니다. 선생님 배정과 첫 수업 날짜는 상담 후에 정해지며, 방문 일정이 맞지 않으면 실시간 화상수업도 함께 안내드립니다.</p>
+      <p class="jgh-links"><a href="math/#junggye-math">중계동 중학생 수학 안내 <span aria-hidden="true">→</span></a><a href="english/#junggye-english">중계동 중학생 영어 안내 <span aria-hidden="true">→</span></a></p>
+    </div>
   </div>
 </section>
 

@@ -527,6 +527,17 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
 .hero-season-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; }
 .hero-season-links a { color: #10233F; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .hero-season-links a:hover, .hero-season-links a:focus-visible { text-decoration-color: #F4C542; }
+/* [696차] 대문 방문 확인 안내 + 수업료 텍스트 링크 · 스쿨핏 예시 링크 (기존 시기별 링크와 같은 글자 링크 모양) · 모바일(≤640)은 주 버튼 2개를 한 줄씩 넓게 */
+.hero-visit-note { margin: 12px 0 0; color: #3d4a5c; font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+.hero-visit-note a, .hero-sf-link a { color: #10233F; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.hero-visit-note a:hover, .hero-visit-note a:focus-visible, .hero-sf-link a:hover, .hero-sf-link a:focus-visible { text-decoration-color: #F4C542; }
+.hero-sf-link { margin: 8px 0 0; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.hero-sf-link a { white-space: normal; }
+.hero-sf-desc { display: block; color: #5d6676; font-size: 13.5px; }
+@media (max-width: 640px) {
+  body.page-home .home-hero-cta .hero-cta-row { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+  body.page-home .home-hero-cta .hero-cta-trial { width: 100% !important; min-height: 52px !important; justify-content: center !important; }
+}
 /* [530차] #features 카드 위 맞춤수업 설명 사진 (이 페이지 전용 · 사진 비율 유지·최대 폭 제한 · 모바일은 위아래) */
 #features .ft-lesson { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 940px; margin: 0 auto 28px; padding: 18px; border: 1px solid #eadcbc; border-radius: 18px; background: #fff; }
 #features .ft-lesson img { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -725,12 +736,16 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
        · 클래스 hero-slide-main = 기존 대문 버튼 디자인(css/style.css .hero-slide-main .hero-cta-*) 그대로 적용용 (.hero-slide가 아니라 슬라이드 전환 대상 아님)
        · [48차] 대문 CTA 2개 · [338차] 두 번째 버튼 tel: 전화 상담 · [473차] 두 번째 버튼 → 홈 안 수업료(#price) (전화 상담은 떠 있는 '전화상담' 버튼 tel: 그대로) · 첫 버튼은 consult.html 그대로 -->
   <div class="hero-slide-main is-active home-hero-cta">
+    <!-- [696차] 주 버튼 2개 = '우리 지역 방문과외 찾기'(→ /area/ 기존 지역 선택·우리 동네 찾기 #regions) + '무료 시범수업 신청'(consult.html 그대로) · '학년별 수업료 보기'(#price)는 버튼 → 아래 안내 줄 텍스트 링크로 (첫 화면 같은 링크 1곳) -->
     <div class="hero-cta-row">
-      <a href="consult.html" class="hero-cta-trial">무료 시범수업 신청</a>
-      <a href="#price" class="hero-cta-trial hero-cta-secondary">학년별 수업료 보기</a>
+      <a href="area/#regions" class="hero-cta-trial">우리 지역 방문과외 찾기</a>
+      <a href="consult.html" class="hero-cta-trial hero-cta-secondary">무료 시범수업 신청</a>
     </div>
+    <p class="hero-visit-note">방문 여부는 주소와 희망 시간, 선생님 일정에 따라 상담에서 확인합니다. <a href="#price">학년별 수업료 보기 <span aria-hidden="true">→</span></a></p>
     <!-- [521차] 시기별 수업 안내 텍스트 링크 줄 (주 상담 버튼 아래 · 520차 #by-grade 아래 링크 묶음을 이 자리로 옮김) -->
     <p class="hero-season-links"><a href="tutoring/final-exam.html">내신 시험대비 과외 <span aria-hidden="true">→</span></a><a href="tutoring/winter-break.html">겨울방학 과외 <span aria-hidden="true">→</span></a></p>
+    <!-- [696차] 내신 시험대비 바로 아래 스쿨핏 리포트 예시 → /tutoring/#schoolfit (카드는 가상 예시 · 실제 사례 공개 기록 없음) -->
+    <p class="hero-sf-link"><a href="tutoring/#schoolfit">우리 학교 시험 범위·수행평가 리포트 예시 <span aria-hidden="true">→</span></a><span class="hero-sf-desc">시험 범위·수행평가 채점 기준·학기 일정을 어떻게 정리하는지 가상 예시로 볼 수 있습니다.</span></p>
   </div>
 
   <div class="signature-slider-controls" aria-label="대문 슬라이드 이동">
@@ -759,8 +774,9 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
     var vis = track.querySelector('#about-signature .about-hero-fixed-visual');
     var twoCol = vis && top(vis).t < top(slotA).t + 1 && top(vis).l > top(copyA).l + copyA.offsetWidth - 1;
     wrap.style.width = (twoCol ? Math.min(slotM.offsetWidth, slotA.offsetWidth) : slotM.offsetWidth) + 'px';
-    var sl = wrap.querySelector('.hero-season-links'); /* [521차] 버튼 아래 텍스트 링크 줄 높이까지 빈 칸에 포함 */
-    var h = row.offsetHeight + (parseFloat(getComputedStyle(row).marginTop) || 0) + (sl ? sl.offsetHeight + (parseFloat(getComputedStyle(sl).marginTop) || 0) : 0);
+    /* [521차] 버튼 아래 텍스트 링크 줄 높이까지 빈 칸에 포함 · [696차] 안내 줄·스쿨핏 줄이 늘어 버튼 묶음 안 모든 줄(높이+위 여백)을 합산 */
+    var h = 0;
+    for (var c = wrap.firstElementChild; c; c = c.nextElementSibling) h += c.offsetHeight + (parseFloat(getComputedStyle(c).marginTop) || 0);
     slotM.style.height = slotA.style.height = h + 'px';
     var addM = 0, addA = 0, prev = Infinity;
     for (var i = 0; i < 12; i++) {

@@ -34,7 +34,7 @@
       "name": "성남시 수학과외",
       "url": "https://signaturetutoring.co.kr/area/gyeonggi/seongnam/math/",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "description": "성남시 분당·정자·서현·위례·태평동 초등·중등·고등 학생의 수학 개념과 유형 풀이, 문제 적용 수준을 먼저 확인하고 학교 내신과 시험대비까지 필요한 1:1 수학과외 방향을 상담하고, 실시간 화상수업과 방문 가능 여부를 함께 안내합니다.",
       "isPartOf": {
         "@type": "WebSite",
@@ -244,6 +244,18 @@ body.page-subject .bmv-link { display: inline-flex; align-items: center; min-hei
 body.page-subject .bmv-link:focus-visible { outline: 2px solid #102a4b; outline-offset: 3px; }
 @media (max-width: 860px) { body.page-subject .bmv-list { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { body.page-subject .bmv-box { margin-bottom: 24px; } body.page-subject .bmv-title { font-size: 18px; } body.page-subject .bmv-list li { padding: 14px 16px; } }
+/* [691차] 수내동·정자동 중2 연립방정식 식 세우기 상담 — .bmv-* 카드 색과 같게, 2칸(PC)→1칸(640px 이하) · 버튼은 .ar-cta-btn */
+body.page-subject .bse-box { max-width: 900px; margin: 0 auto 30px; padding: 22px 24px; box-sizing: border-box; border: 1px solid #E2DACB; border-radius: 14px; background: #fff; scroll-margin-top: 92px; }
+body.page-subject .bse-title { margin: 0 0 10px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+body.page-subject .bse-lead, body.page-subject .bse-note { margin: 0 0 14px; color: #3d4757; font-size: 15.5px; line-height: 1.7; word-break: keep-all; }
+body.page-subject .bse-note { margin: 14px 0 0; font-size: 15px; }
+body.page-subject .bse-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+body.page-subject .bse-list li { box-sizing: border-box; padding: 16px 18px; border: 1px solid #E2DACB; border-radius: 14px; background: #FBF8F1; }
+body.page-subject .bse-lb { display: block; margin-bottom: 6px; color: #102a4b; font-size: 16px; font-weight: 800; word-break: keep-all; }
+body.page-subject .bse-list p { margin: 0; color: #3d4757; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+body.page-subject .bse-btns { margin-top: 18px; text-align: center; }
+body.page-subject .bse-btn { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) { body.page-subject .bse-box { margin-bottom: 24px; padding: 18px 16px; } body.page-subject .bse-title { font-size: 18px; } body.page-subject .bse-list { grid-template-columns: 1fr; } body.page-subject .bse-list li { padding: 14px 16px; } body.page-subject .bse-btn { width: 100%; padding: 0 16px; font-size: 16px; } }
 body.page-subject #math-entry { padding: 32px 0 36px; } /* [686차] 대문 아래 짧은 띠 */
 body.page-subject .mre-title { margin: 0 0 16px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
 @media (max-width: 640px) { body.page-subject #math-entry { padding: 24px 0 28px; } body.page-subject .mre-title { font-size: 18px; } }
@@ -315,6 +327,17 @@ body.page-subject .mre-title { margin: 0 0 16px; color: #102a4b; font-size: 20px
         <li><strong class="bmv-lb">무료 시범수업</strong><p>학생의 수준에 선생님의 설명 방식이 맞는지 확인하고 수업 여부를 결정하세요. 풀이를 어떻게 살펴보는지는 아래 수업 예시에서 볼 수 있습니다.</p></li>
         <li><strong class="bmv-lb">수업료</strong><p>중학생 방문과외 시작 수업료는 공개 표에서 확인할 수 있습니다. 최종 수업료는 수업 횟수와 시간을 정한 뒤 안내드립니다.</p><a class="bmv-link" href="../../../../tutoring/#price">방문과외 수업료 확인하기 <span aria-hidden="true">→</span></a></li>
       </ul>
+    </div>
+    <!-- [691차] 수내동·정자동 중2 연립방정식 활용 식 세우기 — 지도 방식 보장 대신 '상담 시 확인할 학습 포인트'로 표현 · 버튼은 기존 consult.html(지역=주소 규칙 '경기도 성남시', 과목=data-consult-subject·주소 규칙 '수학') · FAQ·JSON-LD 미변경 -->
+    <div class="bse-box" id="simul-eq">
+      <h2 id="bseTitle" class="bse-title">수내동·정자동 중2 수학, 연립방정식 활용 식 세우기 상담</h2>
+      <p class="bse-lead">연립방정식 활용 문제에서 식을 세우지 못한다면, 상담과 무료 시범수업에서 학생이 어느 단계에서 멈추는지부터 확인합니다. 아래는 상담 시 확인할 학습 포인트입니다.</p>
+      <ol class="bse-list">
+        <li><strong class="bse-lb">x, y 정하고 두 조건 옮기기</strong><p>문제에서 무엇을 x, y로 둘지 고르고, 두 조건을 각각 식으로 옮겨 보면서 학생이 막히는 단계를 확인합니다.</p></li>
+        <li><strong class="bse-lb">숫자만 바꾼 문제 다시 풀기</strong><p>숫자만 바꾼 유사 문제를 학생이 다시 풀어 보며, 두 식을 스스로 세울 수 있는지 확인합니다.</p></li>
+      </ol>
+      <p class="bse-note">수내동·정자동 방문 가능 여부는 수업 일정과 주소에 따라 상담에서 확인해 안내드립니다.</p>
+      <div class="bse-btns"><a class="ar-cta-btn bse-btn" href="../../../../consult.html" data-consult-subject="수학">중2 수학 방문과외 상담 <span aria-hidden="true">→</span></a></div>
     </div>
     <h2 id="mreTitle" class="mre-title">고민별 수업 예시 바로 보기</h2>
     <ul class="mrp-list">

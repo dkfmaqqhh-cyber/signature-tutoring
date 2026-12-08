@@ -1814,5 +1814,24 @@
       "학교·수업 역할 나누기"
     ],
     "lens": false
+  },
+  "ged-certificate-after-pass": {
+    "palette": "teal",
+    "badge": "검정고시 · 합격 후",
+    "title": "검정고시\n*합격증명서*\n발급 정리",
+    "keys": [
+      "정부24·방문",
+      "과목합격증명서"
+    ],
+    "cardTitle": "합격 후 서류 체크",
+    "cardTag": "정리",
+    "cardType": "checks",
+    "items": [
+      "제출처 요구 서류 확인",
+      "국문·영문, 통수 확인",
+      "대리 발급은 위임장 지참",
+      "합격증서 원본은 보관"
+    ],
+    "lens": false
   }
 }

@@ -1794,5 +1794,25 @@
       }
     ],
     "lens": false
+  },
+  "gimhae-elementary-math-basic-diagnosis": {
+    "palette": "indigo",
+    "badge": "지역 학습 · 김해 초등 수학",
+    "title": "김해 초등 수학\n*진단 결과*\n받은 뒤 할 일",
+    "keys": [
+      "기초학력 진단",
+      "보호자 통지"
+    ],
+    "cardTitle": "결과지 확인 순서",
+    "cardTag": "체크",
+    "cardType": "checks",
+    "items": [
+      "수학 영역 표시하기",
+      "선정 여부 확인",
+      "담임 상담 요청",
+      "직전 학년 계산 확인",
+      "학교·수업 역할 나누기"
+    ],
+    "lens": false
   }
 }

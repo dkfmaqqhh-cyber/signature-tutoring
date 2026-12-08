@@ -222,6 +222,26 @@ body.page-subject .mt-check-grid.gg-flow { grid-template-columns: repeat(3, minm
 body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
 @media (max-width: 640px) { body.page-subject .mt-check-grid.gg-flow, body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: 1fr; } }
 </style>
+<style>
+/* [702차] 광교 수학 방문과외 안내(#gwanggyo-math) — 이 페이지만 · [700차] .jgm-* 상자와 같은 색·모양, 학년 3칸·4단계 2칸(PC)→1칸(640px 이하) · 버튼은 .ar-cta-btn */
+body.page-subject .ggm-box { max-width: 900px; margin: 30px auto 0; padding: 22px 24px; box-sizing: border-box; border: 1px solid #E2DACB; border-radius: 14px; background: #fff; scroll-margin-top: 92px; text-align: left; }
+body.page-subject .ggm-title { margin: 0 0 10px; color: #102a4b; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+body.page-subject .ggm-sub { margin: 20px 0 10px; color: #102a4b; font-size: 17px; font-weight: 800; line-height: 1.4; word-break: keep-all; }
+body.page-subject .ggm-lead, body.page-subject .ggm-note, body.page-subject .ggm-more { margin: 0 0 14px; color: #3d4757; font-size: 15.5px; line-height: 1.7; word-break: keep-all; }
+body.page-subject .ggm-note { margin: 14px 0 0; font-size: 15px; }
+body.page-subject .ggm-grades, body.page-subject .ggm-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+body.page-subject .ggm-grades { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body.page-subject .ggm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.page-subject .ggm-grades li, body.page-subject .ggm-steps li { box-sizing: border-box; padding: 16px 18px; border: 1px solid #E2DACB; border-radius: 14px; background: #FBF8F1; }
+body.page-subject .ggm-lb { display: block; margin-bottom: 6px; color: #102a4b; font-size: 16px; font-weight: 800; word-break: keep-all; }
+body.page-subject .ggm-grades p, body.page-subject .ggm-steps p { margin: 0; color: #3d4757; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+body.page-subject .ggm-btns { margin-top: 18px; text-align: center; }
+body.page-subject .ggm-btn { max-width: 100%; box-sizing: border-box; }
+body.page-subject .ggm-more { margin: 14px 0 0; font-size: 15px; text-align: center; }
+body.page-subject .ggm-more a { color: #102a4b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { body.page-subject .ggm-grades { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { body.page-subject .ggm-box { padding: 18px 16px; } body.page-subject .ggm-title { font-size: 18px; } body.page-subject .ggm-steps { grid-template-columns: 1fr; } body.page-subject .ggm-grades li, body.page-subject .ggm-steps li { padding: 14px 16px; } body.page-subject .ggm-btn { width: 100%; padding: 0 16px; font-size: 16px; } body.page-subject .ggm-more { text-align: left; } }
+</style>
 </head>
 <body class="page-area page-region page-subarea page-subject gu-v2">
 
@@ -290,6 +310,27 @@ body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3,
       <article class="sc-card"><h3>숫자만 바뀐 비슷한 문제에서 막히는 경우</h3><p>유형을 외운 것인지 원리를 이해한 것인지 구분해 살펴봅니다.</p></article>
       <article class="sc-card"><h3>개념은 설명하는데 문제에 쓰지 못하는 경우</h3><p>문제의 조건을 보고 필요한 개념을 떠올리는 과정을 점검합니다.</p></article>
       <article class="sc-card"><h3>학교 시험 대비가 급한 경우</h3><p>시험 범위와 남은 기간을 확인해 우선 보완할 단원과 문제 유형을 정합니다.</p></article>
+    </div>
+    <!-- [702차] 광교 수학 방문과외 — 광교신도시 범위(수원 영통구 광교1·2동·원천동 일부 + 용인 수지구 상현동 일부) · 학년별 고민 3 → 수업 방향 4단계 · 사례·성적 수치·방문 보장 없음 · 버튼은 기존 consult.html(수학 data-consult-subject, 지역은 경로 기준 수원시) -->
+    <div class="ggm-box" id="gwanggyo-math">
+      <h3 class="ggm-title">광교 수학 방문과외, 개념은 아는데 문제를 혼자 풀기 어렵다면</h3>
+      <p class="ggm-lead">수업 시간에는 이해한 것 같은데 숙제나 시험에서 혼자 풀면 손이 멈춘다면, 개념을 처음부터 다시 배우기보다 어느 학년의 어떤 개념이 문제 풀이로 이어지지 않는지부터 확인합니다. 학년마다 자주 보이는 모습은 다음과 같습니다.</p>
+      <ul class="ggm-grades">
+        <li><strong class="ggm-lb">초등학생</strong><p>계산 방법은 알지만 받아올림·받아내림이나 자릿수 맞추기에서 실수가 반복되거나, 분수·소수의 크기를 그림 없이 비교하지 못하는 경우가 많습니다. 연산이 정확한지와 분수·소수를 어떻게 이해하고 있는지 먼저 봅니다.</p></li>
+        <li><strong class="ggm-lb">중학생</strong><p>방정식은 풀 수 있는데 문장제를 식으로 바꾸지 못하거나, 함수의 식과 그래프를 서로 연결하지 못해 응용 문제에서 막히는 경우입니다. 개념과 응용 문제 사이에서 어느 연결이 끊겼는지 확인합니다.</p></li>
+        <li><strong class="ggm-lb">고등학생</strong><p>지금 단원보다 중학교 때 배운 인수분해나 함수 개념이 비어 있어 풀이가 중간에 멈추거나, 교과서 예제는 풀어도 학교 내신 문제 유형에는 적용하지 못하는 경우입니다. 빠진 이전 학년 개념과 내신 유형을 나눠 확인합니다.</p></li>
+      </ul>
+      <h4 class="ggm-sub">수업은 이런 방향으로 진행합니다</h4>
+      <ol class="ggm-steps">
+        <li><strong class="ggm-lb">① 현재 학습 수준 확인</strong><p>최근 시험지와 문제집 풀이를 함께 보며 어느 단원까지 혼자 풀 수 있는지 정리합니다.</p></li>
+        <li><strong class="ggm-lb">② 취약 개념 보완</strong><p>막힌 문제에 필요한 개념을 찾고, 이전 학년 내용이라면 그 부분만 다시 짚은 뒤 지금 단원으로 돌아옵니다.</p></li>
+        <li><strong class="ggm-lb">③ 문제풀이 과정 점검</strong><p>답이 맞았는지만 보지 않고 조건 정리, 식 세우기, 계산 가운데 어느 줄에서 틀리는지 풀이를 직접 써 보며 확인합니다.</p></li>
+        <li><strong class="ggm-lb">④ 유사 문제 혼자 해결</strong><p>설명을 들은 문제와 숫자·조건이 다른 비슷한 문제를 도움 없이 끝까지 풀어 보고, 다음 수업에서 다시 확인합니다.</p></li>
+      </ol>
+      <p class="ggm-note">위 순서는 기본 방향이며, 학생의 현재 수준과 학교 진도, 시험 일정에 따라 먼저 보완할 단원과 진행 속도는 달라질 수 있습니다.</p>
+      <p class="ggm-note">광교는 수원시 영통구 광교1동·광교2동 일대와 원천동 일부, 용인시 수지구 상현동 일부에 걸쳐 있습니다. 방문수업 가능 여부는 주소와 희망 요일·시간, 선생님 일정에 따라 상담에서 확인해 안내드리며, 일정이 맞지 않으면 실시간 화상수업으로 진행하는 방법도 함께 안내드립니다.</p>
+      <div class="ggm-btns"><a class="ar-cta-btn ggm-btn" href="../../../../consult.html" data-consult-subject="수학">수학 무료 시범수업 상담 신청 <span aria-hidden="true">→</span></a></div>
+      <p class="ggm-more">함께 읽어 보기: <a href="../../../../info/middle-school-math-tutoring.html">중학생 수학과외가 필요한 경우와 선택 기준</a> · <a href="../../../../info/gyeonggi-middle-math-visit.html">경기 중학생 수학 방문과외, 학원 수업과 1:1 지도의 차이</a> · <a href="../../../../info/high1-common-math2-final.html">고1 기말고사 수학, 공통수학2에서 먼저 점검할 단원</a></p>
     </div>
   </div>
 </section>

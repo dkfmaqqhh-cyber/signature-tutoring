@@ -1833,5 +1833,24 @@
       "합격증서 원본은 보관"
     ],
     "lens": false
+  },
+  "daegu-middle2-science-experiment": {
+    "palette": "teal",
+    "badge": "지역 학습 · 대구 중등 과학",
+    "title": "대구 중학생 과학\n*실험 보고서*\n쓰는 순서",
+    "keys": [
+      "수행평가",
+      "가설·변인"
+    ],
+    "cardTitle": "보고서 네 칸 점검",
+    "cardTag": "점검",
+    "cardType": "checks",
+    "items": [
+      "가설에 바꾸는 조건 하나",
+      "통제 변인 세 가지 이상",
+      "결과 칸엔 숫자와 단위",
+      "결론에서 가설 판단"
+    ],
+    "lens": false
   }
 }

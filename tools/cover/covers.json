@@ -1852,5 +1852,34 @@
       "결론에서 가설 판단"
     ],
     "lens": false
+  },
+  "high-school-informatics-career": {
+    "palette": "indigo",
+    "badge": "코딩 · 고등 정보",
+    "title": "컴퓨터공학과\n*선택과목*\n무엇을 들을까",
+    "keys": [
+      "정보 과목 4개",
+      "대학 권장과목"
+    ],
+    "cardTitle": "과목 함께 보기",
+    "cardTag": "정리",
+    "cardType": "compare",
+    "items": [
+      {
+        "title": "정보 관련",
+        "lines": [
+          "정보·인공지능 기초",
+          "데이터 과학 등"
+        ]
+      },
+      {
+        "title": "수학·과학",
+        "lines": [
+          "기하·미적분Ⅱ",
+          "과학 진로선택"
+        ]
+      }
+    ],
+    "lens": false
   }
 }

@@ -14,6 +14,8 @@ const SOURCE = 'tutoring/index.html';
 // 공개 수업료를 문장으로 옮겨 적은 곳. 가격을 다른 페이지에 새로 적으면 여기에도 추가합니다.
 const TARGETS = [
   { file: 'area/ulsan/nam/math/index.html', question: '남구 수학과외 비용은 어떻게 정해지나요?' },
+  // [719차] /tutoring/ #faq(717차) 학년별 과외비용 답변 — 화면은 <details><summary>·<div class="faq-answer"> 형식
+  { file: 'tutoring/index.html', question: '초등학생·중학생·고등학생 과외비용은 어떻게 달라지나요?' },
 ];
 
 const errors = [];
@@ -55,6 +57,9 @@ function readSource() {
 function faqAnswers(rel, html, q) {
   const screen = [...html.matchAll(/<article class="rg-faq-item">\s*<h3>([\s\S]*?)<\/h3>(?:\s*<!--[\s\S]*?-->)?\s*<p>([\s\S]*?)<\/p>/g)]
     .filter(m => text(m[1]) === q).map(m => text(m[2]));
+  // [719차] <details><summary>질문</summary><div class="faq-answer">답변</div></details> 형식(/tutoring/ 등)
+  for (const m of html.matchAll(/<details[^>]*>\s*<summary>((?:(?!<\/summary>)[\s\S])*)<\/summary>\s*<div class="faq-answer">((?:(?!<\/details>)[\s\S])*?)<\/div>\s*<\/details>/g))
+    if (text(m[1]) === q) screen.push(text(m[2]));
   const ld = [];
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     let j; try { j = JSON.parse(m[1]); } catch (e) { fail(rel, 'JSON-LD', '파싱 실패 ' + e.message); continue; }

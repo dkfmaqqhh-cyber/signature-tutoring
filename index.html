@@ -1004,9 +1004,13 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
      · 서비스 정보 = 운영자 제공 자료 그대로(이용료·제공 학년·무료 여부 미기재) · 앱티핏 전용 페이지 없음 → 링크 없음 · 스쿨핏 = tutoring/#schoolfit, 온라인독서실 = 아래 #online-study(617차 상세 안내 유지)
      · 상담 버튼 = 기존 consult.html 그대로 · 스타일 head [721차] 블록, 동작 아래 [721차] 스크립트 · 아이콘 = 인라인 SVG(장식, aria-hidden) -->
 <section id="learning-system" aria-labelledby="lsTitle">
-  <script>/* [721차] 첫 로딩 중에만 그리기 미룸(.ls-defer) → load+글꼴 준비 뒤 또는 같은 페이지 # 링크 클릭 즉시 해제 */
+  <script>/* [721차] 첫 로딩 중에만 그리기 미룸(.ls-defer) → load+글꼴 준비 뒤 또는 같은 페이지 # 링크 클릭 즉시 해제
+     [722차] 주소에 #이 이미 있거나(다른 페이지의 /#tuition·#price 도착, 이 스크립트보다 위 대문 '학년별 수업료 보기'를 먼저 누른 경우)
+     새로고침·뒤로가기(스크롤 위치 복원)면 미루지 않음 — 미룸 자리 높이로 이동 위치를 계산한 뒤 실제 높이로 바뀌어 #price 등이 어긋나던 문제 */
   (function (s) {
     if (!s || !('contentVisibility' in document.documentElement.style)) return;
+    if (location.hash) return;
+    try { var nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type !== 'navigate') return; } catch (e) {}
     s.classList.add('ls-defer');
     var done = false;
     function off() { if (done) return; done = true; s.classList.remove('ls-defer'); document.removeEventListener('click', onClick, true); }

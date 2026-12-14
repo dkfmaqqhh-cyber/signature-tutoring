@@ -678,6 +678,15 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
 #learning-system .ls-list { list-style: none; width: 100%; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid #edeff4; display: grid; gap: 8px; }
 #learning-system .ls-list li { font-size: 15px; line-height: 1.5; color: #3c4250; word-break: keep-all; }
 #learning-system .ls-list b { font-weight: 800; color: #101318; }
+/* [724차] 온라인독서실 카드 회원 혜택 강조(블랙·화이트·라임, 움직임 없음) */
+#learning-system .ls-perk { width: 100%; margin: 16px 0 0; padding: 14px 12px 13px; border-radius: 14px; background: #090909; text-align: center; line-height: 1.45; }
+#learning-system .ls-perk span { display: block; font-size: 13.5px; font-weight: 600; color: #fff; }
+#learning-system .ls-perk strong { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: #BEFF63; word-break: keep-all; }
+@media (max-width: 640px) {
+  #learning-system .ls-perk { margin-top: 14px; padding: 12px 8px 11px; border-radius: 12px; }
+  #learning-system .ls-perk span { font-size: 12.5px; }
+  #learning-system .ls-perk strong { font-size: 14.5px; }
+}
 #learning-system .ls-list .ls-count { display: inline-block; width: 3ch; font-variant-numeric: tabular-nums; text-align: center; color: var(--ac); }
 #learning-system .ls-note { margin: 28px auto 0; max-width: 760px; text-align: center; font-size: 14px; line-height: 1.7; color: #6b7180; word-break: keep-all; }
 #learning-system .ls-links { margin: 14px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
@@ -1075,8 +1084,8 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
             <li><b>Zoom</b> 온라인 자습</li>
             <li>감독선생님 <b>1:1 채팅 관리</b></li>
             <li><b>자기주도학습</b> 루틴 형성</li>
-            <li><b>수업 등록 후</b> 이용</li>
           </ul>
+          <p class="ls-perk"><span>과외 수업 회원</span><strong>추가 비용 없이 이용</strong></p><!-- [724차] 운영자 확인 정책: 과외 수업 회원 추가 비용 없이 이용(아래 #online-study 618차 안내와 같은 뜻) · 비회원·앱티핏·스쿨핏·회화·코딩·검정고시로 확대 안내 금지 -->
         </li>
       </ul>
       <p class="ls-note">이 학습관리 안내는 초·중·고 1:1 교과수업 기준입니다. 회화·코딩·검정고시 과정은 수업 구성이 다를 수 있으며, 서비스별 이용 방법은 상담에서 안내합니다.</p>

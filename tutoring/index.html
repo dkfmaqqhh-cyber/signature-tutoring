@@ -553,6 +553,87 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
   .tu-cmp-table tbody tr td:last-child{border-bottom:0}
 }
 </style>
+<style>/* [739차] SIGNATURE LEARNING PROCESS(#process.lp) — 운영자 승인 에메랄드 색상 · 이 섹션 안에서만 적용(공통 css/style.css·다른 페이지 미수정)
+   · 기본 = 완성 화면(JS 꺼짐·동작 줄이기·감지 실패 시 그대로 보임) · 등장 효과는 아래 [739차] 스크립트가 .lp-anim을 붙인 뒤에만 · 무한 반복 없음 */
+body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp-bg: #F5F5F0; --lp-ink: #161616; --lp-body: #373737; --lp-line: #E4E8E4; --lp-lime: #C6FA76; --lp-btn-ink: #102619; padding: 96px 0 104px; background: var(--lp-bg); color: var(--lp-ink); }
+#process.lp .lp-head { max-width: 760px; margin: 0 auto 52px; text-align: center; }
+#process.lp .lp-kicker { margin: 0 0 14px; font-size: 14px; font-weight: 800; letter-spacing: .2em; color: var(--lp-em); }
+#process.lp .lp-title { margin: 0; font-size: clamp(36px, 3.4vw, 42px); line-height: 1.3; font-weight: 800; letter-spacing: -.04em; color: var(--lp-ink); word-break: keep-all; }
+#process.lp .lp-bar { display: block; width: 48px; height: 4px; margin: 22px auto 0; border-radius: 4px; background: var(--lp-em); }
+#process.lp .lp-sub { margin: 20px 0 0; font-size: 18px; line-height: 1.7; font-weight: 500; color: var(--lp-body); word-break: keep-all; }
+#process.lp .lp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; counter-reset: none; }
+#process.lp .lp-step { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 30px 20px 28px; border: 1px solid var(--lp-line); border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 1px 2px rgba(0, 61, 44, .04), 0 10px 26px rgba(0, 61, 44, .06); transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+/* 단계 연결: PC 가로 화살표(카드 사이 간격 가운데) */
+#process.lp .lp-step:not(:last-child)::after { content: ""; position: absolute; z-index: 1; top: 76px; right: -21px; width: 14px; height: 14px; border-top: 2.5px solid var(--lp-em); border-right: 2.5px solid var(--lp-em); transform: rotate(45deg); opacity: .55; }
+#process.lp .lp-ico { display: block; width: 92px; height: 92px; margin: 0 0 18px; }
+#process.lp .lp-ico svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#process.lp .lp-no { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: .12em; color: var(--lp-em); }
+#process.lp .lp-name { margin: 8px 0 0; font-size: 22px; line-height: 1.35; font-weight: 800; letter-spacing: -.03em; color: var(--lp-ink); word-break: keep-all; }
+#process.lp .lp-key { width: 100%; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--lp-line); font-size: 17px; line-height: 1.5; font-weight: 700; color: var(--lp-deep); word-break: keep-all; }
+#process.lp .lp-desc { margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: var(--lp-body); word-break: keep-all; }
+#process.lp .tu-teachers-link { color: var(--lp-body); }
+#process.lp .tu-teachers-link a { color: var(--lp-em); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* 하단 상담 전환(딥 그린) — 신청 경로는 기존 consult.html 그대로 */
+#process.lp .lp-cta { margin: 64px auto 0; max-width: 1040px; padding: 60px 32px; border-radius: 24px; background: var(--lp-deep); text-align: center; color: #fff; }
+#process.lp .lp-cta-kicker { margin: 0 0 16px; font-size: 14px; font-weight: 800; letter-spacing: .22em; color: var(--lp-lime); }
+#process.lp .lp-cta-title { margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.32; font-weight: 800; letter-spacing: -.04em; color: #fff; word-break: keep-all; }
+#process.lp .lp-cta-sub { margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: rgba(255, 255, 255, .9); word-break: keep-all; }
+#process.lp .lp-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; margin-top: 30px; padding: 0 40px; border-radius: 999px; background: var(--lp-lime); color: var(--lp-btn-ink); font-size: 19px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+#process.lp .lp-cta-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#process.lp .tu-teachers-link a:focus-visible { outline: 3px solid var(--lp-em); outline-offset: 2px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  #process.lp .lp-step:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 61, 44, .05), 0 18px 38px rgba(0, 61, 44, .11); }
+  #process.lp .lp-cta-btn:hover { transform: translateY(-2px); background: #d2fb8f; box-shadow: 0 14px 32px rgba(0, 0, 0, .24); }
+}
+/* 등장 효과: 카드 순서대로(약 520ms · 단계 지연 90ms · 14px) + 아이콘 첫 등장 때만 가벼운 확대 */
+#process.lp.lp-anim .lp-step { opacity: 0; transform: translateY(14px); transition: opacity .52s ease, transform .52s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; transition-delay: calc(var(--i) * 90ms); }
+#process.lp.lp-anim .lp-steps.is-in .lp-step { opacity: 1; transform: none; }
+#process.lp.lp-anim .lp-steps.is-done .lp-step { transition-delay: 0s; }
+#process.lp.lp-anim .lp-ico { transform: scale(.9); transition: transform .52s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 90ms + 120ms); }
+#process.lp.lp-anim .lp-steps.is-in .lp-ico { transform: none; }
+@media (hover: hover) and (pointer: fine) { #process.lp.lp-anim .lp-steps.is-done .lp-step:hover { transform: translateY(-4px); } }
+/* 1159px 이하: 3+2 줄바꿈(가운데 정렬) · 3번째 카드 오른쪽 화살표 숨김 */
+@media (max-width: 1159px) {
+  #process.lp .lp-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 32px; }
+  #process.lp .lp-step { flex: 0 0 calc((100% - 64px) / 3); }
+  #process.lp .lp-step:nth-child(3)::after { display: none; }
+  #process.lp .lp-step:not(:last-child)::after { right: -23px; }
+}
+/* 768px 이하: 세로 카드(아이콘 왼쪽) + 카드 사이 세로 연결 화살표 */
+@media (max-width: 768px) {
+  body.page-tutoring main #process.lp { padding: 64px 0 72px; }
+  #process.lp .lp-head { margin-bottom: 36px; }
+  #process.lp .lp-kicker { font-size: 13px; letter-spacing: .16em; }
+  #process.lp .lp-title { font-size: clamp(26px, 7.4vw, 30px); }
+  #process.lp .lp-bar { margin-top: 18px; }
+  #process.lp .lp-sub { margin-top: 16px; font-size: 16.5px; }
+  #process.lp .lp-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; max-width: 560px; margin: 0 auto; }
+  #process.lp .lp-step { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 22px 20px 22px 18px; text-align: left; }
+  #process.lp .lp-ico { grid-row: 1 / span 4; width: 68px; height: 68px; margin: 2px 0 0; }
+  #process.lp .lp-no, #process.lp .lp-name, #process.lp .lp-key, #process.lp .lp-desc { grid-column: 2; }
+  #process.lp .lp-name { margin-top: 4px; font-size: 21px; }
+  #process.lp .lp-key { margin-top: 10px; padding-top: 10px; font-size: 16.5px; }
+  #process.lp .lp-desc { margin-top: 6px; }
+  #process.lp .lp-step:not(:last-child)::after, #process.lp .lp-step:nth-child(3)::after { display: block; top: auto; right: auto; left: 50%; bottom: -24px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(135deg); }
+  #process.lp .lp-cta { margin-top: 48px; padding: 44px 20px 40px; border-radius: 20px; }
+  #process.lp .lp-cta-kicker { font-size: 13px; letter-spacing: .18em; }
+  #process.lp .lp-cta-title { font-size: clamp(26px, 7.2vw, 30px); }
+  #process.lp .lp-cta-sub { font-size: 16.5px; }
+  #process.lp .lp-cta-btn { display: flex; width: 100%; max-width: 360px; min-height: 56px; margin: 26px auto 0; padding: 0 18px; font-size: 18px; }
+}
+/* 359px 이하: 아이콘을 위로(본문 폭 확보 · 글자 크기는 줄이지 않음) */
+@media (max-width: 359px) {
+  #process.lp .lp-step { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+  #process.lp .lp-ico { grid-row: auto; width: 60px; height: 60px; margin: 0 0 10px; }
+  #process.lp .lp-no, #process.lp .lp-name, #process.lp .lp-key, #process.lp .lp-desc { grid-column: 1; }
+}
+#process.lp .lp-sub, #process.lp .lp-key, #process.lp .lp-desc, #process.lp .lp-cta-sub { text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) {
+  #process.lp .lp-step, #process.lp .lp-cta-btn { transition: none; }
+  #process.lp.lp-anim .lp-step, #process.lp.lp-anim .lp-ico { opacity: 1; transform: none; transition: none; }
+}
+@media print { #process.lp.lp-anim .lp-step, #process.lp.lp-anim .lp-ico { opacity: 1; transform: none; } }
+</style>
 </head>
 <body class="page-visit page-tutoring"><!-- [81차] page-visit: 방문과외 페이지에서 확정한 디자인 재사용 · page-tutoring: 통합 페이지 전용 -->
 
@@ -1223,23 +1304,82 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
   </div>
 </section>
 
-<!-- 8. 수업 진행 과정 ([87차] 흐름 구조 유지 · 아이콘만 흰 원 + 네이비 라인 + 노랑/오렌지 포인트 · 방문과외 75차 PROCESS 5단계 그대로 · 네이비/주황 원형 · 점선 · 숫자 없음) -->
-<section class="page-section soft vs-process" id="process">
+<!-- 8. 수업 진행 과정 — [739차] SIGNATURE LEARNING PROCESS(운영자 승인 에메랄드 디자인)로 같은 자리·같은 id(#process) 개편 · 기존 5단계 흐름(상담 → 수업 설계 → 선생님 안내 → 무료 시범수업 → 시범수업 후 정식 수업) 그대로
+     · 이전: [87차] 네이비/주황 원형 아이콘 + 점선 · [315차] 무료 시범수업 · [324차] 정식 수업 결정(시범수업 후 학부모 결정)
+     · 선발 단계·리매칭·응답 시간·리포트 주기 등 미확인 조건 미기재 · 상담 버튼 = 기존 consult.html(과목·지역 자동 선택 규칙 그대로) · 스타일 head [739차] 블록 · 아이콘 = 인라인 SVG(장식, aria-hidden) -->
+<section class="page-section lp" id="process" aria-labelledby="lpTitle">
   <div class="container">
-    <div class="section-head center">
-      <div class="kicker">PROCESS</div>
-      <h2>수업은 이렇게 진행됩니다</h2>
+    <div class="lp-head">
+      <p class="lp-kicker">SIGNATURE LEARNING PROCESS</p>
+      <h2 id="lpTitle" class="lp-title">아이마다 다른 학습 고민,<br>수업의 시작도 달라야 합니다.</h2>
+      <span class="lp-bar" aria-hidden="true"></span>
+      <p class="lp-sub">상담부터 맞춤수업까지<br>학생에게 필요한 학습 방향을 찾아갑니다.</p>
     </div>
-    <ol class="flow-steps">
-      <li class="flow-step"><span class="flow-ico" aria-hidden="true"><span class="flow-ico-in"><svg viewBox="0 0 48 48"><path d="M11 26v-4a13 13 0 0 1 26 0v4"/><rect x="7" y="25" width="7" height="11" rx="3"/><rect x="34" y="25" width="7" height="11" rx="3"/><path d="M37.5 36c0 3.5-3.5 5.5-8 5.5H27"/><circle class="ac" cx="24.5" cy="41.5" r="2.4"/></svg></span></span><strong>상담 신청</strong><p>학생의 학년·과목·목표를 확인합니다.</p></li>
-      <li class="flow-step"><span class="flow-ico" aria-hidden="true"><span class="flow-ico-in"><svg viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="35" rx="4"/><path d="M18 7V5h12v2"/><path class="ac" d="M16 18l2.5 2.5L23 16M16 28l2.5 2.5L23 26"/><path d="M27 18.5h5M27 28.5h5M16 36h16"/></svg></span></span><strong>맞춤 수업 설계</strong><p>현재 수준과 목표에 맞춰 수업 방향을 정합니다.</p></li>
-      <li class="flow-step"><span class="flow-ico" aria-hidden="true"><span class="flow-ico-in"><svg viewBox="0 0 48 48"><circle cx="15" cy="15" r="5.5"/><circle cx="33" cy="15" r="5.5"/><path d="M5 34c0-6 4.5-10 10-10 2.4 0 4.6.8 6.3 2.1M43 34c0-6-4.5-10-10-10-2.4 0-4.6.8-6.3 2.1"/><path class="ac" d="M18 37l4.5 4.5L31 33"/></svg></span></span><strong>선생님 매칭</strong><p>학생에게 맞는 전문 과외 선생님을 안내합니다.</p></li>
-      <li class="flow-step"><span class="flow-ico" aria-hidden="true"><span class="flow-ico-in"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="30" height="22" rx="3"/><path d="M13 16h12M13 22h8M15 30l-3 10M27 30l3 10"/><path class="ac" d="M42 15 31 26l-1.5 5 5-1.5 11-11z"/></svg></span></span><strong>무료 시범수업 및 피드백</strong><p>정식 수업에 앞서 무료 시범수업으로 수업 방향을 함께 점검합니다.</p><!-- [315차] 모의수업 → 무료 시범수업(사이트 명칭 통일) · 정식 수업 전 진행 명시 --></li>
-      <li class="flow-step"><span class="flow-ico" aria-hidden="true"><span class="flow-ico-in"><svg viewBox="0 0 48 48"><path d="M7 41h34"/><rect x="10" y="29" width="7" height="12" rx="1.5"/><rect x="21" y="22" width="7" height="19" rx="1.5"/><rect x="32" y="14" width="7" height="27" rx="1.5"/><path class="ac" d="M9 21l9-8 6 4 11-10M30 7h5v5"/></svg></span></span><strong>정식 수업 결정</strong><p>시범수업 후 진행 여부를 결정하시면 학생에게 맞춘 1:1 수업을 시작합니다.</p><!-- [324차] 학습 시작 → 정식 수업 결정(시범수업 후 학부모 결정 명시) --></li>
+    <ol class="lp-steps">
+      <li class="lp-step" style="--i:0">
+        <span class="lp-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lpA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA57B"/><stop offset="1" stop-color="#006747"/></linearGradient><linearGradient id="lpA2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF1E7"/></linearGradient></defs><ellipse cx="60" cy="109" rx="32" ry="5" fill="#004D38" opacity=".14"/><rect x="42" y="20" width="64" height="44" rx="14" fill="#004D38" opacity=".1" transform="translate(2 4)"/><rect x="42" y="18" width="64" height="44" rx="14" fill="url(#lpA2)" stroke="#BFE3D2"/><path d="M90 60l4 12-14-10z" fill="#DDF1E7"/><path d="M56 34h34M56 46h20" stroke="#8FD0B3" stroke-width="4.5" stroke-linecap="round"/><rect x="14" y="52" width="64" height="42" rx="15" fill="#004D38" opacity=".18" transform="translate(2 5)"/><rect x="14" y="50" width="64" height="42" rx="15" fill="url(#lpA1)"/><path d="M28 88l-6 16 18-12z" fill="#006747"/><path d="M24 60a9 9 0 0 1 8-4h14" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4"/><circle cx="32" cy="71" r="4.2" fill="#fff"/><circle cx="46" cy="71" r="4.2" fill="#fff"/><circle cx="60" cy="71" r="4.2" fill="#fff" opacity=".7"/></svg></span>
+        <p class="lp-no">STEP 01</p>
+        <h3 class="lp-name">학습 상담</h3>
+        <p class="lp-key">지금 우리 아이에게 필요한 공부는?</p>
+        <p class="lp-desc">현재 학습 수준과 부족한 부분을 확인합니다.</p>
+      </li>
+      <li class="lp-step" style="--i:1">
+        <span class="lp-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lpB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3F4EC"/></linearGradient><linearGradient id="lpB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA57B"/><stop offset="1" stop-color="#006747"/></linearGradient></defs><ellipse cx="60" cy="109" rx="30" ry="5" fill="#004D38" opacity=".14"/><rect x="24" y="18" width="62" height="84" rx="12" fill="#004D38" opacity=".13" transform="translate(3 4)"/><rect x="24" y="18" width="62" height="84" rx="12" fill="url(#lpB1)" stroke="#BFE3D2"/><rect x="40" y="11" width="30" height="15" rx="6" fill="url(#lpB2)"/><circle cx="55" cy="18.5" r="2.6" fill="#fff"/><circle cx="39" cy="44" r="6.5" fill="#006747"/><path d="M35.8 44.2l2.4 2.4 4.4-4.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="51" y="41" width="25" height="6" rx="3" fill="#9AD2B8"/><circle cx="39" cy="63" r="6.5" fill="#006747"/><path d="M35.8 63.2l2.4 2.4 4.4-4.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="51" y="60" width="20" height="6" rx="3" fill="#9AD2B8"/><circle cx="39" cy="82" r="6" fill="#fff" stroke="#8FD0B3" stroke-width="2.4"/><rect x="51" y="79" width="22" height="6" rx="3" fill="#D3ECE0"/><g transform="rotate(38 94 74)"><rect x="89" y="50" width="11" height="40" rx="3" fill="url(#lpB2)"/><rect x="89" y="50" width="11" height="8" rx="3" fill="#C6FA76"/><path d="M89 90h11l-5.5 10z" fill="#EBD8B8"/><path d="M92.6 96.6h3.8l-1.9 3.4z" fill="#004D38"/></g></svg></span>
+        <p class="lp-no">STEP 02</p>
+        <h3 class="lp-name">맞춤 학습 설계</h3>
+        <p class="lp-key">무엇부터 시작해야 할까요?</p>
+        <p class="lp-desc">학생의 취약 개념과 목표에 맞춰 수업 방향을 설정합니다.</p>
+      </li>
+      <li class="lp-step" style="--i:2">
+        <span class="lp-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lpC1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA57B"/><stop offset="1" stop-color="#004D38"/></linearGradient><linearGradient id="lpC2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8E4CF"/><stop offset="1" stop-color="#5DB890"/></linearGradient></defs><ellipse cx="60" cy="109" rx="40" ry="5" fill="#004D38" opacity=".14"/><rect x="12" y="92" width="96" height="9" rx="4.5" fill="#D5ECE1"/><path d="M42 34Q61 8 82 36" stroke="#006747" stroke-width="3" fill="none" stroke-dasharray="4 6" stroke-linecap="round"/><circle cx="38" cy="50" r="14" fill="url(#lpC1)"/><path d="M31 44a7 7 0 0 1 6-3" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/><path d="M14 93a24 24 0 0 1 48 0z" fill="url(#lpC1)"/><circle cx="84" cy="56" r="12" fill="url(#lpC2)"/><path d="M64 93a20 20 0 0 1 40 0z" fill="url(#lpC2)"/><circle cx="61" cy="17" r="12" fill="#fff" stroke="#BFE3D2" stroke-width="1.5"/><path d="M55.5 17.5l3.8 3.8 7.2-7.4" stroke="#006747" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p class="lp-no">STEP 03</p>
+        <h3 class="lp-name">맞춤 선생님 배정</h3>
+        <p class="lp-key">우리 아이에게 맞는 선생님</p>
+        <p class="lp-desc">학년·과목·학습 수준을 고려해 선생님을 안내합니다.</p>
+      </li>
+      <li class="lp-step" style="--i:3">
+        <span class="lp-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lpD1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF1E7"/></linearGradient><linearGradient id="lpD2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FBF7"/><stop offset="1" stop-color="#C9E7D8"/></linearGradient><linearGradient id="lpD3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#006747"/><stop offset="1" stop-color="#004D38"/></linearGradient></defs><ellipse cx="60" cy="109" rx="40" ry="5" fill="#004D38" opacity=".14"/><path d="M12 44Q60 32 108 44V98Q60 86 12 98z" fill="#004D38" opacity=".16" transform="translate(2 4)"/><path d="M12 44Q60 32 108 44V98Q60 86 12 98z" fill="url(#lpD3)"/><path d="M17 40Q40 30 60 42V94Q40 83 17 92z" fill="url(#lpD1)"/><path d="M60 42Q80 30 103 40V92Q80 83 60 94z" fill="url(#lpD2)"/><path d="M60 42v52" stroke="#9AD2B8" stroke-width="2"/><path d="M25 52q12-5 27-1M25 62q12-5 27-1M25 72q10-4 20-1" stroke="#8FD0B3" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68 51q12-5 26-2M68 61q10-4 19-2" stroke="#006747" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M84 33v26l6-5 6 5V31z" fill="#C6FA76" stroke="#7CC04A" stroke-width="1.2" stroke-linejoin="round"/><path d="M104 10l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2z" fill="#2FA57B"/></svg></span>
+        <p class="lp-no">STEP 04</p>
+        <h3 class="lp-name">무료 시범수업</h3>
+        <p class="lp-key">수업을 경험한 후 결정하세요.</p>
+        <p class="lp-desc">선생님의 지도 방식과 학생의 수업 적합성을 확인합니다.</p>
+      </li>
+      <li class="lp-step" style="--i:4">
+        <span class="lp-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lpE1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA57B"/><stop offset="1" stop-color="#006747"/></linearGradient><linearGradient id="lpE2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4EAD8"/><stop offset="1" stop-color="#7FC9A7"/></linearGradient></defs><ellipse cx="60" cy="109" rx="40" ry="5" fill="#004D38" opacity=".14"/><rect x="12" y="92" width="96" height="9" rx="4.5" fill="#D5ECE1"/><rect x="22" y="66" width="18" height="26" rx="4" fill="url(#lpE2)"/><rect x="47" y="52" width="18" height="40" rx="4" fill="url(#lpE2)"/><rect x="72" y="36" width="18" height="56" rx="4" fill="url(#lpE1)"/><path d="M75 41h4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5"/><path d="M20 56l22-16 14 6 22-22" stroke="#004D38" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 22h11v11" stroke="#004D38" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 6l15 6.5-15 6.5-15-6.5z" fill="#004D38"/><path d="M89.5 15.5v6c0 2.4 3.8 4.4 8.5 4.4s8.5-2 8.5-4.4v-6L98 19z" fill="#006747"/><path d="M113 12.5v9" stroke="#C6FA76" stroke-width="2.2" stroke-linecap="round"/><circle cx="113" cy="23" r="2" fill="#C6FA76"/></svg></span>
+        <p class="lp-no">STEP 05</p>
+        <h3 class="lp-name">정규 맞춤수업</h3>
+        <p class="lp-key">수업을 넘어 학습관리까지</p>
+        <p class="lp-desc">학생에게 필요한 1:1 수업과 학습관리를 진행합니다.</p>
+      </li>
     </ol>
     <p class="tu-teachers-link">과외마루 선생님들의 학력·지도 경험·수업 스타일은 <a href="../teachers.html">선생님 소개</a>에서 먼저 살펴보실 수 있습니다.</p><!-- [408차] 선생님 소개 페이지 텍스트 링크 1곳 -->
+    <div class="lp-cta">
+      <p class="lp-cta-kicker">THE RIGHT START</p>
+      <h3 class="lp-cta-title">수업 선택은 신중하게,<br>시작은 부담 없이.</h3>
+      <p class="lp-cta-sub">우리 아이에게 맞는 수업을<br>직접 경험해 보세요.</p>
+      <a class="lp-cta-btn" href="../consult.html">무료 시범수업 신청 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
+<script>/* [739차] #process 카드 순서대로 등장 — 화면에 들어올 때 한 번(.is-in) · 동작 줄이기·IntersectionObserver 없음이면 아무것도 하지 않음(처음부터 완성 화면) · 이미 화면 안이면 바로 표시 · 오류 시 .lp-anim 제거 */
+(function () {
+  var sec = document.getElementById('process'), list = sec && sec.querySelector('.lp-steps');
+  if (!list || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try {
+    sec.classList.add('lp-anim');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        list.classList.add('is-in');
+        setTimeout(function () { list.classList.add('is-done'); }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    io.observe(list);
+  } catch (err) { sec.classList.remove('lp-anim'); }
+})();
+</script>
 
 <!-- [수업료 시안] 수업료 안내 (시범수업 CTA 바로 위 · 방문과외 = 한 달 주 2회·1회 60분 기준(방문과외 제목 아래·각 카드에만 표기) / 화상과외 = '230,000원부터'만 표기 · 5개 금액 모두 '원부터', 방문 기준 미적용 · 90·120분은 상담 후 안내 · 링크 추가 없음) -->
 <section class="page-section tu-price" id="price" aria-labelledby="tuPriceTitle">

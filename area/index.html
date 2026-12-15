@@ -359,6 +359,136 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   .ar-find-list a { padding: 10px 12px; }
 }
 </style>
+<style>/* [737차] 홈 SIGNATURE LEARNING SYSTEM(#learning-system) 4카드 영역을 /area/ 허브에 그대로 옮김 — 홈 index.html [721차]·[724차] 스타일 중 카드 영역 규칙만 복사(블랙 BEYOND TUTORING 배너·첫 로딩 미룸 제외)
+   · 이 섹션 안에서만 적용(공통 css/style.css 미수정) · 위아래 여백만 지역 허브 흐름에 맞게 조정(PC 84/88 · 모바일 56/60) · 홈 카드 문구·아이콘 바꿀 때 이 블록과 아래 [737차] 섹션도 같이 수정 */
+#learning-system { padding: 0; background: #F6F7FA; color: #14171f; overflow: hidden; }
+#learning-system .ls-main { padding: 84px 0 88px; }
+#learning-system .ls-head { max-width: 780px; margin: 0 auto 48px; text-align: center; }
+#learning-system .ls-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 13px; font-weight: 800; letter-spacing: .22em; color: #4b5160; }
+#learning-system .ls-kicker::before, #learning-system .ls-kicker::after { content: ""; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #7856D8, #347FD0, #278E6B, #BD7651); }
+#learning-system .ls-title { margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800; color: #101318; word-break: keep-all; }
+#learning-system .ls-sub { margin: 18px 0 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; color: #3f4554; font-weight: 500; word-break: keep-all; }
+#learning-system .ls-scope { margin: 14px auto 0; max-width: 620px; font-size: 15px; line-height: 1.7; color: #5d6372; word-break: keep-all; }
+#learning-system .ls-scope strong { color: #22262f; font-weight: 700; }
+#learning-system .ls-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+#learning-system .ls-card { --ac: #7856D8; --tint: #f1ecff; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 30px 22px 26px; border-radius: 22px; background: linear-gradient(180deg, var(--tint) 0, #fff 150px); box-shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 10px 28px rgba(20, 24, 40, .06); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+#learning-system .ls-card.is-school { --ac: #347FD0; --tint: #e8f2fd; }
+#learning-system .ls-card.is-class { --ac: #278E6B; --tint: #e5f6ef; }
+#learning-system .ls-card.is-study { --ac: #BD7651; --tint: #fcefe7; }
+#learning-system .ls-ico { display: block; width: 104px; height: 104px; margin: 0 0 14px; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+#learning-system .ls-ico svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#learning-system .ls-ico .ls-fl, #learning-system .ls-ico .ls-sh { transform-box: fill-box; transform-origin: center; }
+#learning-system .ls-step { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--ac); }
+#learning-system .ls-name { margin: 6px 0 0; font-size: 24px; line-height: 1.3; font-weight: 800; letter-spacing: -.03em; color: #101318; word-break: keep-all; }
+#learning-system .ls-lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; font-weight: 600; color: #3c4250; word-break: keep-all; }
+#learning-system .ls-stat { margin: 18px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+#learning-system .ls-num { position: relative; display: inline-block; isolation: isolate; font-size: 34px; line-height: 1.15; font-weight: 900; letter-spacing: -.03em; color: var(--ac); white-space: nowrap; }
+#learning-system .ls-mark::after { content: ""; position: absolute; z-index: -1; left: -6%; right: -6%; bottom: .06em; height: .34em; border-radius: 4px; background: var(--tint); transform-origin: left center; }
+#learning-system .ls-num-note { font-size: 13.5px; font-weight: 600; color: #646a79; word-break: keep-all; }
+#learning-system .ls-list { list-style: none; width: 100%; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid #edeff4; display: grid; gap: 8px; }
+#learning-system .ls-list li { font-size: 15px; line-height: 1.5; color: #3c4250; word-break: keep-all; }
+#learning-system .ls-list b { font-weight: 800; color: #101318; }
+/* [724차] 온라인독서실 카드 회원 혜택 강조(블랙·화이트·라임, 움직임 없음) */
+#learning-system .ls-perk { width: 100%; margin: 16px 0 0; padding: 14px 12px 13px; border-radius: 14px; background: #090909; text-align: center; line-height: 1.45; }
+#learning-system .ls-perk span { display: block; font-size: 13.5px; font-weight: 600; color: #fff; }
+#learning-system .ls-perk strong { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: #BEFF63; word-break: keep-all; }
+@media (max-width: 640px) {
+  #learning-system .ls-perk { margin-top: 14px; padding: 12px 8px 11px; border-radius: 12px; }
+  #learning-system .ls-perk span { font-size: 12.5px; }
+  #learning-system .ls-perk strong { font-size: 14.5px; }
+}
+#learning-system .ls-list .ls-count { display: inline-block; width: 3ch; font-variant-numeric: tabular-nums; text-align: center; color: var(--ac); }
+#learning-system .ls-note { margin: 28px auto 0; max-width: 760px; text-align: center; font-size: 14px; line-height: 1.7; color: #6b7180; word-break: keep-all; }
+#learning-system .ls-links { margin: 14px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+#learning-system .ls-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #2b3140; }
+#learning-system .ls-links a span { margin-left: 6px; transition: transform .25s ease; }
+#learning-system .ls-links a:focus-visible { outline: 3px solid #347FD0; outline-offset: 3px; }
+/* 마우스 기기에서만 호버(터치 후 남는 호버 방지) */
+@media (hover: hover) and (pointer: fine) {
+  #learning-system .ls-card:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(20, 24, 40, .04), 0 22px 44px rgba(20, 24, 40, .11); }
+  #learning-system .ls-card:hover .ls-ico { transform: scale(1.06); }
+  #learning-system .ls-links a:hover { color: #101318; }
+  #learning-system .ls-links a:hover span { transform: translateX(3px); }
+}
+
+/* 등장 효과 — 스크립트가 .ls-anim을 붙였을 때만(그 전·실패 시 완성 화면) */
+#learning-system.ls-anim .ls-rv { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+#learning-system.ls-anim .ls-rv.is-in { opacity: 1; transform: none; }
+#learning-system.ls-anim .ls-card { opacity: 0; transform: translateY(26px) scale(.96); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+#learning-system.ls-anim .ls-grid:not(.is-done) .ls-card { transition-delay: calc(var(--i) * .15s); }
+#learning-system.ls-anim .ls-grid.is-in .ls-card { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { #learning-system.ls-anim .ls-grid.is-done .ls-card:hover { transform: translateY(-5px); } }
+#learning-system.ls-anim .ls-grid.is-in .ls-pop { animation: lsPop .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .15s + .5s) both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-wipe { animation: lsWipe 1s ease calc(var(--i) * .15s + .5s) both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-mark::after { animation: lsMark .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .15s + .75s) both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-mark { animation: lsBeat .7s ease calc(var(--i) * .15s + .55s) both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-ico .ls-fl { animation: lsFloat 3.4s ease-in-out calc(var(--i) * .45s + 1s) 3; }
+#learning-system.ls-anim .ls-grid.is-in .ls-ico .ls-sh { animation: lsShadow 3.4s ease-in-out calc(var(--i) * .45s + 1s) 3; }
+#learning-system.ls-anim .ls-grid:not(.is-vis) .ls-ico * { animation-play-state: paused !important; }
+#learning-system.ls-anim .ls-grid.is-in .ls-needle { animation: lsNeedle 1.8s cubic-bezier(.3, .7, .3, 1) .55s both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-bar { animation: lsBar .9s cubic-bezier(.2, .7, .2, 1) both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-bar.b1 { animation-delay: .75s; }
+#learning-system.ls-anim .ls-grid.is-in .ls-bar.b2 { animation-delay: .87s; }
+#learning-system.ls-anim .ls-grid.is-in .ls-bar.b3 { animation-delay: .99s; }
+#learning-system.ls-anim .ls-grid.is-in .ls-bubble { animation: lsPopIn .6s cubic-bezier(.3, 1.4, .5, 1) 1.05s both; }
+#learning-system.ls-anim .ls-grid.is-in .ls-dot { animation: lsType 1.2s ease-in-out 1.2s 3; }
+#learning-system.ls-anim .ls-grid.is-in .ls-dot.d2 { animation-delay: 1.4s; }
+#learning-system.ls-anim .ls-grid.is-in .ls-dot.d3 { animation-delay: 1.6s; }
+#learning-system .ls-needle { transform-box: view-box; transform-origin: 60px 55px; }
+#learning-system .ls-bar { transform-box: fill-box; transform-origin: center bottom; }
+#learning-system .ls-bubble { transform-box: fill-box; transform-origin: left bottom; }
+@keyframes lsPop { 0% { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes lsWipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes lsMark { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lsBeat { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes lsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes lsShadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.86); } }
+@keyframes lsNeedle { 0% { transform: rotate(-38deg); } 45% { transform: rotate(14deg); } 75% { transform: rotate(-5deg); } 100% { transform: rotate(0); } }
+@keyframes lsBar { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
+@keyframes lsPopIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes lsType { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+#learning-system .ls-sub, #learning-system .ls-scope, #learning-system .ls-lead, #learning-system .ls-list li, #learning-system .ls-note { text-wrap: balance; }
+/* PC 4열: 핵심 문구 2줄 높이 확보(강조 수치 높이 맞춤) */
+@media (min-width: 1025px) { #learning-system .ls-lead { min-height: 3.1em; } }
+/* 태블릿: 2×2 */
+@media (max-width: 1024px) {
+  #learning-system .ls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+/* 모바일 */
+@media (max-width: 640px) {
+  #learning-system .ls-main { padding: 56px 0 60px; }
+  #learning-system .ls-head { margin-bottom: 32px; }
+  #learning-system .ls-kicker { font-size: 11.5px; letter-spacing: .16em; gap: 8px; }
+  #learning-system .ls-kicker::before, #learning-system .ls-kicker::after { width: 14px; }
+  #learning-system .ls-title { font-size: clamp(28px, 8.4vw, 34px); }
+  #learning-system .ls-sub { font-size: 16px; }
+  #learning-system .ls-scope { font-size: 14px; }
+  #learning-system .ls-grid { gap: 10px; }
+  #learning-system .ls-card { padding: 22px 12px 20px; border-radius: 18px; background: linear-gradient(180deg, var(--tint) 0, #fff 120px); }
+  #learning-system .ls-ico { width: 88px; height: 88px; margin-bottom: 10px; }
+  #learning-system .ls-step { font-size: 12px; }
+  #learning-system .ls-name { font-size: 20px; }
+  #learning-system .ls-lead { font-size: 14px; }
+  #learning-system .ls-stat { margin-top: 14px; }
+  #learning-system .ls-num { font-size: 28px; }
+  #learning-system .ls-num-note { font-size: 12.5px; }
+  #learning-system .ls-list { margin-top: 14px; padding-top: 12px; gap: 7px; }
+  #learning-system .ls-list li { font-size: 14px; }
+  #learning-system .ls-note { font-size: 13.5px; }
+  #learning-system .ls-links { flex-direction: column; align-items: center; }
+}
+/* 320px대: 카드 1열 */
+@media (max-width: 359px) {
+  #learning-system .ls-grid { grid-template-columns: minmax(0, 1fr); }
+  #learning-system .ls-card { padding: 24px 18px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #learning-system .ls-card, #learning-system .ls-ico, #learning-system .ls-links a span { transition: none; }
+}
+@media print {
+  #learning-system.ls-anim .ls-rv, #learning-system.ls-anim .ls-card { opacity: 1; transform: none; }
+}
+</style>
 </head>
 <!-- [134차] page-area-hub = /area/ 허브 전용 클래스(과외수업 통합형 섹션 CSS 범위 제한용 · 지역 페이지는 page-area만 있음) -->
 <body class="page-area page-area-hub">
@@ -416,6 +546,113 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 <!-- [474차] SELECT AREA(#regions)·AREA + SUBJECT(#topics) 두 영역은 아래로 이동 ([474-2차] SELECT AREA = SUBJECT TUTORING 위, AREA + SUBJECT = OUR TEACHERS 앞) -->
 
 <!-- [138차] '지역은 이렇게 세분화됩니다'(시·도→구·시·군→동→학년·과목 4단계) 섹션 삭제 — 지역 선택·지역+과목 찾기와 중복 -->
+
+<!-- [737차] SIGNATURE LEARNING SYSTEM — 홈 #learning-system 4카드(앱티핏·스쿨핏·1:1 교과수업·온라인독서실) 그대로 · NATIONWIDE 1:1(#nationwide) 바로 위
+     · 문구·아이콘·링크 정책 = 홈 [721차]·[724차] 그대로(앱티핏 링크 없음 · 온라인독서실 회원 혜택 문구 유지) · BEYOND TUTORING 배너 제외 · 스타일 head [737차] 블록 -->
+<section id="learning-system" aria-labelledby="lsTitle">
+  <div class="ls-main">
+    <div class="container">
+      <div class="ls-head ls-rv" data-ls-rv>
+        <p class="ls-kicker">SIGNATURE LEARNING SYSTEM</p>
+        <h2 id="lsTitle" class="ls-title">과외, 수업만으로<br>끝나지 않습니다.</h2>
+        <p class="ls-sub">진로 탐색부터 학교별 내신 설계,<br>수업과 자기주도학습까지.</p>
+        <p class="ls-scope">초·중·고 학생의 <strong>학년별·과목별 1:1 교과수업</strong>을 중심으로, 학교별 시험 대비와 수업 후 공부 습관 관리까지 하나로 연결합니다.</p>
+      </div>
+      <ul class="ls-grid" data-ls-rv>
+        <li class="ls-card is-apti" style="--i:0">
+          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#8a6ae3"/></linearGradient><radialGradient id="lsA2" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe4ff"/></radialGradient><linearGradient id="lsA3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7ef2"/><stop offset="1" stop-color="#6844cf"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#7856D8" opacity=".16"/><g class="ls-fl"><circle cx="60" cy="60" r="41" fill="#6a4cc9"/><circle cx="60" cy="55" r="41" fill="url(#lsA1)"/><path d="M28 40a37 37 0 0 1 26-21" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="60" cy="55" r="31" fill="url(#lsA2)"/><g fill="#cbbcf6"><rect x="58" y="27.5" width="4" height="7" rx="2"/><rect x="58" y="75.5" width="4" height="7" rx="2"/><rect x="32.5" y="53" width="7" height="4" rx="2"/><rect x="80.5" y="53" width="7" height="4" rx="2"/></g><g class="ls-needle"><path d="M60 31l8.5 24h-17z" fill="url(#lsA3)"/><path d="M60 79l8.5-24h-17z" fill="#d9cdfa"/><path d="M60 31v24h-8.5z" fill="#fff" opacity=".28"/></g><circle cx="60" cy="55" r="5.5" fill="#fff" stroke="#7856D8" stroke-width="3"/><path d="M97 15l2.2 5.8 5.8 2.2-5.8 2.2L97 31l-2.2-5.8-5.8-2.2 5.8-2.2z" fill="#ffd27a"/></g></svg></span>
+          <p class="ls-step">01 · 진로 탐색</p>
+          <h3 class="ls-name">앱티핏</h3>
+          <p class="ls-lead">우리 아이에게 맞는 진로 찾기</p>
+          <p class="ls-stat"><strong class="ls-num ls-pop">TOP 5</strong><span class="ls-num-note">적성학과 추천</span></p>
+          <ul class="ls-list">
+            <li><b class="ls-count" data-to="139">139</b>개 학과 중 적성학과 추천</li>
+            <li><b>15~20분</b> AI 적성검사</li>
+            <li><b>3개월</b> 또는 <b>6개월</b>마다 재검사</li>
+          </ul>
+        </li>
+        <li class="ls-card is-school" style="--i:1">
+          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f0fd"/></linearGradient><linearGradient id="lsB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d2f8"/><stop offset="1" stop-color="#6aa6e6"/></linearGradient><linearGradient id="lsB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa4ee"/><stop offset="1" stop-color="#347FD0"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#347FD0" opacity=".16"/><g class="ls-fl"><rect x="30" y="14" width="58" height="80" rx="11" fill="#c4def9" transform="rotate(-7 59 54)"/><rect x="26" y="22" width="62" height="80" rx="11" fill="#2f6fb8" opacity=".2"/><rect x="24" y="18" width="62" height="80" rx="11" fill="url(#lsB1)" stroke="#cfe2f8"/><rect x="33" y="29" width="26" height="5" rx="2.5" fill="#347FD0"/><rect x="33" y="38" width="38" height="4" rx="2" fill="#d3e4f7"/><path d="M32 87.5h44" stroke="#d3e4f7" stroke-width="2" stroke-linecap="round"/><rect class="ls-bar b1" x="35" y="66" width="9" height="20" rx="3" fill="url(#lsB2)"/><rect class="ls-bar b2" x="48" y="56" width="9" height="30" rx="3" fill="url(#lsB2)"/><rect class="ls-bar b3" x="61" y="46" width="9" height="40" rx="3" fill="url(#lsB3)"/><circle cx="89" cy="78" r="17" fill="#2a63a6" opacity=".18"/><circle cx="88" cy="74" r="17" fill="#fff" stroke="#d6e7f9"/><circle cx="88" cy="74" r="11" fill="#d6e8fb"/><path d="M88 74V63a11 11 0 1 1-8.9 17.47z" fill="#347FD0"/><circle cx="88" cy="74" r="4.2" fill="#fff"/></g></svg></span>
+          <p class="ls-step">02 · 내신 설계</p>
+          <h3 class="ls-name">스쿨핏</h3>
+          <p class="ls-lead">우리 학교에 맞는 내신 학습 전략</p>
+          <p class="ls-stat"><strong class="ls-num ls-wipe">학교 맞춤</strong><span class="ls-num-note">학교별 리포트</span></p>
+          <ul class="ls-list">
+            <li>학교별 <b>평가계획</b> 및 <b>시험 범위</b></li>
+            <li><b>성적 분포</b> 및 <b>학기 일정</b></li>
+            <li>학교별 <b>학습 리포트</b></li>
+          </ul>
+        </li>
+        <li class="ls-card is-class" style="--i:2">
+          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsC1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4f0d8"/><stop offset="1" stop-color="#43b58c"/></linearGradient><linearGradient id="lsC2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcf5ea"/><stop offset="1" stop-color="#9fd9c1"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#278E6B" opacity=".16"/><g class="ls-fl"><rect x="17" y="25" width="84" height="58" rx="12" fill="#1f7a5a" opacity=".22"/><rect x="15" y="20" width="84" height="58" rx="12" fill="url(#lsC1)"/><path d="M22 30a8 8 0 0 1 8-6h20" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".5"/><rect x="21" y="26" width="72" height="46" rx="8" fill="#f0fcf6"/><circle cx="41" cy="43" r="7" fill="#278E6B"/><path d="M29 66a12 11 0 0 1 24 0z" fill="#278E6B"/><circle cx="73" cy="45.5" r="6" fill="#7fd3b2"/><path d="M62.5 66a10.5 9.5 0 0 1 21 0z" fill="#7fd3b2"/><g class="ls-bubble"><rect x="50" y="28" width="18" height="11" rx="5.5" fill="#fff" stroke="#a6dfc8"/><circle cx="55" cy="33.5" r="1.4" fill="#278E6B"/><circle cx="59" cy="33.5" r="1.4" fill="#278E6B"/><circle cx="63" cy="33.5" r="1.4" fill="#278E6B"/></g><path d="M51 78h16l3 11H48z" fill="url(#lsC2)"/><rect x="39" y="88" width="40" height="6" rx="3" fill="#8fd0b6"/><circle cx="100" cy="23" r="11" fill="#1f7a5a" opacity=".18" transform="translate(1 3)"/><circle cx="100" cy="23" r="11" fill="#fff" stroke="#c6ecdc"/><path d="M95 23.2l3.4 3.4 6.4-6.6" stroke="#278E6B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg></span>
+          <p class="ls-step">03 · 내신 및 교과학습</p>
+          <h3 class="ls-name">1:1 교과수업</h3>
+          <p class="ls-lead">기초 개념부터 학교 내신 대비까지</p>
+          <p class="ls-stat"><strong class="ls-num ls-mark">주 2회</strong><span class="ls-num-note">기본 수업 기준</span></p>
+          <ul class="ls-list">
+            <li>학년별·과목별 맞춤 <b>내신 관리</b></li>
+            <li><b>개념 이해</b> 및 <b>문제 해결</b></li>
+            <li>1회 <b>60분</b> 기준</li>
+            <li><b>방문</b> 및 <b>실시간 화상수업</b></li>
+          </ul>
+        </li>
+        <li class="ls-card is-study" style="--i:3">
+          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsD1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcc6"/><stop offset="1" stop-color="#e49b74"/></linearGradient><linearGradient id="lsD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeee4"/><stop offset="1" stop-color="#efb898"/></linearGradient><linearGradient id="lsD3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbd9a"/><stop offset="1" stop-color="#BD7651"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="32" ry="5" fill="#BD7651" opacity=".18"/><g class="ls-fl"><rect x="18" y="38" width="66" height="46" rx="8" fill="#a35f3d" opacity=".18" transform="translate(2 4)"/><rect x="18" y="38" width="66" height="46" rx="8" fill="url(#lsD1)"/><rect x="23" y="43" width="56" height="36" rx="4" fill="#fff7f1"/><circle cx="51" cy="56" r="6" fill="#BD7651"/><path d="M41 72a10 9 0 0 1 20 0z" fill="#BD7651"/><rect x="34" y="72" width="34" height="3.5" rx="1.75" fill="#f1cbb1"/><path d="M10 86h82l-4.6 8.4a4 4 0 0 1-3.5 2.1H18.1a4 4 0 0 1-3.5-2.1z" fill="url(#lsD2)"/><rect x="44" y="87.5" width="14" height="2.4" rx="1.2" fill="#e3a585"/><rect x="66" y="17" width="40" height="28" rx="12" fill="#a35f3d" opacity=".2"/><path d="M76 40l-7 10 15-8z" fill="#c97f59"/><rect x="64" y="13" width="40" height="28" rx="12" fill="url(#lsD3)"/><path d="M70 18a8 8 0 0 1 6-3h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/><circle class="ls-dot" cx="74" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d2" cx="84" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d3" cx="94" cy="27" r="3.2" fill="#fff"/></g></svg></span>
+          <p class="ls-step">04 · 학습 습관</p>
+          <h3 class="ls-name">온라인독서실</h3>
+          <p class="ls-lead">수업이 없는 날까지 이어지는 학습 관리</p>
+          <p class="ls-stat"><strong class="ls-num ls-mark">주 2~5회</strong><span class="ls-num-note">수업 없는 날 자습</span></p>
+          <ul class="ls-list">
+            <li><b>Zoom</b> 온라인 자습</li>
+            <li>감독선생님 <b>1:1 채팅 관리</b></li>
+            <li><b>자기주도학습</b> 루틴 형성</li>
+          </ul>
+          <p class="ls-perk"><span>과외 수업 회원</span><strong>추가 비용 없이 이용</strong></p><!-- [724차] 운영자 확인 정책: 과외 수업 회원 추가 비용 없이 이용(아래 #online-study 618차 안내와 같은 뜻) · 비회원·앱티핏·스쿨핏·회화·코딩·검정고시로 확대 안내 금지 -->
+        </li>
+      </ul>
+      <p class="ls-note">이 학습관리 안내는 초·중·고 1:1 교과수업 기준입니다. 회화·코딩·검정고시 과정은 수업 구성이 다를 수 있으며, 서비스별 이용 방법은 상담에서 안내합니다.</p>
+            <p class="ls-links"><a href="../tutoring/#schoolfit">스쿨핏 학교 리포트 예시 보기<span aria-hidden="true">→</span></a><a href="#by-grade">학년별 1:1 수업 보기<span aria-hidden="true">→</span></a><a href="../#online-study">관리형 온라인독서실 자세히 보기<span aria-hidden="true">→</span></a></p><!-- [737차] 홈과 같은 연결: 스쿨핏 = /tutoring/#schoolfit · 학년별 = 이 페이지 #by-grade(학년별 맞춤수업) · 온라인독서실 = 홈 #online-study(이 페이지에 없음) -->
+    </div>
+  </div>
+</section>
+<script>/* [737차] 홈 [721차] 등장 효과 스크립트 그대로(이 페이지엔 상담 CTA 버튼 없음 → cta = null) · 동작 줄이기·IntersectionObserver 없음·오류 시 완성 화면 */
+(function () {
+  var sec = document.getElementById('learning-system');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try {
+    var grid = sec.querySelector('.ls-grid'), cta = null;
+    var counted = false;
+    function countUp() {
+      if (counted) return; counted = true;
+      var el = sec.querySelector('.ls-count'); if (!el) return;
+      var to = parseInt(el.getAttribute('data-to'), 10) || 0, t0 = 0, dur = 1300;
+      el.textContent = '0';
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = String(to);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 450);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.classList.add('is-in');
+        if (e.target === grid) { countUp(); setTimeout(function () { grid.classList.add('is-done'); }, 1500); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cio.disconnect(); cta.classList.add('is-in'); } }); }, { threshold: 1 });
+    var vis = new IntersectionObserver(function (es) { es.forEach(function (e) { grid.classList.toggle('is-vis', e.isIntersecting); }); });
+    sec.classList.add('ls-anim');
+    Array.prototype.forEach.call(sec.querySelectorAll('[data-ls-rv]'), function (el) { io.observe(el); });
+    if (grid) vis.observe(grid);
+    if (cta) cio.observe(cta);
+  } catch (err) { sec.classList.remove('ls-anim'); }
+})();
+</script>
 
 <!-- [138차] 과외수업 원본 '전국 어디서나 1:1 수업 가능' — 지역과 과목으로 찾기 바로 아래로 이동(문구·디자인 원본 그대로 · 원본 CSS 범위용 감싸개 div.page-subject.ah-sj) -->
 <div class="page-subject ah-sj">

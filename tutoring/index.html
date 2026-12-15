@@ -377,6 +377,8 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 .tu-price-perk { max-width: 1080px; margin: 16px auto 0; color: #10233F; font-size: 15.5px; line-height: 1.7; text-align: center; word-break: keep-all; } /* [726차] 온라인독서실 회원 혜택 한 줄 */
 .tu-price-perk a { display: inline-flex; align-items: center; min-height: 44px; color: #8A6D2F; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .tu-price-perk a span { margin-left: 4px; }
+#results .rs-note { max-width: 860px; margin: 22px auto 0; color: #4A5568; font-size: 14px; line-height: 1.65; text-align: center; word-break: keep-all; } /* [735차] 성과 비보장 안내 */
+@media (max-width: 640px) { #results .rs-note { font-size: 13.5px; text-align: left; } }
 @media (max-width: 640px) { .tu-price-perk strong { display: block; } }
 .tu-teachers-link { margin: 32px auto 0; max-width: 720px; color: #4A5568; font-size: 16px; line-height: 1.7; text-align: center; word-break: keep-all; } /* [408차] #process 아래 선생님 소개 텍스트 링크 */
 .tu-teachers-link a { color: #10233F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -1155,7 +1157,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
       </div>
       <div class="rs-proof-grid">
       <figure class="rs-proof-card is-contain">
-        <div class="rs-proof-img"><img src="../images/results-online-class.webp" alt="1:1 화상수업 화면 예시" loading="lazy" decoding="async"></div>
+        <div class="rs-proof-img"><img src="../images/results-online-class-masked.webp" alt="1:1 화상수업 화면 예시" loading="lazy" decoding="async"></div>
         <figcaption><span class="rs-proof-tag">수업 현장</span><strong>1:1 화상수업</strong><p>화면을 함께 보며 실시간으로 질문하고 바로 피드백합니다.</p></figcaption>
       </figure>
       <figure class="rs-proof-card is-contain">
@@ -1167,7 +1169,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
         <figcaption><span class="rs-proof-tag">풀이 노트</span><strong>끝까지 써 보는 풀이</strong><p>풀이 과정을 직접 쓰고, 틀린 부분은 다시 풀어 확인합니다.</p></figcaption>
       </figure>
       <figure class="rs-proof-card">
-        <div class="rs-proof-img"><img src="../images/results-concept-notes.webp" alt="과목별 개념 정리 노트와 단어장" loading="lazy" decoding="async"></div>
+        <div class="rs-proof-img"><img src="../images/results-concept-notes-masked.webp" alt="과목별 개념 정리 노트와 단어장" loading="lazy" decoding="async"></div>
         <figcaption><span class="rs-proof-tag">개념 정리</span><strong>과목별 개념 정리</strong><p>영어 지문 분석, 과학 구조도, 단어장까지 스스로 정리합니다.</p></figcaption>
       </figure>
       <figure class="rs-proof-card">
@@ -1187,6 +1189,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
       <li>1:1 학습 코칭</li>
     </ul>
     <p class="rs-quote">결과는 공부시간이 아닌 <em>공부방법</em>에서 달라집니다</p>
+    <p class="rs-note">※ 소개된 점수와 학습 기록은 개별 학생의 사례이며, 학습 결과는 학생의 현재 수준과 학습 과정에 따라 달라질 수 있습니다. 동일한 성적 향상을 보장하지 않습니다.</p><!-- [735차] 성과 비보장 안내(홈 #results rs-note와 같은 취지) · 사진 2장 = 식별 정보 가린 -masked 사본(원본 파일 삭제) · 수치 근거 = 473-3차 운영자 지시 복원뿐, 출처·공개 동의 문서는 미확인 -->
   </div>
 </section>
 

@@ -70,7 +70,7 @@
         { "@type": "Question", "name": "학원과 1:1 과외는 어떻게 선택하면 좋을까요?", "acceptedAnswer": { "@type": "Answer", "text": "학생의 학습 상황에 따라 맞는 방식이 다를 수 있어, 지금 학생에게 무엇이 더 필요한지를 기준으로 선택하시는 것이 좋습니다. 과외마루의 1:1 과외는 선생님과 학생이 1:1로 수업하며 이해 속도에 맞춰 진도를 조정하고, 수업마다 이해도를 확인하며 궁금한 부분을 바로 질문하고 설명을 들을 수 있습니다. 수업 요일·시간대와 주당 횟수는 상담에서 학생 일정에 맞춰 협의합니다. 개별 진도 조정이나 질문·설명 시간이 더 필요한지, 학교·학원 일정과 함께 관리할 수 있는지를 살펴보시고, 판단이 어려우시면 상담에서 학생 상황을 함께 확인해 드립니다." } },
         { "@type": "Question", "name": "어떤 지역에서 방문과외가 가능한가요?", "acceptedAnswer": { "@type": "Answer", "text": "방문과외 가능 지역은 선생님 배정 상황에 따라 달라질 수 있어 상담 시 확인 후 안내드립니다. 방문이 어려운 지역이라면 화상과외로 수업하는 방법도 함께 안내드립니다." } },
         { "@type": "Question", "name": "선생님은 어떤 기준으로 배정되나요?", "acceptedAnswer": { "@type": "Answer", "text": "상담에서 학생의 학년과 과목, 현재 학습 수준, 학습 목표, 방문·화상 희망 조건을 확인합니다. 확인한 내용을 바탕으로 수업 방향을 정하고 학생에게 맞는 선생님을 안내해 드립니다. 정식 수업 전에는 무료 시범수업으로 수업 방식을 먼저 확인하실 수 있고, 시범수업 후 진행 여부를 결정하시면 1:1 수업을 시작합니다." } },
-        { "@type": "Question", "name": "과외비는 어떻게 정해지나요?", "acceptedAnswer": { "@type": "Answer", "text": "과외비는 학년, 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 위 수업료 안내에 공개한 방문과외 수업료는 시작 금액으로, 한 달 주 2회·1회 60분 기준 초등학생 256,000원부터, 중학생 296,000원부터, 고등 1·2학년 336,000원부터, 고등 3학년·성인 376,000원부터입니다. 화상과외 수업료는 상담 시 안내드리며, 학생에게 맞는 수업 조건과 최종 수업료는 상담에서 확인한 뒤 확정해 안내드립니다." } },
+        { "@type": "Question", "name": "과외비는 어떻게 정해지나요?", "acceptedAnswer": { "@type": "Answer", "text": "과외비는 학년, 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 위 수업료 안내에 공개한 방문과외 수업료는 시작 금액으로, 한 달 주 2회·1회 60분 기준 초등학생 월 256,000원부터, 중학생 월 296,000원부터, 고등 1·2학년 월 336,000원부터, 고등 3학년·성인 월 376,000원부터입니다. 화상과외 수업료는 같은 기준으로 초등학생 월 236,000원부터, 중학생 월 268,000원부터, 고등 1·2학년 월 308,000원부터, 고등 3학년 월 328,000원부터이며, 성인 화상과외 수업료는 상담 시 안내드립니다. 학생에게 맞는 수업 조건과 최종 수업료는 상담에서 확인한 뒤 확정해 안내드립니다." } },
         { "@type": "Question", "name": "상담 후 바로 수업을 시작해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "상담은 학생의 현재 상황과 필요한 수업 방향을 확인하는 단계입니다. 상담 내용을 바탕으로 선생님을 안내드리고, 정식 수업 전에 무료 시범수업으로 수업 방식을 먼저 확인하실 수 있습니다. 시범수업 후 충분히 검토하신 뒤 정식 수업 진행 여부를 결정하시면 되며, 자세한 진행 절차는 상담 시 확인 후 안내드립니다." } }
       ]
     }
@@ -341,6 +341,10 @@ body.page-home .home-tu #results .rs-proof-head p { font-size: 17px; }
 .tu-ptable-m { margin-right: 3px; color: #8A6D2F; font-size: 14px; font-weight: 800; }
 .tu-ptable td b { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
 .tu-ptable-u { margin-left: 2px; font-size: 14px; font-weight: 800; white-space: nowrap; }
+/* [730차] 화상과외 행 — 기존 네이비·골드 체계 안에서 태그만 반전, 고3 칸 성인 안내 */
+.tu-ptable tr.is-online th { background: #FBF3E0; }
+.tu-ptable tr.is-online .tu-ptable-tag { background: #F4C84A; color: #10233F; }
+.tu-ptable-note { display: block; margin-top: 4px; color: #8A6D2F; font-size: 12.5px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
 .tu-price-guide { max-width: 1080px; margin: 18px auto 0; padding: 18px 22px; border: 1px solid #E8DFCF; border-radius: 14px; background: #fff; text-align: center; word-break: keep-all; } /* [328차] 표 아래 방문과외 수업료 기준 안내 */
 .tu-price-guide strong { display: block; margin-bottom: 6px; color: #10233F; font-size: 17px; font-weight: 800; }
 .tu-price-guide p { margin: 0; color: #4A5568; font-size: 15px; line-height: 1.7; }
@@ -352,6 +356,10 @@ body.page-home .home-tu #results .rs-proof-head p { font-size: 17px; }
 .tu-price-check strong { display: block; margin-bottom: 8px; color: #10233F; font-size: 16px; font-weight: 800; }
 .tu-price-check ul { margin: 0; padding-left: 18px; color: #4A5568; font-size: 15px; line-height: 1.7; }
 .tu-price-check li + li { margin-top: 2px; }
+.tu-price-perk { max-width: 1080px; margin: 16px auto 0; color: #10233F; font-size: 15.5px; line-height: 1.7; text-align: center; word-break: keep-all; } /* [730차] 온라인독서실 회원 혜택 한 줄(tutoring 726차와 같음) */
+.tu-price-perk a { display: inline-flex; align-items: center; min-height: 44px; color: #8A6D2F; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.tu-price-perk a span { margin-left: 4px; }
+@media (max-width: 640px) { .tu-price-perk strong { display: block; } }
 .tu-teachers-link { margin: 32px auto 0; max-width: 720px; color: #4A5568; font-size: 16px; line-height: 1.7; text-align: center; word-break: keep-all; } /* [408차] #process 아래 선생님 소개 텍스트 링크 */
 .tu-teachers-link a { color: #10233F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 /* [560차] 과외마루 안내(#about-guide) — #process 단계 아래 작은 안내 박스(이 페이지 전용) · 푸터 "과외마루 소개" 링크 목적지 */
@@ -389,6 +397,10 @@ body.page-home .home-tu #about-guide { scroll-margin-top: 132px; }
   .tu-ptable td + td { border-left: 0; border-top: 1px solid #F0E8DA; }
   .tu-ptable td::before { content: attr(data-label); flex: 0 0 auto; color: #10233F; font-size: 15px; font-weight: 800; text-align: left; }
   .tu-ptable td > .tu-ptable-price { white-space: nowrap; }
+  .tu-ptable tr.is-online th { background: #1C3A62; } /* [730차] 모바일 카드: 방문(네이비)·화상(조금 밝은 네이비) 구분 */
+  .tu-ptable tr.is-online td + td { border-top: 1px solid #F0E8DA; } /* [730차] 두 번째 카드에도 칸 구분선(tr + tr 규칙이 지우던 것) */
+  .tu-ptable td.has-note { flex-wrap: wrap; }
+  .tu-ptable td.has-note .tu-ptable-note { flex-basis: 100%; margin-top: 0; text-align: right; }
   .tu-ptable td b { font-size: 22px; }
   .tu-price-guide { margin-top: 4px; padding: 16px 18px; text-align: left; }
   .tu-price-guide strong { font-size: 16px; }
@@ -1805,12 +1817,12 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
     <div class="section-head center">
       <div class="kicker">TUITION</div>
       <h2 id="tuPriceTitle">수업료 안내</h2>
-      <p>학년별 1:1 방문과외 수업료의 시작 금액을 안내합니다.</p><!-- [321차] 공개 금액 = 시작 금액, 최종 수업료 = 상담 확정 (금액·기준 미변경) · [328차] '세부 조건·최종 수업료는 상담에서 확정' 문장은 표 아래 '방문과외 수업료 안내'로 통합(중복 제거) -->
+      <p>학년별 1:1 방문과외·화상과외 수업료의 시작 금액을 안내합니다.</p><!-- [321차] 공개 금액 = 시작 금액, 최종 수업료 = 상담 확정 (금액·기준 미변경) · [328차] '세부 조건·최종 수업료는 상담에서 확정' 문장은 표 아래 '방문과외 수업료 안내'로 통합(중복 제거) -->
     </div>
     <!-- [321-2차] 카드형 → 비교표 (금액·기준 미변경: 방문 = 한 달 주 2회·1회 60분 기준) · [321-3차] 화상과외 행·230,000원 삭제(사용자 요청) -->
     <div class="tu-ptable-wrap">
       <table class="tu-ptable">
-        <caption class="tu-sr">과외마루 1:1 수업료 비교표 (시작 금액, 최종 수업료는 상담에서 확정)</caption>
+        <caption class="tu-sr">과외마루 1:1 방문과외·화상과외 수업료 비교표 (시작 금액, 최종 수업료는 상담에서 확정, 성인 화상과외는 상담 안내)</caption>
         <thead>
           <tr><th scope="col">수업 방식</th><th scope="col">초등학생</th><th scope="col">중학생</th><th scope="col">고등 1·2학년</th><th scope="col">고등 3학년·성인</th></tr>
         </thead>
@@ -1822,12 +1834,20 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
             <td data-label="고등 1·2학년"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>336,000</b><span class="tu-ptable-u">원부터</span></span></td>
             <td data-label="고등 3학년·성인"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>376,000</b><span class="tu-ptable-u">원부터</span></span></td>
           </tr>
+          <!-- [730차] 화상과외 행(운영자 확정 공식 상품 수업료 · 주 2회·1회 60분 기준 · 시작 금액 표기 유지) · 고3 칸은 '고등 3학년'만 — 성인 화상과외는 상담 안내(방문 376,000원 '고등 3학년·성인' 묶음과 구분) -->
+          <tr class="is-online">
+            <th scope="row"><span class="tu-ptable-tag">ONLINE</span><strong>화상과외</strong><small>한 달 주 2회 · 1회 60분 기준</small></th>
+            <td data-label="초등학생"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>236,000</b><span class="tu-ptable-u">원부터</span></span></td>
+            <td data-label="중학생"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>268,000</b><span class="tu-ptable-u">원부터</span></span></td>
+            <td data-label="고등 1·2학년"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>308,000</b><span class="tu-ptable-u">원부터</span></span></td>
+            <td class="has-note" data-label="고등 3학년"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>328,000</b><span class="tu-ptable-u">원부터</span></span><small class="tu-ptable-note">성인 화상과외는 상담 안내</small></td>
+          </tr>
         </tbody>
       </table>
     </div>
     <div class="tu-price-guide"><!-- [328차] 방문과외 수업료 기준(주 2회·1회 60분·월 8회) + 상담 확정 안내 · 금액·표 디자인 미변경 -->
-      <strong>방문과외 수업료 안내</strong>
-      <p>모든 학년의 기본 수업료는 주 2회, 1회 60분, 월 8회 기준입니다. 학년별 시작 수업료를 확인하신 후 상담을 통해 수업 조건과 최종 금액을 안내받으실 수 있습니다.</p>
+      <strong>방문과외·화상과외 수업료 안내</strong>
+      <p>방문과외와 화상과외 모두 기본 수업료는 주 2회, 1회 60분, 월 8회 기준입니다. 학년별 시작 수업료를 확인하신 후 상담을 통해 수업 조건과 최종 금액을 안내받으실 수 있습니다. 성인 과외와 회화·코딩·검정고시 수업료는 각 안내 또는 상담에서 따로 확인해 주세요.</p>
     </div>
     <div class="tu-price-check"><!-- [405차] 결정 기준 = 메인 FAQ '과외비는 어떻게 정해지나요?' 답변과 같은 5가지 · 교재비·보강·환불 등 미확정 정책은 내용 없이 '상담에서 확인할 항목'으로만 표기 -->
       <div>
@@ -1849,10 +1869,11 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
       </div>
     </div>
     <ul class="tu-price-notes">
-      <li><strong>화상과외</strong> 수업료는 상담 시 안내</li>
+      <li><strong>성인 화상과외</strong> 수업료는 상담 시 안내</li><!-- [730차] 초중고 화상과외 수업료는 위 표에 공개 -->
       <li><strong>90분·120분</strong> 수업료는 상담 후 안내</li>
       <li><strong>무료 시범수업</strong> 제공</li>
     </ul>
+    <p class="tu-price-perk"><strong>과외 수업 회원은 온라인독서실을 추가 비용 없이 이용할 수 있습니다.</strong> <a href="#online-study">온라인독서실 안내 보기 <span aria-hidden="true">→</span></a></p><!-- [730차] /tutoring/ #price(726차)와 같은 회원 혜택 한 줄 · 홈은 같은 페이지 #online-study -->
   </div>
 </section>
 
@@ -1967,7 +1988,7 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
       <details><summary>학원과 1:1 과외는 어떻게 선택하면 좋을까요?</summary><div class="faq-answer">학생의 학습 상황에 따라 맞는 방식이 다를 수 있어, 지금 학생에게 무엇이 더 필요한지를 기준으로 선택하시는 것이 좋습니다. 과외마루의 1:1 과외는 선생님과 학생이 1:1로 수업하며 이해 속도에 맞춰 진도를 조정하고, 수업마다 이해도를 확인하며 궁금한 부분을 바로 질문하고 설명을 들을 수 있습니다. 수업 요일·시간대와 주당 횟수는 상담에서 학생 일정에 맞춰 협의합니다. 개별 진도 조정이나 질문·설명 시간이 더 필요한지, 학교·학원 일정과 함께 관리할 수 있는지를 살펴보시고, 판단이 어려우시면 상담에서 학생 상황을 함께 확인해 드립니다.<span class="faq-links"><a href="#price">방문과외 수업료 보기 →</a></span></div></details><!-- [445차] 비교 질문 · 답변 = tutoring/index.html 수업 특성(이해 속도·진도·이해도 확인·질문, 희망 요일·시간대·주당 횟수 상담) 범위 · FAQPage LD 동일 문구(링크 줄 제외) -->
       <details><summary>어떤 지역에서 방문과외가 가능한가요?</summary><div class="faq-answer">방문과외 가능 지역은 선생님 배정 상황에 따라 달라질 수 있어 상담 시 확인 후 안내드립니다. 방문이 어려운 지역이라면 화상과외로 수업하는 방법도 함께 안내드립니다.</div></details>
       <details><summary>선생님은 어떤 기준으로 배정되나요?</summary><div class="faq-answer">상담에서 학생의 학년과 과목, 현재 학습 수준, 학습 목표, 방문·화상 희망 조건을 확인합니다. 확인한 내용을 바탕으로 수업 방향을 정하고 학생에게 맞는 선생님을 안내해 드립니다. 정식 수업 전에는 무료 시범수업으로 수업 방식을 먼저 확인하실 수 있고, 시범수업 후 진행 여부를 결정하시면 1:1 수업을 시작합니다.</div></details><!-- [408차] 1:1과외수업 #process 5단계 기준으로 답변 구체화 · FAQPage LD 동일 문구 -->
-      <details><summary>과외비는 어떻게 정해지나요?</summary><div class="faq-answer">과외비는 학년, 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 위 수업료 안내에 공개한 방문과외 수업료는 시작 금액으로, 한 달 주 2회·1회 60분 기준 초등학생 256,000원부터, 중학생 296,000원부터, 고등 1·2학년 336,000원부터, 고등 3학년·성인 376,000원부터입니다. 화상과외 수업료는 상담 시 안내드리며, 학생에게 맞는 수업 조건과 최종 수업료는 상담에서 확인한 뒤 확정해 안내드립니다.</div></details><!-- [321차] 과외비 답변 = tutoring/index.html #price 공개 금액·기준과 일치(시작 금액 + 상담 확정) · FAQPage LD 동일 문구 · [321-4차] 화상과외 금액 삭제(tutoring 표에서 삭제됨) → 상담 시 안내 -->
+      <details><summary>과외비는 어떻게 정해지나요?</summary><div class="faq-answer">과외비는 학년, 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 위 수업료 안내에 공개한 방문과외 수업료는 시작 금액으로, 한 달 주 2회·1회 60분 기준 초등학생 월 256,000원부터, 중학생 월 296,000원부터, 고등 1·2학년 월 336,000원부터, 고등 3학년·성인 월 376,000원부터입니다. 화상과외 수업료는 같은 기준으로 초등학생 월 236,000원부터, 중학생 월 268,000원부터, 고등 1·2학년 월 308,000원부터, 고등 3학년 월 328,000원부터이며, 성인 화상과외 수업료는 상담 시 안내드립니다. 학생에게 맞는 수업 조건과 최종 수업료는 상담에서 확인한 뒤 확정해 안내드립니다.</div></details><!-- [321차] 과외비 답변 = tutoring/index.html #price 공개 금액·기준과 일치(시작 금액 + 상담 확정) · FAQPage LD 동일 문구 · [321-4차] 화상과외 금액 삭제(tutoring 표에서 삭제됨) → 상담 시 안내 -->
       <details><summary>상담 후 바로 수업을 시작해야 하나요?</summary><div class="faq-answer">상담은 학생의 현재 상황과 필요한 수업 방향을 확인하는 단계입니다. 상담 내용을 바탕으로 선생님을 안내드리고, 정식 수업 전에 무료 시범수업으로 수업 방식을 먼저 확인하실 수 있습니다. 시범수업 후 충분히 검토하신 뒤 정식 수업 진행 여부를 결정하시면 되며, 자세한 진행 절차는 상담 시 확인 후 안내드립니다.</div></details>
     </div>
   </div>

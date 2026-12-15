@@ -11,11 +11,20 @@ const ai = process.argv.indexOf('--root');
 const ROOT = ai > 0 ? path.resolve(process.argv[ai + 1]) : path.resolve(here, '../..');
 
 const SOURCE = 'tutoring/index.html';
+// [730차] 원본 #price 표를 그대로 옮긴 사본(홈 473차) — 방문·화상 행 금액·학년이 원본과 같아야 함
+const COPIES = ['index.html'];
+// [730차] 기본 초중고 화상과외 금액이 나오면 안 되는 전문수업 폴더(회화·코딩 — 각자 가격 정책)
+//   검정고시(ged/)는 과목당 268,000·308,000원이 별도 정책으로 같은 숫자라 제외
+const SPECIAL_DIRS = ['conversation', 'coding'];
 // 공개 수업료를 문장으로 옮겨 적은 곳. 가격을 다른 페이지에 새로 적으면 여기에도 추가합니다.
+//   visit: 방문 금액 필수(기본 true) · online: 화상 금액 필수(기본 false) · month: '월 N회' 필수(기본 true)
 const TARGETS = [
   { file: 'area/ulsan/nam/math/index.html', question: '남구 수학과외 비용은 어떻게 정해지나요?' },
   // [719차] /tutoring/ #faq(717차) 학년별 과외비용 답변 — 화면은 <details><summary>·<div class="faq-answer"> 형식
   { file: 'tutoring/index.html', question: '초등학생·중학생·고등학생 과외비용은 어떻게 달라지나요?' },
+  // [730차] 화상과외 수업료 공개 후 방문·화상 금액을 함께 적은 FAQ
+  { file: 'tutoring/index.html', question: '방문과외와 화상과외는 수업 방식과 수업료가 어떻게 다른가요?', visit: false, online: true, month: false },
+  { file: 'index.html', question: '과외비는 어떻게 정해지나요?', online: true, month: false },
 ];
 
 const errors = [];
@@ -24,33 +33,73 @@ const text = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').repl
 const read = rel => { const p = path.join(ROOT, rel); if (!fs.existsSync(p)) { fail(rel, '파일', '없음'); return null; } return fs.readFileSync(p, 'utf8'); };
 
 // ── 1. 원본 표 읽기 ──
+// [730차] 행 하나(방문 is-visit / 화상 is-online)의 학년별 칸 — td에 class가 붙어도 읽음
+function readRow(rel, sec, cls, name, head) {
+  const row = (sec.match(new RegExp(`<tr class="${cls}">[\\s\\S]*?<\\/tr>`)) || [])[0];
+  if (!row) { fail(rel, `#price ${name} 행`, '없음'); return null; }
+  const cells = [...row.matchAll(/<td[^>]*?data-label="([^"]+)"[^>]*>([\s\S]*?)<\/td>/g)].map(m => {
+    const m2 = m[2].match(/<span class="tu-ptable-m">([^<]*)<\/span><b>([\d,]+)<\/b><span class="tu-ptable-u">([^<]*)<\/span>/);
+    return { grade: m[1], unit: m2 && m2[1].trim(), amount: m2 && m2[2], suffix: m2 && m2[3].trim(), note: text(m[2].replace(/<span class="tu-ptable-price">[\s\S]*?<\/span><\/span>/, '')) };
+  });
+  if (!cells.length) fail(rel, `#price ${name} 금액 칸`, '읽지 못함');
+  cells.forEach((c, i) => {
+    if (!c.amount) fail(rel, `${name} ${c.grade} 칸`, '금액 형식을 읽지 못함');
+    // 방문 = 머리글과 같은 이름 · 화상 = 머리글 앞부분('고등 3학년·성인' → '고등 3학년')까지 허용
+    if (cls === 'is-visit' ? head[i] !== c.grade : !(head[i] || '').startsWith(c.grade)) fail(rel, `${name} ${c.grade} 칸`, `표 머리글(${head[i]})과 data-label 불일치`);
+    // 화상 행이 머리글의 '성인'을 빼고 적었다면 그 칸에 '성인 … 상담' 안내가 있어야 함(고3 화상 금액을 성인에 적용한 것으로 읽히지 않게)
+    if (cls === 'is-online' && /성인/.test(head[i] || '') && !/성인/.test(c.grade) && !/성인[^.]*상담/.test(c.note)) fail(rel, `${name} ${c.grade} 칸`, `머리글(${head[i]})의 성인 화상 수업료 안내('성인 … 상담')가 없음`);
+    if (c.unit !== '월') fail(rel, `${name} ${c.grade} 단위`, `'월'이 아님 (${c.unit})`);
+    if (c.suffix !== '원부터') fail(rel, `${name} ${c.grade} 조건`, `'원부터'가 아님 (${c.suffix})`);
+  });
+  const small = text((row.match(/<small>([\s\S]*?)<\/small>/) || [])[1] || '');
+  return { cells, small };
+}
+function readTable(rel, html) {
+  const sec = (html.match(/<section[^>]*id="price"[\s\S]*?<\/section>/) || [])[0];
+  if (!sec) { fail(rel, '#price', '섹션 없음'); return null; }
+  const head = [...sec.matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)].map(m => text(m[1])).slice(1);
+  const visit = readRow(rel, sec, 'is-visit', '방문과외', head);
+  const online = readRow(rel, sec, 'is-online', '화상과외', head);
+  return visit && online ? { sec, visit, online } : null;
+}
+const num = a => Number(String(a).replace(/,/g, ''));
 function readSource() {
   const html = read(SOURCE); if (!html) return null;
-  const sec = (html.match(/<section[^>]*id="price"[\s\S]*?<\/section>/) || [])[0];
-  if (!sec) { fail(SOURCE, '#price', '섹션 없음'); return null; }
-  const row = (sec.match(/<tr class="is-visit">[\s\S]*?<\/tr>/) || [])[0];
-  if (!row) { fail(SOURCE, '#price 방문과외 행', '없음'); return null; }
-  const head = [...sec.matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)].map(m => text(m[1])).slice(1);
-  const cells = [...row.matchAll(/<td data-label="([^"]+)">([\s\S]*?)<\/td>/g)].map(m => {
-    const m2 = m[2].match(/<span class="tu-ptable-m">([^<]*)<\/span><b>([\d,]+)<\/b><span class="tu-ptable-u">([^<]*)<\/span>/);
-    return { grade: m[1], unit: m2 && m2[1].trim(), amount: m2 && m2[2], suffix: m2 && m2[3].trim() };
-  });
-  if (!cells.length) fail(SOURCE, '#price 금액 칸', '읽지 못함');
-  cells.forEach((c, i) => {
-    if (!c.amount) fail(SOURCE, `${c.grade} 칸`, '금액 형식을 읽지 못함');
-    if (head[i] !== c.grade) fail(SOURCE, `${c.grade} 칸`, `표 머리글(${head[i]})과 data-label 불일치`);
-    if (c.unit !== '월') fail(SOURCE, `${c.grade} 단위`, `'월'이 아님 (${c.unit})`);
-    if (c.suffix !== '원부터') fail(SOURCE, `${c.grade} 조건`, `'원부터'가 아님 (${c.suffix})`);
-  });
+  const t = readTable(SOURCE, html); if (!t) return null;
+  const { sec, visit, online } = t;
   const guide = text((sec.match(/<div class="tu-price-guide">([\s\S]*?)<\/div>/) || [])[1] || '');
   const b = guide.match(/주\s*(\d+)회,\s*1회\s*(\d+)분,\s*월\s*(\d+)회 기준/);
   if (!b) { fail(SOURCE, '수업 기준', `'주 N회, 1회 N분, 월 N회 기준' 문장을 찾지 못함`); return null; }
   const basis = { perWeek: b[1], minutes: b[2], perMonth: b[3] };
-  const small = text((row.match(/<small>([\s\S]*?)<\/small>/) || [])[1] || '');
-  const sb = small.match(/주\s*(\d+)회\s*·\s*1회\s*(\d+)분/);
-  if (!sb || sb[1] !== basis.perWeek || sb[2] !== basis.minutes) fail(SOURCE, '수업 기준', `표 행 설명(${small})과 안내문(${guide.slice(0, 40)}…) 불일치`);
+  for (const [name, r] of [['방문과외', visit], ['화상과외', online]]) {
+    const sb = r.small.match(/주\s*(\d+)회\s*·\s*1회\s*(\d+)분/);
+    if (!sb || sb[1] !== basis.perWeek || sb[2] !== basis.minutes) fail(SOURCE, '수업 기준', `${name} 행 설명(${r.small})과 안내문(${guide.slice(0, 40)}…) 불일치`);
+  }
   if (Number(basis.perWeek) * 4 !== Number(basis.perMonth)) fail(SOURCE, '수업 기준', `주 ${basis.perWeek}회와 월 ${basis.perMonth}회가 맞지 않음`);
-  return { cells, basis };
+  // [730차] 방문·화상 행이 서로 바뀌거나 같은 금액이 들어간 경우(화상 < 방문이어야 함)
+  if (visit.cells.length !== online.cells.length) fail(SOURCE, '방문·화상 행', `칸 수가 다름 (${visit.cells.length}/${online.cells.length})`);
+  online.cells.forEach((c, i) => { const v = visit.cells[i]; if (v && c.amount && v.amount && num(c.amount) >= num(v.amount)) fail(SOURCE, `${c.grade} 방문·화상`, `화상(${c.amount})이 방문(${v.amount})보다 작지 않음 — 행이 바뀌었는지 확인`); });
+  return { cells: visit.cells, online: online.cells, basis };
+}
+// [730차] 원본 표 사본(홈)이 원본과 같은지
+function checkCopy(rel, src) {
+  const html = read(rel); if (!html) return;
+  const t = readTable(rel, html); if (!t) return;
+  for (const [name, a, b] of [['방문과외', t.visit.cells, src.cells], ['화상과외', t.online.cells, src.online]]) {
+    const s1 = a.map(c => `${c.grade} ${c.amount}${c.suffix}`).join(' / '), s2 = b.map(c => `${c.grade} ${c.amount}${c.suffix}`).join(' / ');
+    if (s1 !== s2) fail(rel, `#price ${name} 행`, `원본(${SOURCE})과 다름: ${s1}`);
+  }
+}
+// [730차] 회화·코딩 페이지에 기본 화상과외 금액이 들어갔는지
+function checkSpecial(src) {
+  const amounts = src.online.map(c => c.amount + '원');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  let n = 0;
+  for (const dir of SPECIAL_DIRS) {
+    const abs = path.join(ROOT, dir); if (!fs.existsSync(abs)) continue;
+    for (const f of walk(abs)) { n++; const t = text(fs.readFileSync(f, 'utf8')); for (const a of amounts) if (t.includes(a)) fail(path.relative(ROOT, f).replace(/\\/g, '/'), '전문수업 가격', `기본 초중고 화상과외 금액 ${a}이 있음`); }
+  }
+  return n;
 }
 
 // ── 2. 대상 FAQ 비교 ──
@@ -67,36 +116,54 @@ function faqAnswers(rel, html, q) {
   }
   return { screen, ld };
 }
-function checkAnswer(rel, where, ans, src) {
-  const amounts = new Set(src.cells.map(c => c.amount));
-  for (const c of src.cells) {
+function checkAnswer(rel, where, ans, src, t) {
+  const wantVisit = t.visit !== false, wantOnline = !!t.online;
+  const amounts = new Set([...(wantVisit ? src.cells : []), ...(wantOnline ? src.online : [])].map(c => c.amount));
+  const groups = [...(wantVisit ? [['방문', src.cells]] : []), ...(wantOnline ? [['화상', src.online]] : [])];
+  for (const [kind, cells] of groups) for (const c of cells) {
     const want = `${c.grade} ${c.unit} ${c.amount}${c.suffix}`;
-    if (!ans.includes(want)) {
+    const at = ans.indexOf(want);
+    if (at < 0) {
       const near = (ans.match(new RegExp(c.grade.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^.]{0,20}?원(?:부터)?')) || [])[0];
-      fail(rel, `${where} ${c.grade}`, `'${want}' 없음` + (near ? ` (현재: '${near}')` : ' (학년 표기 없음)'));
+      fail(rel, `${where} ${kind} ${c.grade}`, `'${want}' 없음` + (near ? ` (현재: '${near}')` : ' (학년 표기 없음)'));
+      continue;
     }
+    // [730차] 방문·화상 혼동: 금액 바로 앞에서 마지막으로 나온 수업 방식이 그 금액의 방식이어야 함
+    const before = ans.slice(0, at), lv = before.lastIndexOf('방문'), lo = before.lastIndexOf('화상');
+    if (kind === '방문' && lo > lv) fail(rel, `${where} 방문 ${c.grade}`, `방문 금액 ${c.amount}원이 '화상' 설명 뒤에 있음`);
+    if (kind === '화상' && lv > lo) fail(rel, `${where} 화상 ${c.grade}`, `화상 금액 ${c.amount}원이 '방문' 설명 뒤에 있음`);
   }
-  for (const a of ans.match(/\d{1,3}(?:,\d{3})+원/g) || []) if (!amounts.has(a.replace('원', ''))) fail(rel, `${where} 금액`, `원본 표에 없는 금액 ${a}`);
+  for (const a of ans.match(/\d{1,3}(?:,\d{3})+원/g) || []) if (!amounts.has(a.replace('원', ''))) fail(rel, `${where} 금액`, `원본 표에 없는(또는 이 질문에서 쓰지 않는) 금액 ${a}`);
+  // [730차] 성인에 기본 화상 금액을 적용한 문장
+  for (const c of src.online) if (new RegExp(`성인[^.]{0,20}?${c.amount.replace(/,/g, ',')}원`).test(ans)) fail(rel, `${where} 성인`, `성인 문맥에 화상 금액 ${c.amount}원`);
   const { perWeek, minutes, perMonth } = src.basis;
-  // 답변 안의 '주 N회'·'1회 N분'·'월 N회'가 모두 원본 값이어야 함(하나 이상 있어야 함)
-  for (const [unit, re, want] of [['주 ?회', /주\s*(\d+)회/g, perWeek], ['1회 ?분', /1회\s*(\d+)분/g, minutes], ['월 ?회', /월\s*(\d+)회/g, perMonth]]) {
+  // 답변 안의 '주 N회'·'1회 N분'·'월 N회'가 모두 원본 값이어야 함(주·1회는 하나 이상 필수, 월 N회는 month가 false면 있을 때만 비교)
+  for (const [unit, re, want, need] of [['주 ?회', /주\s*(\d+)회/g, perWeek, true], ['1회 ?분', /1회\s*(\d+)분/g, minutes, true], ['월 ?회', /월\s*(\d+)회/g, perMonth, t.month !== false]]) {
     const got = [...ans.matchAll(re)].map(m => m[1]);
-    if (!got.length || got.some(n => n !== want)) fail(rel, `${where} 기준`, `${unit.replace('?', want)}이어야 함 (현재: ${got.map(n => unit.replace('?', n)).join(', ') || '없음'})`);
+    if ((need && !got.length) || got.some(n => n !== want)) fail(rel, `${where} 기준`, `${unit.replace('?', want)}이어야 함 (현재: ${got.map(n => unit.replace('?', n)).join(', ') || '없음'})`);
   }
 }
 
 const src = readSource();
-let checked = 0;
-if (src) for (const t of TARGETS) {
-  const html = read(t.file); if (!html) continue;
-  const { screen, ld } = faqAnswers(t.file, html, t.question);
-  if (screen.length !== 1) fail(t.file, '화면 FAQ', `질문 '${t.question}' ${screen.length}개`);
-  if (ld.length !== 1) fail(t.file, 'FAQ JSON-LD', `질문 '${t.question}' ${ld.length}개`);
-  if (screen[0] !== undefined && ld[0] !== undefined && screen[0] !== ld[0]) fail(t.file, '화면·JSON-LD', '답변 문구가 서로 다름');
-  if (screen[0] !== undefined) checkAnswer(t.file, '화면 답변', screen[0], src);
-  if (ld[0] !== undefined) checkAnswer(t.file, 'JSON-LD 답변', ld[0], src);
-  checked++;
+let checked = 0, specialFiles = 0;
+if (src) {
+  for (const c of COPIES) checkCopy(c, src);
+  specialFiles = checkSpecial(src);
+  for (const t of TARGETS) {
+    const html = read(t.file); if (!html) continue;
+    const { screen, ld } = faqAnswers(t.file, html, t.question);
+    if (screen.length !== 1) fail(t.file, '화면 FAQ', `질문 '${t.question}' ${screen.length}개`);
+    if (ld.length !== 1) fail(t.file, 'FAQ JSON-LD', `질문 '${t.question}' ${ld.length}개`);
+    if (screen[0] !== undefined && ld[0] !== undefined && screen[0] !== ld[0]) fail(t.file, '화면·JSON-LD', '답변 문구가 서로 다름');
+    if (screen[0] !== undefined) checkAnswer(t.file, '화면 답변', screen[0], src, t);
+    if (ld[0] !== undefined) checkAnswer(t.file, 'JSON-LD 답변', ld[0], src, t);
+    checked++;
+  }
 }
-if (src) console.log(`원본 ${SOURCE}: ${src.cells.map(c => `${c.grade} ${c.unit} ${c.amount}${c.suffix}`).join(' / ')} · 주 ${src.basis.perWeek}회·1회 ${src.basis.minutes}분·월 ${src.basis.perMonth}회`);
+if (src) {
+  console.log(`원본 ${SOURCE} 방문: ${src.cells.map(c => `${c.grade} ${c.unit} ${c.amount}${c.suffix}`).join(' / ')} · 주 ${src.basis.perWeek}회·1회 ${src.basis.minutes}분·월 ${src.basis.perMonth}회`);
+  console.log(`원본 ${SOURCE} 화상: ${src.online.map(c => `${c.grade} ${c.unit} ${c.amount}${c.suffix}`).join(' / ')}`);
+  console.log(`사본 ${COPIES.join(', ')} · 전문수업 페이지 ${specialFiles}개(${SPECIAL_DIRS.join('·')}) 확인`);
+}
 if (errors.length) { console.log(`불일치 ${errors.length}건:`); errors.forEach(e => console.log('  ✗ ' + e)); process.exit(1); }
 console.log(`가격 일치: 대상 ${checked}/${TARGETS.length}개 통과`);

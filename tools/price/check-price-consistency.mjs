@@ -25,6 +25,16 @@ const TARGETS = [
   // [730차] 화상과외 수업료 공개 후 방문·화상 금액을 함께 적은 FAQ
   { file: 'tutoring/index.html', question: '방문과외와 화상과외는 수업 방식과 수업료가 어떻게 다른가요?', visit: false, online: true, month: false },
   { file: 'index.html', question: '과외비는 어떻게 정해지나요?', online: true, month: false },
+  // [750차] 학년 페이지 수업료 FAQ — grades = 원본 표 칸 번호(그 학년 금액만 요구·허용), 방문 '고등 3학년·성인'은 '고등 3학년'으로 적음
+  { file: 'grade/elementary.html', question: '초등학생 과외 비용은 얼마인가요?', online: true, grades: [0] },
+  { file: 'grade/middle.html', question: '중학생 방문과외와 화상과외 비용은 어떻게 다른가요?', online: true, grades: [1] },
+  { file: 'grade/high.html', question: '고등학생 과외 수업료는 고1·고2와 고3이 어떻게 다른가요?', online: true, grades: [2, 3] },
+];
+// [750차] 학년 페이지 기본 수업료 상자(.gfee … <!-- /gfee -->) — 그 학년 행만, 방문·화상 금액·'월'·'원부터'·수업 기준
+const GRADE_FEES = [
+  { file: 'grade/elementary.html', grades: [0] },
+  { file: 'grade/middle.html', grades: [1] },
+  { file: 'grade/high.html', grades: [2, 3] },
 ];
 
 const errors = [];
@@ -118,13 +128,16 @@ function faqAnswers(rel, html, q) {
 }
 function checkAnswer(rel, where, ans, src, t) {
   const wantVisit = t.visit !== false, wantOnline = !!t.online;
-  const amounts = new Set([...(wantVisit ? src.cells : []), ...(wantOnline ? src.online : [])].map(c => c.amount));
-  const groups = [...(wantVisit ? [['방문', src.cells]] : []), ...(wantOnline ? [['화상', src.online]] : [])];
+  // [750차] grades가 있으면 그 학년 칸만 비교하고, 학년 이름의 '·성인'은 빼고 찾음(학년 페이지)
+  const pick = cells => t.grades ? cells.filter((_, i) => t.grades.includes(i)) : cells;
+  const label = c => t.grades ? c.grade.replace(/·성인$/, '') : c.grade;
+  const amounts = new Set([...(wantVisit ? pick(src.cells) : []), ...(wantOnline ? pick(src.online) : [])].map(c => c.amount));
+  const groups = [...(wantVisit ? [['방문', pick(src.cells)]] : []), ...(wantOnline ? [['화상', pick(src.online)]] : [])];
   for (const [kind, cells] of groups) for (const c of cells) {
-    const want = `${c.grade} ${c.unit} ${c.amount}${c.suffix}`;
+    const want = `${label(c)} ${c.unit} ${c.amount}${c.suffix}`;
     const at = ans.indexOf(want);
     if (at < 0) {
-      const near = (ans.match(new RegExp(c.grade.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^.]{0,20}?원(?:부터)?')) || [])[0];
+      const near = (ans.match(new RegExp(label(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^.]{0,20}?원(?:부터)?')) || [])[0];
       fail(rel, `${where} ${kind} ${c.grade}`, `'${want}' 없음` + (near ? ` (현재: '${near}')` : ' (학년 표기 없음)'));
       continue;
     }
@@ -144,9 +157,36 @@ function checkAnswer(rel, where, ans, src, t) {
   }
 }
 
+// [750차] 학년 페이지 기본 수업료 상자: 행 이름 = 원본 화상 칸 학년 이름, 방문·화상 금액이 그 학년 원본과 같고 다른 금액 없음
+function checkGradeFee(g, src) {
+  const html = read(g.file); if (!html) return;
+  const box = (html.match(/<div class="gfee"[\s\S]*?<!-- \/gfee -->/g) || []);
+  if (box.length !== 1) { fail(g.file, '기본 수업료 상자(.gfee)', `${box.length}개`); return; }
+  const rows = [...box[0].matchAll(/<div class="gfee-row">\s*<p class="gfee-grade">([\s\S]*?)<\/p>([\s\S]*?)<\/ul>/g)];
+  if (rows.length !== g.grades.length) fail(g.file, '기본 수업료 행', `${rows.length}행 (원본 기준 ${g.grades.length}행)`);
+  g.grades.forEach((idx, k) => {
+    const r = rows[k]; if (!r) return;
+    const want = src.online[idx].grade, visit = src.cells[idx], online = src.online[idx];
+    if (text(r[1]) !== want) fail(g.file, `기본 수업료 ${k + 1}행 학년`, `'${text(r[1])}' (원본: '${want}')`);
+    for (const [cls, name, c] of [['is-visit', '방문과외', visit], ['is-online', '화상과외', online]]) {
+      const li = (r[2].match(new RegExp(`<li class="${cls}">([\\s\\S]*?)<\\/li>`)) || [])[1];
+      if (!li) { fail(g.file, `${want} ${name}`, '칸 없음'); continue; }
+      const t2 = text(li);
+      if (!t2.startsWith(name)) fail(g.file, `${want} ${name}`, `수업 방식 이름이 다름 (${t2})`);
+      if (!t2.includes(`${c.unit} ${c.amount}${c.suffix}`)) fail(g.file, `${want} ${name}`, `'${c.unit} ${c.amount}${c.suffix}' 없음 (현재: ${t2})`);
+    }
+  });
+  const allowed = new Set(g.grades.flatMap(i => [src.cells[i].amount, src.online[i].amount]));
+  for (const a of text(box[0]).match(/\d{1,3}(?:,\d{3})+원/g) || []) if (!allowed.has(a.replace('원', ''))) fail(g.file, '기본 수업료 금액', `이 학년 원본에 없는 금액 ${a}`);
+  const { perWeek, minutes, perMonth } = src.basis;
+  if (!text(box[0]).includes(`주 ${perWeek}회 · 1회 ${minutes}분 · 월 ${perMonth}회 기준`)) fail(g.file, '기본 수업료 기준', `'주 ${perWeek}회 · 1회 ${minutes}분 · 월 ${perMonth}회 기준' 없음`);
+  if (!/href="\.\.\/tutoring\/#price"/.test(box[0])) fail(g.file, '기본 수업료', '전체 수업료 안내(/tutoring/#price) 링크 없음');
+}
+
 const src = readSource();
 let checked = 0, specialFiles = 0;
 if (src) {
+  for (const g of GRADE_FEES) checkGradeFee(g, src);
   for (const c of COPIES) checkCopy(c, src);
   specialFiles = checkSpecial(src);
   for (const t of TARGETS) {
@@ -166,4 +206,4 @@ if (src) {
   console.log(`사본 ${COPIES.join(', ')} · 전문수업 페이지 ${specialFiles}개(${SPECIAL_DIRS.join('·')}) 확인`);
 }
 if (errors.length) { console.log(`불일치 ${errors.length}건:`); errors.forEach(e => console.log('  ✗ ' + e)); process.exit(1); }
-console.log(`가격 일치: 대상 ${checked}/${TARGETS.length}개 통과`);
+console.log(`가격 일치: 대상 ${checked}/${TARGETS.length}개 통과 · 학년 페이지 기본 수업료 ${GRADE_FEES.length}개 통과`);

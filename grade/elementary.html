@@ -70,6 +70,14 @@
         },
         {
           "@type": "Question",
+          "name": "초등학생 과외 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 2회·1회 60분·월 8회 기준으로 방문과외는 초등학생 월 256,000원부터, 화상과외는 초등학생 월 236,000원부터입니다. 최종 수업료는 과목과 수업 횟수 등 수업 조건에 따라 상담 시 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "공부 습관도 함께 상담할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -150,6 +158,23 @@
   .glx-list li{padding:14px 16px}
   .glx-links{flex-direction:column;gap:0}
 }
+/* [750차] 학년별 기본 수업료(#fee) — 이 페이지 전용 · /tutoring/ 에메랄드(#006747)·아이보리(#F5F5F0) 계열 · 움직임 없음 · 금액은 /tutoring/#price 원본과 같음(tools/price 검사 대상) */
+.gfee{max-width:760px;margin:28px auto 0;padding:24px 26px 20px;border:1px solid #E4E8E4;border-radius:18px;background:#F5F5F0;word-break:keep-all;scroll-margin-top:132px}
+.gfee h3{margin:0 0 4px;font-size:20px;line-height:1.4;color:#004D38;text-align:center}
+.gfee-basis{margin:0 0 16px;font-size:15px;line-height:1.6;color:#4A5A52;text-align:center}
+.gfee-row+.gfee-row{margin-top:16px}
+.gfee-grade{margin:0 0 8px;font-size:16px;font-weight:800;color:#102a4b}
+.gfee-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.gfee-list li{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:14px 12px;border:1px solid #E4E8E4;border-top:3px solid #102a4b;border-radius:14px;background:#fff;text-align:center}
+.gfee-list li.is-online{border-top-color:#006747}
+.gfee-mode{font-size:15px;font-weight:800;color:#102a4b}
+.gfee-list li.is-online .gfee-mode{color:#006747}
+.gfee-price{color:#161616;font-size:15px;white-space:nowrap}
+.gfee-price b{margin:0 2px;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.gfee-note{margin:14px 0 0;font-size:14.5px;line-height:1.7;color:#4A5A52;text-align:center}
+.gfee-note a{display:inline-flex;align-items:center;min-height:44px;color:#006747;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.gfee{padding:20px 16px 14px;scroll-margin-top:124px}.gfee-price b{font-size:23px}}
+@media (max-width:480px){.gfee-list{grid-template-columns:1fr;gap:8px}.gfee-list li{flex-direction:row;justify-content:space-between;padding:12px 14px;border-top-width:1px;border-left:4px solid #102a4b}.gfee-list li.is-online{border-left-color:#006747;border-top-color:#E4E8E4}.gfee-price b{font-size:21px}}
 </style>
 </head>
 <body>
@@ -483,6 +508,16 @@
         <span class="point-card-more">화상과외 자세히 보기 →</span>
       </a>
     </div>
+    <!-- [750차] 이 학년 기본 수업료만(원본 /tutoring/#price 방문·화상 행) · 최종 수업료는 상담 안내 · 전체 표 링크 유지 -->
+    <div class="gfee" id="fee" role="region" aria-labelledby="gfeeTitle">
+      <h3 id="gfeeTitle">초등학생 과외 기본 수업료</h3>
+      <p class="gfee-basis">주 2회 · 1회 60분 · 월 8회 기준</p>
+      <div class="gfee-row">
+        <p class="gfee-grade">초등학생</p>
+        <ul class="gfee-list"><li class="is-visit"><span class="gfee-mode">방문과외</span><span class="gfee-price">월 <b>256,000</b>원부터</span></li><li class="is-online"><span class="gfee-mode">화상과외</span><span class="gfee-price">월 <b>236,000</b>원부터</span></li></ul>
+      </div>
+      <p class="gfee-note">최종 수업료는 과목과 수업 횟수 등 수업 조건에 따라 상담 시 안내합니다. <a href="../tutoring/#price">전체 수업료 안내 보기</a></p>
+    </div><!-- /gfee -->
   </div>
 </section>
 
@@ -532,6 +567,7 @@
       <details><summary>초등학생은 언제부터 과외를 시작하면 좋나요?</summary><div class="faq-answer">정해진 시작 시기가 있다기보다, 학교 수업 내용을 어려워하거나 혼자 공부하는 습관을 잡는 데 도움이 필요할 때 상담을 고려하시는 경우가 많습니다. 학생의 현재 학습 상황을 먼저 확인한 뒤 수업이 필요한지, 어떤 방향이 좋을지 함께 이야기 나눕니다.</div></details>
       <details><summary>수학과 영어를 함께 상담할 수 있나요?</summary><div class="faq-answer">네, 상담 시 여러 과목을 함께 말씀해 주시면 과목별 학습 상황을 확인해 안내드립니다. 과목별 수업 구성과 선생님 배정은 학생 상황과 수업 조건에 따라 달라질 수 있으며 상담 시 확인 후 안내드립니다.</div></details>
       <details><summary>방문과외와 화상과외 중 어떤 방식이 좋나요?</summary><div class="faq-answer">초등학생은 화면 수업에 익숙한 정도에 따라 집중도가 달라질 수 있어, 선생님과 마주 앉아 수업하는 방문과외를 먼저 고려하는 경우도 있습니다. 이동 시간이나 지역 여건상 화상과외가 편한 경우에는 보호자가 접속과 수업 환경을 함께 챙겨 주시면 좋습니다. 학생의 성향과 일정에 맞는 방식을 상담에서 함께 정합니다.</div></details>
+      <details><summary>초등학생 과외 비용은 얼마인가요?</summary><div class="faq-answer">주 2회·1회 60분·월 8회 기준으로 방문과외는 초등학생 월 256,000원부터, 화상과외는 초등학생 월 236,000원부터입니다. 최종 수업료는 과목과 수업 횟수 등 수업 조건에 따라 상담 시 안내합니다.</div></details><!-- [750차] 학년 기본 수업료 · tools/price 검사 대상 -->
       <details><summary>공부 습관도 함께 상담할 수 있나요?</summary><div class="faq-answer">네, 상담에서 학생의 평소 공부 시간, 숙제 습관, 어려워하는 부분을 함께 말씀해 주시면 수업 방향을 정하는 데 참고합니다. 수업 중 학습 습관을 어떻게 함께 점검할지는 학생 상황과 수업 조건에 따라 달라질 수 있으며 상담 시 확인 후 안내드립니다.</div></details>
       <details><summary>수업 횟수와 시간은 어떻게 정하나요?</summary><div class="faq-answer">주당 수업 횟수와 1회 수업 시간은 학생의 학년, 집중할 수 있는 시간, 과목과 일정을 함께 고려해 정합니다. 학생 상황과 수업 조건에 따라 달라질 수 있으며 상담 시 확인 후 안내드립니다.</div></details>
       <details><summary>무료수업을 받을 수 있나요?</summary><div class="faq-answer">과외마루의 주요 수업은 무료수업이 가능합니다. 구체적인 진행 방식과 조건은 상담 시 안내드립니다.</div></details>

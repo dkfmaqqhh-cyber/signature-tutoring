@@ -42,10 +42,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "공부를 오래 쉬었는데 검정고시 준비가 가능한가요?",
+          "name": "공부를 오래 쉬었거나 기초가 부족해도 검정고시 준비가 가능한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "가능합니다. 먼저 과목별 현재 수준을 확인한 뒤, 기초 개념부터 다시 정리하는 순서로 학습 계획을 세워 진행합니다."
+            "text": "가능합니다. 먼저 과목별 현재 수준을 확인한 뒤, 부족한 기초 개념부터 다시 정리하는 순서로 학습 방향과 계획을 정합니다. 필요한 준비 기간은 현재 학습 수준과 목표, 공부할 수 있는 시간에 따라 달라질 수 있습니다."
           }
         },
         {
@@ -66,10 +66,10 @@
         },
         {
           "@type": "Question",
-          "name": "모든 과목을 다 수업받아야 하나요?",
+          "name": "검정고시 과목 중 필요한 과목만 수업받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 학생이 어려워하는 과목이나 보완이 필요한 과목만 선택해 수업할 수 있으며, 상담에서 과목 구성을 함께 정합니다."
+            "text": "네, 모든 과목을 반드시 수강할 필요는 없습니다. 현재 학습 수준과 준비 상황에 맞춰 수학·영어·국어처럼 어려워하는 과목이나 보완이 필요한 과목만 선택해 수업할 수 있으며, 상담에서 과목 구성을 함께 정합니다. 수업료는 과목당 월 기준이며, 최종 수업료는 선택한 과목과 수업 조건에 따라 안내합니다."
           }
         },
         {
@@ -199,6 +199,10 @@
 .page-ged .ged-price-note { max-width: 760px; margin: 20px auto 0; text-align: center; }
 .page-ged .ged-price-note p { margin: 0; color: #5f6775; font-size: 15.5px; line-height: 1.8; word-break: keep-all; }
 .page-ged .ged-price-note .ged-price-elem { margin-top: 10px; color: var(--brand-navy); font-weight: 800; }
+/* [748차] 수업료 아래 과목 선택 안내 · 관련 학습정보 목적별 묶음 제목 (이 페이지 전용) */
+.page-ged .ged-price-note .ged-price-select { margin-bottom: 10px; color: var(--brand-navy); font-weight: 800; }
+.page-ged .ged-related-group { margin: 16px 0 6px; color: #8f6b2f; font-size: 15px; font-weight: 800; word-break: keep-all; }
+.page-ged .ged-related h3 + .ged-related-group { margin-top: 0; }
 /* [533차] 하단 대형 상담 상자 삭제 → 흰 배경 '선생님'·'FAQ' 섹션이 이어져 위아래 여백이 겹치지 않게 FAQ 위 여백만 없앰 */
 .page-ged #teachers + #faq { padding-top: 0; }
 @media (max-width: 640px) {
@@ -319,7 +323,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
     <a href="../conversation/index.html">원어민회화</a>
     <a href="/coding/">코딩</a>
     <a href="../learning/index.html">학습정보</a>
-    <a class="sig-mobile-cta" href="../consult.html">무료 상담 신청</a>
+    <a class="sig-mobile-cta" href="../consult.html" data-consult-subject="검정고시">무료 상담 신청</a><!-- [748차] 이 페이지 상담 링크 = 관심 과목 '검정고시' 자동 선택 -->
   </nav>
 </header>
 
@@ -337,7 +341,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
       <h1>초·중·고졸 검정고시 과외<br><em>내 수준에 맞는 1:1 <span class="ged-nowrap">과목 수업</span></em></h1>
       <p class="page-lead">기초부터 취약 과목까지, 현재 수준과 목표 시험에 맞춰 준비합니다.<br><span class="ged-nowrap">국내·해외 거주자 수업 가능</span></p>
       <div class="page-actions">
-        <a href="../consult.html" class="btn-navy">검정고시 무료 상담 신청</a>
+        <a href="../consult.html" class="btn-navy" data-consult-subject="검정고시">검정고시 무료 상담 신청</a>
         <a href="#strategy" class="btn-line">수업 과정 살펴보기 ↓</a>
       </div>
     </div>
@@ -618,6 +622,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
       </div>
     </div>
     <div class="ged-price-note">
+      <p class="ged-price-select">검정고시 전 과목을 반드시 수강해야 하는 것은 아닙니다.<br>현재 학습 수준과 취약 과목에 따라 필요한 과목만 선택해 수업할 수 있습니다.</p><!-- [748차] FAQ '필요한 과목만 수업받을 수 있나요?'와 같은 정책 · 여러 과목 할인·단기 과정·초졸 금액은 운영자 확인 전 미기재 -->
       <p>위 금액은 과목별 한 달 수업 기준입니다.<br>실제 수업 시간과 수강 과목은 상담 후 정합니다.<br>수업 구성 변경에 따른 최종 비용은 상담에서 안내합니다.</p>
       <p class="ged-price-elem">초졸 과정 수업료는 상담 시 안내합니다.</p>
     </div>
@@ -650,10 +655,10 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
       <h2>검정고시 자주 묻는 질문</h2>
     </div>
     <div class="faq-list">
-      <details><summary>공부를 오래 쉬었는데 검정고시 준비가 가능한가요?</summary><div class="faq-answer">가능합니다. 먼저 과목별 현재 수준을 확인한 뒤, 기초 개념부터 다시 정리하는 순서로 학습 계획을 세워 진행합니다.</div></details>
+      <details><summary>공부를 오래 쉬었거나 기초가 부족해도 검정고시 준비가 가능한가요?</summary><div class="faq-answer">가능합니다. 먼저 과목별 현재 수준을 확인한 뒤, 부족한 기초 개념부터 다시 정리하는 순서로 학습 방향과 계획을 정합니다. 필요한 준비 기간은 현재 학습 수준과 목표, 공부할 수 있는 시간에 따라 달라질 수 있습니다.</div></details>
       <details><summary>초졸·중졸·고졸 검정고시 모두 수업이 가능한가요?</summary><div class="faq-answer">네, 세 과정 모두 상담 가능합니다. 준비하는 과정과 현재 수준에 맞춰 수업 과목과 순서를 안내해드립니다.</div></details>
       <details><summary>시험까지 기간이 얼마 남지 않았는데 수업할 수 있나요?</summary><div class="faq-answer">남은 기간과 과목별 수준을 확인해 우선순위를 정하고, 꼭 필요한 개념과 기출 유형 중심으로 단기 학습 계획을 안내해드립니다.</div></details>
-      <details><summary>모든 과목을 다 수업받아야 하나요?</summary><div class="faq-answer">아닙니다. 학생이 어려워하는 과목이나 보완이 필요한 과목만 선택해 수업할 수 있으며, 상담에서 과목 구성을 함께 정합니다.</div></details>
+      <details><summary>검정고시 과목 중 필요한 과목만 수업받을 수 있나요?</summary><div class="faq-answer">네, 모든 과목을 반드시 수강할 필요는 없습니다. 현재 학습 수준과 준비 상황에 맞춰 수학·영어·국어처럼 어려워하는 과목이나 보완이 필요한 과목만 선택해 수업할 수 있으며, 상담에서 과목 구성을 함께 정합니다. 수업료는 과목당 월 기준이며, 최종 수업료는 선택한 과목과 수업 조건에 따라 안내합니다.</div></details>
       <details><summary>무료 체험 수업에서는 무엇을 확인하나요?</summary><div class="faq-answer">과목별 현재 학습 상태, 수업 방식의 적합도, 시험까지의 학습 계획 방향을 함께 확인할 수 있습니다. 구체적인 진행 방식은 상담 시 안내드립니다.</div></details>
       <details><summary>검정고시 수업은 방문으로도 진행하나요?</summary><div class="faq-answer">검정고시 수업은 1:1 화상으로만 진행합니다. 방문수업은 진행하지 않습니다.</div></details>
       <details><summary>해외에 거주해도 수업을 받을 수 있나요?</summary><div class="faq-answer">해외 거주자도 상담할 수 있습니다. 거주 국가와 시간대, 희망 과목과 가능한 시간을 확인해 수업 가능 여부와 일정을 안내합니다. 국내 휴대폰 번호가 없다면 카카오톡으로 상담해 주세요.</div></details>
@@ -687,13 +692,62 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
         <li><a href="../area/jeju/ged/">제주 검정고시</a></li>
       </ul>
     </div>
-    <div class="ged-related" aria-labelledby="gedRelatedTitle"><!-- [493차] 직접 관련된 학습정보 글 2개만 연결 -->
+    <div class="ged-related" aria-labelledby="gedRelatedTitle"><!-- [493차] 직접 관련된 학습정보 글 2개만 연결 · [748차] 검정고시 학습정보 9편 전체를 검색 의도별 3묶음으로(기존 3개 유지, 글 내용·일정은 수정 없음) -->
       <h3 id="gedRelatedTitle">함께 보면 좋은 학습정보</h3>
+      <p class="ged-related-group">시험 일정·응시 준비</p>
       <ul>
+        <li><a href="../info/ged-2027-first-exam.html">2027년 검정고시 일정, 공고 시기와 접수 준비 순서</a></li>
         <li><a href="../info/high-school-ged-subjects.html">고졸 검정고시 과목·시간표·합격 점수, 과목합격까지 정리</a></li>
         <li><a href="../info/dropout-ged-process.html">고등학교 자퇴 후 검정고시, 응시 시점과 접수 5단계</a></li>
-        <li><a href="../info/ged-english-math-basics.html">검정고시 영어·수학 기초가 부족할 때, 공부 시작점 찾는 법</a></li><!-- [511차] 영어·수학 기초 학습정보 1개 추가 -->
+        <li><a href="../info/middle-school-dropout-ged.html">중학교 자퇴 후 중졸 검정고시, 정원외 관리부터 과목·일정까지</a></li>
       </ul>
+      <p class="ged-related-group">기초 학습·과목별 공부법</p>
+      <ul>
+        <li><a href="../info/ged-no-base-prep-period.html">노베이스 고졸 검정고시 준비 기간, 3·4·6개월 계획 예시</a></li>
+        <li><a href="../info/ged-english-math-basics.html">검정고시 영어·수학 기초가 부족할 때, 공부 시작점 찾는 법</a></li><!-- [511차] 영어·수학 기초 학습정보 1개 추가 -->
+        <li><a href="../info/ged-memorize-subjects.html">검정고시 한국사·사회·과학, 30분 과목 공부 순서</a></li>
+      </ul>
+      <p class="ged-related-group">합격 이후 진로</p>
+      <ul>
+        <li><a href="../info/ged-certificate-after-pass.html">검정고시 합격증명서 발급, 합격 후 챙길 서류 정리</a></li>
+        <li><a href="../info/ged-to-university.html">검정고시로 대학 가기, 수시·정시 지원 방법과 준비 순서</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- [748차] 최종 상담 — 회화·일본어 페이지와 같은 공통 블록(.sj-trial, css/style.css) 재사용 · 기존 전화(tel:)·카카오톡 주소, 전화번호 숫자 화면 미표시
+     · 검정고시 기존 안내 용어 '무료 체험수업' 유지(대문 배너·FAQ와 같음) · 상담 버튼 data-consult-subject = 신청서 관심 과목 '검정고시' 자동 선택(script.js 기존 기능)
+     · [533차]에 삭제한 하단 대형 상자와 다른 공통 블록, 운영자 748차 지시로 추가 -->
+<section class="sj-trial" id="ged-consult" aria-labelledby="gedTrialTitle">
+  <div class="container">
+    <div class="sj-trial-box is-right">
+      <div class="sj-trial-body">
+        <span class="sj-trial-badge">FREE TRIAL CLASS</span>
+        <h2 id="gedTrialTitle">검정고시, 혼자 준비하기 어렵다면 <em>지금 수준부터</em> 확인하세요</h2>
+        <p class="sj-trial-desc">중졸·고졸 검정고시를 준비하는 분들을 위해 현재 학습 수준과 부족한 과목을 확인하고, 필요한 과목 중심으로 1:1 화상수업을 상담합니다.<br>세부 진행 방식과 조건은 상담 시 안내드립니다.</p>
+        <div class="sj-trial-contacts">
+          <a class="sj-trial-contact phone" href="tel:01058701109" aria-label="전화 상담 연결">
+            <span class="sj-trial-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+            <span class="sj-trial-txt">
+              <span class="sj-trial-label">상담 문의 전화</span>
+              <strong>전화로 상담하기</strong>
+              <small>체험수업·수업 상담을 전화로 문의하실 수 있습니다.</small>
+            </span>
+          </a>
+          <a class="sj-trial-contact kakao" href="https://open.kakao.com/o/sB24cATi" target="_blank" rel="noopener">
+            <span class="sj-trial-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"/></svg></span>
+            <span class="sj-trial-txt">
+              <span class="sj-trial-label">카카오톡 상담</span>
+              <strong>오픈채팅으로 상담하기</strong>
+            </span>
+          </a>
+        </div>
+        <a href="../consult.html" class="btn-gold sj-trial-btn" data-consult-subject="검정고시">검정고시 무료 체험수업 신청</a>
+      </div>
+      <div class="sj-trial-visual"><!-- [487차] 하단 상담 영역 공통 인물 이미지 · 역할 설명 없이 alt만 -->
+        <div class="sj-trial-photo"><img src="../images/consult-guide-portrait.webp" alt="책상 앞에서 상담을 안내하는 모습을 표현한 AI 생성 인물 이미지" width="800" height="1000" loading="lazy" decoding="async"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -705,7 +759,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   <div class="tb-lt-inner">
     <span class="tb-lt-guide" aria-hidden="true"><img src="../images/conversation-level-guide-120.webp" srcset="../images/conversation-level-guide-120.webp 109w, ../images/conversation-level-guide-240.webp 218w" sizes="95px" width="218" height="240" alt="" loading="lazy" decoding="async"></span>
     <p class="tb-lt-title">검정고시 1:1 화상수업을 먼저 경험해 보세요</p>
-    <a class="tb-lt-btn" href="../consult.html" aria-label="검정고시 무료 체험수업 신청하기">무료 체험수업 신청하기 <span aria-hidden="true">→</span></a>
+    <a class="tb-lt-btn" href="../consult.html" data-consult-subject="검정고시" aria-label="검정고시 무료 체험수업 신청하기">무료 체험수업 신청하기 <span aria-hidden="true">→</span></a>
   </div>
   <button type="button" class="tb-lt-close" aria-label="검정고시 무료 체험수업 안내 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </aside>
@@ -730,11 +784,14 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 
 <script src="../js/script.js"></script>
 <script>
+/* [748차] 공통 떠 있는 '시범수업 신청' 버튼(script.js가 만든 .sig-float .sf-trial)도 이 페이지에서만 관심 과목 '검정고시' 자동 선택 — 공통 script.js 수정 없음 */
+(function () { var a = document.querySelector('.sig-float .sf-trial'); if (a) a.setAttribute('data-consult-subject', '검정고시'); })();
 /* [548차] 무료 시범·체험수업 배너 — 코딩 [501차] 배너 동작 재사용: 대문(.page-hero)을 지나면 표시, 마지막 영역(.site-footer)이 배너 높이만큼 가까워지면 숨김
    · 표시 중: body.tb-on(1024px 이하 하단 상담 띠 숨김) + 실제 배너 높이 --tb-h · 닫기 전까지 --tb-sp(키보드 초점 여백) · 초점이 배너 안에 있는 동안은 숨기지 않음
    · 닫기(버튼·Enter·Space·Esc) → 이 탭 세션 동안 숨김(ged_trial_banner_closed), 하단 상담 띠 복원 · 진입 시 스크롤·초점 이동 없음 */
 (function () {
-  var bar = document.getElementById('tbTrialBanner'), hero = document.querySelector('.page-hero'), fin = document.querySelector('.site-footer');
+  /* [748차] 하단 상담 영역(#ged-consult)이 생겨 그 영역부터 숨김(일본어 페이지 배너와 같은 방식) · 없으면 기존처럼 푸터 기준 */
+  var bar = document.getElementById('tbTrialBanner'), hero = document.querySelector('.page-hero'), fin = document.getElementById('ged-consult') || document.querySelector('.site-footer');
   if (!bar || !hero || !fin) return;
   var KEY = 'ged_trial_banner_closed', closed = false, shown = false, raf = 0, root = document.documentElement, body = document.body;
   try { closed = sessionStorage.getItem(KEY) === '1'; } catch (e) {}

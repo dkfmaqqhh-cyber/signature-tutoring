@@ -1,4 +1,4 @@
-// tools/indexnow/submit.mjs — IndexNow 변경 URL 수동 제출 도구 (746차)
+// tools/indexnow/submit.mjs — IndexNow 변경 URL 수동 제출 도구 (746차 · 749차 제출 기록 위치 = Git 공통 디렉터리)
 // 기본 = dry-run(전송 없음). 실제 전송은 --submit 이 있을 때만, 1회 POST, 재시도 없음.
 // 사용법·보호 규칙은 tools/indexnow/README.md
 import fs from 'node:fs';
@@ -12,7 +12,16 @@ export const ENDPOINT = 'https://api.indexnow.org/indexnow';
 export const MAX_URLS = 20;
 const RESUBMIT_HOURS = 24;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const LOG_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'submit-log.json');
+// [749차] 제출 기록 = Git 공통 디렉터리(<.git>/indexnow/submit-log.json) — 모든 worktree가 같은 기록 사용, worktree를 지워도 남고 커밋·공개되지 않음
+//   · 이 PC의 저장소 안에서만 공유(회사·집 PC 등 다른 복제본과는 공유되지 않음)
+//   · 예전 위치(tools/indexnow/submit-log.json)에 기록이 있으면 읽을 때 합쳐 새 위치로 옮김(삭제하지 않음)
+const LEGACY_LOG = path.join(path.dirname(fileURLToPath(import.meta.url)), 'submit-log.json');
+export function logFile(root = ROOT) {
+  try {
+    const dir = execFileSync('git', ['-C', root, 'rev-parse', '--git-common-dir'], { encoding: 'utf8' }).trim();
+    return dir ? path.join(path.resolve(root, dir), 'indexnow', 'submit-log.json') : null;
+  } catch { return null; }
+}
 // 내부 작업용 경로(공개 콘텐츠가 아님)
 const BLOCKED_PREFIX = ['/backup/', '/tools/', '/reports/', '/.git', '/.github/', '/CLAUDE'];
 
@@ -60,8 +69,24 @@ export function changedUrls(range, root = ROOT) {
     .map(f => '/' + f.replace(/(^|\/)index\.html$/, '$1'));
 }
 
-function readLog() {
-  try { return JSON.parse(fs.readFileSync(LOG_FILE, 'utf8')); } catch { return []; }
+const readJson = f => { try { const v = JSON.parse(fs.readFileSync(f, 'utf8')); return Array.isArray(v) ? v : []; } catch { return []; } };
+// 기록 항목 = { time, status, urls } 만 저장(개인 정보 없음)
+export function readLog(file = logFile(), legacy = LEGACY_LOG) {
+  const log = file ? readJson(file) : [];
+  const key = e => e.time + ' ' + e.status + ' ' + (e.urls || []).join(',');
+  const have = new Set(log.map(key));
+  const add = (legacy && fs.existsSync(legacy) ? readJson(legacy) : []).filter(e => e && e.time && !have.has(key(e)));
+  if (add.length && file) {
+    const merged = [...log, ...add].sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
+    writeLog(merged, file);
+    console.log(`예전 위치 제출 기록 ${add.length}건을 공통 기록으로 옮김: ${file}`);
+    return merged;
+  }
+  return [...log, ...add];
+}
+function writeLog(log, file = logFile()) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(log.slice(-200), null, 1));
 }
 
 // 입력 목록 → 제출 목록(검사·중복 제거·한도·최근 제출 차단)
@@ -106,6 +131,10 @@ async function main() {
   const key = readKey();
   const keyLocation = `${ORIGIN}/${key}.txt`;
   console.log(`모드: ${submit ? '실제 전송(--submit)' : 'dry-run(전송 없음)'}`);
+  const LOG = logFile();
+  console.log(`제출 기록: ${LOG || '찾을 수 없음(git 필요)'}`);
+  // 기록 위치를 모르면 24시간 중복 차단을 보장할 수 없으므로 실제 전송 중단
+  if (submit && !LOG) { console.error('제출 기록 위치(Git 공통 디렉터리)를 찾지 못해 전송하지 않습니다. PATH에 git이 있는지 확인하세요.'); process.exit(1); }
 
   if (checkKey || submit) {
     // 운영 인증 파일 확인(읽기 1회 · 제출 아님)
@@ -150,9 +179,9 @@ async function main() {
   }
   const [label, msg] = STATUS[status] || ['기타', '예상하지 못한 응답. 재시도하지 말고 확인하세요.'];
   console.log(`HTTP ${status} ${label}: ${msg}`);
-  const log = readLog();
+  const log = readLog(LOG);
   log.push({ time: new Date().toISOString(), status, urls: p.ok });
-  fs.writeFileSync(LOG_FILE, JSON.stringify(log.slice(-200), null, 1));
+  writeLog(log, LOG);
   process.exit(status === 200 || status === 202 ? 0 : 1);
 }
 

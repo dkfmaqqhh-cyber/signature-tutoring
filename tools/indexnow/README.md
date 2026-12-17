@@ -41,8 +41,18 @@ node tools/indexnow/submit.mjs --changed <이전 main 커밋>..<병합 커밋> -
 - `/backup/`·`/tools/`·`/reports/`·`CLAUDE` 등 내부 작업용 경로, `.xml`·`.txt` 등 페이지가 아닌 주소 차단
 - 저장소에 없는 페이지, `sitemap.xml`에 없는 주소(예: `/english/index.html` 대신 `/english/`), noindex 페이지 차단
 - 중복 주소 제거
-- 최근 24시간 안에 성공(200·202) 제출한 주소 제외 (기록: 이 PC의 `tools/indexnow/submit-log.json`, 저장소에 올리지 않음)
+- 최근 24시간 안에 성공(200·202) 제출한 주소 제외 (기록 위치는 아래 '제출 기록')
 - 제출 대상이 **20개를 넘으면 전체 중단** (사이트맵 일괄 제출 금지). 더 많이 바뀐 차수는 실제로 중요한 페이지만 골라 지정합니다.
+
+## 제출 기록 [749차]
+- 위치: 이 PC 저장소의 **Git 공통 디렉터리** `<.git>/indexnow/submit-log.json` (`git rev-parse --git-common-dir`로 찾음)
+  - 같은 PC의 모든 worktree가 같은 기록을 씁니다. 작업용 worktree를 지워도 기록은 남습니다.
+  - `.git` 안이라 커밋·Push·Pages 공개되지 않습니다.
+  - 항목은 제출 시각(UTC)·HTTP 상태·URL 목록만 저장합니다(개인 정보 없음, 최근 200건).
+- 예전 위치(`tools/indexnow/submit-log.json`, 746~748차)에 기록이 있으면 읽을 때 공통 기록으로 합칩니다(예전 파일은 지우지 않음).
+- `--submit`은 기록 위치를 찾지 못하면(PATH에 git 없음 등) 전송하지 않습니다.
+- **한계:** 회사 PC·집 PC처럼 따로 복제한 저장소끼리는 기록이 공유되지 않습니다. 다른 PC에서 같은 날 제출했다면 그 PC의 기록을 확인하거나 차수 보고서의 제출 기록으로 중복을 따로 확인합니다.
+- 제출 이력: 748차 `/ged/` 1건(2026-12-17 11:16:27 UTC, HTTP 202)은 공통 기록으로 옮겨 두었습니다.
 
 ## 응답 코드
 | HTTP | 뜻 | 할 일 |

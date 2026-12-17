@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const ROOT = path.resolve(here, '../..');
 const CHECK = path.join(here, 'check-price-consistency.mjs');
-const FILES = ['tutoring/index.html', 'area/ulsan/nam/math/index.html', 'index.html', 'coding/index.html']; // [730차] 홈(표 사본·FAQ)·코딩(전문수업 가격 보호) 추가
+const FILES = ['tutoring/index.html', 'area/ulsan/nam/math/index.html', 'index.html', 'coding/index.html', 'grade/elementary.html', 'grade/middle.html', 'grade/high.html']; // [730차] 홈(표 사본·FAQ)·코딩(전문수업 가격 보호) 추가 · [750차] 학년 페이지 3개(기본 수업료 상자·FAQ)
 const Q = '초등학생·중학생·고등학생 과외비용은 어떻게 달라지나요?';
 
 function makeRoot(mutate, file = 'tutoring/index.html') {
@@ -45,6 +45,11 @@ const cases = [
   { name: '홈 FAQ 화상 금액을 성인에 적용(화면·JSON-LD)', file: 'index.html', expect: 1, want: '성인 문맥에 화상 금액', mutate: h => h.split('고등 3학년 월 328,000원부터이며, 성인 화상과외 수업료는 상담 시 안내드립니다.').join('고등 3학년·성인 월 328,000원부터입니다.') },
   { name: '홈 FAQ 화상 금액을 방문 설명 뒤에 적음', file: 'index.html', expect: 1, want: "'방문' 설명 뒤", mutate: h => h.split('화상과외 수업료는 같은 기준으로').join('방문과외 수업료는 같은 기준으로') },
   { name: '코딩 페이지에 기본 화상 금액 추가', file: 'coding/index.html', expect: 1, want: '전문수업 가격', mutate: h => h.replace('</main>', `<p>월 ${rowAmt(tutoring, 'is-online')}원</p></main>`) },
+  // [750차] 학년 페이지 기본 수업료 상자 — 금액은 사본에서 읽어 바꿈
+  { name: '중학생 상자 방문 금액 변경', file: 'grade/middle.html', expect: 1, want: '중학생 방문과외', mutate: h => h.replace(/(<li class="is-visit">[\s\S]*?<b>)(\d)/, (m, a, d) => a + String((Number(d) % 9) + 1)) },
+  { name: '초등 상자에 다른 학년 금액 추가', file: 'grade/elementary.html', expect: 1, want: '이 학년 원본에 없는 금액', mutate: h => h.replace('<!-- /gfee -->', `<p>월 ${rowAmt(tutoring, 'is-online').replace(/^\d/, d => String((Number(d) % 9) + 1))}원</p><!-- /gfee -->`) },
+  { name: '고등 상자 방문·화상 칸 맞바꿈', file: 'grade/high.html', expect: 1, want: '고등 1·2학년 방문과외', mutate: h => h.replace('<li class="is-visit">', '<li class="@@">').replace('<li class="is-online">', '<li class="is-visit">').replace('<li class="@@">', '<li class="is-online">') },
+  { name: '고등 FAQ 고3 금액 삭제(화면)', file: 'grade/high.html', expect: 1, want: '고등 3학년', mutate: h => h.replace(/(<div class="faq-answer">주 2회·1회 60분·월 8회 기준으로 방문과외는 고등 1·2학년 월 [\d,]+원부터, )고등 3학년 월 [\d,]+원부터/, '$1') },
 ];
 function rowAmt(h, cls) { const row = (h.match(new RegExp(`<tr class="${cls}">[\\s\\S]*?<\\/tr>`)) || [])[0] || ''; return (row.match(/<b>([\d,]+)<\/b>/) || [])[1]; }
 let bad = 0;

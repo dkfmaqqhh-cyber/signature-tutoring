@@ -37,6 +37,12 @@ node tools/price/check-price-consistency.mjs
 - 대상 추가: 홈 '과외비는 어떻게 정해지나요?'(방문+화상), `/tutoring/` '방문과외와 화상과외는 수업 방식과 수업료가 어떻게 다른가요?'(화상) — 위 3번의 홈 FAQ는 이제 자동 점검됩니다.
 - 자체 점검(`test-check-price.mjs`)은 홈·코딩 사본까지 복사해 위 오류 7가지를 일부러 만들어 검출하는지 확인합니다.
 
+## 학년 페이지 기본 수업료 [750차]
+- `GRADE_FEES`: `grade/elementary.html`(초등학생)·`grade/middle.html`(중학생)·`grade/high.html`(고등 1·2학년·고등 3학년)의 `#fee` 상자(`<div class="gfee">` … `<!-- /gfee -->`)
+  - 행 이름이 원본 화상 행 학년 이름과 같고, 방문·화상 칸이 그 학년의 원본 `월 금액원부터`와 같은지, 다른 학년 금액이 없는지, `주 2회 · 1회 60분 · 월 8회 기준` 문장과 `/tutoring/#price` 링크가 있는지
+- `TARGETS`의 학년 FAQ 3개는 `grades`(원본 표 칸 번호)로 그 학년 금액만 요구·허용합니다. 방문 '고등 3학년·성인'은 학년 페이지에서 '고등 3학년'으로 적습니다.
+- 수업료를 바꾸면 원본 표와 함께 이 세 페이지의 상자·FAQ(화면 + JSON-LD)도 같이 바꿉니다.
+
 ## 점검 도구 자체 확인 [719차]
 ```
 node tools/price/test-check-price.mjs

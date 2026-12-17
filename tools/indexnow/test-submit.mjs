@@ -46,5 +46,28 @@ t(`${MAX_URLS + 1}개 → 중단`, r4.overLimit);
 const r5 = prepare(all.slice(0, MAX_URLS), { log: [] });
 t(`${MAX_URLS}개 → 허용`, !r5.overLimit && r5.ok.length === MAX_URLS);
 
+// [749차] 제출 기록 위치 = Git 공통 디렉터리(작업 폴더의 공개 파일이 아님·커밋 안 됨) · 예전 위치 기록 합치기 · 202 기록도 24시간 차단
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { logFile, readLog } from './submit.mjs';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const lf = logFile(root);
+const common = path.resolve(root, execFileSync('git', ['-C', root, 'rev-parse', '--git-common-dir'], { encoding: 'utf8' }).trim());
+t('제출 기록이 Git 공통 디렉터리 안(모든 worktree 공용)', !!lf && lf.startsWith(common + path.sep) && lf.endsWith(path.join('indexnow', 'submit-log.json')));
+const rel = lf ? path.relative(root, lf) : '';
+t('제출 기록이 공개 작업 파일 밖(worktree 밖 또는 .git 안)', !!lf && (rel.startsWith('..') || rel.startsWith('.git' + path.sep)));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'indexnow-test-'));
+const cf = path.join(tmp, 'common', 'indexnow', 'submit-log.json'), lg = path.join(tmp, 'legacy.json');
+const e1 = { time: '2026-12-17T11:16:27.288Z', status: 202, urls: [`${ORIGIN}/ged/`] };
+fs.writeFileSync(lg, JSON.stringify([e1]));
+const m1 = readLog(cf, lg), m2 = readLog(cf, lg);
+t('예전 위치 기록을 공통 기록으로 옮김(다시 읽어도 중복 없음, 예전 파일 보존)', m1.length === 1 && m2.length === 1 && JSON.parse(fs.readFileSync(cf, 'utf8')).length === 1 && fs.existsSync(lg));
+t('202 접수 기록도 24시간 안 재제출 차단', (r => r.recent.length === 1 && r.ok.length === 0)(prepare(['/ged/'], { log: m2, now: Date.parse(e1.time) + 3600e3 })));
+t('24시간이 지나면 다시 제출 가능', prepare(['/ged/'], { log: m2, now: Date.parse(e1.time) + 25 * 3600e3 }).ok.length === 1);
+t('기록 항목은 시각·상태·URL만(개인 정보 없음)', Object.keys(m2[0]).sort().join() === 'status,time,urls');
+fs.rmSync(tmp, { recursive: true, force: true });
+
 console.log(fail ? `\n실패 ${fail}건` : '\n모든 점검 통과(전송 0건)');
 process.exit(fail ? 1 : 0);

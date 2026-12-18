@@ -19,11 +19,14 @@ const ATTRIBUTION_TO_MAKE = false;
 const JOURNEY_IN_MESSAGE = true;
 /* [755차] GA4 분석 동의(Google 동의 모드 v2 Basic 방식) — ANALYTICS_ENABLED = true 일 때만 동작
    · 동의 전·거부 시: Google 태그(gtag.js)를 불러오지 않음 = Google로 가는 요청 0건 · 동의 후에만 불러옴(광고·개인화·Google 신호 끔)
-   · 선택은 이 브라우저 localStorage 'sig_analytics_consent'에 {v, c, t}로 저장 · 아래 판 번호를 바꾸면 다시 묻습니다(처리방침 분석 항목을 바꿀 때)
-   · 하단(푸터) '분석 쿠키 설정' 버튼으로 언제든 동의·철회 · 철회하면 즉시 전송 중지(ga-disable)·_ga 쿠키 삭제
+   · 선택은 이 브라우저 localStorage 'sig_analytics_consent'에 {v, c, x, t, e}로 저장 · 아래 판 번호를 바꾸면 다시 묻습니다(처리방침 분석 항목을 바꿀 때)
+   · 동의 = 분석 쿠키 동의 + 국외 이전(Google LLC) 별도 확인란(x:1)이 모두 있어야 성립 · 동의·거부 기록은 60일 뒤 만료 → 다시 묻습니다
+   · 분석 쿠키(_ga·_ga_*) 만료 60일(cookie_expires)·방문 때마다 연장 안 함(cookie_update:false)
+   · 하단(푸터) '분석 쿠키 설정' 버튼으로 언제든 동의·철회 · 철회하면 즉시 전송 중지(ga-disable)·_ga·_ga_* 쿠키 삭제·완료 안내 · 다른 탭도 storage 이벤트·전송 직전 재확인으로 함께 멈춤
    · UTM: 아래 허용 목록에 있는 값만 GA4 page_location에 남김(빈 목록 = 모두 제거) · 운영자 승인 값만 추가 */
 const ANALYTICS_CONSENT_VERSION = '2026-12-18';
 const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
+const ANALYTICS_CONSENT_DAYS = 60;
 
 /* [221차] 상담 전환 추적 모듈 (window.sigTrack)
    · 클릭 추적: 문서 전체 이벤트 위임 — 상담(consult.html)·전화(tel:)·카카오(open/pf.kakao.com) 링크의 기존 목적지·동작은 바꾸지 않음
@@ -41,10 +44,19 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
     var GA_ON = false; /* [755차] 동의 후 태그를 불러온 뒤에만 true · 철회하면 false */
     var KEY_CONSENT = 'sig_analytics_consent';
     var getConsent = function () {
-      try { var v = JSON.parse(localStorage.getItem(KEY_CONSENT) || 'null'); return v && v.v === ANALYTICS_CONSENT_VERSION && (v.c === 'granted' || v.c === 'denied') ? v.c : null; } catch (e) { return null; }
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY_CONSENT) || 'null');
+        if (!v || v.v !== ANALYTICS_CONSENT_VERSION || typeof v.e !== 'number' || Date.now() > v.e) return null; /* 판이 다르거나 60일 지나면 다시 묻기 */
+        if (v.c === 'granted') return v.x === 1 ? 'granted' : null;
+        return v.c === 'denied' ? 'denied' : null;
+      } catch (e) { return null; }
     };
     var setConsent = function (c) {
-      try { localStorage.setItem(KEY_CONSENT, JSON.stringify({ v: ANALYTICS_CONSENT_VERSION, c: c, t: new Date().toISOString().slice(0, 10) })); } catch (e) {}
+      try {
+        var now = Date.now(), r = { v: ANALYTICS_CONSENT_VERSION, c: c, t: new Date(now).toISOString().slice(0, 10), e: now + ANALYTICS_CONSENT_DAYS * 864e5 };
+        if (c === 'granted') r.x = 1; /* 국외 이전 확인란에 체크한 경우만 */
+        localStorage.setItem(KEY_CONSENT, JSON.stringify(r));
+      } catch (e) {}
     };
     var KEY_LP = 'sig_lp', KEY_CTA = 'sig_cta';
     var ssGet = function (k) { try { var v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
@@ -165,6 +177,7 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
     var ALLOW = { service_type: SERVICE_TYPES, consult_method: METHODS, button_position: POSITIONS, page_type: PAGE_TYPES, ref_source: REF_SOURCES, page_path: 'path', form_id: 'id', field: 'id' };
     var send = function (name, params) {
       if (!GA_ON || window['ga-disable-' + GA4_ID]) return;
+      if (getConsent() !== 'granted') { revokeGA(); return; } /* 다른 탭에서 철회했거나 기록이 만료된 경우 → 이 탭도 즉시 중지 */
       var p = {};
       for (var key in params) {
         var rule = ALLOW[key], v = params[key];
@@ -198,6 +211,8 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
         /* 자동 page_view 끔 → 정리된 위치로 한 번만 수동 전송 · Google 신호·광고 개인화 끔 */
         window.gtag('config', GA4_ID, {
           send_page_view: false,
+          cookie_expires: ANALYTICS_CONSENT_DAYS * 24 * 60 * 60, /* 60일 = 5,184,000초 */
+          cookie_update: false,
           allow_google_signals: false,
           allow_ad_personalization_signals: false,
           page_location: gaLocation(),
@@ -226,6 +241,16 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
       try { if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); } catch (e) {}
       deleteGaCookies();
     };
+    /* 다른 탭에서 동의·철회하면 이 탭도 같은 상태로 */
+    try {
+      window.addEventListener('storage', function (ev) {
+        if (ev.key !== KEY_CONSENT && ev.key !== null) return;
+        var c = getConsent();
+        if (c !== 'granted' && GA_ON) revokeGA();
+        if (c && window.__sigConsentClose) window.__sigConsentClose();
+        if (c === 'granted' && GA_READY && !GA_ON) loadGA();
+      });
+    } catch (e) {}
     var attribution = function () {
       var lp2 = ssGet(KEY_LP) || {}, c = ssGet(KEY_CTA) || {};
       return {
@@ -330,12 +355,18 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
           '.sig-consent-btns{display:flex;gap:8px;flex-wrap:wrap}.sig-consent button,.sig-consent-set{min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}' +
           '.sig-consent .yes{background:#102a4b;color:#fff;border:1px solid #102a4b}.sig-consent .no{background:#fff;color:#102a4b;border:1px solid #102a4b}' +
           '.sig-consent button:focus-visible,.sig-consent-set:focus-visible{outline:3px solid #8a642d;outline-offset:2px}' +
+          '.sig-consent-x{flex:1 1 100%;margin:0;font-size:14px}.sig-consent-x summary{cursor:pointer;font-weight:700;color:#102a4b;min-height:44px;display:inline-flex;align-items:center;gap:6px;list-style:none;text-decoration:underline;text-underline-offset:3px}.sig-consent-x summary::-webkit-details-marker{display:none}.sig-consent-x summary::before{content:"▸";text-decoration:none;display:inline-block}.sig-consent-x[open] summary::before{content:"▾"}' +
+          '.sig-consent-x ul{margin:6px 0 4px;padding-left:20px}.sig-consent-x li{margin:2px 0;word-break:keep-all;overflow-wrap:anywhere}' +
+          '.sig-consent-ck{flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;cursor:pointer;word-break:keep-all}.sig-consent-ck input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#102a4b}' +
+          '.sig-consent-err{flex:1 1 100%;margin:0;color:#a3261b;font-size:14px;font-weight:700}.sig-consent-err:empty{display:none}' +
+          '.sig-consent-msg{display:block;margin:4px 0 0;font-size:14px;font-weight:700}.sig-consent-msg:empty{display:none}' +
           '.sig-consent-set{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 0 10px;padding:4px 10px;background:none;border:0;color:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.85}' +
-          '@media (max-width:640px){.sig-consent{font-size:14px}.sig-consent-in{padding:10px 14px}.sig-consent-btns{width:100%}.sig-consent button{flex:1}}';
+          '@media (max-width:640px){.sig-consent{font-size:14px}.sig-consent-in{padding:10px 14px}.sig-consent-btns{width:100%}.sig-consent button{flex:1}}@media (max-width:360px){.sig-consent button{padding:8px 10px;font-size:14px}.sig-consent .yes{flex:1.6}}';
         document.head.appendChild(st);
       };
       var bar = null;
       var closeBar = function () { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; };
+      window.__sigConsentClose = closeBar;
       var showBar = function (focus) {
         if (bar) return;
         uiCss();
@@ -343,9 +374,24 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
         bar.className = 'sig-consent'; bar.id = 'sigConsent';
         bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '분석 쿠키 사용 동의');
         var pv = /\/privacy\.html$/.test(location.pathname) ? '' : '/privacy.html';
-        bar.innerHTML = '<div class="sig-consent-in"><p>방문 통계를 보기 위해, 동의하신 경우에만 Google 애널리틱스(분석 쿠키)를 사용합니다. 동의하지 않아도 홈페이지와 상담 신청을 그대로 이용할 수 있습니다.' +
-          (pv ? ' <a href="' + pv + '">개인정보처리방침</a>' : '') + '</p><div class="sig-consent-btns"><button type="button" class="yes">동의</button><button type="button" class="no">거부</button></div></div>';
-        bar.querySelector('.yes').addEventListener('click', function () { setConsent('granted'); closeBar(); loadGA(); });
+        bar.innerHTML = '<div class="sig-consent-in"><p>(선택) 방문 통계를 보기 위해, 동의하신 경우에만 Google 애널리틱스(분석 쿠키)를 사용하며 이 정보는 미국 등 국외의 Google로 전송됩니다. 동의하지 않아도 홈페이지와 상담 신청을 그대로 이용할 수 있습니다. 만 14세 미만이면 \'거부\'를 눌러 주세요.' +
+          (pv ? ' <a href="' + pv + '">개인정보처리방침</a>' : '') + '</p>' +
+          '<details class="sig-consent-x"><summary>국외 이전 내용 보기 (받는 자·국가·항목·기간)</summary><ul>' +
+          '<li>받는 자: Google LLC (문의: support.google.com/policies)</li>' +
+          '<li>이전 국가: 미국 및 Google과 그 하위 처리자가 시설을 둔 국가</li>' +
+          '<li>이전 항목: 방문한 페이지 경로와 제목, 거쳐 온 사이트의 도메인, 접속 지역(도시 단위 제외), 기기·브라우저 종류, 분석 쿠키 식별값, 상담·전화·카카오톡 버튼 클릭과 상담 신청서 작성 시작·접수 완료 여부(입력 내용 제외)</li>' +
+          '<li>시기·방법: 동의 후 홈페이지를 볼 때 암호화 연결(HTTPS)로 전송</li>' +
+          '<li>목적: 홈페이지 방문 통계 분석(광고에 이용하지 않음)</li>' +
+          '<li>보유 기간: 개별 방문 기록 2개월 후 자동 삭제(개인을 알 수 없는 합계 통계는 남음), 분석 쿠키 60일, 동의 철회 시 쿠키 즉시 삭제</li>' +
+          '<li>거부 효과: 거부해도 홈페이지·전화·카카오톡·상담 신청을 제한 없이 이용</li></ul></details>' +
+          '<label class="sig-consent-ck"><input type="checkbox" class="xfer"> <span>(국외 이전 동의) 위 내용에 따라 방문 통계 정보가 Google LLC로 국외 이전되는 것에 동의합니다.</span></label>' +
+          '<p class="sig-consent-err" role="alert"></p>' +
+          '<div class="sig-consent-btns"><button type="button" class="yes">동의 (만 14세 이상)</button><button type="button" class="no">거부</button></div></div>';
+        bar.querySelector('.yes').addEventListener('click', function () {
+          var ck = bar.querySelector('.xfer');
+          if (!ck.checked) { bar.querySelector('.sig-consent-err').textContent = '분석 쿠키에 동의하시려면 국외 이전 동의에도 체크해 주세요. 원하지 않으시면 \'거부\'를 눌러 주세요.'; try { ck.focus(); } catch (e) {} return; }
+          setConsent('granted'); closeBar(); loadGA();
+        });
         bar.querySelector('.no').addEventListener('click', function () { setConsent('denied'); closeBar(); revokeGA(); });
         document.body.insertBefore(bar, document.body.firstChild);
         if (focus) try { bar.querySelector('.yes').focus(); } catch (e) {}
@@ -357,12 +403,19 @@ const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
         b.type = 'button'; b.id = 'sigConsentSet'; b.className = 'sig-consent-set'; b.textContent = '분석 쿠키 설정';
         b.addEventListener('click', function () {
           var c = getConsent();
-          if (c === 'granted' && window.confirm('분석 쿠키 동의를 철회할까요? 철회하면 방문 통계를 더 보내지 않습니다.')) { setConsent('denied'); revokeGA(); return; }
-          if (c !== 'granted') { closeBar(); showBar(true); try { window.scrollTo(0, 0); } catch (e) {} }
+          if (c === 'granted' && window.confirm('분석 쿠키 동의를 철회할까요? 철회하면 방문 통계를 더 보내지 않습니다.')) {
+            setConsent('denied'); revokeGA();
+            msg.textContent = '분석 쿠키 동의를 철회했습니다. 분석 쿠키를 지웠고, 이 브라우저에서는 더 이상 방문 통계를 보내지 않습니다.';
+            return;
+          }
+          if (c === 'granted') return;
+          msg.textContent = ''; closeBar(); showBar(true); try { window.scrollTo(0, 0); } catch (e) {}
         });
+        var msg = document.createElement('span'); msg.className = 'sig-consent-msg'; msg.id = 'sigConsentMsg'; msg.setAttribute('role', 'status');
         var foot = document.querySelector('footer'), pl = foot && foot.querySelector('a[href$="privacy.html"]');
         if (pl && pl.parentNode) pl.parentNode.insertBefore(b, pl.nextSibling);
         else (foot || document.body).appendChild(b);
+        b.parentNode.insertBefore(msg, b.nextSibling);
       };
       var initUi = function () {
         try {

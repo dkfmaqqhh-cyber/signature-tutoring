@@ -110,6 +110,14 @@ const ANALYTICS_CONSENT_DAYS = 60;
     }
     /* [755차] GA4 — 사업 분류·버튼 위치 등 정해진 값(허용 목록)만 전송 · 입력값·이름·연락처·학교·상담 내용·주소 쿼리 전송 없음 */
     var SERVICE_TYPES = { tutoring: 1, ged: 1, english: 1, japanese: 1, other_conversation: 1, coding: 1, learning_info: 1, common: 1 };
+    /* [755차] 신청서에서 실제로 고른 사업(inquiry_service) — 과목 버튼 이름만 아래 고정값으로 바꿈 · 직접 입력한 글자·원문은 보내지 않음 */
+    var INQUIRY_TYPES = { tutoring: 1, ged: 1, english: 1, japanese: 1, other_conversation: 1, coding: 1, multiple: 1, unknown: 1 };
+    var SUBJECT_TO_SERVICE = { '국어': 'tutoring', '영어': 'tutoring', '수학': 'tutoring', '과학': 'tutoring', '사회·한국사': 'tutoring', '영어회화': 'english', '일본어': 'japanese', '중국어': 'other_conversation', '한국어·한글': 'other_conversation', '코딩': 'coding', '검정고시': 'ged' };
+    var inquiryOf = function (list) {
+      var found = {}, n = 0, last = 'unknown';
+      for (var i = 0; list && i < list.length; i++) { var v = SUBJECT_TO_SERVICE[String(list[i]).trim()]; if (v && !found[v]) { found[v] = 1; n++; last = v; } }
+      return n > 1 ? 'multiple' : last;
+    };
     var PAGE_TYPES = { home: 1, service: 1, grade: 1, subject: 1, area: 1, info: 1, learning: 1, consult: 1, other: 1 };
     var METHODS = { online_form: 1, phone: 1, kakao: 1 };
     var POSITIONS = { top: 1, body: 1, bottom: 1, floating: 1 };
@@ -174,7 +182,7 @@ const ANALYTICS_CONSENT_DAYS = 60;
         return r.origin === location.origin ? r.origin + cleanPath(r.pathname) : r.origin + '/';
       } catch (e) { return ''; }
     };
-    var ALLOW = { service_type: SERVICE_TYPES, consult_method: METHODS, button_position: POSITIONS, page_type: PAGE_TYPES, ref_source: REF_SOURCES, page_path: 'path', form_id: 'id', field: 'id' };
+    var ALLOW = { service_type: SERVICE_TYPES, inquiry_service: INQUIRY_TYPES, consult_method: METHODS, button_position: POSITIONS, page_type: PAGE_TYPES, ref_source: REF_SOURCES, page_path: 'path', form_id: 'id', field: 'id' };
     var send = function (name, params) {
       if (!GA_ON || window['ga-disable-' + GA4_ID]) return;
       if (getConsent() !== 'granted') { revokeGA(); return; } /* 다른 탭에서 철회했거나 기록이 만료된 경우 → 이 탭도 즉시 중지 */
@@ -361,7 +369,8 @@ const ANALYTICS_CONSENT_DAYS = 60;
           '.sig-consent-err{flex:1 1 100%;margin:0;color:#a3261b;font-size:14px;font-weight:700}.sig-consent-err:empty{display:none}' +
           '.sig-consent-msg{display:block;margin:4px 0 0;font-size:14px;font-weight:700}.sig-consent-msg:empty{display:none}' +
           '.sig-consent-set{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 0 10px;padding:4px 10px;background:none;border:0;color:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.85}' +
-          '@media (max-width:640px){.sig-consent{font-size:14px}.sig-consent-in{padding:10px 14px}.sig-consent-btns{width:100%}.sig-consent button{flex:1}}@media (max-width:360px){.sig-consent button{padding:8px 10px;font-size:14px}.sig-consent .yes{flex:1.6}}';
+          '.sig-c-short{display:none}' +
+          '@media (max-width:640px){.sig-consent{font-size:14px;line-height:1.5}.sig-consent-in{padding:8px 14px;gap:4px 12px}.sig-c-long{display:none}.sig-c-short{display:inline}.sig-consent-btns{width:100%}.sig-consent button{flex:1;min-height:44px;padding:6px 12px}}@media (max-width:360px){.sig-consent button{padding:8px 10px;font-size:14px}.sig-consent .yes{flex:1.6}}';
         document.head.appendChild(st);
       };
       var bar = null;
@@ -374,9 +383,10 @@ const ANALYTICS_CONSENT_DAYS = 60;
         bar.className = 'sig-consent'; bar.id = 'sigConsent';
         bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '분석 쿠키 사용 동의');
         var pv = /\/privacy\.html$/.test(location.pathname) ? '' : '/privacy.html';
-        bar.innerHTML = '<div class="sig-consent-in"><p>(선택) 방문 통계를 보기 위해, 동의하신 경우에만 Google 애널리틱스(분석 쿠키)를 사용하며 이 정보는 미국 등 국외의 Google로 전송됩니다. 동의하지 않아도 홈페이지와 상담 신청을 그대로 이용할 수 있습니다. 만 14세 미만이면 \'거부\'를 눌러 주세요.' +
+        bar.innerHTML = '<div class="sig-consent-in"><p><span class="sig-c-long">(선택) 방문 통계를 보기 위해, 동의하신 경우에만 Google 애널리틱스(분석 쿠키)를 사용하며 이 정보는 미국 등 국외의 Google로 전송됩니다. 동의하지 않아도 홈페이지와 상담 신청을 그대로 이용할 수 있습니다. 만 14세 미만이면 \'거부\'를 눌러 주세요.</span>' +
+          '<span class="sig-c-short">(선택) 방문 통계용 Google 분석 쿠키 · 정보는 미국 등 국외 Google로 전송 · 거부해도 모두 이용 가능 · 만 14세 미만은 \'거부\'</span>' +
           (pv ? ' <a href="' + pv + '">개인정보처리방침</a>' : '') + '</p>' +
-          '<details class="sig-consent-x"><summary>국외 이전 내용 보기 (받는 자·국가·항목·기간)</summary><ul>' +
+          '<details class="sig-consent-x"><summary>국외 이전 내용 보기<span class="sig-c-long"> (받는 자·국가·항목·기간)</span></summary><ul>' +
           '<li>받는 자: Google LLC (문의: support.google.com/policies)</li>' +
           '<li>이전 국가: 미국 및 Google과 그 하위 처리자가 시설을 둔 국가</li>' +
           '<li>이전 항목: 방문한 페이지 경로와 제목, 거쳐 온 사이트의 도메인, 접속 지역(도시 단위 제외), 기기·브라우저 종류, 분석 쿠키 식별값, 상담·전화·카카오톡 버튼 클릭과 상담 신청서 작성 시작·접수 완료 여부(입력 내용 제외)</li>' +
@@ -384,7 +394,7 @@ const ANALYTICS_CONSENT_DAYS = 60;
           '<li>목적: 홈페이지 방문 통계 분석(광고에 이용하지 않음)</li>' +
           '<li>보유 기간: 개별 방문 기록 2개월 후 자동 삭제(개인을 알 수 없는 합계 통계는 남음), 분석 쿠키 60일, 동의 철회 시 쿠키 즉시 삭제</li>' +
           '<li>거부 효과: 거부해도 홈페이지·전화·카카오톡·상담 신청을 제한 없이 이용</li></ul></details>' +
-          '<label class="sig-consent-ck"><input type="checkbox" class="xfer"> <span>(국외 이전 동의) 위 내용에 따라 방문 통계 정보가 Google LLC로 국외 이전되는 것에 동의합니다.</span></label>' +
+          '<label class="sig-consent-ck"><input type="checkbox" class="xfer"> <span>(국외 이전 동의) 위 내용에 따라 <span class="sig-c-long">방문 통계 정보가 </span>Google LLC로 국외 이전되는 것에 동의합니다.</span></label>' +
           '<p class="sig-consent-err" role="alert"></p>' +
           '<div class="sig-consent-btns"><button type="button" class="yes">동의 (만 14세 이상)</button><button type="button" class="no">거부</button></div></div>';
         bar.querySelector('.yes').addEventListener('click', function () {
@@ -430,14 +440,14 @@ const ANALYTICS_CONSENT_DAYS = 60;
     var leadSent = {};
     window.sigTrack = {
       event: function (name, params) { try { if (/^[a-z_]{3,40}$/.test(name)) send(name, params || {}); } catch (e) {} },
-      lead: function (submitId) {
+      lead: function (submitId, subjects) {
         try {
           if (!submitId || leadSent[submitId]) return;
           leadSent[submitId] = true;
           var at = attribution();
-          /* [755차] 사업 분류 = 상담 버튼을 누른 페이지(확인된 경우) → 없으면 처음 연 페이지 · 신청서에서 고른 과목은 쓰지 않음 */
+          /* [755차] service_type = 상담 버튼을 누른 페이지(확인된 경우) → 없으면 처음 연 페이지 · inquiry_service = 신청서에서 고른 과목 버튼의 사업 분류(고정값만) */
           var srcPage = entry && entry.status === 'ok' && entry.clickPage ? entry.clickPage : (at.landing_page !== 'unknown' ? at.landing_page : '');
-          send('generate_lead', { form_id: 'consult', consult_method: 'online_form', service_type: srcPage ? serviceOf(srcPage) : 'common', page_type: 'consult', page_path: PAGE });
+          send('generate_lead', { form_id: 'consult', consult_method: 'online_form', service_type: srcPage ? serviceOf(srcPage) : 'common', inquiry_service: inquiryOf(subjects), page_type: 'consult', page_path: PAGE });
         } catch (e) {}
       },
       attribution: function () { try { return attribution(); } catch (e) { return null; } },
@@ -995,6 +1005,7 @@ window.addEventListener("load", function(){
 
     setSubmitting(true);
     var submitId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); /* [221차] generate_lead 중복 방지용 제출 ID (개인정보 아님) */
+    var leadSubjects = subjTokens(); /* [755차] 접수 성공 뒤 입력 초기화 전에 고른 과목 보관 — 추적 모듈에서 고정 분류값으로만 바뀌어 전송 */
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
 
@@ -1025,7 +1036,7 @@ window.addEventListener("load", function(){
             setLastSent();
             try { resetAfterSuccess(); } catch (err) {}
             show('success', MSG_MAKE_SUCCESS);
-            try { window.sigTrack.lead(submitId); } catch (err) {} /* [221차] Make 2xx 확인 후에만 generate_lead */
+            try { window.sigTrack.lead(submitId, leadSubjects); } catch (err) {} /* [221차] Make 2xx 확인 후에만 generate_lead */
           } else if (result === 'unknown') {
             show('error', MSG_MAKE_UNKNOWN); /* 입력 내용 유지 · 중복 접수를 막기 위해 다시 보내기 전 확인 안내 */
           } else if (result === 'check') {

@@ -17,6 +17,13 @@ const ATTRIBUTION_TO_MAKE = false;
 /* [454차] 상담 접수 경로를 기존 message 끝 [접수 경로] 블록으로만 전달 (새 Make 필드 없음 · 기존 12개 필드 그대로 · GA4는 계속 꺼짐)
    · 아래 [221차] 모듈의 탭 단위 sessionStorage 기록(최초 방문·상담 클릭)만 사용 · false 로 두면 [접수 경로] 블록 없이 이전과 같음 */
 const JOURNEY_IN_MESSAGE = true;
+/* [755차] GA4 분석 동의(Google 동의 모드 v2 Basic 방식) — ANALYTICS_ENABLED = true 일 때만 동작
+   · 동의 전·거부 시: Google 태그(gtag.js)를 불러오지 않음 = Google로 가는 요청 0건 · 동의 후에만 불러옴(광고·개인화·Google 신호 끔)
+   · 선택은 이 브라우저 localStorage 'sig_analytics_consent'에 {v, c, t}로 저장 · 아래 판 번호를 바꾸면 다시 묻습니다(처리방침 분석 항목을 바꿀 때)
+   · 하단(푸터) '분석 쿠키 설정' 버튼으로 언제든 동의·철회 · 철회하면 즉시 전송 중지(ga-disable)·_ga 쿠키 삭제
+   · UTM: 아래 허용 목록에 있는 값만 GA4 page_location에 남김(빈 목록 = 모두 제거) · 운영자 승인 값만 추가 */
+const ANALYTICS_CONSENT_VERSION = '2026-12-18';
+const UTM_ALLOW = { utm_source: [], utm_medium: [], utm_campaign: [] };
 
 /* [221차] 상담 전환 추적 모듈 (window.sigTrack)
    · 클릭 추적: 문서 전체 이벤트 위임 — 상담(consult.html)·전화(tel:)·카카오(open/pf.kakao.com) 링크의 기존 목적지·동작은 바꾸지 않음
@@ -30,7 +37,15 @@ const JOURNEY_IN_MESSAGE = true;
   if (!ACTIVE || window.__sigTrackInit) return;
   window.__sigTrackInit = true;
   try {
-    var GA_ON = ANALYTICS_ENABLED === true && /^G-[A-Z0-9]{4,}$/.test(String(GA4_ID));
+    var GA_READY = ANALYTICS_ENABLED === true && /^G-[A-Z0-9]{4,}$/.test(String(GA4_ID));
+    var GA_ON = false; /* [755차] 동의 후 태그를 불러온 뒤에만 true · 철회하면 false */
+    var KEY_CONSENT = 'sig_analytics_consent';
+    var getConsent = function () {
+      try { var v = JSON.parse(localStorage.getItem(KEY_CONSENT) || 'null'); return v && v.v === ANALYTICS_CONSENT_VERSION && (v.c === 'granted' || v.c === 'denied') ? v.c : null; } catch (e) { return null; }
+    };
+    var setConsent = function (c) {
+      try { localStorage.setItem(KEY_CONSENT, JSON.stringify({ v: ANALYTICS_CONSENT_VERSION, c: c, t: new Date().toISOString().slice(0, 10) })); } catch (e) {}
+    };
     var KEY_LP = 'sig_lp', KEY_CTA = 'sig_cta';
     var ssGet = function (k) { try { var v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
     var ssSet = function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -81,36 +96,136 @@ const JOURNEY_IN_MESSAGE = true;
       clearCta();
       window.addEventListener('pageshow', function (ev) { if (ev.persisted) clearCta(); });
     }
-    /* GA4 (허용 키만 전송) */
-    var ALLOW = { cta_type: 1, page_path: 1, form_id: 1, landing_page: 1, landing_ref: 1, cta_page: 1, field: 1, transport_type: 1 };
-    var send = noop;
-    if (GA_ON) {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
-      document.head.appendChild(s);
-      window.gtag('js', new Date());
-      /* 자동 page_view 끔(send_page_view:false) → 아래에서 정리된 위치로 한 번만 수동 전송 */
-      window.gtag('config', GA4_ID, {
-        send_page_view: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        page_location: location.origin + PAGE,
-        page_referrer: ''
-      });
-      send = function (name, params) {
-        var p = {};
-        for (var key in params) if (ALLOW[key] && params[key] != null) p[key] = cleanText(params[key]);
-        p.send_to = GA4_ID;
-        window.gtag('event', name, p);
-      };
-      if (!window.__sigPageViewSent) {
-        window.__sigPageViewSent = true;
-        send('page_view', { page_path: PAGE });
+    /* [755차] GA4 — 사업 분류·버튼 위치 등 정해진 값(허용 목록)만 전송 · 입력값·이름·연락처·학교·상담 내용·주소 쿼리 전송 없음 */
+    var SERVICE_TYPES = { tutoring: 1, ged: 1, english: 1, japanese: 1, other_conversation: 1, coding: 1, learning_info: 1, common: 1 };
+    var PAGE_TYPES = { home: 1, service: 1, grade: 1, subject: 1, area: 1, info: 1, learning: 1, consult: 1, other: 1 };
+    var METHODS = { online_form: 1, phone: 1, kakao: 1 };
+    var POSITIONS = { top: 1, body: 1, bottom: 1, floating: 1 };
+    var REF_SOURCES = { naver: 1, naver_blog: 1, google: 1, bing: 1, chatgpt: 1, gemini: 1, perplexity: 1, copilot: 1, other: 1, direct: 1, internal: 1 };
+    /* 사업 분류: 페이지 경로 기준(신청서에서 고른 과목과 무관) · 지역 코딩 페이지는 코딩, 그 밖의 지역·학년·과목 페이지는 교과과외 */
+    var serviceOf = function (p) {
+      p = String(p || '');
+      if (/^\/ged\//.test(p) || /^\/program\/geomjeong/.test(p) || /^\/area\/.+\/ged\//.test(p)) return 'ged';
+      if (/^\/english\//.test(p)) return 'english';
+      if (/^\/conversation\/japanese\//.test(p)) return 'japanese';
+      if (/^\/conversation\//.test(p) || /^\/program\/conversation/.test(p)) return 'other_conversation';
+      if (/^\/coding\//.test(p) || /^\/program\/coding/.test(p) || /^\/area\/.+\/coding\//.test(p)) return 'coding';
+      if (/^\/(info|learning)\//.test(p) || p === '/info.html') return 'learning_info';
+      if (/^\/(tutoring|grade|subject|area)\//.test(p)) return 'tutoring';
+      return 'common';
+    };
+    var pageTypeOf = function (p) {
+      p = String(p || '');
+      if (p === '/' || p === '/index.html') return 'home';
+      if (/\/consult\.html$/.test(p)) return 'consult';
+      if (/^\/info\//.test(p)) return 'info';
+      if (/^\/learning\//.test(p)) return 'learning';
+      if (/^\/area\//.test(p)) return 'area';
+      if (/^\/grade\//.test(p)) return 'grade';
+      if (/^\/subject\//.test(p)) return 'subject';
+      if (/^\/(tutoring|ged|english|conversation|coding|program)\//.test(p)) return 'service';
+      return 'other';
+    };
+    /* 유입 구분: referrer 호스트만 사용 · referrer 없음 = direct(AI 유입으로 보지 않음) */
+    var refSourceOf = function () {
+      try {
+        if (!document.referrer) return 'direct';
+        var h = new URL(document.referrer).hostname.toLowerCase();
+        if (h === location.hostname) return 'internal';
+        if (/(^|\.)blog\.naver\.com$/.test(h)) return 'naver_blog';
+        if (/(^|\.)naver\.com$/.test(h)) return 'naver';
+        if (h === 'gemini.google.com') return 'gemini';
+        if (/^(www\.)?google\.[a-z.]{2,8}$/.test(h)) return 'google';
+        if (h === 'copilot.microsoft.com') return 'copilot';
+        if (/(^|\.)bing\.com$/.test(h)) return 'bing';
+        if (h === 'chatgpt.com' || h === 'chat.openai.com') return 'chatgpt';
+        if (/(^|\.)perplexity\.ai$/.test(h)) return 'perplexity';
+        return 'other';
+      } catch (e) { return 'other'; }
+    };
+    /* GA4 page_location: 경로(정리본) + 허용 목록 UTM만 · page_referrer: 다른 사이트는 도메인까지만, 같은 사이트는 정리된 경로 */
+    var gaLocation = function () {
+      var q = [];
+      try {
+        var sp = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+          var v = sp.get(k), list = UTM_ALLOW[k] || [];
+          if (v && list.indexOf(v) >= 0) q.push(k + '=' + encodeURIComponent(v));
+        });
+      } catch (e) {}
+      return location.origin + (PAGE === '(excluded)' ? '/' : PAGE) + (q.length ? '?' + q.join('&') : '');
+    };
+    var gaReferrer = function () {
+      try {
+        if (!document.referrer) return '';
+        var r = new URL(document.referrer);
+        return r.origin === location.origin ? r.origin + cleanPath(r.pathname) : r.origin + '/';
+      } catch (e) { return ''; }
+    };
+    var ALLOW = { service_type: SERVICE_TYPES, consult_method: METHODS, button_position: POSITIONS, page_type: PAGE_TYPES, ref_source: REF_SOURCES, page_path: 'path', form_id: 'id', field: 'id' };
+    var send = function (name, params) {
+      if (!GA_ON || window['ga-disable-' + GA4_ID]) return;
+      var p = {};
+      for (var key in params) {
+        var rule = ALLOW[key], v = params[key];
+        if (!rule || v == null) continue;
+        if (rule === 'path') { v = cleanPath(v); if (v === '(excluded)') continue; }
+        else if (rule === 'id') { v = String(v); if (!/^[a-z_]{1,30}$/.test(v)) continue; }
+        else if (!rule[v]) continue;
+        p[key] = v;
       }
-    }
+      p.send_to = GA4_ID;
+      window.gtag('event', name, p);
+    };
+    var loadGA = function () {
+      if (!GA_READY || GA_ON) return;
+      try {
+        window['ga-disable-' + GA4_ID] = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        /* Basic 방식: 동의한 뒤에만 이 코드가 실행됨 · 광고 관련 3종은 계속 거부 */
+        window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        if (!window.__sigGaLoaded) {
+          window.__sigGaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+          document.head.appendChild(s);
+          window.gtag('js', new Date());
+        } else {
+          window.gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+        /* 자동 page_view 끔 → 정리된 위치로 한 번만 수동 전송 · Google 신호·광고 개인화 끔 */
+        window.gtag('config', GA4_ID, {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          page_location: gaLocation(),
+          page_referrer: gaReferrer()
+        });
+        GA_ON = true;
+        if (!window.__sigPageViewSent) {
+          window.__sigPageViewSent = true;
+          send('page_view', { page_path: PAGE, page_type: pageTypeOf(PAGE), service_type: serviceOf(PAGE), ref_source: refSourceOf() });
+        }
+      } catch (e) { GA_ON = false; }
+    };
+    var deleteGaCookies = function () {
+      try {
+        var host = location.hostname, doms = ['', host, '.' + host];
+        var parts = host.split('.'); if (parts.length > 2) doms.push('.' + parts.slice(-3).join('.'), '.' + parts.slice(-2).join('.'));
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (n === '_ga' || n.indexOf('_ga_') === 0) doms.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+        });
+      } catch (e) {}
+    };
+    var revokeGA = function () {
+      GA_ON = false;
+      window['ga-disable-' + GA4_ID] = true; /* 이미 불러온 태그도 더 보내지 않음 */
+      try { if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); } catch (e) {}
+      deleteGaCookies();
+    };
     var attribution = function () {
       var lp2 = ssGet(KEY_LP) || {}, c = ssGet(KEY_CTA) || {};
       return {
@@ -128,6 +243,16 @@ const JOURNEY_IN_MESSAGE = true;
       if (a.closest('.ar-hero, .rg-hero, .hero, .tu-hero, .page-hero')) return 'hero';
       if (a.closest('.ar-cta, .mt-midcta')) return 'cta_section';
       if (a.closest('.consult-quick, .consult-guide')) return 'consult_page';
+      return 'body';
+    };
+    /* [755차] GA4 버튼 위치 4가지: 상단(헤더·모바일 메뉴·대문) / 플로팅(고정 위치 요소 안) / 하단(푸터·마지막 상담 영역) / 본문 */
+    var positionOf = function (a, type) {
+      try {
+        for (var el = a; el && el !== document.body; el = el.parentElement) { var ps = getComputedStyle(el).position; if (ps === 'fixed') return 'floating'; }
+      } catch (e) {}
+      if (type === 'float' || type === 'auto_float') return 'floating';
+      if (type === 'header' || type === 'mobile_menu' || type === 'hero') return 'top';
+      if (a.closest('footer, .site-footer, .cta-band, .sj-trial')) return 'bottom';
       return 'body';
     };
     /* [454차] 버튼 문구: aria-label 또는 보이는 글자 · 줄바꿈·제어문자 제거 · 40자 · 메일 주소·긴 숫자가 있으면 기록하지 않음 */
@@ -157,7 +282,11 @@ const JOURNEY_IN_MESSAGE = true;
           if (!/^[가-힣A-Za-z·]{1,20}$/.test(subj)) subj = '';
           ssSet(KEY_CTA, { page: PAGE, type: type, label: ctaLabel(a), subject: subj, newTab: newTab, t: now });
         }
-        if (!aux) send(name, { cta_type: type, page_path: PAGE, transport_type: 'beacon' });
+        /* [755차] 클릭 1번 = 이벤트 1개 · 전화·카카오 클릭은 '접수'가 아님(generate_lead 아님) · 무료 시범·체험 문구 상담 버튼은 trial_click */
+        if (!aux && !(name === 'click_consult' && IS_CONSULT)) {
+          var gaName = name === 'click_call' ? 'phone_click' : name === 'click_kakao' ? 'kakao_click' : (/시범|체험/.test(ctaLabel(a)) ? 'trial_click' : 'consult_click');
+          send(gaName, { consult_method: name === 'click_call' ? 'phone' : name === 'click_kakao' ? 'kakao' : 'online_form', button_position: positionOf(a, type), service_type: serviceOf(PAGE), page_type: pageTypeOf(PAGE), page_path: PAGE });
+        }
       } catch (err) {}
     };
     document.addEventListener('click', function (e) { onLink(e, false); }, true);
@@ -176,6 +305,74 @@ const JOURNEY_IN_MESSAGE = true;
         }
       } catch (e) {}
     }
+    /* [755차] consult_form_start: 상담 신청서 칸을 처음 건드릴 때 한 번 · 어느 칸인지·입력값은 보내지 않음 */
+    if (IS_CONSULT) {
+      var formStarted = false;
+      var onStart = function (e) {
+        try {
+          if (formStarted || !e.target || !e.target.closest || !e.target.closest('#consultForm')) return;
+          formStarted = true;
+          var sp = entry && entry.status === 'ok' && entry.clickPage ? entry.clickPage : '';
+          send('consult_form_start', { form_id: 'consult', consult_method: 'online_form', service_type: sp ? serviceOf(sp) : 'common', page_type: 'consult', page_path: PAGE });
+        } catch (err) {}
+      };
+      document.addEventListener('focusin', onStart, true);
+      document.addEventListener('change', onStart, true);
+    }
+    /* [755차] 분석 동의 안내(맨 위 띠, 고정 위치 아님 → 상담 버튼·하단 띠를 가리지 않음) + 하단 '분석 쿠키 설정' 버튼 · ANALYTICS_ENABLED = true 일 때만 */
+    if (GA_READY) {
+      var uiCss = function () {
+        if (document.getElementById('sigConsentCss')) return;
+        var st = document.createElement('style'); st.id = 'sigConsentCss';
+        st.textContent = '.sig-consent{background:#fbf6ec;border-bottom:1px solid #e8dcc4;color:#26364d;font-size:15px;line-height:1.6}' +
+          '.sig-consent-in{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}' +
+          '.sig-consent p{margin:0;flex:1 1 420px;word-break:keep-all}.sig-consent a{color:#102a4b;font-weight:700;text-decoration:underline;text-underline-offset:3px}' +
+          '.sig-consent-btns{display:flex;gap:8px;flex-wrap:wrap}.sig-consent button,.sig-consent-set{min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}' +
+          '.sig-consent .yes{background:#102a4b;color:#fff;border:1px solid #102a4b}.sig-consent .no{background:#fff;color:#102a4b;border:1px solid #102a4b}' +
+          '.sig-consent button:focus-visible,.sig-consent-set:focus-visible{outline:3px solid #8a642d;outline-offset:2px}' +
+          '.sig-consent-set{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 0 10px;padding:4px 10px;background:none;border:0;color:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.85}' +
+          '@media (max-width:640px){.sig-consent{font-size:14px}.sig-consent-in{padding:10px 14px}.sig-consent-btns{width:100%}.sig-consent button{flex:1}}';
+        document.head.appendChild(st);
+      };
+      var bar = null;
+      var closeBar = function () { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; };
+      var showBar = function (focus) {
+        if (bar) return;
+        uiCss();
+        bar = document.createElement('div');
+        bar.className = 'sig-consent'; bar.id = 'sigConsent';
+        bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '분석 쿠키 사용 동의');
+        var pv = /\/privacy\.html$/.test(location.pathname) ? '' : '/privacy.html';
+        bar.innerHTML = '<div class="sig-consent-in"><p>방문 통계를 보기 위해, 동의하신 경우에만 Google 애널리틱스(분석 쿠키)를 사용합니다. 동의하지 않아도 홈페이지와 상담 신청을 그대로 이용할 수 있습니다.' +
+          (pv ? ' <a href="' + pv + '">개인정보처리방침</a>' : '') + '</p><div class="sig-consent-btns"><button type="button" class="yes">동의</button><button type="button" class="no">거부</button></div></div>';
+        bar.querySelector('.yes').addEventListener('click', function () { setConsent('granted'); closeBar(); loadGA(); });
+        bar.querySelector('.no').addEventListener('click', function () { setConsent('denied'); closeBar(); revokeGA(); });
+        document.body.insertBefore(bar, document.body.firstChild);
+        if (focus) try { bar.querySelector('.yes').focus(); } catch (e) {}
+      };
+      var addSettings = function () {
+        if (document.getElementById('sigConsentSet')) return;
+        uiCss();
+        var b = document.createElement('button');
+        b.type = 'button'; b.id = 'sigConsentSet'; b.className = 'sig-consent-set'; b.textContent = '분석 쿠키 설정';
+        b.addEventListener('click', function () {
+          var c = getConsent();
+          if (c === 'granted' && window.confirm('분석 쿠키 동의를 철회할까요? 철회하면 방문 통계를 더 보내지 않습니다.')) { setConsent('denied'); revokeGA(); return; }
+          if (c !== 'granted') { closeBar(); showBar(true); try { window.scrollTo(0, 0); } catch (e) {} }
+        });
+        var foot = document.querySelector('footer'), pl = foot && foot.querySelector('a[href$="privacy.html"]');
+        if (pl && pl.parentNode) pl.parentNode.insertBefore(b, pl.nextSibling);
+        else (foot || document.body).appendChild(b);
+      };
+      var initUi = function () {
+        try {
+          var c = getConsent();
+          if (c === 'granted') loadGA(); else if (!c) showBar(false);
+          addSettings();
+        } catch (e) {}
+      };
+      if (document.body) initUi(); else document.addEventListener('DOMContentLoaded', initUi);
+    }
     /* 상담 접수 성공(서버 2xx 확인 후)에만 호출 · 같은 제출 ID는 한 번만 */
     var leadSent = {};
     window.sigTrack = {
@@ -185,7 +382,9 @@ const JOURNEY_IN_MESSAGE = true;
           if (!submitId || leadSent[submitId]) return;
           leadSent[submitId] = true;
           var at = attribution();
-          send('generate_lead', { form_id: 'consult', landing_page: at.landing_page, landing_ref: at.landing_ref, cta_page: at.cta_page, cta_type: at.cta_type });
+          /* [755차] 사업 분류 = 상담 버튼을 누른 페이지(확인된 경우) → 없으면 처음 연 페이지 · 신청서에서 고른 과목은 쓰지 않음 */
+          var srcPage = entry && entry.status === 'ok' && entry.clickPage ? entry.clickPage : (at.landing_page !== 'unknown' ? at.landing_page : '');
+          send('generate_lead', { form_id: 'consult', consult_method: 'online_form', service_type: srcPage ? serviceOf(srcPage) : 'common', page_type: 'consult', page_path: PAGE });
         } catch (e) {}
       },
       attribution: function () { try { return attribution(); } catch (e) { return null; } },

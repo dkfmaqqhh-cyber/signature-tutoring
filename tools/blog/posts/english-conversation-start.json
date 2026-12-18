@@ -1,6 +1,7 @@
 {
   "no": 30,
   "slug": "english-conversation-start",
+  "date_modified": "2026-12-18",
   "date": "2026-11-18",
   "title": "기초 영어회화 공부 순서, 단어를 알아도 말하기 어려울 때",
   "description": "단어는 아는데 영어로 말하기 어려운 분을 위해 기초 영어회화 공부 순서를 정리했습니다. 자기소개·일상·여행 표현 예시, 혼자 연습하는 법, 말이 막힐 때 쓰는 표현, 발음·문법 피드백 방법까지 담았습니다.",
@@ -53,7 +54,7 @@
     {
       "id": "online-phone-class",
       "h2": "화상·전화 영어회화 수업은 무엇을 확인하고 고를까요?",
-      "html": "<p>화상과 전화 수업은 각각 장단점이 있어 어느 한쪽이 모든 사람에게 더 낫다고 보기는 어렵습니다. 학습 목적, 연습 환경, 원하는 피드백 방식에 맞는지를 기준으로 고르는 것이 좋습니다.</p><div class=\"post-table-wrap\"><table class=\"post-table\"><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">화상 수업</th><th scope=\"col\">전화 수업</th></tr></thead><tbody><tr><th scope=\"row\">대화 방식</th><td>화면으로 얼굴과 자료를 보며 대화</td><td>음성으로만 대화</td></tr><tr><th scope=\"row\">이런 연습에 맞을 수 있음</th><td>표정·입모양을 보며 말하기, 화면 자료를 함께 보는 연습</td><td>듣기에 집중하는 연습, 짧은 시간 자주 하는 연습</td></tr><tr><th scope=\"row\">미리 확인할 환경</th><td>인터넷, 카메라·마이크, 조용한 장소</td><td>통화가 잘 되는 조용한 장소</td></tr></tbody></table></div><p>어떤 방식이든 상담이나 시범 수업에서 아래 항목을 함께 확인해 보세요.</p><ol class=\"post-check\"><li><strong>수준 확인</strong> — 처음에 지금 말할 수 있는 수준을 확인하나요?</li><li><strong>말하는 시간</strong> — 수업 시간 중 내가 직접 말하는 시간이 충분한가요?</li><li><strong>피드백 방식</strong> — 틀린 표현을 언제, 어떻게 알려 주나요?</li><li><strong>목적에 맞는 주제</strong> — 여행, 업무, 학교처럼 내 목적에 맞는 상황으로 연습하나요?</li><li><strong>일정과 시간대</strong> — 꾸준히 이어 갈 수 있는 요일과 시간대인가요?</li></ol><p>1:1 회화 수업에서는 일반적으로 현재 수준을 먼저 확인한 뒤, 학습자가 직접 말하고 피드백을 받아 다시 말해 보는 방식으로 진행하는 경우가 많습니다. 수업 방식과 수업료는 아래 안내에서 확인할 수 있습니다.</p><div class=\"post-related-grid\"><a class=\"post-related-card\" href=\"../conversation/\"><span class=\"post-related-cat\">회화 수업</span><strong>영어회화 1:1 수업 방식과 수업료 안내</strong></a></div>"
+      "html": "<p>화상과 전화 수업은 각각 장단점이 있어 어느 한쪽이 모든 사람에게 더 낫다고 보기는 어렵습니다. 학습 목적, 연습 환경, 원하는 피드백 방식에 맞는지를 기준으로 고르는 것이 좋습니다.</p><div class=\"post-table-wrap\"><table class=\"post-table\"><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">화상 수업</th><th scope=\"col\">전화 수업</th></tr></thead><tbody><tr><th scope=\"row\">대화 방식</th><td>화면으로 얼굴과 자료를 보며 대화</td><td>음성으로만 대화</td></tr><tr><th scope=\"row\">이런 연습에 맞을 수 있음</th><td>표정·입모양을 보며 말하기, 화면 자료를 함께 보는 연습</td><td>듣기에 집중하는 연습, 짧은 시간 자주 하는 연습</td></tr><tr><th scope=\"row\">미리 확인할 환경</th><td>인터넷, 카메라·마이크, 조용한 장소</td><td>통화가 잘 되는 조용한 장소</td></tr></tbody></table></div><p>어떤 방식이든 상담이나 시범 수업에서 아래 항목을 함께 확인해 보세요.</p><ol class=\"post-check\"><li><strong>수준 확인</strong> — 처음에 지금 말할 수 있는 수준을 확인하나요?</li><li><strong>말하는 시간</strong> — 수업 시간 중 내가 직접 말하는 시간이 충분한가요?</li><li><strong>피드백 방식</strong> — 틀린 표현을 언제, 어떻게 알려 주나요?</li><li><strong>목적에 맞는 주제</strong> — 여행, 업무, 학교처럼 내 목적에 맞는 상황으로 연습하나요?</li><li><strong>일정과 시간대</strong> — 꾸준히 이어 갈 수 있는 요일과 시간대인가요?</li></ol><p>1:1 회화 수업에서는 일반적으로 현재 수준을 먼저 확인한 뒤, 학습자가 직접 말하고 피드백을 받아 다시 말해 보는 방식으로 진행하는 경우가 많습니다. 수업 방식과 수업료는 아래 안내에서 확인할 수 있습니다.</p><div class=\"post-related-grid\"><a class=\"post-related-card\" href=\"../english/\"><span class=\"post-related-cat\">회화 수업</span><strong>영어회화 1:1 수업 방식과 수업료 안내</strong></a></div>"
     }
   ],
   "faq": [

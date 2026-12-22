@@ -502,21 +502,13 @@ body.page-tutoring .vs-hf-text .breadcrumb a:focus-visible { outline: 2px solid 
 /* [435차] /tutoring/#price 직접 진입: 부드러운 스크롤이 웹폰트 적용 전 위치를 목표로 잡아 제목이 헤더 뒤로 지나치던 문제 → 페이지 로드가 끝날 때까지만 즉시 이동(브라우저가 목표 위치를 계속 맞춤), load 뒤 기존 부드러운 스크롤 복원 */
 html:not(.tu-loaded) { scroll-behavior: auto; }
 /* [627차] #choose 방식별 '이런 학생에게 잘 맞아요' 한 줄 + 공통 안내 (이 페이지 전용 · 크림·네이비) */
-.tu-choose-fit { box-sizing: border-box; width: calc(100% - 48px); margin: auto 24px 0; padding: 12px 16px; border-radius: 14px; background: #FBF8F2; color: #28364e; font-size: 16px; font-weight: 700; line-height: 1.6; text-align: center; word-break: keep-all; }
-.tu-choose-fit strong { display: block; margin-bottom: 2px; color: #8A6D2F; font-size: 14px; font-weight: 800; }
 .tu-choose-note { max-width: 1040px; margin: 18px auto 0; color: #4A5568; font-size: 15.5px; line-height: 1.7; text-align: center; word-break: keep-all; }
 /* [633차] 학년별 1:1 수업 아래 국제학교·특목고 재학생 안내 */
 .tu-grade-note { max-width: 860px; margin: 24px auto 0; color: #3a4556; font-size: 16px; line-height: 1.75; text-align: center; word-break: keep-all; }
 @media (max-width: 640px) { .tu-grade-note { font-size: 15px; text-align: left; } }
 /* [629차] 방문과외 카드 방문 가능 여부 안내 */
-.tu-choose-area { margin: 14px 24px 16px; color: #4A5568; font-size: 15px; line-height: 1.65; text-align: center; word-break: keep-all; }
-@media (max-width: 640px) { .tu-choose-area { margin: 12px 18px 14px; font-size: 14.5px; } }
 /* [684차] 방문과외 카드 지역별 방문과외 안내(/area/) 링크 — 배정 안내 문장 바로 아래 · 44px 터치 영역 */
-.tu-choose-arealink { align-self: center; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: -6px 24px 16px; padding: 0 6px; color: #102B4E; font-size: 16px; font-weight: 800; text-decoration: underline; text-decoration-color: #C9A24A; text-decoration-thickness: 2px; text-underline-offset: 5px; word-break: keep-all; }
-.tu-choose-arealink:hover { color: #8A642D; }
-.tu-choose-arealink:focus-visible { outline: 2px solid #102B4E; outline-offset: 3px; border-radius: 6px; }
-@media (max-width: 640px) { .tu-choose-arealink { margin: -4px 18px 14px; font-size: 15.5px; } }
-@media (max-width: 640px) { .tu-choose-fit { width: calc(100% - 36px); margin: auto 18px 0; font-size: 15px; } .tu-choose-note { font-size: 14.5px; } }
+@media (max-width: 640px) { .tu-choose-note { font-size: 14.5px; } }
 /* [696차] #choose 아래 선생님 소개 안내 줄 — 위 안내 문장과 같은 글자 · 링크는 [684차] 지역 링크와 같은 밑줄 · 44px 터치 영역 */
 .tu-choose-teachers { margin-top: 4px; }
 .tu-choose-teachers a { display: inline-flex; align-items: center; min-height: 44px; color: #102B4E; font-weight: 800; text-decoration: underline; text-decoration-color: #C9A24A; text-decoration-thickness: 2px; text-underline-offset: 5px; white-space: nowrap; }
@@ -535,7 +527,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
 @media (max-width:760px){.tu-why-list{grid-template-columns:1fr}.tu-why-list li{padding:18px}}
 /* [763차] 수업 방식 비교표 간결화 + 실시간 화상과외 열만 연한 민트 강조 · 아래 화상과외 강점 4카드·상담 안내 — #choose 안에서만(공통 CSS 미수정)
    · 표 1개를 PC = 5열 표, ≤640 = 비교 항목별 카드(네 방식 2×2)로 같은 HTML 재배치(내용 중복 작성 없음) · 애니메이션·배지 없음 */
-.tu-cmp{--cmp-navy:#102a4b;--cmp-mint:#EAF6F2;--cmp-teal:#0B5E58;--cmp-line:#E4E8EE;max-width:1040px;margin:40px auto 0}
+.tu-cmp{--cmp-navy:#102a4b;--cmp-mint:#EAF6F2;--cmp-teal:#0B5E58;--cmp-line:#E4E8EE;max-width:1040px;margin:0 auto}
 .tu-cmp-title{margin:0;color:var(--cmp-navy);font-size:22px;line-height:1.4;text-align:center;word-break:keep-all}
 .tu-cmp-desc{margin:6px 0 16px;color:#4A5568;font-size:15.5px;line-height:1.6;text-align:center;word-break:keep-all}
 .tu-cmp-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;border:1px solid var(--cmp-line);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.55}
@@ -1186,47 +1178,12 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
   </div>
 </section>
 
-<!-- [318차] CHOOSE YOUR CLASS를 RECOMMENDED FOR 다음으로 이동 · 2. 과외마루 수업 두가지 방식 ([84차] 제목 변경 · 삭제한 '과외마루 수업' 섹션의 핵심 키워드를 카드 안으로 통합 · 링크 없음 · 대문 탭 #visit/#online 이동 위치 · [684차] 방문과외 카드에만 /area/ 링크 1개) -->
+<!-- [318차] #choose 섹션 · [764차] '과외마루 수업 두가지 방식' 제목·설명·방문/화상 소개 카드 2개 삭제(이미지 원본 유지) → 763차 비교표부터 시작
+     · 다른 페이지·대문 탭의 #visit/#online 링크가 끊기지 않도록 id 이동: #visit = 비교표(.tu-cmp), #online = 화상과외 강점(.tu-onl) -->
 <section class="page-section tu-choose" id="choose">
   <div class="container">
-    <div class="section-head center">
-      <div class="kicker">CHOOSE YOUR CLASS</div>
-      <h2>과외마루 수업 두가지 방식</h2>
-      <p>두 방식 모두 전문 과외 선생님이 학생과 1:1로 진행합니다. 학생의 상황에 맞는 방식을 골라보세요.</p><!-- [315차] 전문 과외 선생님 명시 -->
-    </div>
-    <div class="tu-choose-grid">
-      <!-- [82차] 카드 상단 대표 이미지: 기존 방문·화상 수업 이미지(images/lesson-visit.jpg, lesson-online.jpg · 과목과외 수업 방식 카드와 같은 파일) 재사용 · 아이콘 삭제 · 가운데 정렬 -->
-      <article class="tu-choose-card is-visit" id="visit">
-        <span class="tu-choose-img"><img src="../images/lesson-visit.jpg" alt="선생님이 학생 옆에서 직접 지도하는 방문과외 수업" width="1200" height="900" loading="lazy" decoding="async"></span>
-        <span class="tu-choose-tag">VISIT</span>
-        <h3>방문과외</h3>
-        <p class="tu-choose-desc">선생님이 학생의 집으로 찾아가 마주 앉아 진행하는 1:1 수업</p>
-        <ul class="tu-kw" aria-label="방문과외 핵심 키워드">
-          <li>대면 1:1 수업</li>
-          <li>직접 피드백</li>
-          <li>집중 관리</li>
-          <li>익숙한 공간</li>
-        </ul>
-        <p class="tu-choose-area">방문 가능 여부는 선생님 배정 상황에 따라 상담에서 확인해 안내드리며, 방문이 어려운 지역이라면 화상과외로 수업하는 방법도 함께 안내드립니다.</p><!-- [629차] 메인 FAQ '어떤 지역에서 방문과외가 가능한가요?' 확정 답변과 같은 내용 -->
-        <a class="tu-choose-arealink" href="../area/">우리 동네 방문과외 안내 <span aria-hidden="true">→</span></a><!-- [684차] 지역별 과외(/area/)로 가는 링크 · 배정 안내는 위 629차 문장 재사용 -->
-        <p class="tu-choose-fit"><strong>이런 학생에게 잘 맞아요</strong>대면 수업에서 집중이 잘 되는 학생</p>
-      </article>
-      <article class="tu-choose-card is-online" id="online">
-        <span class="tu-choose-img"><img src="../images/lesson-online.jpg" alt="노트북으로 실시간 1:1 화상수업을 하는 학생" width="1200" height="900" loading="lazy" decoding="async"></span>
-        <span class="tu-choose-tag">ONLINE</span>
-        <h3>실시간 화상수업</h3>
-        <p class="tu-choose-desc">각자의 공간에서 화상으로 연결해 실시간으로 진행하는 1:1 수업</p>
-        <ul class="tu-kw" aria-label="실시간 화상수업 핵심 키워드">
-          <li>전국 수업 가능</li>
-          <li>이동시간 없음</li>
-          <li>화면 공유</li>
-          <li>디지털 자료 활용</li>
-        </ul>
-        <p class="tu-choose-fit"><strong>이런 학생에게 잘 맞아요</strong>이동 시간을 줄이거나 지역에 관계없이 수업을 받고 싶은 학생</p>
-      </article>
-    </div>
     <!-- [717차] 학원·인강·방문과외·실시간 화상과외 비교표 → [763차] 운영자 지정 문구로 간결화(7항목·짧은 칸) · 실시간 화상과외 본문 칸(.is-online)만 연한 민트(열 제목은 다른 열과 같은 네이비·흰 글자) · ≤640 비교 항목별 2×2 카드(같은 표 재배치) -->
-    <div class="tu-cmp">
+    <div class="tu-cmp" id="visit">
       <h3 class="tu-cmp-title">우리 아이에게 맞는 수업 방식은?</h3>
       <p class="tu-cmp-desc">수업 방식에 따라 선생님 선택의 폭과 학습 환경이 달라집니다.</p>
       <table class="tu-cmp-table">
@@ -1244,8 +1201,8 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       </table>
       <p class="tu-cmp-note">일반적인 수업 방식의 비교이며 실제 운영 조건은 서비스 및 선생님 일정에 따라 달라질 수 있습니다.</p>
     </div>
-    <!-- [763차] 실시간 화상과외 강점 — 이미지 없음(같은 섹션 화상수업 카드에 lesson-online.jpg가 이미 있어 반복 피함) · PC 4열 / ≤900 2열 · 확인되지 않은 표현(모든 시간대·즉시 연결·성적 보장) 없음 -->
-    <div class="tu-onl">
+    <!-- [763차] 실시간 화상과외 강점 — 이미지 없음 · PC 4열 / ≤900 2열 · 확인되지 않은 표현(모든 시간대·즉시 연결·성적 보장) 없음 -->
+    <div class="tu-onl" id="online">
       <h3 class="tu-onl-title">좋은 선생님을 찾는 기준,<br>지역보다 수업의 적합성입니다.</h3>
       <p class="tu-onl-desc">방문과외는 지역과 희망 시간대에 따라 선생님 연결이 어려울 수 있습니다. 실시간 화상과외는 지역의 제약을 줄여 학생에게 적합한 선생님을 찾는 데 도움이 됩니다.</p>
       <ul class="tu-onl-cards">

@@ -536,9 +536,6 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
 
 <style>
 /* [697차] 대문 버튼 아래 독립 텍스트 링크 '학년별 수업료 보기' 1줄 (이 페이지 전용 · 옛 [521차] 대문 시기별 링크와 같은 글자 링크 모양) · 모바일(≤640)은 주 버튼 2개를 한 줄씩 넓게([696차]) */
-.hero-price-link { margin: 14px 0 0; }
-.hero-price-link a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: #10233F; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.hero-price-link a:hover, .hero-price-link a:focus-visible { text-decoration-color: #F4C542; }
 /* [697차] #by-grade 끝 시기별·스쿨핏 텍스트 링크 = 공통 .tuition-price-link 모양 재사용 · 한 줄에 하나(내신 → 리포트 예시 → 겨울방학) · 44px 터치 영역 */
 .grade-season-links { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 26px; }
 .grade-season-links a { display: inline-flex; align-items: center; min-height: 44px; word-break: keep-all; text-align: center; }
@@ -687,6 +684,57 @@ html { scroll-padding-bottom: 96px; } /* 키보드 초점 이동 시 고정 배�
   #online-study .os-glow, #online-study .os-cta, #online-study .os-cta::after { animation: none; }
   #online-study .os-glow { text-shadow: 0 0 12px rgba(242, 205, 126, .35); }
 }
+</style>
+<style>/* [765차] 메인 대문 첫 슬라이드 서비스 혜택 플로팅 카드(.hb-cards) — 이 페이지 전용(공통 css/style.css 미수정)
+   · 흰 반투명·은은한 그림자·16px 라운드 · 서비스 포인트 색 = 학습관리 카드와 같은 보라·파랑 + 온라인독서실은 운영자 지정 민트
+   · 등장 0.15초 간격(opacity·translate) + PC만 4px 위아래 플로팅(transform) · 마우스 올리면 멈춤·그림자 강조 · 동작 줄이기 설정 시 움직임 없음 */
+.hb-cards { --hb-navy: #10233F; display: grid; gap: 10px; }
+.hb-card { --ac: #7856D8; position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 11px 14px 11px 12px; border: 1px solid rgba(16, 35, 63, .08); border-radius: 16px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 26px rgba(16, 35, 63, .12); color: var(--hb-navy); text-decoration: none; transition: box-shadow .25s ease, border-color .25s ease; animation: hbIn .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
+.hb-card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ac); }
+.hb-card.is-school { --ac: #347FD0; }
+.hb-card.is-study { --ac: #1FA58A; }
+.hb-ico { flex: none; display: block; width: 40px; height: 40px; }
+.hb-ico svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hb-txt { display: flex; flex-direction: column; min-width: 0; }
+.hb-name { font-size: 12.5px; line-height: 1.3; font-weight: 700; color: var(--ac); letter-spacing: -.01em; }
+.hb-perk { font-size: 15.5px; line-height: 1.35; font-weight: 800; color: var(--hb-navy); letter-spacing: -.02em; word-break: keep-all; }
+.hb-perk em { font-style: normal; color: #1FA58A; }
+.hb-card:hover, .hb-card:focus-visible { border-color: rgba(16, 35, 63, .16); box-shadow: 0 16px 34px rgba(16, 35, 63, .2); }
+.hb-card:focus-visible { outline: 3px solid #347FD0; outline-offset: 3px; }
+@keyframes hbIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (min-width: 981px) {
+  .hero-slide-main .sig-hero-copy { grid-column: 1; grid-row: 1; }
+  .hero-slide-main .sig-hero-photo-wrap { grid-column: 2; grid-row: 1; }
+  .hero-slide-main .hb-cards { grid-column: 2; grid-row: 1; align-self: center; justify-self: start; position: relative; z-index: 3; width: 232px; margin: 190px 0 0 -12px; }
+  .hb-card { animation: hbIn .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both, hbFloat 5.5s ease-in-out calc(var(--d, 0s) + .8s) infinite; }
+  .hb-card:hover, .hb-card:focus-visible { animation-play-state: paused; }
+}
+@media (max-width: 980px) {
+  .hero-slide-main .hb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 620px; margin: 6px auto 64px; } /* 아래 64px = 슬라이드 점(.signature-slider-controls) 자리 */
+  .hb-card { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 12px 13px; border-radius: 14px; }
+  .hb-card::before { left: 12px; right: auto; top: 0; bottom: auto; width: 22px; height: 3px; border-radius: 0 0 3px 3px; }
+  .hb-ico { width: 36px; height: 36px; }
+  .hb-perk { font-size: 14.5px; }
+}
+@media (max-width: 430px) {
+  .hero-slide-main .hb-cards { gap: 8px; }
+  .hb-card { padding: 11px 9px 12px; gap: 6px; }
+  .hb-ico { width: 32px; height: 32px; }
+  .hb-name { font-size: 12px; }
+  .hb-perk { font-size: 13.5px; }
+}
+@media (max-width: 359px) {
+  /* 좁은 화면: 세 칸이면 글자가 3줄 이상으로 쪼개져 한 줄 카드 세로 배치(가독성 우선) */
+  .hero-slide-main .hb-cards { grid-template-columns: 1fr; }
+  .hb-card { flex-direction: row; align-items: center; gap: 10px; padding: 9px 12px; }
+  .hb-card::before { left: 0; top: 12px; bottom: 12px; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-card { animation: none !important; transition: none; }
+}
+/* [765차] 대문 카드에서 이동했을 때 학습관리 카드가 상단 메뉴에 가리지 않게 */
+#learning-system .ls-card { scroll-margin-top: 120px; }
 </style>
 <style>/* [721차] SIGNATURE LEARNING SYSTEM(#learning-system) — 대문 바로 아래 학습관리 4종 카드 + 블랙 BEYOND TUTORING 배너 · 이 섹션 안에서만 적용(공통 css/style.css 미수정)
    · 기본 = 완성 화면(JS 없음·동작 줄이기·감지 실패 시 그대로 보임) · 등장 효과는 아래 [721차] 스크립트가 .ls-anim을 붙인 뒤에만 · transform·opacity 중심 · 아이콘 떠오름은 화면 안에서만 3회 */
@@ -1065,6 +1113,13 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
         <img fetchpriority="high" src="images/hero-tutoring-lesson-1080.webp" width="1080" height="810" class="sig-hero-photo" alt="밝은 공부방에서 선생님이 학생 옆에 앉아 노트의 수학 문제 풀이를 짚어 주며 설명하는 1:1 과외 수업 장면">
       </picture>
     </div>
+    <!-- [765차] 서비스 혜택 플로팅 카드 3개 — PC(≥981)는 사진과 같은 그리드 칸에서 사진 왼쪽 가장자리 아래쪽에 걸침(얼굴·제목·버튼 침범 없음), ≤980은 사진 아래 한 줄
+         · 아이콘 = 아래 #learning-system 카드 SVG 재사용(id만 hb*) · 클릭 = 같은 페이지 학습관리 카드(#ls-apti·#ls-school·#ls-study) · 문구 = 운영자 지정 -->
+    <nav class="hb-cards" aria-label="과외마루 학습관리 서비스">
+      <a class="hb-card is-apti" href="#ls-apti" style="--d:0s"><span class="hb-ico"><svg viewBox="0 0 120 120" focusable="false" aria-hidden="true"><defs><linearGradient id="hbA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#8a6ae3"/></linearGradient><radialGradient id="hbA2" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe4ff"/></radialGradient><linearGradient id="hbA3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7ef2"/><stop offset="1" stop-color="#6844cf"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#7856D8" opacity=".16"/><g class="ls-fl"><circle cx="60" cy="60" r="41" fill="#6a4cc9"/><circle cx="60" cy="55" r="41" fill="url(#hbA1)"/><path d="M28 40a37 37 0 0 1 26-21" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="60" cy="55" r="31" fill="url(#hbA2)"/><g fill="#cbbcf6"><rect x="58" y="27.5" width="4" height="7" rx="2"/><rect x="58" y="75.5" width="4" height="7" rx="2"/><rect x="32.5" y="53" width="7" height="4" rx="2"/><rect x="80.5" y="53" width="7" height="4" rx="2"/></g><g class="ls-needle"><path d="M60 31l8.5 24h-17z" fill="url(#hbA3)"/><path d="M60 79l8.5-24h-17z" fill="#d9cdfa"/><path d="M60 31v24h-8.5z" fill="#fff" opacity=".28"/></g><circle cx="60" cy="55" r="5.5" fill="#fff" stroke="#7856D8" stroke-width="3"/><path d="M97 15l2.2 5.8 5.8 2.2-5.8 2.2L97 31l-2.2-5.8-5.8-2.2 5.8-2.2z" fill="#ffd27a"/></g></svg></span><span class="hb-txt"><span class="hb-name">앱티핏</span><strong class="hb-perk">AI 진로·적성검사</strong></span></a>
+      <a class="hb-card is-school" href="#ls-school" style="--d:.15s"><span class="hb-ico"><svg viewBox="0 0 120 120" focusable="false" aria-hidden="true"><defs><linearGradient id="hbB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f0fd"/></linearGradient><linearGradient id="hbB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d2f8"/><stop offset="1" stop-color="#6aa6e6"/></linearGradient><linearGradient id="hbB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa4ee"/><stop offset="1" stop-color="#347FD0"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#347FD0" opacity=".16"/><g class="ls-fl"><rect x="30" y="14" width="58" height="80" rx="11" fill="#c4def9" transform="rotate(-7 59 54)"/><rect x="26" y="22" width="62" height="80" rx="11" fill="#2f6fb8" opacity=".2"/><rect x="24" y="18" width="62" height="80" rx="11" fill="url(#hbB1)" stroke="#cfe2f8"/><rect x="33" y="29" width="26" height="5" rx="2.5" fill="#347FD0"/><rect x="33" y="38" width="38" height="4" rx="2" fill="#d3e4f7"/><path d="M32 87.5h44" stroke="#d3e4f7" stroke-width="2" stroke-linecap="round"/><rect class="ls-bar b1" x="35" y="66" width="9" height="20" rx="3" fill="url(#hbB2)"/><rect class="ls-bar b2" x="48" y="56" width="9" height="30" rx="3" fill="url(#hbB2)"/><rect class="ls-bar b3" x="61" y="46" width="9" height="40" rx="3" fill="url(#hbB3)"/><circle cx="89" cy="78" r="17" fill="#2a63a6" opacity=".18"/><circle cx="88" cy="74" r="17" fill="#fff" stroke="#d6e7f9"/><circle cx="88" cy="74" r="11" fill="#d6e8fb"/><path d="M88 74V63a11 11 0 1 1-8.9 17.47z" fill="#347FD0"/><circle cx="88" cy="74" r="4.2" fill="#fff"/></g></svg></span><span class="hb-txt"><span class="hb-name">스쿨핏</span><strong class="hb-perk">학교별 맞춤 내신 분석</strong></span></a>
+      <a class="hb-card is-study" href="#ls-study" style="--d:.3s"><span class="hb-ico"><svg viewBox="0 0 120 120" focusable="false" aria-hidden="true"><defs><linearGradient id="hbD1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcc6"/><stop offset="1" stop-color="#e49b74"/></linearGradient><linearGradient id="hbD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeee4"/><stop offset="1" stop-color="#efb898"/></linearGradient><linearGradient id="hbD3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbd9a"/><stop offset="1" stop-color="#BD7651"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="32" ry="5" fill="#BD7651" opacity=".18"/><g class="ls-fl"><rect x="18" y="38" width="66" height="46" rx="8" fill="#a35f3d" opacity=".18" transform="translate(2 4)"/><rect x="18" y="38" width="66" height="46" rx="8" fill="url(#hbD1)"/><rect x="23" y="43" width="56" height="36" rx="4" fill="#fff7f1"/><circle cx="51" cy="56" r="6" fill="#BD7651"/><path d="M41 72a10 9 0 0 1 20 0z" fill="#BD7651"/><rect x="34" y="72" width="34" height="3.5" rx="1.75" fill="#f1cbb1"/><path d="M10 86h82l-4.6 8.4a4 4 0 0 1-3.5 2.1H18.1a4 4 0 0 1-3.5-2.1z" fill="url(#hbD2)"/><rect x="44" y="87.5" width="14" height="2.4" rx="1.2" fill="#e3a585"/><rect x="66" y="17" width="40" height="28" rx="12" fill="#a35f3d" opacity=".2"/><path d="M76 40l-7 10 15-8z" fill="#c97f59"/><rect x="64" y="13" width="40" height="28" rx="12" fill="url(#hbD3)"/><path d="M70 18a8 8 0 0 1 6-3h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/><circle class="ls-dot" cx="74" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d2" cx="84" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d3" cx="94" cy="27" r="3.2" fill="#fff"/></g></svg></span><span class="hb-txt"><span class="hb-name">온라인독서실</span><strong class="hb-perk">과외 회원 <em>추가 비용 0원</em></strong></span></a>
+    </nav>
   </div>
     </div>
 <div class="hero-slide hero-slide-about hero-slide-about-fixed" id="about-signature">
@@ -1094,7 +1149,7 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <a href="consult.html" class="hero-cta-trial hero-cta-secondary">무료 시범수업 신청</a>
     </div>
     <!-- [697차] 첫 화면 정리: 버튼 2개 + 독립 텍스트 링크 '학년별 수업료 보기'(#price) 1줄만 · 방문 확인 안내 → /area/ #regions 지역 선택 안내 문장으로 통합 · 시기별·스쿨핏 링크 → 아래 #by-grade 끝으로 -->
-    <p class="hero-price-link"><a href="#price">학년별 수업료 보기 <span aria-hidden="true">→</span></a></p>
+    <!-- [765차] '학년별 수업료 보기'(#price) 텍스트 링크 삭제 — 하단 수업료 표·#price 앵커는 유지 -->
   </div>
 
   <div class="signature-slider-controls" aria-label="대문 슬라이드 이동">
@@ -1180,7 +1235,7 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
         <p class="ls-scope">초·중·고 학생의 <strong>학년별·과목별 1:1 교과수업</strong>을 중심으로, 학교별 시험 대비와 수업 후 공부 습관 관리까지 하나로 연결합니다.</p>
       </div>
       <ul class="ls-grid" data-ls-rv>
-        <li class="ls-card is-apti" style="--i:0">
+        <li class="ls-card is-apti" id="ls-apti" style="--i:0">
           <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#8a6ae3"/></linearGradient><radialGradient id="lsA2" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe4ff"/></radialGradient><linearGradient id="lsA3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7ef2"/><stop offset="1" stop-color="#6844cf"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#7856D8" opacity=".16"/><g class="ls-fl"><circle cx="60" cy="60" r="41" fill="#6a4cc9"/><circle cx="60" cy="55" r="41" fill="url(#lsA1)"/><path d="M28 40a37 37 0 0 1 26-21" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="60" cy="55" r="31" fill="url(#lsA2)"/><g fill="#cbbcf6"><rect x="58" y="27.5" width="4" height="7" rx="2"/><rect x="58" y="75.5" width="4" height="7" rx="2"/><rect x="32.5" y="53" width="7" height="4" rx="2"/><rect x="80.5" y="53" width="7" height="4" rx="2"/></g><g class="ls-needle"><path d="M60 31l8.5 24h-17z" fill="url(#lsA3)"/><path d="M60 79l8.5-24h-17z" fill="#d9cdfa"/><path d="M60 31v24h-8.5z" fill="#fff" opacity=".28"/></g><circle cx="60" cy="55" r="5.5" fill="#fff" stroke="#7856D8" stroke-width="3"/><path d="M97 15l2.2 5.8 5.8 2.2-5.8 2.2L97 31l-2.2-5.8-5.8-2.2 5.8-2.2z" fill="#ffd27a"/></g></svg></span>
           <p class="ls-step">01 · 진로 탐색</p>
           <h3 class="ls-name">앱티핏</h3>
@@ -1192,7 +1247,7 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
             <li><b>3개월</b> 또는 <b>6개월</b>마다 재검사</li>
           </ul>
         </li>
-        <li class="ls-card is-school" style="--i:1">
+        <li class="ls-card is-school" id="ls-school" style="--i:1">
           <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f0fd"/></linearGradient><linearGradient id="lsB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d2f8"/><stop offset="1" stop-color="#6aa6e6"/></linearGradient><linearGradient id="lsB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa4ee"/><stop offset="1" stop-color="#347FD0"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#347FD0" opacity=".16"/><g class="ls-fl"><rect x="30" y="14" width="58" height="80" rx="11" fill="#c4def9" transform="rotate(-7 59 54)"/><rect x="26" y="22" width="62" height="80" rx="11" fill="#2f6fb8" opacity=".2"/><rect x="24" y="18" width="62" height="80" rx="11" fill="url(#lsB1)" stroke="#cfe2f8"/><rect x="33" y="29" width="26" height="5" rx="2.5" fill="#347FD0"/><rect x="33" y="38" width="38" height="4" rx="2" fill="#d3e4f7"/><path d="M32 87.5h44" stroke="#d3e4f7" stroke-width="2" stroke-linecap="round"/><rect class="ls-bar b1" x="35" y="66" width="9" height="20" rx="3" fill="url(#lsB2)"/><rect class="ls-bar b2" x="48" y="56" width="9" height="30" rx="3" fill="url(#lsB2)"/><rect class="ls-bar b3" x="61" y="46" width="9" height="40" rx="3" fill="url(#lsB3)"/><circle cx="89" cy="78" r="17" fill="#2a63a6" opacity=".18"/><circle cx="88" cy="74" r="17" fill="#fff" stroke="#d6e7f9"/><circle cx="88" cy="74" r="11" fill="#d6e8fb"/><path d="M88 74V63a11 11 0 1 1-8.9 17.47z" fill="#347FD0"/><circle cx="88" cy="74" r="4.2" fill="#fff"/></g></svg></span>
           <p class="ls-step">02 · 내신 설계</p>
           <h3 class="ls-name">스쿨핏</h3>
@@ -1217,7 +1272,7 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
             <li><b>방문</b> 및 <b>실시간 화상수업</b></li>
           </ul>
         </li>
-        <li class="ls-card is-study" style="--i:3">
+        <li class="ls-card is-study" id="ls-study" style="--i:3">
           <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsD1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcc6"/><stop offset="1" stop-color="#e49b74"/></linearGradient><linearGradient id="lsD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeee4"/><stop offset="1" stop-color="#efb898"/></linearGradient><linearGradient id="lsD3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbd9a"/><stop offset="1" stop-color="#BD7651"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="32" ry="5" fill="#BD7651" opacity=".18"/><g class="ls-fl"><rect x="18" y="38" width="66" height="46" rx="8" fill="#a35f3d" opacity=".18" transform="translate(2 4)"/><rect x="18" y="38" width="66" height="46" rx="8" fill="url(#lsD1)"/><rect x="23" y="43" width="56" height="36" rx="4" fill="#fff7f1"/><circle cx="51" cy="56" r="6" fill="#BD7651"/><path d="M41 72a10 9 0 0 1 20 0z" fill="#BD7651"/><rect x="34" y="72" width="34" height="3.5" rx="1.75" fill="#f1cbb1"/><path d="M10 86h82l-4.6 8.4a4 4 0 0 1-3.5 2.1H18.1a4 4 0 0 1-3.5-2.1z" fill="url(#lsD2)"/><rect x="44" y="87.5" width="14" height="2.4" rx="1.2" fill="#e3a585"/><rect x="66" y="17" width="40" height="28" rx="12" fill="#a35f3d" opacity=".2"/><path d="M76 40l-7 10 15-8z" fill="#c97f59"/><rect x="64" y="13" width="40" height="28" rx="12" fill="url(#lsD3)"/><path d="M70 18a8 8 0 0 1 6-3h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/><circle class="ls-dot" cx="74" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d2" cx="84" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d3" cx="94" cy="27" r="3.2" fill="#fff"/></g></svg></span>
           <p class="ls-step">04 · 학습 습관</p>
           <h3 class="ls-name">온라인독서실</h3>

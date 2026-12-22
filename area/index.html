@@ -608,6 +608,11 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 }
 @media (prefers-reduced-motion: reduce) { #topics .ex-toggle::after { transition: none; } }
 </style>
+<style>/* [759차] 탐색 상자 안 시·도 수학·영어 허브 링크(서울·경기·인천·부산·대구) — 이 페이지 전용 */
+#topics .ex-hubs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 10px; }
+#topics .ex-hubs a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid #E2C98F; border-radius: 999px; background: #FFF8E6; color: #10233F; font-size: 14px; font-weight: 800; text-decoration: none; }
+#topics .ex-hubs a:hover { border-color: #F4C542; background: #FFF1C9; }
+</style>
 </head>
 <!-- [134차] page-area-hub = /area/ 허브 전용 클래스(과외수업 통합형 섹션 CSS 범위 제한용 · 지역 페이지는 page-area만 있음) -->
 <body class="page-area page-area-hub">
@@ -1023,6 +1028,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
           <summary><span class="ex-name">서울</span><span class="ex-count">25개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
           <div class="ex-body">
             <a class="ex-whole" href="seoul/">서울 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+                <p class="ex-hubs"><a href="seoul/math/">서울 수학과외</a><a href="seoul/english/">서울 영어과외</a></p>
             <ul class="ex-rows">
               <li><a class="ex-gu" href="seoul/gangnam/">강남구</a><a href="seoul/gangnam/korean/">국어</a><a href="seoul/gangnam/english/">영어</a><a href="seoul/gangnam/math/">수학</a><a href="seoul/gangnam/science/">과학</a><a href="seoul/gangnam/social/">사회</a><a href="seoul/gangnam/elementary/">초등</a><a href="seoul/gangnam/middle/">중등</a><a href="seoul/gangnam/high/">고등</a></li>
               <li><a class="ex-gu" href="seoul/gangdong/">강동구</a><a href="seoul/gangdong/korean/">국어</a><a href="seoul/gangdong/english/">영어</a><a href="seoul/gangdong/math/">수학</a><a href="seoul/gangdong/science/">과학</a><a href="seoul/gangdong/social/">사회</a><a href="seoul/gangdong/elementary/">초등</a><a href="seoul/gangdong/middle/">중등</a><a href="seoul/gangdong/high/">고등</a></li>
@@ -1056,6 +1062,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
           <summary><span class="ex-name">경기</span><span class="ex-count">31개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
           <div class="ex-body">
             <a class="ex-whole" href="gyeonggi/">경기 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+                <p class="ex-hubs"><a href="gyeonggi/math/">경기 수학과외</a><a href="gyeonggi/english/">경기 영어과외</a></p>
             <ul class="ex-rows">
               <li><a class="ex-gu" href="gyeonggi/gapyeong/">가평군</a><a href="gyeonggi/gapyeong/korean/">국어</a><a href="gyeonggi/gapyeong/english/">영어</a><a href="gyeonggi/gapyeong/math/">수학</a><a href="gyeonggi/gapyeong/science/">과학</a><a href="gyeonggi/gapyeong/social/">사회</a><a href="gyeonggi/gapyeong/elementary/">초등</a><a href="gyeonggi/gapyeong/middle/">중등</a><a href="gyeonggi/gapyeong/high/">고등</a></li>
               <li><a class="ex-gu" href="gyeonggi/goyang/">고양시</a><a href="gyeonggi/goyang/korean/">국어</a><a href="gyeonggi/goyang/english/">영어</a><a href="gyeonggi/goyang/math/">수학</a><a href="gyeonggi/goyang/science/">과학</a><a href="gyeonggi/goyang/social/">사회</a><a href="gyeonggi/goyang/elementary/">초등</a><a href="gyeonggi/goyang/middle/">중등</a><a href="gyeonggi/goyang/high/">고등</a></li>
@@ -1095,6 +1102,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
           <summary><span class="ex-name">인천</span><span class="ex-count">11개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
           <div class="ex-body">
             <a class="ex-whole" href="incheon/">인천 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+                <p class="ex-hubs"><a href="incheon/math/">인천 수학과외</a><a href="incheon/english/">인천 영어과외</a></p>
             <ul class="ex-rows">
               <li><a class="ex-gu" href="incheon/jemulpo/">제물포구</a><a href="incheon/jemulpo/korean/">국어</a><a href="incheon/jemulpo/english/">영어</a><a href="incheon/jemulpo/math/">수학</a><a href="incheon/jemulpo/science/">과학</a><a href="incheon/jemulpo/social/">사회</a><a href="incheon/jemulpo/elementary/">초등</a><a href="incheon/jemulpo/middle/">중등</a><a href="incheon/jemulpo/high/">고등</a></li>
               <li><a class="ex-gu" href="incheon/yeongjong/">영종구</a><a href="incheon/yeongjong/korean/">국어</a><a href="incheon/yeongjong/english/">영어</a><a href="incheon/yeongjong/math/">수학</a><a href="incheon/yeongjong/science/">과학</a><a href="incheon/yeongjong/social/">사회</a><a href="incheon/yeongjong/elementary/">초등</a><a href="incheon/yeongjong/middle/">중등</a><a href="incheon/yeongjong/high/">고등</a></li>
@@ -1114,6 +1122,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
           <summary><span class="ex-name">부산</span><span class="ex-count">16개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
           <div class="ex-body">
             <a class="ex-whole" href="busan/">부산 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+                <p class="ex-hubs"><a href="busan/math/">부산 수학과외</a><a href="busan/english/">부산 영어과외</a></p>
             <ul class="ex-rows">
               <li><a class="ex-gu" href="busan/gangseo/">강서구</a><a href="busan/gangseo/korean/">국어</a><a href="busan/gangseo/english/">영어</a><a href="busan/gangseo/math/">수학</a><a href="busan/gangseo/science/">과학</a><a href="busan/gangseo/social/">사회</a><a href="busan/gangseo/elementary/">초등</a><a href="busan/gangseo/middle/">중등</a><a href="busan/gangseo/high/">고등</a></li>
               <li><a class="ex-gu" href="busan/geumjeong/">금정구</a><a href="busan/geumjeong/korean/">국어</a><a href="busan/geumjeong/english/">영어</a><a href="busan/geumjeong/math/">수학</a><a href="busan/geumjeong/science/">과학</a><a href="busan/geumjeong/social/">사회</a><a href="busan/geumjeong/elementary/">초등</a><a href="busan/geumjeong/middle/">중등</a><a href="busan/geumjeong/high/">고등</a></li>
@@ -1138,6 +1147,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
           <summary><span class="ex-name">대구</span><span class="ex-count">9개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
           <div class="ex-body">
             <a class="ex-whole" href="daegu/">대구 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+                <p class="ex-hubs"><a href="daegu/math/">대구 수학과외</a><a href="daegu/english/">대구 영어과외</a></p>
             <ul class="ex-rows">
               <li><a class="ex-gu" href="daegu/jung/">중구</a><a href="daegu/jung/korean/">국어</a><a href="daegu/jung/english/">영어</a><a href="daegu/jung/math/">수학</a><a href="daegu/jung/science/">과학</a><a href="daegu/jung/social/">사회</a><a href="daegu/jung/elementary/">초등</a><a href="daegu/jung/middle/">중등</a><a href="daegu/jung/high/">고등</a></li>
               <li><a class="ex-gu" href="daegu/dong/">동구</a><a href="daegu/dong/korean/">국어</a><a href="daegu/dong/english/">영어</a><a href="daegu/dong/math/">수학</a><a href="daegu/dong/science/">과학</a><a href="daegu/dong/social/">사회</a><a href="daegu/dong/elementary/">초등</a><a href="daegu/dong/middle/">중등</a><a href="daegu/dong/high/">고등</a></li>

@@ -532,26 +532,52 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
 .tu-why-list p:last-child{margin:0}
 .tu-why-list strong{display:block;margin-bottom:2px;color:#8A642D;font-size:14px;font-weight:800}
 .tu-why-note{max-width:860px;margin:20px auto 0;color:#4A5568;font-size:15px;line-height:1.7;text-align:center;word-break:keep-all}
-.tu-cmp{max-width:1040px;margin:36px auto 0}
-.tu-cmp-title{margin:0 0 14px;color:#102a4b;font-size:21px;line-height:1.4;text-align:center;word-break:keep-all}
-.tu-cmp-table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.6}
-.tu-cmp-table th,.tu-cmp-table td{padding:12px 12px;border-bottom:1px solid #e6e9ef;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
-.tu-cmp-table thead th{background:#102a4b;color:#fff;font-weight:800}
-.tu-cmp-table tbody th{width:16%;color:#102a4b;font-weight:800;background:#f6f7fa}
-.tu-cmp-table tbody tr:last-child th,.tu-cmp-table tbody tr:last-child td{border-bottom:0}
-.tu-cmp-note{margin:10px 0 0;color:#646B76;font-size:14.5px;line-height:1.6;text-align:center;word-break:keep-all}
 @media (max-width:760px){.tu-why-list{grid-template-columns:1fr}.tu-why-list li{padding:18px}}
+/* [763차] 수업 방식 비교표 간결화 + 실시간 화상과외 열만 연한 민트 강조 · 아래 화상과외 강점 4카드·상담 안내 — #choose 안에서만(공통 CSS 미수정)
+   · 표 1개를 PC = 5열 표, ≤640 = 비교 항목별 카드(네 방식 2×2)로 같은 HTML 재배치(내용 중복 작성 없음) · 애니메이션·배지 없음 */
+.tu-cmp{--cmp-navy:#102a4b;--cmp-mint:#EAF6F2;--cmp-teal:#0B5E58;--cmp-line:#E4E8EE;max-width:1040px;margin:40px auto 0}
+.tu-cmp-title{margin:0;color:var(--cmp-navy);font-size:22px;line-height:1.4;text-align:center;word-break:keep-all}
+.tu-cmp-desc{margin:6px 0 16px;color:#4A5568;font-size:15.5px;line-height:1.6;text-align:center;word-break:keep-all}
+.tu-cmp-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;border:1px solid var(--cmp-line);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.55}
+.tu-cmp-table th,.tu-cmp-table td{padding:12px 14px;border-bottom:1px solid var(--cmp-line);text-align:center;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;color:#2F3A4A}
+.tu-cmp-table thead th{background:var(--cmp-navy);color:#fff;font-weight:800;font-size:15.5px}
+.tu-cmp-table tbody th{width:17%;color:var(--cmp-navy);font-weight:800;background:#FAF8F3;text-align:left}
+.tu-cmp-table td.is-online{background:var(--cmp-mint);color:var(--cmp-teal);font-weight:700}
+.tu-cmp-table tbody tr:last-child th,.tu-cmp-table tbody tr:last-child td{border-bottom:0}
+.tu-cmp-note{margin:10px 0 0;color:#646B76;font-size:14px;line-height:1.6;text-align:center;word-break:keep-all}
+.tu-onl{max-width:1040px;margin:44px auto 0;text-align:center}
+.tu-onl-title{margin:0;color:#102a4b;font-size:24px;line-height:1.45;word-break:keep-all}
+.tu-onl-desc{max-width:640px;margin:10px auto 20px;color:#4A5568;font-size:15.5px;line-height:1.7;word-break:keep-all}
+.tu-onl-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;text-align:left}
+.tu-onl-cards li{padding:18px 16px;border:1px solid var(--cmp-line,#E4E8EE);border-radius:14px;background:#fff}
+.tu-onl-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto 12px;border-radius:10px;background:#EAF6F2;color:#0B5E58}
+.tu-onl-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tu-onl-cards h4{margin:0 0 6px;color:#102a4b;font-size:16.5px;line-height:1.4;word-break:keep-all}
+.tu-onl-cards p{margin:0;color:#4A5568;font-size:14.5px;line-height:1.6;word-break:keep-all}
+.tu-onl-cta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;max-width:1040px;margin:20px auto 0;padding:20px 24px;border:1px solid #EADFC6;border-radius:14px;background:#FFF9EC;text-align:left}
+.tu-onl-cta strong{display:block;color:#102a4b;font-size:17.5px;line-height:1.45;word-break:keep-all}
+.tu-onl-cta p{margin:4px 0 0;color:#4A5568;font-size:15px;line-height:1.6;word-break:keep-all}
+.tu-onl-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;background:#F4C542;color:#102a4b;font-size:15.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.tu-onl-btn:hover{background:#EDB92A}
+@media (max-width:900px){.tu-onl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.tu-onl-cta{flex-direction:column;align-items:stretch;text-align:center}.tu-onl-btn{white-space:normal}}
 @media (max-width:640px){
-  .tu-cmp-title{font-size:19px}
-  .tu-cmp-table,.tu-cmp-table tbody,.tu-cmp-table tr,.tu-cmp-table th,.tu-cmp-table td{display:block;width:auto}
+  .tu-cmp-title{font-size:20px}
   .tu-cmp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .tu-cmp-table{border-radius:0;background:none}
-  .tu-cmp-table tr{margin:0 0 12px;border:1px solid #e1e5ec;border-radius:12px;overflow:hidden;background:#fff}
-  .tu-cmp-table tbody th{width:auto;padding:10px 14px;background:#102a4b;color:#fff}
-  .tu-cmp-table td{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;padding:9px 14px}
-  .tu-cmp-table td::before{content:attr(data-label);color:#8A642D;font-weight:800;font-size:14px}
-  .tu-cmp-table tbody tr:last-child td{border-bottom:1px solid #e6e9ef}
-  .tu-cmp-table tbody tr td:last-child{border-bottom:0}
+  .tu-cmp-table,.tu-cmp-table tbody{display:block;width:auto;border:0;border-radius:0;background:none}
+  .tu-cmp-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 10px;border:1px solid var(--cmp-line);border-radius:12px;overflow:hidden;background:#fff}
+  .tu-cmp-table th,.tu-cmp-table td{display:block;width:auto;padding:9px 12px;border-bottom:0;font-size:14.5px;text-align:left}
+  .tu-cmp-table tbody th{grid-column:1/-1;width:auto;padding:9px 12px;background:var(--cmp-navy);color:#fff;font-size:15px}
+  .tu-cmp-table td:nth-of-type(1),.tu-cmp-table td:nth-of-type(2){border-bottom:1px solid var(--cmp-line)}
+  .tu-cmp-table td:nth-of-type(odd){border-right:1px solid var(--cmp-line)}
+  .tu-cmp-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:#8A642D;font-size:13px;font-weight:800}
+  .tu-cmp-table td.is-online::before{color:var(--cmp-teal)}
+  .tu-onl-title{font-size:20px}
+  .tu-onl-cards{gap:10px}
+  .tu-onl-cards li{padding:14px 12px}
+  .tu-onl-cards h4{font-size:15.5px}
+  .tu-onl-cards p{font-size:14px}
+  .tu-onl-cta{padding:18px 16px}
 }
 </style>
 <style>/* [739차] SIGNATURE LEARNING PROCESS(#process.lp) — 운영자 승인 에메랄드 색상 · 이 섹션 안에서만 적용(공통 css/style.css·다른 페이지 미수정)
@@ -1199,23 +1225,40 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
         <p class="tu-choose-fit"><strong>이런 학생에게 잘 맞아요</strong>이동 시간을 줄이거나 지역에 관계없이 수업을 받고 싶은 학생</p>
       </article>
     </div>
-    <!-- [717차] 학원·인강·방문과외·실시간 화상과외 비교표 — 일반적인 차이만(특정 업체·비용 비교 없음) · 640px 이하에서는 기준별 묶음으로 쌓임 -->
+    <!-- [717차] 학원·인강·방문과외·실시간 화상과외 비교표 → [763차] 운영자 지정 문구로 간결화(7항목·짧은 칸) · 실시간 화상과외 본문 칸(.is-online)만 연한 민트(열 제목은 다른 열과 같은 네이비·흰 글자) · ≤640 비교 항목별 2×2 카드(같은 표 재배치) -->
     <div class="tu-cmp">
-      <h3 class="tu-cmp-title">학원·인강과 1:1 과외, 무엇이 다를까요?</h3>
+      <h3 class="tu-cmp-title">우리 아이에게 맞는 수업 방식은?</h3>
+      <p class="tu-cmp-desc">수업 방식에 따라 선생님 선택의 폭과 학습 환경이 달라집니다.</p>
       <table class="tu-cmp-table">
-        <caption class="tu-sr">학원, 인강, 방문과외, 실시간 화상과외의 일반적인 차이</caption>
-        <thead><tr><th scope="col">비교 기준</th><th scope="col">학원</th><th scope="col">인강</th><th scope="col">방문과외</th><th scope="col">실시간 화상과외</th></tr></thead>
+        <caption class="tu-sr">학원, 인강, 방문과외, 실시간 화상과외의 일반적인 비교</caption>
+        <thead><tr><th scope="col">비교 항목</th><th scope="col">학원</th><th scope="col">인강</th><th scope="col">방문과외</th><th scope="col" class="is-online">실시간 화상과외</th></tr></thead>
         <tbody>
-          <tr><th scope="row">진도 조정</th><td data-label="학원">반 전체 진도에 맞춰 진행</td><td data-label="인강">학생이 강의를 골라 원하는 속도로 수강</td><td data-label="방문과외">학생의 이해 속도에 맞춰 조정</td><td data-label="실시간 화상과외">학생의 이해 속도에 맞춰 조정</td></tr>
-          <tr><th scope="row">질문과 피드백</th><td data-label="학원">수업 중이나 질문 시간에 여러 학생과 함께</td><td data-label="인강">녹화 강의라 질문 방법은 서비스마다 다름</td><td data-label="방문과외">수업 중 바로 질문하고 풀이 과정에 피드백</td><td data-label="실시간 화상과외">수업 중 바로 질문하고 화면을 함께 보며 피드백</td></tr>
-          <tr><th scope="row">취약 단원 보완</th><td data-label="학원">보충 수업 여부는 학원마다 다름</td><td data-label="인강">필요한 강의를 학생이 직접 찾아 수강</td><td data-label="방문과외">확인한 취약 단원부터 다시 다룸</td><td data-label="실시간 화상과외">확인한 취약 단원부터 다시 다룸</td></tr>
-          <tr><th scope="row">수업 장소</th><td data-label="학원">학원 강의실</td><td data-label="인강">원하는 곳 어디서나</td><td data-label="방문과외">학생의 집</td><td data-label="실시간 화상과외">학생이 있는 곳에서 온라인</td></tr>
-          <tr><th scope="row">이동 시간</th><td data-label="학원">오가는 시간 필요</td><td data-label="인강">없음</td><td data-label="방문과외">학생 이동 없음(선생님 방문)</td><td data-label="실시간 화상과외">없음</td></tr>
-          <tr><th scope="row">학습 습관</th><td data-label="학원">정해진 시간표에 맞춰 공부</td><td data-label="인강">계획과 실천을 스스로 관리</td><td data-label="방문과외">선생님과 계획·과제를 함께 점검</td><td data-label="실시간 화상과외">선생님과 계획·과제를 함께 점검</td></tr>
-          <tr><th scope="row">잘 맞는 학생</th><td data-label="학원">정해진 진도를 따라가며 또래와 함께 공부하는 것이 맞는 학생</td><td data-label="인강">스스로 계획을 세우고 지키는 학생</td><td data-label="방문과외">대면 수업에서 집중이 잘 되는 학생</td><td data-label="실시간 화상과외">이동 시간을 줄이거나 지역에 관계없이 수업을 받고 싶은 학생</td></tr>
+          <tr><th scope="row">수업 방식</th><td data-label="학원">그룹 수업</td><td data-label="인강">녹화 강의</td><td data-label="방문과외">1:1 대면</td><td data-label="실시간 화상과외" class="is-online">실시간 1:1</td></tr>
+          <tr><th scope="row">맞춤 진도</th><td data-label="학원">반별 진도</td><td data-label="인강">자율 수강</td><td data-label="방문과외">맞춤 지도</td><td data-label="실시간 화상과외" class="is-online">맞춤 지도</td></tr>
+          <tr><th scope="row">질문과 피드백</th><td data-label="학원">운영 방식에 따라 다름</td><td data-label="인강">서비스별 차이</td><td data-label="방문과외">즉각적인 질문</td><td data-label="실시간 화상과외" class="is-online">실시간 질문·피드백</td></tr>
+          <tr><th scope="row">취약 단원</th><td data-label="학원">보충 방식에 따라 다름</td><td data-label="인강">필요한 강의 선택</td><td data-label="방문과외">맞춤 보완</td><td data-label="실시간 화상과외" class="is-online">맞춤 보완</td></tr>
+          <tr><th scope="row">선생님 선택</th><td data-label="학원">학원 소속</td><td data-label="인강">강의별 선택</td><td data-label="방문과외">방문 가능 지역 내</td><td data-label="실시간 화상과외" class="is-online">지역 제약 완화</td></tr>
+          <tr><th scope="row">시간 조율</th><td data-label="학원">정해진 시간표</td><td data-label="인강">자유 수강</td><td data-label="방문과외">방문 일정 조율</td><td data-label="실시간 화상과외" class="is-online">비교적 유연한 조율</td></tr>
+          <tr><th scope="row">이동 시간</th><td data-label="학원">필요</td><td data-label="인강">없음</td><td data-label="방문과외">학생 이동 없음</td><td data-label="실시간 화상과외" class="is-online">학생·선생님 이동 없음</td></tr>
         </tbody>
       </table>
-      <p class="tu-cmp-note">일반적인 차이를 정리한 것으로, 학원과 인강의 운영 방식은 곳마다 다릅니다.</p>
+      <p class="tu-cmp-note">일반적인 수업 방식의 비교이며 실제 운영 조건은 서비스 및 선생님 일정에 따라 달라질 수 있습니다.</p>
+    </div>
+    <!-- [763차] 실시간 화상과외 강점 — 이미지 없음(같은 섹션 화상수업 카드에 lesson-online.jpg가 이미 있어 반복 피함) · PC 4열 / ≤900 2열 · 확인되지 않은 표현(모든 시간대·즉시 연결·성적 보장) 없음 -->
+    <div class="tu-onl">
+      <h3 class="tu-onl-title">좋은 선생님을 찾는 기준,<br>지역보다 수업의 적합성입니다.</h3>
+      <p class="tu-onl-desc">방문과외는 지역과 희망 시간대에 따라 선생님 연결이 어려울 수 있습니다. 실시간 화상과외는 지역의 제약을 줄여 학생에게 적합한 선생님을 찾는 데 도움이 됩니다.</p>
+      <ul class="tu-onl-cards">
+        <li><span class="tu-onl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3.2 4 1.8 4.6 4.8"/></svg></span><h4>더 넓은 선생님 선택</h4><p>지역에 구애받지 않고 과목과 학습 수준에 맞는 선생님을 탐색할 수 있습니다.</p></li>
+        <li><span class="tu-onl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h4>유연한 시간 조율</h4><p>선생님의 이동 부담을 줄여 수업 시간 선택의 폭을 넓힐 수 있습니다.</p></li>
+        <li><span class="tu-onl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M9 10.5l2 2 4-4"/></svg></span><h4>실시간 1:1 맞춤 지도</h4><p>녹화 강의가 아닌 선생님과 직접 소통하며 질문과 풀이 피드백을 받습니다.</p></li>
+        <li><span class="tu-onl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><h4>취약 단원 집중 학습</h4><p>학생의 이해도에 맞춰 학습 진도와 과제를 조정합니다.</p></li>
+      </ul>
+    </div>
+    <!-- [763차] 상담 전환 — 기존 상담 경로(../consult.html) · 상담서에 수업 방식 자동 입력 기능이 없어(지역·과목만 지원) 선택값 자동 입력은 적용하지 않음 · 폼 미수정 -->
+    <div class="tu-onl-cta">
+      <div><strong>원하는 시간에 방문 선생님을 찾기 어려우신가요?</strong><p>실시간 1:1 화상과외로 우리 아이에게 맞는 선생님의 선택 범위를 넓혀보세요.</p></div>
+      <a class="tu-onl-btn" href="../consult.html">무료 상담·시범수업 신청 <span aria-hidden="true">→</span></a>
     </div>
     <p class="tu-choose-note">학생의 성향과 일정에 맞는 방식은 상담에서 함께 정합니다.</p><!-- [627차] 방식별 추천 대상 = 메인 FAQ '방문과외와 화상과외는 어떤 차이가 있나요?' 답변과 같은 내용 -->
     <p class="tu-choose-note tu-choose-teachers">상담에서 학년·과목·학습 목표와 원하는 수업 방식을 확인한 뒤 선생님을 안내합니다. <a href="../teachers.html">선생님 소개 보기 <span aria-hidden="true">→</span></a></p><!-- [696차] 방식 고르는 영역 바로 아래 선생님 소개(/teachers.html) · 특정 선생님 배정 약속 없음 · #process 아래 [408차] 링크는 떨어진 섹션이라 유지 -->

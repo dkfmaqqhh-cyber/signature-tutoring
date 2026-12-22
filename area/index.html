@@ -489,6 +489,125 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   #learning-system.ls-anim .ls-rv, #learning-system.ls-anim .ls-card { opacity: 1; transform: none; }
 }
 </style>
+<style>
+/* [758차] 지역 + 과목 통합 탐색(#topics) — 이 영역 전용 · 공통 css/style.css 미수정 · 색은 기존 남색(#10233F)·노랑 초점(#F4C542)·금색 포인트(#8F6B2F) 재사용
+   과목 칩 색: 국어 장미 · 영어 파랑 · 수학 남보라 · 과학 초록 · 사회 황토 · 학년 회색 (글자 대비 4.5:1 이상) */
+#topics .ex-block { max-width: 1040px; margin: 0 auto 18px; padding: 20px 22px 22px; border: 1px solid #D9E4EE; border-radius: 18px; background: rgba(255, 255, 255, .78); box-shadow: 0 6px 18px rgba(16, 35, 63, .05); scroll-margin-top: 90px; }
+#topics .ex-block:last-child { margin-bottom: 0; }
+#topics .ex-h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #10233F; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
+#topics .ex-num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #10233F; color: #F4C542; font-size: 14px; font-weight: 900; }
+#topics ul { margin: 0; padding: 0; list-style: none; }
+#topics ul > li { margin: 0; }
+#topics ul > li::before { content: none; display: none; }
+#topics .ex-step { display: flex; align-items: flex-start; gap: 10px 14px; margin-bottom: 12px; }
+#topics .ex-step-label { flex: none; width: 72px; margin: 0; padding-top: 9px; color: #8F6B2F; font-size: 14px; font-weight: 900; }
+#topics .ex-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#topics .ex-sido, #topics .ex-subj { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; min-height: 40px; margin: 0; padding: 0 14px; border: 1px solid #D6DEE8; border-radius: 999px; background: #fff; color: #10233F; font: inherit; font-size: 15px; font-weight: 800; line-height: 1; text-decoration: none; cursor: pointer; }
+#topics .ex-sido:hover, #topics .ex-subj:hover { border-color: #F4C542; background: #FFFCF0; }
+#topics .ex-sido.is-on, #topics .ex-subj[aria-pressed="true"] { border-color: #10233F; background: #10233F; color: #fff; }
+#topics .ex-status { min-height: 0; margin: 0 0 12px; color: #465165; font-size: 14px; }
+#topics .ex-status:empty { display: none; }
+#topics a:focus-visible, #topics button:focus-visible, #topics summary:focus-visible { outline: 3px solid #F4C542; outline-offset: 2px; }
+/* 시·도 펼침 상자 */
+#topics .ex-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+#topics .ex-panel { border: 1px solid #DCE5EE; border-radius: 14px; background: #fff; scroll-margin-top: 90px; }
+#topics .ex-panel[open] { border-color: #C9D6E4; box-shadow: 0 8px 22px rgba(16, 35, 63, .07); }
+#topics .ex-panel summary { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 14px; cursor: pointer; list-style: none; color: #10233F; border-radius: 14px; }
+#topics .ex-panel summary::-webkit-details-marker { display: none; }
+#topics .ex-name { font-size: 17px; font-weight: 900; }
+#topics .ex-count { color: #6F7684; font-size: 14px; font-weight: 700; }
+#topics .ex-toggle { position: relative; flex: none; width: 26px; height: 26px; margin-left: auto; border-radius: 50%; background: rgba(16, 35, 63, .06); }
+#topics .ex-toggle::before, #topics .ex-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; margin: -1px 0 0 -5.5px; border-radius: 2px; background: #10233F; transition: transform .2s ease; }
+#topics .ex-toggle::after { transform: rotate(90deg); }
+#topics .ex-panel[open] .ex-toggle { background: #F4C542; }
+#topics .ex-panel[open] .ex-toggle::after { transform: rotate(0deg); }
+#topics .ex-body { padding: 0 14px 14px; }
+#topics .ex-whole { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin-bottom: 6px; color: #10233F; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #E2C98F; }
+#topics .ex-whole:hover { text-decoration-color: #F4C542; }
+#topics .ex-rows { display: grid; gap: 6px; }
+#topics .ex-rows > li { display: grid; grid-template-columns: 78px repeat(8, minmax(0, 1fr)); align-items: center; gap: 4px; padding: 5px 0; border-top: 1px dashed #E3E9F0; }
+#topics .ex-rows > li:first-child { border-top: 0; }
+#topics .ex-gu { display: flex; align-items: center; align-self: stretch; min-height: 34px; color: #10233F; font-size: 14.5px; font-weight: 900; line-height: 1.3; word-break: keep-all; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #D4DCE6; }
+#topics span.ex-gu { text-decoration: none; }
+#topics a.ex-gu:hover { text-decoration-color: #F4C542; }
+#topics .ex-rows > li > a:not(.ex-gu), #topics .ex-city-links > a { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 2px; border-radius: 9px; background: #F1F3F6; color: #10233F; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+#topics .ex-rows > li > a:nth-child(2), #topics .ex-city-links > :nth-child(1) { background: #FCEBEE; color: #8E2F3E; }
+#topics .ex-rows > li > a:nth-child(3), #topics .ex-city-links > :nth-child(2) { background: #E6EFFC; color: #1F4D8C; }
+#topics .ex-rows > li > a:nth-child(4), #topics .ex-city-links > :nth-child(3) { background: #ECEBFA; color: #3A3F8F; }
+#topics .ex-rows > li > a:nth-child(5), #topics .ex-city-links > :nth-child(4) { background: #E3F4EC; color: #1C6B4E; }
+#topics .ex-rows > li > a:nth-child(6), #topics .ex-city-links > :nth-child(5) { background: #FBF0DD; color: #7A4E12; }
+#topics .ex-rows > li > :nth-child(7) { margin-left: 4px; }
+#topics .ex-rows > li > a:not(.ex-gu):hover, #topics .ex-city-links > a:hover { box-shadow: inset 0 0 0 2px #F4C542; }
+#topics .ex-sub { margin: 12px 0 6px; color: #8F6B2F; font-size: 14px; font-weight: 900; }
+#topics .ex-dongs { display: flex; flex-wrap: wrap; gap: 0 14px; }
+#topics .ex-dongs a { display: inline-flex; align-items: center; min-height: 36px; color: #10233F; font-size: 14.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #D4DCE6; }
+/* 과목·학년 하나만 고르면 그 링크만 남기고 2~4열 작은 카드로 */
+#topics .ex-panels:not([data-pick="all"]) .ex-rows { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+#topics .ex-panels:not([data-pick="all"]) .ex-rows > li { grid-template-columns: minmax(0, 1fr) 52px; padding: 5px 8px; border: 1px solid #E6ECF2; border-radius: 10px; }
+#topics .ex-panels:not([data-pick="all"]) .ex-rows > li > :nth-child(7) { margin-left: 0; }
+#topics .ex-panels[data-pick="korean"] .ex-rows > li > :not(.ex-gu):not(:nth-child(2)),
+#topics .ex-panels[data-pick="english"] .ex-rows > li > :not(.ex-gu):not(:nth-child(3)),
+#topics .ex-panels[data-pick="math"] .ex-rows > li > :not(.ex-gu):not(:nth-child(4)),
+#topics .ex-panels[data-pick="science"] .ex-rows > li > :not(.ex-gu):not(:nth-child(5)),
+#topics .ex-panels[data-pick="social"] .ex-rows > li > :not(.ex-gu):not(:nth-child(6)),
+#topics .ex-panels[data-pick="elementary"] .ex-rows > li > :not(.ex-gu):not(:nth-child(7)),
+#topics .ex-panels[data-pick="middle"] .ex-rows > li > :not(.ex-gu):not(:nth-child(8)),
+#topics .ex-panels[data-pick="high"] .ex-rows > li > :not(.ex-gu):not(:nth-child(9)) { display: none; }
+/* 주요 도시 */
+#topics .ex-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 10px; }
+#topics .ex-city { display: grid; gap: 8px; padding: 12px; border: 1px solid #DCE5EE; border-radius: 14px; background: #fff; }
+#topics .ex-city-name { display: flex; align-items: baseline; gap: 6px; color: #10233F; font-size: 16px; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #D4DCE6; }
+#topics .ex-city-name small { color: #6F7684; font-size: 13px; font-weight: 700; }
+#topics .ex-city-name:hover { text-decoration-color: #F4C542; }
+#topics .ex-city-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+/* 학년 */
+#topics .ex-grades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#topics .ex-grade { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; border: 1px solid #DCE5EE; border-radius: 14px; background: #fff; }
+#topics .ex-grade strong { color: #10233F; font-size: 17px; font-weight: 900; }
+#topics .ex-grade-main { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: #10233F; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #E2C98F; }
+#topics .ex-grade-pick { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid #D6DEE8; border-radius: 999px; background: #F7F9FC; color: #10233F; font-size: 14px; font-weight: 800; text-decoration: none; }
+#topics .ex-grade-pick[hidden] { display: none; }
+#topics .ex-grade-pick:hover { border-color: #F4C542; background: #FFFCF0; }
+@media (min-width: 901px) {
+  #topics .ex-panels { grid-auto-flow: row dense; }
+  #topics .ex-panel[open] { grid-column: 1 / -1; }
+  #topics .ex-panels[data-pick="all"] .ex-panel[open] .ex-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  #topics .ex-panels[data-pick="all"] .ex-panel[open] .ex-rows > li:nth-child(2) { border-top: 0; }
+}
+@media (max-width: 900px) {
+  #topics .ex-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  #topics .ex-block { padding: 16px 12px 16px; }
+  #topics .ex-h3 { font-size: 17.5px; }
+  #topics .ex-step { flex-direction: column; gap: 6px; }
+  #topics .ex-step-label { width: auto; padding-top: 0; }
+  #topics .ex-chips { gap: 6px; }
+  #topics .ex-sido, #topics .ex-subj { min-width: 48px; min-height: 38px; padding: 0 11px; font-size: 14.5px; }
+  #topics .ex-body { padding: 0 10px 12px; }
+  #topics .ex-panel summary { padding: 8px 10px; }
+  #topics .ex-rows > li { grid-template-columns: 62px repeat(4, minmax(0, 1fr)); }
+  #topics .ex-rows > li > .ex-gu { grid-row: span 2; font-size: 14px; }
+  #topics .ex-rows > li > :nth-child(7) { margin-left: 0; }
+  #topics .ex-panels:not([data-pick="all"]) .ex-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #topics .ex-panels:not([data-pick="all"]) .ex-rows > li { grid-template-columns: minmax(0, 1fr) 46px; padding: 4px 6px; }
+  #topics .ex-panels:not([data-pick="all"]) .ex-rows > li > .ex-gu { grid-row: auto; }
+  #topics .ex-cities { grid-template-columns: 1fr; gap: 8px; }
+  #topics .ex-city { grid-template-columns: 70px minmax(0, 1fr); align-items: center; padding: 8px 10px; }
+  #topics .ex-city-name { flex-direction: column; gap: 0; font-size: 15px; line-height: 1.3; }
+  #topics .ex-grades { grid-template-columns: 1fr; gap: 8px; }
+  #topics .ex-grade { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px; }
+  #topics .ex-grade strong { width: 100%; font-size: 16px; }
+}
+@media (max-width: 374px) {
+  #topics .ex-rows > li > a:not(.ex-gu), #topics .ex-city-links > a { font-size: 12.5px; }
+  #topics .ex-city { grid-template-columns: 1fr; }
+  #topics .ex-city-name { flex-direction: row; gap: 6px; }
+  #topics .ex-panels:not([data-pick="all"]) .ex-rows > li { grid-template-columns: 1fr; gap: 2px; }
+  #topics .ex-panels:not([data-pick="all"]) .ex-rows > li > .ex-gu { min-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { #topics .ex-toggle::after { transition: none; } }
+</style>
 </head>
 <!-- [134차] page-area-hub = /area/ 허브 전용 클래스(과외수업 통합형 섹션 CSS 범위 제한용 · 지역 페이지는 page-area만 있음) -->
 <body class="page-area page-area-hub">
@@ -849,22 +968,479 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 <!-- [110차] 3. 지역 + 과목으로 찾기
      [302차] 비활성 칩(서울 단위 과목 페이지는 없음)·'준비 중입니다' 삭제 → 실제 있는 구·시·군 과목·학년 페이지로 연결(새 페이지 없음)
      칩 선택 = 서울은 서울 대문 302차 칩의 첫 항목, 나머지는 각 시·도 대문 POPULAR 칩에 이미 있는 항목을 과목·학년이 겹치지 않게 1개씩 -->
+<!-- [758차] 지역 + 과목 통합 탐색(#topics) — 시·도 선택 → 시·군·구별 과목 5·학년 3 펼침 · 주요 도시 13곳 과목 · 학년별 연결
+     · 링크는 모두 실제 있는 페이지(area/ 폴더 index.html + sitemap 등록 · index,follow · canonical 일치)만 · 새 주소 없음 · 시·도 단위 과목 페이지는 세종만 있음
+     · 시·군·구 링크는 접힌 상자(details) 안에도 일반 a href로 들어 있어 스크립트 없이도 검색로봇이 찾음 · 과목·학년 선택 버튼·학년별 지역 보기는 스크립트가 있을 때만 보임
+     · [302차] 예시 칩 7개(노원 수학 등)는 아래 시·도 상자 안 같은 주소로 포함 -->
 <section class="page-section ar-topics" id="topics" aria-labelledby="arTopicTitle">
   <div class="container">
     <div class="section-head center">
       <div class="kicker">AREA + SUBJECT</div>
       <h2 id="arTopicTitle">지역과 과목으로 찾기</h2>
-      <p>구·시·군 페이지마다 수학·영어·국어·과학 등 과목별, 초·중·고 학년별 과외 안내가 있습니다. 아래 예시 외의 지역은 위에서 시·도를 선택해 주세요.</p>
+      <p>시·도를 고르면 시·군·구별 과목·학년 수업 안내가 펼쳐집니다.</p>
     </div>
-    <ul class="ar-topic-list">
-      <li><a class="ar-topic" href="seoul/nowon/math/" data-area="seoul-nowon" data-topic="math">서울 노원구 수학과외</a></li>
-      <li><a class="ar-topic" href="gyeonggi/yongin/english/" data-area="gyeonggi-yongin" data-topic="english">경기 용인시 영어과외</a></li>
-      <li><a class="ar-topic" href="daegu/suseong/korean/" data-area="daegu-suseong" data-topic="korean">대구 수성구 국어과외</a></li>
-      <li><a class="ar-topic" href="gwangju/buk/science/" data-area="gwangju-buk" data-topic="science">광주 북구 과학과외</a></li>
-      <li><a class="ar-topic" href="busan/dongnae/elementary/" data-area="busan-dongnae" data-topic="elementary">부산 동래구 초등학생과외</a></li>
-      <li><a class="ar-topic" href="daejeon/seo/middle/" data-area="daejeon-seo" data-topic="middle">대전 서구 중학생과외</a></li>
-      <li><a class="ar-topic" href="incheon/bupyeong/high/" data-area="incheon-bupyeong" data-topic="high">인천 부평구 고등학생과외</a></li>
-    </ul>
+    <div class="ex-block" id="ex-pick">
+      <h3 class="ex-h3"><span class="ex-num" aria-hidden="true">1</span>광역시·도에서 찾기</h3>
+      <div class="ex-step">
+        <p class="ex-step-label" id="exSidoLabel">시·도</p>
+        <ul class="ex-chips ex-sidos" aria-labelledby="exSidoLabel">
+          <li><a class="ex-sido" href="#ex-seoul" data-sido="seoul">서울</a></li>
+          <li><a class="ex-sido" href="#ex-gyeonggi" data-sido="gyeonggi">경기</a></li>
+          <li><a class="ex-sido" href="#ex-incheon" data-sido="incheon">인천</a></li>
+          <li><a class="ex-sido" href="#ex-busan" data-sido="busan">부산</a></li>
+          <li><a class="ex-sido" href="#ex-daegu" data-sido="daegu">대구</a></li>
+          <li><a class="ex-sido" href="#ex-daejeon" data-sido="daejeon">대전</a></li>
+          <li><a class="ex-sido" href="#ex-gwangju" data-sido="gwangju">광주</a></li>
+          <li><a class="ex-sido" href="#ex-ulsan" data-sido="ulsan">울산</a></li>
+          <li><a class="ex-sido" href="#ex-sejong" data-sido="sejong">세종</a></li>
+          <li><a class="ex-sido" href="#ex-gangwon" data-sido="gangwon">강원</a></li>
+          <li><a class="ex-sido" href="#ex-chungbuk" data-sido="chungbuk">충북</a></li>
+          <li><a class="ex-sido" href="#ex-chungnam" data-sido="chungnam">충남</a></li>
+          <li><a class="ex-sido" href="#ex-jeonbuk" data-sido="jeonbuk">전북</a></li>
+          <li><a class="ex-sido" href="#ex-jeonnam" data-sido="jeonnam">전남</a></li>
+          <li><a class="ex-sido" href="#ex-gyeongbuk" data-sido="gyeongbuk">경북</a></li>
+          <li><a class="ex-sido" href="#ex-gyeongnam" data-sido="gyeongnam">경남</a></li>
+          <li><a class="ex-sido" href="#ex-jeju" data-sido="jeju">제주</a></li>
+        </ul>
+      </div>
+      <div class="ex-step" id="exSubjStep" hidden>
+        <p class="ex-step-label" id="exSubjLabel">과목·학년</p>
+        <div class="ex-chips ex-subjs" role="group" aria-labelledby="exSubjLabel">
+          <button type="button" class="ex-subj" data-k="all" aria-pressed="true">전체</button>
+          <button type="button" class="ex-subj is-korean" data-k="korean" aria-pressed="false">국어</button>
+          <button type="button" class="ex-subj is-english" data-k="english" aria-pressed="false">영어</button>
+          <button type="button" class="ex-subj is-math" data-k="math" aria-pressed="false">수학</button>
+          <button type="button" class="ex-subj is-science" data-k="science" aria-pressed="false">과학</button>
+          <button type="button" class="ex-subj is-social" data-k="social" aria-pressed="false">사회</button>
+          <button type="button" class="ex-subj is-elementary" data-k="elementary" aria-pressed="false">초등</button>
+          <button type="button" class="ex-subj is-middle" data-k="middle" aria-pressed="false">중등</button>
+          <button type="button" class="ex-subj is-high" data-k="high" aria-pressed="false">고등</button>
+        </div>
+      </div>
+      <p class="ex-status" id="exStatus" role="status" aria-live="polite"></p>
+      <div class="ex-panels" id="exPanels" data-pick="all">
+        <details class="ex-panel" id="ex-seoul">
+          <summary><span class="ex-name">서울</span><span class="ex-count">25개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="seoul/">서울 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="seoul/gangnam/">강남구</a><a href="seoul/gangnam/korean/">국어</a><a href="seoul/gangnam/english/">영어</a><a href="seoul/gangnam/math/">수학</a><a href="seoul/gangnam/science/">과학</a><a href="seoul/gangnam/social/">사회</a><a href="seoul/gangnam/elementary/">초등</a><a href="seoul/gangnam/middle/">중등</a><a href="seoul/gangnam/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/gangdong/">강동구</a><a href="seoul/gangdong/korean/">국어</a><a href="seoul/gangdong/english/">영어</a><a href="seoul/gangdong/math/">수학</a><a href="seoul/gangdong/science/">과학</a><a href="seoul/gangdong/social/">사회</a><a href="seoul/gangdong/elementary/">초등</a><a href="seoul/gangdong/middle/">중등</a><a href="seoul/gangdong/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/gangbuk/">강북구</a><a href="seoul/gangbuk/korean/">국어</a><a href="seoul/gangbuk/english/">영어</a><a href="seoul/gangbuk/math/">수학</a><a href="seoul/gangbuk/science/">과학</a><a href="seoul/gangbuk/social/">사회</a><a href="seoul/gangbuk/elementary/">초등</a><a href="seoul/gangbuk/middle/">중등</a><a href="seoul/gangbuk/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/gangseo/">강서구</a><a href="seoul/gangseo/korean/">국어</a><a href="seoul/gangseo/english/">영어</a><a href="seoul/gangseo/math/">수학</a><a href="seoul/gangseo/science/">과학</a><a href="seoul/gangseo/social/">사회</a><a href="seoul/gangseo/elementary/">초등</a><a href="seoul/gangseo/middle/">중등</a><a href="seoul/gangseo/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/gwanak/">관악구</a><a href="seoul/gwanak/korean/">국어</a><a href="seoul/gwanak/english/">영어</a><a href="seoul/gwanak/math/">수학</a><a href="seoul/gwanak/science/">과학</a><a href="seoul/gwanak/social/">사회</a><a href="seoul/gwanak/elementary/">초등</a><a href="seoul/gwanak/middle/">중등</a><a href="seoul/gwanak/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/gwangjin/">광진구</a><a href="seoul/gwangjin/korean/">국어</a><a href="seoul/gwangjin/english/">영어</a><a href="seoul/gwangjin/math/">수학</a><a href="seoul/gwangjin/science/">과학</a><a href="seoul/gwangjin/social/">사회</a><a href="seoul/gwangjin/elementary/">초등</a><a href="seoul/gwangjin/middle/">중등</a><a href="seoul/gwangjin/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/guro/">구로구</a><a href="seoul/guro/korean/">국어</a><a href="seoul/guro/english/">영어</a><a href="seoul/guro/math/">수학</a><a href="seoul/guro/science/">과학</a><a href="seoul/guro/social/">사회</a><a href="seoul/guro/elementary/">초등</a><a href="seoul/guro/middle/">중등</a><a href="seoul/guro/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/geumcheon/">금천구</a><a href="seoul/geumcheon/korean/">국어</a><a href="seoul/geumcheon/english/">영어</a><a href="seoul/geumcheon/math/">수학</a><a href="seoul/geumcheon/science/">과학</a><a href="seoul/geumcheon/social/">사회</a><a href="seoul/geumcheon/elementary/">초등</a><a href="seoul/geumcheon/middle/">중등</a><a href="seoul/geumcheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/nowon/">노원구</a><a href="seoul/nowon/korean/">국어</a><a href="seoul/nowon/english/">영어</a><a href="seoul/nowon/math/">수학</a><a href="seoul/nowon/science/">과학</a><a href="seoul/nowon/social/">사회</a><a href="seoul/nowon/elementary/">초등</a><a href="seoul/nowon/middle/">중등</a><a href="seoul/nowon/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/dobong/">도봉구</a><a href="seoul/dobong/korean/">국어</a><a href="seoul/dobong/english/">영어</a><a href="seoul/dobong/math/">수학</a><a href="seoul/dobong/science/">과학</a><a href="seoul/dobong/social/">사회</a><a href="seoul/dobong/elementary/">초등</a><a href="seoul/dobong/middle/">중등</a><a href="seoul/dobong/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/dongdaemun/">동대문구</a><a href="seoul/dongdaemun/korean/">국어</a><a href="seoul/dongdaemun/english/">영어</a><a href="seoul/dongdaemun/math/">수학</a><a href="seoul/dongdaemun/science/">과학</a><a href="seoul/dongdaemun/social/">사회</a><a href="seoul/dongdaemun/elementary/">초등</a><a href="seoul/dongdaemun/middle/">중등</a><a href="seoul/dongdaemun/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/dongjak/">동작구</a><a href="seoul/dongjak/korean/">국어</a><a href="seoul/dongjak/english/">영어</a><a href="seoul/dongjak/math/">수학</a><a href="seoul/dongjak/science/">과학</a><a href="seoul/dongjak/social/">사회</a><a href="seoul/dongjak/elementary/">초등</a><a href="seoul/dongjak/middle/">중등</a><a href="seoul/dongjak/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/mapo/">마포구</a><a href="seoul/mapo/korean/">국어</a><a href="seoul/mapo/english/">영어</a><a href="seoul/mapo/math/">수학</a><a href="seoul/mapo/science/">과학</a><a href="seoul/mapo/social/">사회</a><a href="seoul/mapo/elementary/">초등</a><a href="seoul/mapo/middle/">중등</a><a href="seoul/mapo/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/seodaemun/">서대문구</a><a href="seoul/seodaemun/korean/">국어</a><a href="seoul/seodaemun/english/">영어</a><a href="seoul/seodaemun/math/">수학</a><a href="seoul/seodaemun/science/">과학</a><a href="seoul/seodaemun/social/">사회</a><a href="seoul/seodaemun/elementary/">초등</a><a href="seoul/seodaemun/middle/">중등</a><a href="seoul/seodaemun/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/seocho/">서초구</a><a href="seoul/seocho/korean/">국어</a><a href="seoul/seocho/english/">영어</a><a href="seoul/seocho/math/">수학</a><a href="seoul/seocho/science/">과학</a><a href="seoul/seocho/social/">사회</a><a href="seoul/seocho/elementary/">초등</a><a href="seoul/seocho/middle/">중등</a><a href="seoul/seocho/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/seongdong/">성동구</a><a href="seoul/seongdong/korean/">국어</a><a href="seoul/seongdong/english/">영어</a><a href="seoul/seongdong/math/">수학</a><a href="seoul/seongdong/science/">과학</a><a href="seoul/seongdong/social/">사회</a><a href="seoul/seongdong/elementary/">초등</a><a href="seoul/seongdong/middle/">중등</a><a href="seoul/seongdong/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/seongbuk/">성북구</a><a href="seoul/seongbuk/korean/">국어</a><a href="seoul/seongbuk/english/">영어</a><a href="seoul/seongbuk/math/">수학</a><a href="seoul/seongbuk/science/">과학</a><a href="seoul/seongbuk/social/">사회</a><a href="seoul/seongbuk/elementary/">초등</a><a href="seoul/seongbuk/middle/">중등</a><a href="seoul/seongbuk/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/songpa/">송파구</a><a href="seoul/songpa/korean/">국어</a><a href="seoul/songpa/english/">영어</a><a href="seoul/songpa/math/">수학</a><a href="seoul/songpa/science/">과학</a><a href="seoul/songpa/social/">사회</a><a href="seoul/songpa/elementary/">초등</a><a href="seoul/songpa/middle/">중등</a><a href="seoul/songpa/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/yangcheon/">양천구</a><a href="seoul/yangcheon/korean/">국어</a><a href="seoul/yangcheon/english/">영어</a><a href="seoul/yangcheon/math/">수학</a><a href="seoul/yangcheon/science/">과학</a><a href="seoul/yangcheon/social/">사회</a><a href="seoul/yangcheon/elementary/">초등</a><a href="seoul/yangcheon/middle/">중등</a><a href="seoul/yangcheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/yeongdeungpo/">영등포구</a><a href="seoul/yeongdeungpo/korean/">국어</a><a href="seoul/yeongdeungpo/english/">영어</a><a href="seoul/yeongdeungpo/math/">수학</a><a href="seoul/yeongdeungpo/science/">과학</a><a href="seoul/yeongdeungpo/social/">사회</a><a href="seoul/yeongdeungpo/elementary/">초등</a><a href="seoul/yeongdeungpo/middle/">중등</a><a href="seoul/yeongdeungpo/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/yongsan/">용산구</a><a href="seoul/yongsan/korean/">국어</a><a href="seoul/yongsan/english/">영어</a><a href="seoul/yongsan/math/">수학</a><a href="seoul/yongsan/science/">과학</a><a href="seoul/yongsan/social/">사회</a><a href="seoul/yongsan/elementary/">초등</a><a href="seoul/yongsan/middle/">중등</a><a href="seoul/yongsan/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/eunpyeong/">은평구</a><a href="seoul/eunpyeong/korean/">국어</a><a href="seoul/eunpyeong/english/">영어</a><a href="seoul/eunpyeong/math/">수학</a><a href="seoul/eunpyeong/science/">과학</a><a href="seoul/eunpyeong/social/">사회</a><a href="seoul/eunpyeong/elementary/">초등</a><a href="seoul/eunpyeong/middle/">중등</a><a href="seoul/eunpyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/jongno/">종로구</a><a href="seoul/jongno/korean/">국어</a><a href="seoul/jongno/english/">영어</a><a href="seoul/jongno/math/">수학</a><a href="seoul/jongno/science/">과학</a><a href="seoul/jongno/social/">사회</a><a href="seoul/jongno/elementary/">초등</a><a href="seoul/jongno/middle/">중등</a><a href="seoul/jongno/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/jung/">중구</a><a href="seoul/jung/korean/">국어</a><a href="seoul/jung/english/">영어</a><a href="seoul/jung/math/">수학</a><a href="seoul/jung/science/">과학</a><a href="seoul/jung/social/">사회</a><a href="seoul/jung/elementary/">초등</a><a href="seoul/jung/middle/">중등</a><a href="seoul/jung/high/">고등</a></li>
+              <li><a class="ex-gu" href="seoul/jungnang/">중랑구</a><a href="seoul/jungnang/korean/">국어</a><a href="seoul/jungnang/english/">영어</a><a href="seoul/jungnang/math/">수학</a><a href="seoul/jungnang/science/">과학</a><a href="seoul/jungnang/social/">사회</a><a href="seoul/jungnang/elementary/">초등</a><a href="seoul/jungnang/middle/">중등</a><a href="seoul/jungnang/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-gyeonggi">
+          <summary><span class="ex-name">경기</span><span class="ex-count">31개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="gyeonggi/">경기 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="gyeonggi/gapyeong/">가평군</a><a href="gyeonggi/gapyeong/korean/">국어</a><a href="gyeonggi/gapyeong/english/">영어</a><a href="gyeonggi/gapyeong/math/">수학</a><a href="gyeonggi/gapyeong/science/">과학</a><a href="gyeonggi/gapyeong/social/">사회</a><a href="gyeonggi/gapyeong/elementary/">초등</a><a href="gyeonggi/gapyeong/middle/">중등</a><a href="gyeonggi/gapyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/goyang/">고양시</a><a href="gyeonggi/goyang/korean/">국어</a><a href="gyeonggi/goyang/english/">영어</a><a href="gyeonggi/goyang/math/">수학</a><a href="gyeonggi/goyang/science/">과학</a><a href="gyeonggi/goyang/social/">사회</a><a href="gyeonggi/goyang/elementary/">초등</a><a href="gyeonggi/goyang/middle/">중등</a><a href="gyeonggi/goyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/gwacheon/">과천시</a><a href="gyeonggi/gwacheon/korean/">국어</a><a href="gyeonggi/gwacheon/english/">영어</a><a href="gyeonggi/gwacheon/math/">수학</a><a href="gyeonggi/gwacheon/science/">과학</a><a href="gyeonggi/gwacheon/social/">사회</a><a href="gyeonggi/gwacheon/elementary/">초등</a><a href="gyeonggi/gwacheon/middle/">중등</a><a href="gyeonggi/gwacheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/gwangmyeong/">광명시</a><a href="gyeonggi/gwangmyeong/korean/">국어</a><a href="gyeonggi/gwangmyeong/english/">영어</a><a href="gyeonggi/gwangmyeong/math/">수학</a><a href="gyeonggi/gwangmyeong/science/">과학</a><a href="gyeonggi/gwangmyeong/social/">사회</a><a href="gyeonggi/gwangmyeong/elementary/">초등</a><a href="gyeonggi/gwangmyeong/middle/">중등</a><a href="gyeonggi/gwangmyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/gwangju/">경기 광주시</a><a href="gyeonggi/gwangju/korean/">국어</a><a href="gyeonggi/gwangju/english/">영어</a><a href="gyeonggi/gwangju/math/">수학</a><a href="gyeonggi/gwangju/science/">과학</a><a href="gyeonggi/gwangju/social/">사회</a><a href="gyeonggi/gwangju/elementary/">초등</a><a href="gyeonggi/gwangju/middle/">중등</a><a href="gyeonggi/gwangju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/guri/">구리시</a><a href="gyeonggi/guri/korean/">국어</a><a href="gyeonggi/guri/english/">영어</a><a href="gyeonggi/guri/math/">수학</a><a href="gyeonggi/guri/science/">과학</a><a href="gyeonggi/guri/social/">사회</a><a href="gyeonggi/guri/elementary/">초등</a><a href="gyeonggi/guri/middle/">중등</a><a href="gyeonggi/guri/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/gunpo/">군포시</a><a href="gyeonggi/gunpo/korean/">국어</a><a href="gyeonggi/gunpo/english/">영어</a><a href="gyeonggi/gunpo/math/">수학</a><a href="gyeonggi/gunpo/science/">과학</a><a href="gyeonggi/gunpo/social/">사회</a><a href="gyeonggi/gunpo/elementary/">초등</a><a href="gyeonggi/gunpo/middle/">중등</a><a href="gyeonggi/gunpo/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/gimpo/">김포시</a><a href="gyeonggi/gimpo/korean/">국어</a><a href="gyeonggi/gimpo/english/">영어</a><a href="gyeonggi/gimpo/math/">수학</a><a href="gyeonggi/gimpo/science/">과학</a><a href="gyeonggi/gimpo/social/">사회</a><a href="gyeonggi/gimpo/elementary/">초등</a><a href="gyeonggi/gimpo/middle/">중등</a><a href="gyeonggi/gimpo/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/namyangju/">남양주시</a><a href="gyeonggi/namyangju/korean/">국어</a><a href="gyeonggi/namyangju/english/">영어</a><a href="gyeonggi/namyangju/math/">수학</a><a href="gyeonggi/namyangju/science/">과학</a><a href="gyeonggi/namyangju/social/">사회</a><a href="gyeonggi/namyangju/elementary/">초등</a><a href="gyeonggi/namyangju/middle/">중등</a><a href="gyeonggi/namyangju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/dongducheon/">동두천시</a><a href="gyeonggi/dongducheon/korean/">국어</a><a href="gyeonggi/dongducheon/english/">영어</a><a href="gyeonggi/dongducheon/math/">수학</a><a href="gyeonggi/dongducheon/science/">과학</a><a href="gyeonggi/dongducheon/social/">사회</a><a href="gyeonggi/dongducheon/elementary/">초등</a><a href="gyeonggi/dongducheon/middle/">중등</a><a href="gyeonggi/dongducheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/bucheon/">부천시</a><a href="gyeonggi/bucheon/korean/">국어</a><a href="gyeonggi/bucheon/english/">영어</a><a href="gyeonggi/bucheon/math/">수학</a><a href="gyeonggi/bucheon/science/">과학</a><a href="gyeonggi/bucheon/social/">사회</a><a href="gyeonggi/bucheon/elementary/">초등</a><a href="gyeonggi/bucheon/middle/">중등</a><a href="gyeonggi/bucheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/seongnam/">성남시</a><a href="gyeonggi/seongnam/korean/">국어</a><a href="gyeonggi/seongnam/english/">영어</a><a href="gyeonggi/seongnam/math/">수학</a><a href="gyeonggi/seongnam/science/">과학</a><a href="gyeonggi/seongnam/social/">사회</a><a href="gyeonggi/seongnam/elementary/">초등</a><a href="gyeonggi/seongnam/middle/">중등</a><a href="gyeonggi/seongnam/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/suwon/">수원시</a><a href="gyeonggi/suwon/korean/">국어</a><a href="gyeonggi/suwon/english/">영어</a><a href="gyeonggi/suwon/math/">수학</a><a href="gyeonggi/suwon/science/">과학</a><a href="gyeonggi/suwon/social/">사회</a><a href="gyeonggi/suwon/elementary/">초등</a><a href="gyeonggi/suwon/middle/">중등</a><a href="gyeonggi/suwon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/siheung/">시흥시</a><a href="gyeonggi/siheung/korean/">국어</a><a href="gyeonggi/siheung/english/">영어</a><a href="gyeonggi/siheung/math/">수학</a><a href="gyeonggi/siheung/science/">과학</a><a href="gyeonggi/siheung/social/">사회</a><a href="gyeonggi/siheung/elementary/">초등</a><a href="gyeonggi/siheung/middle/">중등</a><a href="gyeonggi/siheung/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/ansan/">안산시</a><a href="gyeonggi/ansan/korean/">국어</a><a href="gyeonggi/ansan/english/">영어</a><a href="gyeonggi/ansan/math/">수학</a><a href="gyeonggi/ansan/science/">과학</a><a href="gyeonggi/ansan/social/">사회</a><a href="gyeonggi/ansan/elementary/">초등</a><a href="gyeonggi/ansan/middle/">중등</a><a href="gyeonggi/ansan/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/anseong/">안성시</a><a href="gyeonggi/anseong/korean/">국어</a><a href="gyeonggi/anseong/english/">영어</a><a href="gyeonggi/anseong/math/">수학</a><a href="gyeonggi/anseong/science/">과학</a><a href="gyeonggi/anseong/social/">사회</a><a href="gyeonggi/anseong/elementary/">초등</a><a href="gyeonggi/anseong/middle/">중등</a><a href="gyeonggi/anseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/anyang/">안양시</a><a href="gyeonggi/anyang/korean/">국어</a><a href="gyeonggi/anyang/english/">영어</a><a href="gyeonggi/anyang/math/">수학</a><a href="gyeonggi/anyang/science/">과학</a><a href="gyeonggi/anyang/social/">사회</a><a href="gyeonggi/anyang/elementary/">초등</a><a href="gyeonggi/anyang/middle/">중등</a><a href="gyeonggi/anyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/yangju/">양주시</a><a href="gyeonggi/yangju/korean/">국어</a><a href="gyeonggi/yangju/english/">영어</a><a href="gyeonggi/yangju/math/">수학</a><a href="gyeonggi/yangju/science/">과학</a><a href="gyeonggi/yangju/social/">사회</a><a href="gyeonggi/yangju/elementary/">초등</a><a href="gyeonggi/yangju/middle/">중등</a><a href="gyeonggi/yangju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/yangpyeong/">양평군</a><a href="gyeonggi/yangpyeong/korean/">국어</a><a href="gyeonggi/yangpyeong/english/">영어</a><a href="gyeonggi/yangpyeong/math/">수학</a><a href="gyeonggi/yangpyeong/science/">과학</a><a href="gyeonggi/yangpyeong/social/">사회</a><a href="gyeonggi/yangpyeong/elementary/">초등</a><a href="gyeonggi/yangpyeong/middle/">중등</a><a href="gyeonggi/yangpyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/yeoju/">여주시</a><a href="gyeonggi/yeoju/korean/">국어</a><a href="gyeonggi/yeoju/english/">영어</a><a href="gyeonggi/yeoju/math/">수학</a><a href="gyeonggi/yeoju/science/">과학</a><a href="gyeonggi/yeoju/social/">사회</a><a href="gyeonggi/yeoju/elementary/">초등</a><a href="gyeonggi/yeoju/middle/">중등</a><a href="gyeonggi/yeoju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/yeoncheon/">연천군</a><a href="gyeonggi/yeoncheon/korean/">국어</a><a href="gyeonggi/yeoncheon/english/">영어</a><a href="gyeonggi/yeoncheon/math/">수학</a><a href="gyeonggi/yeoncheon/science/">과학</a><a href="gyeonggi/yeoncheon/social/">사회</a><a href="gyeonggi/yeoncheon/elementary/">초등</a><a href="gyeonggi/yeoncheon/middle/">중등</a><a href="gyeonggi/yeoncheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/osan/">오산시</a><a href="gyeonggi/osan/korean/">국어</a><a href="gyeonggi/osan/english/">영어</a><a href="gyeonggi/osan/math/">수학</a><a href="gyeonggi/osan/science/">과학</a><a href="gyeonggi/osan/social/">사회</a><a href="gyeonggi/osan/elementary/">초등</a><a href="gyeonggi/osan/middle/">중등</a><a href="gyeonggi/osan/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/yongin/">용인시</a><a href="gyeonggi/yongin/korean/">국어</a><a href="gyeonggi/yongin/english/">영어</a><a href="gyeonggi/yongin/math/">수학</a><a href="gyeonggi/yongin/science/">과학</a><a href="gyeonggi/yongin/social/">사회</a><a href="gyeonggi/yongin/elementary/">초등</a><a href="gyeonggi/yongin/middle/">중등</a><a href="gyeonggi/yongin/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/uiwang/">의왕시</a><a href="gyeonggi/uiwang/korean/">국어</a><a href="gyeonggi/uiwang/english/">영어</a><a href="gyeonggi/uiwang/math/">수학</a><a href="gyeonggi/uiwang/science/">과학</a><a href="gyeonggi/uiwang/social/">사회</a><a href="gyeonggi/uiwang/elementary/">초등</a><a href="gyeonggi/uiwang/middle/">중등</a><a href="gyeonggi/uiwang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/uijeongbu/">의정부시</a><a href="gyeonggi/uijeongbu/korean/">국어</a><a href="gyeonggi/uijeongbu/english/">영어</a><a href="gyeonggi/uijeongbu/math/">수학</a><a href="gyeonggi/uijeongbu/science/">과학</a><a href="gyeonggi/uijeongbu/social/">사회</a><a href="gyeonggi/uijeongbu/elementary/">초등</a><a href="gyeonggi/uijeongbu/middle/">중등</a><a href="gyeonggi/uijeongbu/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/icheon/">이천시</a><a href="gyeonggi/icheon/korean/">국어</a><a href="gyeonggi/icheon/english/">영어</a><a href="gyeonggi/icheon/math/">수학</a><a href="gyeonggi/icheon/science/">과학</a><a href="gyeonggi/icheon/social/">사회</a><a href="gyeonggi/icheon/elementary/">초등</a><a href="gyeonggi/icheon/middle/">중등</a><a href="gyeonggi/icheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/paju/">파주시</a><a href="gyeonggi/paju/korean/">국어</a><a href="gyeonggi/paju/english/">영어</a><a href="gyeonggi/paju/math/">수학</a><a href="gyeonggi/paju/science/">과학</a><a href="gyeonggi/paju/social/">사회</a><a href="gyeonggi/paju/elementary/">초등</a><a href="gyeonggi/paju/middle/">중등</a><a href="gyeonggi/paju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/pyeongtaek/">평택시</a><a href="gyeonggi/pyeongtaek/korean/">국어</a><a href="gyeonggi/pyeongtaek/english/">영어</a><a href="gyeonggi/pyeongtaek/math/">수학</a><a href="gyeonggi/pyeongtaek/science/">과학</a><a href="gyeonggi/pyeongtaek/social/">사회</a><a href="gyeonggi/pyeongtaek/elementary/">초등</a><a href="gyeonggi/pyeongtaek/middle/">중등</a><a href="gyeonggi/pyeongtaek/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/pocheon/">포천시</a><a href="gyeonggi/pocheon/korean/">국어</a><a href="gyeonggi/pocheon/english/">영어</a><a href="gyeonggi/pocheon/math/">수학</a><a href="gyeonggi/pocheon/science/">과학</a><a href="gyeonggi/pocheon/social/">사회</a><a href="gyeonggi/pocheon/elementary/">초등</a><a href="gyeonggi/pocheon/middle/">중등</a><a href="gyeonggi/pocheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/hanam/">하남시</a><a href="gyeonggi/hanam/korean/">국어</a><a href="gyeonggi/hanam/english/">영어</a><a href="gyeonggi/hanam/math/">수학</a><a href="gyeonggi/hanam/science/">과학</a><a href="gyeonggi/hanam/social/">사회</a><a href="gyeonggi/hanam/elementary/">초등</a><a href="gyeonggi/hanam/middle/">중등</a><a href="gyeonggi/hanam/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeonggi/hwaseong/">화성시</a><a href="gyeonggi/hwaseong/korean/">국어</a><a href="gyeonggi/hwaseong/english/">영어</a><a href="gyeonggi/hwaseong/math/">수학</a><a href="gyeonggi/hwaseong/science/">과학</a><a href="gyeonggi/hwaseong/social/">사회</a><a href="gyeonggi/hwaseong/elementary/">초등</a><a href="gyeonggi/hwaseong/middle/">중등</a><a href="gyeonggi/hwaseong/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-incheon">
+          <summary><span class="ex-name">인천</span><span class="ex-count">11개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="incheon/">인천 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="incheon/jemulpo/">제물포구</a><a href="incheon/jemulpo/korean/">국어</a><a href="incheon/jemulpo/english/">영어</a><a href="incheon/jemulpo/math/">수학</a><a href="incheon/jemulpo/science/">과학</a><a href="incheon/jemulpo/social/">사회</a><a href="incheon/jemulpo/elementary/">초등</a><a href="incheon/jemulpo/middle/">중등</a><a href="incheon/jemulpo/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/yeongjong/">영종구</a><a href="incheon/yeongjong/korean/">국어</a><a href="incheon/yeongjong/english/">영어</a><a href="incheon/yeongjong/math/">수학</a><a href="incheon/yeongjong/science/">과학</a><a href="incheon/yeongjong/social/">사회</a><a href="incheon/yeongjong/elementary/">초등</a><a href="incheon/yeongjong/middle/">중등</a><a href="incheon/yeongjong/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/michuhol/">미추홀구</a><a href="incheon/michuhol/korean/">국어</a><a href="incheon/michuhol/english/">영어</a><a href="incheon/michuhol/math/">수학</a><a href="incheon/michuhol/science/">과학</a><a href="incheon/michuhol/social/">사회</a><a href="incheon/michuhol/elementary/">초등</a><a href="incheon/michuhol/middle/">중등</a><a href="incheon/michuhol/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/yeonsu/">연수구</a><a href="incheon/yeonsu/korean/">국어</a><a href="incheon/yeonsu/english/">영어</a><a href="incheon/yeonsu/math/">수학</a><a href="incheon/yeonsu/science/">과학</a><a href="incheon/yeonsu/social/">사회</a><a href="incheon/yeonsu/elementary/">초등</a><a href="incheon/yeonsu/middle/">중등</a><a href="incheon/yeonsu/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/namdong/">남동구</a><a href="incheon/namdong/korean/">국어</a><a href="incheon/namdong/english/">영어</a><a href="incheon/namdong/math/">수학</a><a href="incheon/namdong/science/">과학</a><a href="incheon/namdong/social/">사회</a><a href="incheon/namdong/elementary/">초등</a><a href="incheon/namdong/middle/">중등</a><a href="incheon/namdong/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/bupyeong/">부평구</a><a href="incheon/bupyeong/korean/">국어</a><a href="incheon/bupyeong/english/">영어</a><a href="incheon/bupyeong/math/">수학</a><a href="incheon/bupyeong/science/">과학</a><a href="incheon/bupyeong/social/">사회</a><a href="incheon/bupyeong/elementary/">초등</a><a href="incheon/bupyeong/middle/">중등</a><a href="incheon/bupyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/gyeyang/">계양구</a><a href="incheon/gyeyang/korean/">국어</a><a href="incheon/gyeyang/english/">영어</a><a href="incheon/gyeyang/math/">수학</a><a href="incheon/gyeyang/science/">과학</a><a href="incheon/gyeyang/social/">사회</a><a href="incheon/gyeyang/elementary/">초등</a><a href="incheon/gyeyang/middle/">중등</a><a href="incheon/gyeyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/seohae/">서해구</a><a href="incheon/seohae/korean/">국어</a><a href="incheon/seohae/english/">영어</a><a href="incheon/seohae/math/">수학</a><a href="incheon/seohae/science/">과학</a><a href="incheon/seohae/social/">사회</a><a href="incheon/seohae/elementary/">초등</a><a href="incheon/seohae/middle/">중등</a><a href="incheon/seohae/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/geomdan/">검단구</a><a href="incheon/geomdan/korean/">국어</a><a href="incheon/geomdan/english/">영어</a><a href="incheon/geomdan/math/">수학</a><a href="incheon/geomdan/science/">과학</a><a href="incheon/geomdan/social/">사회</a><a href="incheon/geomdan/elementary/">초등</a><a href="incheon/geomdan/middle/">중등</a><a href="incheon/geomdan/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/ganghwa/">강화군</a><a href="incheon/ganghwa/korean/">국어</a><a href="incheon/ganghwa/english/">영어</a><a href="incheon/ganghwa/math/">수학</a><a href="incheon/ganghwa/science/">과학</a><a href="incheon/ganghwa/social/">사회</a><a href="incheon/ganghwa/elementary/">초등</a><a href="incheon/ganghwa/middle/">중등</a><a href="incheon/ganghwa/high/">고등</a></li>
+              <li><a class="ex-gu" href="incheon/ongjin/">옹진군</a><a href="incheon/ongjin/korean/">국어</a><a href="incheon/ongjin/english/">영어</a><a href="incheon/ongjin/math/">수학</a><a href="incheon/ongjin/science/">과학</a><a href="incheon/ongjin/social/">사회</a><a href="incheon/ongjin/elementary/">초등</a><a href="incheon/ongjin/middle/">중등</a><a href="incheon/ongjin/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-busan">
+          <summary><span class="ex-name">부산</span><span class="ex-count">16개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="busan/">부산 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="busan/gangseo/">강서구</a><a href="busan/gangseo/korean/">국어</a><a href="busan/gangseo/english/">영어</a><a href="busan/gangseo/math/">수학</a><a href="busan/gangseo/science/">과학</a><a href="busan/gangseo/social/">사회</a><a href="busan/gangseo/elementary/">초등</a><a href="busan/gangseo/middle/">중등</a><a href="busan/gangseo/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/geumjeong/">금정구</a><a href="busan/geumjeong/korean/">국어</a><a href="busan/geumjeong/english/">영어</a><a href="busan/geumjeong/math/">수학</a><a href="busan/geumjeong/science/">과학</a><a href="busan/geumjeong/social/">사회</a><a href="busan/geumjeong/elementary/">초등</a><a href="busan/geumjeong/middle/">중등</a><a href="busan/geumjeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/gijang/">기장군</a><a href="busan/gijang/korean/">국어</a><a href="busan/gijang/english/">영어</a><a href="busan/gijang/math/">수학</a><a href="busan/gijang/science/">과학</a><a href="busan/gijang/social/">사회</a><a href="busan/gijang/elementary/">초등</a><a href="busan/gijang/middle/">중등</a><a href="busan/gijang/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/nam/">남구</a><a href="busan/nam/korean/">국어</a><a href="busan/nam/english/">영어</a><a href="busan/nam/math/">수학</a><a href="busan/nam/science/">과학</a><a href="busan/nam/social/">사회</a><a href="busan/nam/elementary/">초등</a><a href="busan/nam/middle/">중등</a><a href="busan/nam/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/dong/">동구</a><a href="busan/dong/korean/">국어</a><a href="busan/dong/english/">영어</a><a href="busan/dong/math/">수학</a><a href="busan/dong/science/">과학</a><a href="busan/dong/social/">사회</a><a href="busan/dong/elementary/">초등</a><a href="busan/dong/middle/">중등</a><a href="busan/dong/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/dongnae/">동래구</a><a href="busan/dongnae/korean/">국어</a><a href="busan/dongnae/english/">영어</a><a href="busan/dongnae/math/">수학</a><a href="busan/dongnae/science/">과학</a><a href="busan/dongnae/social/">사회</a><a href="busan/dongnae/elementary/">초등</a><a href="busan/dongnae/middle/">중등</a><a href="busan/dongnae/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/busanjin/">부산진구</a><a href="busan/busanjin/korean/">국어</a><a href="busan/busanjin/english/">영어</a><a href="busan/busanjin/math/">수학</a><a href="busan/busanjin/science/">과학</a><a href="busan/busanjin/social/">사회</a><a href="busan/busanjin/elementary/">초등</a><a href="busan/busanjin/middle/">중등</a><a href="busan/busanjin/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/buk/">북구</a><a href="busan/buk/korean/">국어</a><a href="busan/buk/english/">영어</a><a href="busan/buk/math/">수학</a><a href="busan/buk/science/">과학</a><a href="busan/buk/social/">사회</a><a href="busan/buk/elementary/">초등</a><a href="busan/buk/middle/">중등</a><a href="busan/buk/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/sasang/">사상구</a><a href="busan/sasang/korean/">국어</a><a href="busan/sasang/english/">영어</a><a href="busan/sasang/math/">수학</a><a href="busan/sasang/science/">과학</a><a href="busan/sasang/social/">사회</a><a href="busan/sasang/elementary/">초등</a><a href="busan/sasang/middle/">중등</a><a href="busan/sasang/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/saha/">사하구</a><a href="busan/saha/korean/">국어</a><a href="busan/saha/english/">영어</a><a href="busan/saha/math/">수학</a><a href="busan/saha/science/">과학</a><a href="busan/saha/social/">사회</a><a href="busan/saha/elementary/">초등</a><a href="busan/saha/middle/">중등</a><a href="busan/saha/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/seo/">서구</a><a href="busan/seo/korean/">국어</a><a href="busan/seo/english/">영어</a><a href="busan/seo/math/">수학</a><a href="busan/seo/science/">과학</a><a href="busan/seo/social/">사회</a><a href="busan/seo/elementary/">초등</a><a href="busan/seo/middle/">중등</a><a href="busan/seo/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/suyeong/">수영구</a><a href="busan/suyeong/korean/">국어</a><a href="busan/suyeong/english/">영어</a><a href="busan/suyeong/math/">수학</a><a href="busan/suyeong/science/">과학</a><a href="busan/suyeong/social/">사회</a><a href="busan/suyeong/elementary/">초등</a><a href="busan/suyeong/middle/">중등</a><a href="busan/suyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/yeonje/">연제구</a><a href="busan/yeonje/korean/">국어</a><a href="busan/yeonje/english/">영어</a><a href="busan/yeonje/math/">수학</a><a href="busan/yeonje/science/">과학</a><a href="busan/yeonje/social/">사회</a><a href="busan/yeonje/elementary/">초등</a><a href="busan/yeonje/middle/">중등</a><a href="busan/yeonje/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/yeongdo/">영도구</a><a href="busan/yeongdo/korean/">국어</a><a href="busan/yeongdo/english/">영어</a><a href="busan/yeongdo/math/">수학</a><a href="busan/yeongdo/science/">과학</a><a href="busan/yeongdo/social/">사회</a><a href="busan/yeongdo/elementary/">초등</a><a href="busan/yeongdo/middle/">중등</a><a href="busan/yeongdo/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/jung/">중구</a><a href="busan/jung/korean/">국어</a><a href="busan/jung/english/">영어</a><a href="busan/jung/math/">수학</a><a href="busan/jung/science/">과학</a><a href="busan/jung/social/">사회</a><a href="busan/jung/elementary/">초등</a><a href="busan/jung/middle/">중등</a><a href="busan/jung/high/">고등</a></li>
+              <li><a class="ex-gu" href="busan/haeundae/">해운대구</a><a href="busan/haeundae/korean/">국어</a><a href="busan/haeundae/english/">영어</a><a href="busan/haeundae/math/">수학</a><a href="busan/haeundae/science/">과학</a><a href="busan/haeundae/social/">사회</a><a href="busan/haeundae/elementary/">초등</a><a href="busan/haeundae/middle/">중등</a><a href="busan/haeundae/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-daegu">
+          <summary><span class="ex-name">대구</span><span class="ex-count">9개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="daegu/">대구 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="daegu/jung/">중구</a><a href="daegu/jung/korean/">국어</a><a href="daegu/jung/english/">영어</a><a href="daegu/jung/math/">수학</a><a href="daegu/jung/science/">과학</a><a href="daegu/jung/social/">사회</a><a href="daegu/jung/elementary/">초등</a><a href="daegu/jung/middle/">중등</a><a href="daegu/jung/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/dong/">동구</a><a href="daegu/dong/korean/">국어</a><a href="daegu/dong/english/">영어</a><a href="daegu/dong/math/">수학</a><a href="daegu/dong/science/">과학</a><a href="daegu/dong/social/">사회</a><a href="daegu/dong/elementary/">초등</a><a href="daegu/dong/middle/">중등</a><a href="daegu/dong/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/seo/">서구</a><a href="daegu/seo/korean/">국어</a><a href="daegu/seo/english/">영어</a><a href="daegu/seo/math/">수학</a><a href="daegu/seo/science/">과학</a><a href="daegu/seo/social/">사회</a><a href="daegu/seo/elementary/">초등</a><a href="daegu/seo/middle/">중등</a><a href="daegu/seo/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/nam/">남구</a><a href="daegu/nam/korean/">국어</a><a href="daegu/nam/english/">영어</a><a href="daegu/nam/math/">수학</a><a href="daegu/nam/science/">과학</a><a href="daegu/nam/social/">사회</a><a href="daegu/nam/elementary/">초등</a><a href="daegu/nam/middle/">중등</a><a href="daegu/nam/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/buk/">북구</a><a href="daegu/buk/korean/">국어</a><a href="daegu/buk/english/">영어</a><a href="daegu/buk/math/">수학</a><a href="daegu/buk/science/">과학</a><a href="daegu/buk/social/">사회</a><a href="daegu/buk/elementary/">초등</a><a href="daegu/buk/middle/">중등</a><a href="daegu/buk/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/suseong/">수성구</a><a href="daegu/suseong/korean/">국어</a><a href="daegu/suseong/english/">영어</a><a href="daegu/suseong/math/">수학</a><a href="daegu/suseong/science/">과학</a><a href="daegu/suseong/social/">사회</a><a href="daegu/suseong/elementary/">초등</a><a href="daegu/suseong/middle/">중등</a><a href="daegu/suseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/dalseo/">달서구</a><a href="daegu/dalseo/korean/">국어</a><a href="daegu/dalseo/english/">영어</a><a href="daegu/dalseo/math/">수학</a><a href="daegu/dalseo/science/">과학</a><a href="daegu/dalseo/social/">사회</a><a href="daegu/dalseo/elementary/">초등</a><a href="daegu/dalseo/middle/">중등</a><a href="daegu/dalseo/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/dalseong/">달성군</a><a href="daegu/dalseong/korean/">국어</a><a href="daegu/dalseong/english/">영어</a><a href="daegu/dalseong/math/">수학</a><a href="daegu/dalseong/science/">과학</a><a href="daegu/dalseong/social/">사회</a><a href="daegu/dalseong/elementary/">초등</a><a href="daegu/dalseong/middle/">중등</a><a href="daegu/dalseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="daegu/gunwi/">군위군</a><a href="daegu/gunwi/korean/">국어</a><a href="daegu/gunwi/english/">영어</a><a href="daegu/gunwi/math/">수학</a><a href="daegu/gunwi/science/">과학</a><a href="daegu/gunwi/social/">사회</a><a href="daegu/gunwi/elementary/">초등</a><a href="daegu/gunwi/middle/">중등</a><a href="daegu/gunwi/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-daejeon">
+          <summary><span class="ex-name">대전</span><span class="ex-count">5개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="daejeon/">대전 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="daejeon/dong/">동구</a><a href="daejeon/dong/korean/">국어</a><a href="daejeon/dong/english/">영어</a><a href="daejeon/dong/math/">수학</a><a href="daejeon/dong/science/">과학</a><a href="daejeon/dong/social/">사회</a><a href="daejeon/dong/elementary/">초등</a><a href="daejeon/dong/middle/">중등</a><a href="daejeon/dong/high/">고등</a></li>
+              <li><a class="ex-gu" href="daejeon/jung/">중구</a><a href="daejeon/jung/korean/">국어</a><a href="daejeon/jung/english/">영어</a><a href="daejeon/jung/math/">수학</a><a href="daejeon/jung/science/">과학</a><a href="daejeon/jung/social/">사회</a><a href="daejeon/jung/elementary/">초등</a><a href="daejeon/jung/middle/">중등</a><a href="daejeon/jung/high/">고등</a></li>
+              <li><a class="ex-gu" href="daejeon/seo/">서구</a><a href="daejeon/seo/korean/">국어</a><a href="daejeon/seo/english/">영어</a><a href="daejeon/seo/math/">수학</a><a href="daejeon/seo/science/">과학</a><a href="daejeon/seo/social/">사회</a><a href="daejeon/seo/elementary/">초등</a><a href="daejeon/seo/middle/">중등</a><a href="daejeon/seo/high/">고등</a></li>
+              <li><a class="ex-gu" href="daejeon/yuseong/">유성구</a><a href="daejeon/yuseong/korean/">국어</a><a href="daejeon/yuseong/english/">영어</a><a href="daejeon/yuseong/math/">수학</a><a href="daejeon/yuseong/science/">과학</a><a href="daejeon/yuseong/social/">사회</a><a href="daejeon/yuseong/elementary/">초등</a><a href="daejeon/yuseong/middle/">중등</a><a href="daejeon/yuseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="daejeon/daedeok/">대덕구</a><a href="daejeon/daedeok/korean/">국어</a><a href="daejeon/daedeok/english/">영어</a><a href="daejeon/daedeok/math/">수학</a><a href="daejeon/daedeok/science/">과학</a><a href="daejeon/daedeok/social/">사회</a><a href="daejeon/daedeok/elementary/">초등</a><a href="daejeon/daedeok/middle/">중등</a><a href="daejeon/daedeok/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-gwangju">
+          <summary><span class="ex-name">광주</span><span class="ex-count">5개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="gwangju/">광주 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="gwangju/dong/">동구</a><a href="gwangju/dong/korean/">국어</a><a href="gwangju/dong/english/">영어</a><a href="gwangju/dong/math/">수학</a><a href="gwangju/dong/science/">과학</a><a href="gwangju/dong/social/">사회</a><a href="gwangju/dong/elementary/">초등</a><a href="gwangju/dong/middle/">중등</a><a href="gwangju/dong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gwangju/seo/">서구</a><a href="gwangju/seo/korean/">국어</a><a href="gwangju/seo/english/">영어</a><a href="gwangju/seo/math/">수학</a><a href="gwangju/seo/science/">과학</a><a href="gwangju/seo/social/">사회</a><a href="gwangju/seo/elementary/">초등</a><a href="gwangju/seo/middle/">중등</a><a href="gwangju/seo/high/">고등</a></li>
+              <li><a class="ex-gu" href="gwangju/nam/">남구</a><a href="gwangju/nam/korean/">국어</a><a href="gwangju/nam/english/">영어</a><a href="gwangju/nam/math/">수학</a><a href="gwangju/nam/science/">과학</a><a href="gwangju/nam/social/">사회</a><a href="gwangju/nam/elementary/">초등</a><a href="gwangju/nam/middle/">중등</a><a href="gwangju/nam/high/">고등</a></li>
+              <li><a class="ex-gu" href="gwangju/buk/">북구</a><a href="gwangju/buk/korean/">국어</a><a href="gwangju/buk/english/">영어</a><a href="gwangju/buk/math/">수학</a><a href="gwangju/buk/science/">과학</a><a href="gwangju/buk/social/">사회</a><a href="gwangju/buk/elementary/">초등</a><a href="gwangju/buk/middle/">중등</a><a href="gwangju/buk/high/">고등</a></li>
+              <li><a class="ex-gu" href="gwangju/gwangsan/">광산구</a><a href="gwangju/gwangsan/korean/">국어</a><a href="gwangju/gwangsan/english/">영어</a><a href="gwangju/gwangsan/math/">수학</a><a href="gwangju/gwangsan/science/">과학</a><a href="gwangju/gwangsan/social/">사회</a><a href="gwangju/gwangsan/elementary/">초등</a><a href="gwangju/gwangsan/middle/">중등</a><a href="gwangju/gwangsan/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-ulsan">
+          <summary><span class="ex-name">울산</span><span class="ex-count">5개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="ulsan/">울산 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="ulsan/jung/">중구</a><a href="ulsan/jung/korean/">국어</a><a href="ulsan/jung/english/">영어</a><a href="ulsan/jung/math/">수학</a><a href="ulsan/jung/science/">과학</a><a href="ulsan/jung/social/">사회</a><a href="ulsan/jung/elementary/">초등</a><a href="ulsan/jung/middle/">중등</a><a href="ulsan/jung/high/">고등</a></li>
+              <li><a class="ex-gu" href="ulsan/nam/">남구</a><a href="ulsan/nam/korean/">국어</a><a href="ulsan/nam/english/">영어</a><a href="ulsan/nam/math/">수학</a><a href="ulsan/nam/science/">과학</a><a href="ulsan/nam/social/">사회</a><a href="ulsan/nam/elementary/">초등</a><a href="ulsan/nam/middle/">중등</a><a href="ulsan/nam/high/">고등</a></li>
+              <li><a class="ex-gu" href="ulsan/dong/">동구</a><a href="ulsan/dong/korean/">국어</a><a href="ulsan/dong/english/">영어</a><a href="ulsan/dong/math/">수학</a><a href="ulsan/dong/science/">과학</a><a href="ulsan/dong/social/">사회</a><a href="ulsan/dong/elementary/">초등</a><a href="ulsan/dong/middle/">중등</a><a href="ulsan/dong/high/">고등</a></li>
+              <li><a class="ex-gu" href="ulsan/buk/">북구</a><a href="ulsan/buk/korean/">국어</a><a href="ulsan/buk/english/">영어</a><a href="ulsan/buk/math/">수학</a><a href="ulsan/buk/science/">과학</a><a href="ulsan/buk/social/">사회</a><a href="ulsan/buk/elementary/">초등</a><a href="ulsan/buk/middle/">중등</a><a href="ulsan/buk/high/">고등</a></li>
+              <li><a class="ex-gu" href="ulsan/ulju/">울주군</a><a href="ulsan/ulju/korean/">국어</a><a href="ulsan/ulju/english/">영어</a><a href="ulsan/ulju/math/">수학</a><a href="ulsan/ulju/science/">과학</a><a href="ulsan/ulju/social/">사회</a><a href="ulsan/ulju/elementary/">초등</a><a href="ulsan/ulju/middle/">중등</a><a href="ulsan/ulju/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-sejong">
+          <summary><span class="ex-name">세종</span><span class="ex-count">25개 읍·면·동</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="sejong/">세종 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><span class="ex-gu">세종시 전체</span><a href="sejong/korean/">국어</a><a href="sejong/english/">영어</a><a href="sejong/math/">수학</a><a href="sejong/science/">과학</a><a href="sejong/social/">사회</a><a href="sejong/elementary/">초등</a><a href="sejong/middle/">중등</a><a href="sejong/high/">고등</a></li>
+            </ul>
+            <p class="ex-sub">읍·면·동 안내</p>
+            <ul class="ex-dongs">
+              <li><a href="sejong/jochiwon/">조치원읍</a></li>
+              <li><a href="sejong/yeongi/">연기면</a></li>
+              <li><a href="sejong/yeondong/">연동면</a></li>
+              <li><a href="sejong/bugang/">부강면</a></li>
+              <li><a href="sejong/geumnam/">금남면</a></li>
+              <li><a href="sejong/janggun/">장군면</a></li>
+              <li><a href="sejong/yeonseo/">연서면</a></li>
+              <li><a href="sejong/jeonui/">전의면</a></li>
+              <li><a href="sejong/jeondong/">전동면</a></li>
+              <li><a href="sejong/sojeong/">소정면</a></li>
+              <li><a href="sejong/hansol/">한솔동</a></li>
+              <li><a href="sejong/saerom/">새롬동</a></li>
+              <li><a href="sejong/naseong/">나성동</a></li>
+              <li><a href="sejong/dajeong/">다정동</a></li>
+              <li><a href="sejong/dodam/">도담동</a></li>
+              <li><a href="sejong/eojin/">어진동</a></li>
+              <li><a href="sejong/haemil/">해밀동</a></li>
+              <li><a href="sejong/areum/">아름동</a></li>
+              <li><a href="sejong/jongchon/">종촌동</a></li>
+              <li><a href="sejong/goun/">고운동</a></li>
+              <li><a href="sejong/boram/">보람동</a></li>
+              <li><a href="sejong/daepyeong/">대평동</a></li>
+              <li><a href="sejong/sodam/">소담동</a></li>
+              <li><a href="sejong/bangok/">반곡동</a></li>
+              <li><a href="sejong/jiphyeon/">집현동</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-gangwon">
+          <summary><span class="ex-name">강원</span><span class="ex-count">18개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="gangwon/">강원 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="gangwon/chuncheon/">춘천시</a><a href="gangwon/chuncheon/korean/">국어</a><a href="gangwon/chuncheon/english/">영어</a><a href="gangwon/chuncheon/math/">수학</a><a href="gangwon/chuncheon/science/">과학</a><a href="gangwon/chuncheon/social/">사회</a><a href="gangwon/chuncheon/elementary/">초등</a><a href="gangwon/chuncheon/middle/">중등</a><a href="gangwon/chuncheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/wonju/">원주시</a><a href="gangwon/wonju/korean/">국어</a><a href="gangwon/wonju/english/">영어</a><a href="gangwon/wonju/math/">수학</a><a href="gangwon/wonju/science/">과학</a><a href="gangwon/wonju/social/">사회</a><a href="gangwon/wonju/elementary/">초등</a><a href="gangwon/wonju/middle/">중등</a><a href="gangwon/wonju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/gangneung/">강릉시</a><a href="gangwon/gangneung/korean/">국어</a><a href="gangwon/gangneung/english/">영어</a><a href="gangwon/gangneung/math/">수학</a><a href="gangwon/gangneung/science/">과학</a><a href="gangwon/gangneung/social/">사회</a><a href="gangwon/gangneung/elementary/">초등</a><a href="gangwon/gangneung/middle/">중등</a><a href="gangwon/gangneung/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/donghae/">동해시</a><a href="gangwon/donghae/korean/">국어</a><a href="gangwon/donghae/english/">영어</a><a href="gangwon/donghae/math/">수학</a><a href="gangwon/donghae/science/">과학</a><a href="gangwon/donghae/social/">사회</a><a href="gangwon/donghae/elementary/">초등</a><a href="gangwon/donghae/middle/">중등</a><a href="gangwon/donghae/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/taebaek/">태백시</a><a href="gangwon/taebaek/korean/">국어</a><a href="gangwon/taebaek/english/">영어</a><a href="gangwon/taebaek/math/">수학</a><a href="gangwon/taebaek/science/">과학</a><a href="gangwon/taebaek/social/">사회</a><a href="gangwon/taebaek/elementary/">초등</a><a href="gangwon/taebaek/middle/">중등</a><a href="gangwon/taebaek/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/sokcho/">속초시</a><a href="gangwon/sokcho/korean/">국어</a><a href="gangwon/sokcho/english/">영어</a><a href="gangwon/sokcho/math/">수학</a><a href="gangwon/sokcho/science/">과학</a><a href="gangwon/sokcho/social/">사회</a><a href="gangwon/sokcho/elementary/">초등</a><a href="gangwon/sokcho/middle/">중등</a><a href="gangwon/sokcho/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/samcheok/">삼척시</a><a href="gangwon/samcheok/korean/">국어</a><a href="gangwon/samcheok/english/">영어</a><a href="gangwon/samcheok/math/">수학</a><a href="gangwon/samcheok/science/">과학</a><a href="gangwon/samcheok/social/">사회</a><a href="gangwon/samcheok/elementary/">초등</a><a href="gangwon/samcheok/middle/">중등</a><a href="gangwon/samcheok/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/hongcheon/">홍천군</a><a href="gangwon/hongcheon/korean/">국어</a><a href="gangwon/hongcheon/english/">영어</a><a href="gangwon/hongcheon/math/">수학</a><a href="gangwon/hongcheon/science/">과학</a><a href="gangwon/hongcheon/social/">사회</a><a href="gangwon/hongcheon/elementary/">초등</a><a href="gangwon/hongcheon/middle/">중등</a><a href="gangwon/hongcheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/hoengseong/">횡성군</a><a href="gangwon/hoengseong/korean/">국어</a><a href="gangwon/hoengseong/english/">영어</a><a href="gangwon/hoengseong/math/">수학</a><a href="gangwon/hoengseong/science/">과학</a><a href="gangwon/hoengseong/social/">사회</a><a href="gangwon/hoengseong/elementary/">초등</a><a href="gangwon/hoengseong/middle/">중등</a><a href="gangwon/hoengseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/yeongwol/">영월군</a><a href="gangwon/yeongwol/korean/">국어</a><a href="gangwon/yeongwol/english/">영어</a><a href="gangwon/yeongwol/math/">수학</a><a href="gangwon/yeongwol/science/">과학</a><a href="gangwon/yeongwol/social/">사회</a><a href="gangwon/yeongwol/elementary/">초등</a><a href="gangwon/yeongwol/middle/">중등</a><a href="gangwon/yeongwol/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/pyeongchang/">평창군</a><a href="gangwon/pyeongchang/korean/">국어</a><a href="gangwon/pyeongchang/english/">영어</a><a href="gangwon/pyeongchang/math/">수학</a><a href="gangwon/pyeongchang/science/">과학</a><a href="gangwon/pyeongchang/social/">사회</a><a href="gangwon/pyeongchang/elementary/">초등</a><a href="gangwon/pyeongchang/middle/">중등</a><a href="gangwon/pyeongchang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/jeongseon/">정선군</a><a href="gangwon/jeongseon/korean/">국어</a><a href="gangwon/jeongseon/english/">영어</a><a href="gangwon/jeongseon/math/">수학</a><a href="gangwon/jeongseon/science/">과학</a><a href="gangwon/jeongseon/social/">사회</a><a href="gangwon/jeongseon/elementary/">초등</a><a href="gangwon/jeongseon/middle/">중등</a><a href="gangwon/jeongseon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/cheorwon/">철원군</a><a href="gangwon/cheorwon/korean/">국어</a><a href="gangwon/cheorwon/english/">영어</a><a href="gangwon/cheorwon/math/">수학</a><a href="gangwon/cheorwon/science/">과학</a><a href="gangwon/cheorwon/social/">사회</a><a href="gangwon/cheorwon/elementary/">초등</a><a href="gangwon/cheorwon/middle/">중등</a><a href="gangwon/cheorwon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/hwacheon/">화천군</a><a href="gangwon/hwacheon/korean/">국어</a><a href="gangwon/hwacheon/english/">영어</a><a href="gangwon/hwacheon/math/">수학</a><a href="gangwon/hwacheon/science/">과학</a><a href="gangwon/hwacheon/social/">사회</a><a href="gangwon/hwacheon/elementary/">초등</a><a href="gangwon/hwacheon/middle/">중등</a><a href="gangwon/hwacheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/yanggu/">양구군</a><a href="gangwon/yanggu/korean/">국어</a><a href="gangwon/yanggu/english/">영어</a><a href="gangwon/yanggu/math/">수학</a><a href="gangwon/yanggu/science/">과학</a><a href="gangwon/yanggu/social/">사회</a><a href="gangwon/yanggu/elementary/">초등</a><a href="gangwon/yanggu/middle/">중등</a><a href="gangwon/yanggu/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/inje/">인제군</a><a href="gangwon/inje/korean/">국어</a><a href="gangwon/inje/english/">영어</a><a href="gangwon/inje/math/">수학</a><a href="gangwon/inje/science/">과학</a><a href="gangwon/inje/social/">사회</a><a href="gangwon/inje/elementary/">초등</a><a href="gangwon/inje/middle/">중등</a><a href="gangwon/inje/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/goseong/">고성군</a><a href="gangwon/goseong/korean/">국어</a><a href="gangwon/goseong/english/">영어</a><a href="gangwon/goseong/math/">수학</a><a href="gangwon/goseong/science/">과학</a><a href="gangwon/goseong/social/">사회</a><a href="gangwon/goseong/elementary/">초등</a><a href="gangwon/goseong/middle/">중등</a><a href="gangwon/goseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gangwon/yangyang/">양양군</a><a href="gangwon/yangyang/korean/">국어</a><a href="gangwon/yangyang/english/">영어</a><a href="gangwon/yangyang/math/">수학</a><a href="gangwon/yangyang/science/">과학</a><a href="gangwon/yangyang/social/">사회</a><a href="gangwon/yangyang/elementary/">초등</a><a href="gangwon/yangyang/middle/">중등</a><a href="gangwon/yangyang/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-chungbuk">
+          <summary><span class="ex-name">충북</span><span class="ex-count">11개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="chungbuk/">충북 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="chungbuk/cheongju/">청주시</a><a href="chungbuk/cheongju/korean/">국어</a><a href="chungbuk/cheongju/english/">영어</a><a href="chungbuk/cheongju/math/">수학</a><a href="chungbuk/cheongju/science/">과학</a><a href="chungbuk/cheongju/social/">사회</a><a href="chungbuk/cheongju/elementary/">초등</a><a href="chungbuk/cheongju/middle/">중등</a><a href="chungbuk/cheongju/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/chungju/">충주시</a><a href="chungbuk/chungju/korean/">국어</a><a href="chungbuk/chungju/english/">영어</a><a href="chungbuk/chungju/math/">수학</a><a href="chungbuk/chungju/science/">과학</a><a href="chungbuk/chungju/social/">사회</a><a href="chungbuk/chungju/elementary/">초등</a><a href="chungbuk/chungju/middle/">중등</a><a href="chungbuk/chungju/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/jecheon/">제천시</a><a href="chungbuk/jecheon/korean/">국어</a><a href="chungbuk/jecheon/english/">영어</a><a href="chungbuk/jecheon/math/">수학</a><a href="chungbuk/jecheon/science/">과학</a><a href="chungbuk/jecheon/social/">사회</a><a href="chungbuk/jecheon/elementary/">초등</a><a href="chungbuk/jecheon/middle/">중등</a><a href="chungbuk/jecheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/boeun/">보은군</a><a href="chungbuk/boeun/korean/">국어</a><a href="chungbuk/boeun/english/">영어</a><a href="chungbuk/boeun/math/">수학</a><a href="chungbuk/boeun/science/">과학</a><a href="chungbuk/boeun/social/">사회</a><a href="chungbuk/boeun/elementary/">초등</a><a href="chungbuk/boeun/middle/">중등</a><a href="chungbuk/boeun/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/okcheon/">옥천군</a><a href="chungbuk/okcheon/korean/">국어</a><a href="chungbuk/okcheon/english/">영어</a><a href="chungbuk/okcheon/math/">수학</a><a href="chungbuk/okcheon/science/">과학</a><a href="chungbuk/okcheon/social/">사회</a><a href="chungbuk/okcheon/elementary/">초등</a><a href="chungbuk/okcheon/middle/">중등</a><a href="chungbuk/okcheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/yeongdong/">영동군</a><a href="chungbuk/yeongdong/korean/">국어</a><a href="chungbuk/yeongdong/english/">영어</a><a href="chungbuk/yeongdong/math/">수학</a><a href="chungbuk/yeongdong/science/">과학</a><a href="chungbuk/yeongdong/social/">사회</a><a href="chungbuk/yeongdong/elementary/">초등</a><a href="chungbuk/yeongdong/middle/">중등</a><a href="chungbuk/yeongdong/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/jeungpyeong/">증평군</a><a href="chungbuk/jeungpyeong/korean/">국어</a><a href="chungbuk/jeungpyeong/english/">영어</a><a href="chungbuk/jeungpyeong/math/">수학</a><a href="chungbuk/jeungpyeong/science/">과학</a><a href="chungbuk/jeungpyeong/social/">사회</a><a href="chungbuk/jeungpyeong/elementary/">초등</a><a href="chungbuk/jeungpyeong/middle/">중등</a><a href="chungbuk/jeungpyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/jincheon/">진천군</a><a href="chungbuk/jincheon/korean/">국어</a><a href="chungbuk/jincheon/english/">영어</a><a href="chungbuk/jincheon/math/">수학</a><a href="chungbuk/jincheon/science/">과학</a><a href="chungbuk/jincheon/social/">사회</a><a href="chungbuk/jincheon/elementary/">초등</a><a href="chungbuk/jincheon/middle/">중등</a><a href="chungbuk/jincheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/goesan/">괴산군</a><a href="chungbuk/goesan/korean/">국어</a><a href="chungbuk/goesan/english/">영어</a><a href="chungbuk/goesan/math/">수학</a><a href="chungbuk/goesan/science/">과학</a><a href="chungbuk/goesan/social/">사회</a><a href="chungbuk/goesan/elementary/">초등</a><a href="chungbuk/goesan/middle/">중등</a><a href="chungbuk/goesan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/eumseong/">음성군</a><a href="chungbuk/eumseong/korean/">국어</a><a href="chungbuk/eumseong/english/">영어</a><a href="chungbuk/eumseong/math/">수학</a><a href="chungbuk/eumseong/science/">과학</a><a href="chungbuk/eumseong/social/">사회</a><a href="chungbuk/eumseong/elementary/">초등</a><a href="chungbuk/eumseong/middle/">중등</a><a href="chungbuk/eumseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungbuk/danyang/">단양군</a><a href="chungbuk/danyang/korean/">국어</a><a href="chungbuk/danyang/english/">영어</a><a href="chungbuk/danyang/math/">수학</a><a href="chungbuk/danyang/science/">과학</a><a href="chungbuk/danyang/social/">사회</a><a href="chungbuk/danyang/elementary/">초등</a><a href="chungbuk/danyang/middle/">중등</a><a href="chungbuk/danyang/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-chungnam">
+          <summary><span class="ex-name">충남</span><span class="ex-count">15개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="chungnam/">충남 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="chungnam/cheonan/">천안시</a><a href="chungnam/cheonan/korean/">국어</a><a href="chungnam/cheonan/english/">영어</a><a href="chungnam/cheonan/math/">수학</a><a href="chungnam/cheonan/science/">과학</a><a href="chungnam/cheonan/social/">사회</a><a href="chungnam/cheonan/elementary/">초등</a><a href="chungnam/cheonan/middle/">중등</a><a href="chungnam/cheonan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/gongju/">공주시</a><a href="chungnam/gongju/korean/">국어</a><a href="chungnam/gongju/english/">영어</a><a href="chungnam/gongju/math/">수학</a><a href="chungnam/gongju/science/">과학</a><a href="chungnam/gongju/social/">사회</a><a href="chungnam/gongju/elementary/">초등</a><a href="chungnam/gongju/middle/">중등</a><a href="chungnam/gongju/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/boryeong/">보령시</a><a href="chungnam/boryeong/korean/">국어</a><a href="chungnam/boryeong/english/">영어</a><a href="chungnam/boryeong/math/">수학</a><a href="chungnam/boryeong/science/">과학</a><a href="chungnam/boryeong/social/">사회</a><a href="chungnam/boryeong/elementary/">초등</a><a href="chungnam/boryeong/middle/">중등</a><a href="chungnam/boryeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/asan/">아산시</a><a href="chungnam/asan/korean/">국어</a><a href="chungnam/asan/english/">영어</a><a href="chungnam/asan/math/">수학</a><a href="chungnam/asan/science/">과학</a><a href="chungnam/asan/social/">사회</a><a href="chungnam/asan/elementary/">초등</a><a href="chungnam/asan/middle/">중등</a><a href="chungnam/asan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/seosan/">서산시</a><a href="chungnam/seosan/korean/">국어</a><a href="chungnam/seosan/english/">영어</a><a href="chungnam/seosan/math/">수학</a><a href="chungnam/seosan/science/">과학</a><a href="chungnam/seosan/social/">사회</a><a href="chungnam/seosan/elementary/">초등</a><a href="chungnam/seosan/middle/">중등</a><a href="chungnam/seosan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/nonsan/">논산시</a><a href="chungnam/nonsan/korean/">국어</a><a href="chungnam/nonsan/english/">영어</a><a href="chungnam/nonsan/math/">수학</a><a href="chungnam/nonsan/science/">과학</a><a href="chungnam/nonsan/social/">사회</a><a href="chungnam/nonsan/elementary/">초등</a><a href="chungnam/nonsan/middle/">중등</a><a href="chungnam/nonsan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/gyeryong/">계룡시</a><a href="chungnam/gyeryong/korean/">국어</a><a href="chungnam/gyeryong/english/">영어</a><a href="chungnam/gyeryong/math/">수학</a><a href="chungnam/gyeryong/science/">과학</a><a href="chungnam/gyeryong/social/">사회</a><a href="chungnam/gyeryong/elementary/">초등</a><a href="chungnam/gyeryong/middle/">중등</a><a href="chungnam/gyeryong/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/dangjin/">당진시</a><a href="chungnam/dangjin/korean/">국어</a><a href="chungnam/dangjin/english/">영어</a><a href="chungnam/dangjin/math/">수학</a><a href="chungnam/dangjin/science/">과학</a><a href="chungnam/dangjin/social/">사회</a><a href="chungnam/dangjin/elementary/">초등</a><a href="chungnam/dangjin/middle/">중등</a><a href="chungnam/dangjin/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/geumsan/">금산군</a><a href="chungnam/geumsan/korean/">국어</a><a href="chungnam/geumsan/english/">영어</a><a href="chungnam/geumsan/math/">수학</a><a href="chungnam/geumsan/science/">과학</a><a href="chungnam/geumsan/social/">사회</a><a href="chungnam/geumsan/elementary/">초등</a><a href="chungnam/geumsan/middle/">중등</a><a href="chungnam/geumsan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/buyeo/">부여군</a><a href="chungnam/buyeo/korean/">국어</a><a href="chungnam/buyeo/english/">영어</a><a href="chungnam/buyeo/math/">수학</a><a href="chungnam/buyeo/science/">과학</a><a href="chungnam/buyeo/social/">사회</a><a href="chungnam/buyeo/elementary/">초등</a><a href="chungnam/buyeo/middle/">중등</a><a href="chungnam/buyeo/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/seocheon/">서천군</a><a href="chungnam/seocheon/korean/">국어</a><a href="chungnam/seocheon/english/">영어</a><a href="chungnam/seocheon/math/">수학</a><a href="chungnam/seocheon/science/">과학</a><a href="chungnam/seocheon/social/">사회</a><a href="chungnam/seocheon/elementary/">초등</a><a href="chungnam/seocheon/middle/">중등</a><a href="chungnam/seocheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/cheongyang/">청양군</a><a href="chungnam/cheongyang/korean/">국어</a><a href="chungnam/cheongyang/english/">영어</a><a href="chungnam/cheongyang/math/">수학</a><a href="chungnam/cheongyang/science/">과학</a><a href="chungnam/cheongyang/social/">사회</a><a href="chungnam/cheongyang/elementary/">초등</a><a href="chungnam/cheongyang/middle/">중등</a><a href="chungnam/cheongyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/hongseong/">홍성군</a><a href="chungnam/hongseong/korean/">국어</a><a href="chungnam/hongseong/english/">영어</a><a href="chungnam/hongseong/math/">수학</a><a href="chungnam/hongseong/science/">과학</a><a href="chungnam/hongseong/social/">사회</a><a href="chungnam/hongseong/elementary/">초등</a><a href="chungnam/hongseong/middle/">중등</a><a href="chungnam/hongseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/yesan/">예산군</a><a href="chungnam/yesan/korean/">국어</a><a href="chungnam/yesan/english/">영어</a><a href="chungnam/yesan/math/">수학</a><a href="chungnam/yesan/science/">과학</a><a href="chungnam/yesan/social/">사회</a><a href="chungnam/yesan/elementary/">초등</a><a href="chungnam/yesan/middle/">중등</a><a href="chungnam/yesan/high/">고등</a></li>
+              <li><a class="ex-gu" href="chungnam/taean/">태안군</a><a href="chungnam/taean/korean/">국어</a><a href="chungnam/taean/english/">영어</a><a href="chungnam/taean/math/">수학</a><a href="chungnam/taean/science/">과학</a><a href="chungnam/taean/social/">사회</a><a href="chungnam/taean/elementary/">초등</a><a href="chungnam/taean/middle/">중등</a><a href="chungnam/taean/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-jeonbuk">
+          <summary><span class="ex-name">전북</span><span class="ex-count">14개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="jeonbuk/">전북 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="jeonbuk/jeonju/">전주시</a><a href="jeonbuk/jeonju/korean/">국어</a><a href="jeonbuk/jeonju/english/">영어</a><a href="jeonbuk/jeonju/math/">수학</a><a href="jeonbuk/jeonju/science/">과학</a><a href="jeonbuk/jeonju/social/">사회</a><a href="jeonbuk/jeonju/elementary/">초등</a><a href="jeonbuk/jeonju/middle/">중등</a><a href="jeonbuk/jeonju/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/gunsan/">군산시</a><a href="jeonbuk/gunsan/korean/">국어</a><a href="jeonbuk/gunsan/english/">영어</a><a href="jeonbuk/gunsan/math/">수학</a><a href="jeonbuk/gunsan/science/">과학</a><a href="jeonbuk/gunsan/social/">사회</a><a href="jeonbuk/gunsan/elementary/">초등</a><a href="jeonbuk/gunsan/middle/">중등</a><a href="jeonbuk/gunsan/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/iksan/">익산시</a><a href="jeonbuk/iksan/korean/">국어</a><a href="jeonbuk/iksan/english/">영어</a><a href="jeonbuk/iksan/math/">수학</a><a href="jeonbuk/iksan/science/">과학</a><a href="jeonbuk/iksan/social/">사회</a><a href="jeonbuk/iksan/elementary/">초등</a><a href="jeonbuk/iksan/middle/">중등</a><a href="jeonbuk/iksan/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/jeongeup/">정읍시</a><a href="jeonbuk/jeongeup/korean/">국어</a><a href="jeonbuk/jeongeup/english/">영어</a><a href="jeonbuk/jeongeup/math/">수학</a><a href="jeonbuk/jeongeup/science/">과학</a><a href="jeonbuk/jeongeup/social/">사회</a><a href="jeonbuk/jeongeup/elementary/">초등</a><a href="jeonbuk/jeongeup/middle/">중등</a><a href="jeonbuk/jeongeup/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/namwon/">남원시</a><a href="jeonbuk/namwon/korean/">국어</a><a href="jeonbuk/namwon/english/">영어</a><a href="jeonbuk/namwon/math/">수학</a><a href="jeonbuk/namwon/science/">과학</a><a href="jeonbuk/namwon/social/">사회</a><a href="jeonbuk/namwon/elementary/">초등</a><a href="jeonbuk/namwon/middle/">중등</a><a href="jeonbuk/namwon/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/gimje/">김제시</a><a href="jeonbuk/gimje/korean/">국어</a><a href="jeonbuk/gimje/english/">영어</a><a href="jeonbuk/gimje/math/">수학</a><a href="jeonbuk/gimje/science/">과학</a><a href="jeonbuk/gimje/social/">사회</a><a href="jeonbuk/gimje/elementary/">초등</a><a href="jeonbuk/gimje/middle/">중등</a><a href="jeonbuk/gimje/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/wanju/">완주군</a><a href="jeonbuk/wanju/korean/">국어</a><a href="jeonbuk/wanju/english/">영어</a><a href="jeonbuk/wanju/math/">수학</a><a href="jeonbuk/wanju/science/">과학</a><a href="jeonbuk/wanju/social/">사회</a><a href="jeonbuk/wanju/elementary/">초등</a><a href="jeonbuk/wanju/middle/">중등</a><a href="jeonbuk/wanju/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/jinan/">진안군</a><a href="jeonbuk/jinan/korean/">국어</a><a href="jeonbuk/jinan/english/">영어</a><a href="jeonbuk/jinan/math/">수학</a><a href="jeonbuk/jinan/science/">과학</a><a href="jeonbuk/jinan/social/">사회</a><a href="jeonbuk/jinan/elementary/">초등</a><a href="jeonbuk/jinan/middle/">중등</a><a href="jeonbuk/jinan/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/muju/">무주군</a><a href="jeonbuk/muju/korean/">국어</a><a href="jeonbuk/muju/english/">영어</a><a href="jeonbuk/muju/math/">수학</a><a href="jeonbuk/muju/science/">과학</a><a href="jeonbuk/muju/social/">사회</a><a href="jeonbuk/muju/elementary/">초등</a><a href="jeonbuk/muju/middle/">중등</a><a href="jeonbuk/muju/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/jangsu/">장수군</a><a href="jeonbuk/jangsu/korean/">국어</a><a href="jeonbuk/jangsu/english/">영어</a><a href="jeonbuk/jangsu/math/">수학</a><a href="jeonbuk/jangsu/science/">과학</a><a href="jeonbuk/jangsu/social/">사회</a><a href="jeonbuk/jangsu/elementary/">초등</a><a href="jeonbuk/jangsu/middle/">중등</a><a href="jeonbuk/jangsu/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/imsil/">임실군</a><a href="jeonbuk/imsil/korean/">국어</a><a href="jeonbuk/imsil/english/">영어</a><a href="jeonbuk/imsil/math/">수학</a><a href="jeonbuk/imsil/science/">과학</a><a href="jeonbuk/imsil/social/">사회</a><a href="jeonbuk/imsil/elementary/">초등</a><a href="jeonbuk/imsil/middle/">중등</a><a href="jeonbuk/imsil/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/sunchang/">순창군</a><a href="jeonbuk/sunchang/korean/">국어</a><a href="jeonbuk/sunchang/english/">영어</a><a href="jeonbuk/sunchang/math/">수학</a><a href="jeonbuk/sunchang/science/">과학</a><a href="jeonbuk/sunchang/social/">사회</a><a href="jeonbuk/sunchang/elementary/">초등</a><a href="jeonbuk/sunchang/middle/">중등</a><a href="jeonbuk/sunchang/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/gochang/">고창군</a><a href="jeonbuk/gochang/korean/">국어</a><a href="jeonbuk/gochang/english/">영어</a><a href="jeonbuk/gochang/math/">수학</a><a href="jeonbuk/gochang/science/">과학</a><a href="jeonbuk/gochang/social/">사회</a><a href="jeonbuk/gochang/elementary/">초등</a><a href="jeonbuk/gochang/middle/">중등</a><a href="jeonbuk/gochang/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonbuk/buan/">부안군</a><a href="jeonbuk/buan/korean/">국어</a><a href="jeonbuk/buan/english/">영어</a><a href="jeonbuk/buan/math/">수학</a><a href="jeonbuk/buan/science/">과학</a><a href="jeonbuk/buan/social/">사회</a><a href="jeonbuk/buan/elementary/">초등</a><a href="jeonbuk/buan/middle/">중등</a><a href="jeonbuk/buan/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-jeonnam">
+          <summary><span class="ex-name">전남</span><span class="ex-count">22개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="jeonnam/">전남 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="jeonnam/mokpo/">목포시</a><a href="jeonnam/mokpo/korean/">국어</a><a href="jeonnam/mokpo/english/">영어</a><a href="jeonnam/mokpo/math/">수학</a><a href="jeonnam/mokpo/science/">과학</a><a href="jeonnam/mokpo/social/">사회</a><a href="jeonnam/mokpo/elementary/">초등</a><a href="jeonnam/mokpo/middle/">중등</a><a href="jeonnam/mokpo/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/yeosu/">여수시</a><a href="jeonnam/yeosu/korean/">국어</a><a href="jeonnam/yeosu/english/">영어</a><a href="jeonnam/yeosu/math/">수학</a><a href="jeonnam/yeosu/science/">과학</a><a href="jeonnam/yeosu/social/">사회</a><a href="jeonnam/yeosu/elementary/">초등</a><a href="jeonnam/yeosu/middle/">중등</a><a href="jeonnam/yeosu/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/suncheon/">순천시</a><a href="jeonnam/suncheon/korean/">국어</a><a href="jeonnam/suncheon/english/">영어</a><a href="jeonnam/suncheon/math/">수학</a><a href="jeonnam/suncheon/science/">과학</a><a href="jeonnam/suncheon/social/">사회</a><a href="jeonnam/suncheon/elementary/">초등</a><a href="jeonnam/suncheon/middle/">중등</a><a href="jeonnam/suncheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/naju/">나주시</a><a href="jeonnam/naju/korean/">국어</a><a href="jeonnam/naju/english/">영어</a><a href="jeonnam/naju/math/">수학</a><a href="jeonnam/naju/science/">과학</a><a href="jeonnam/naju/social/">사회</a><a href="jeonnam/naju/elementary/">초등</a><a href="jeonnam/naju/middle/">중등</a><a href="jeonnam/naju/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/gwangyang/">광양시</a><a href="jeonnam/gwangyang/korean/">국어</a><a href="jeonnam/gwangyang/english/">영어</a><a href="jeonnam/gwangyang/math/">수학</a><a href="jeonnam/gwangyang/science/">과학</a><a href="jeonnam/gwangyang/social/">사회</a><a href="jeonnam/gwangyang/elementary/">초등</a><a href="jeonnam/gwangyang/middle/">중등</a><a href="jeonnam/gwangyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/damyang/">담양군</a><a href="jeonnam/damyang/korean/">국어</a><a href="jeonnam/damyang/english/">영어</a><a href="jeonnam/damyang/math/">수학</a><a href="jeonnam/damyang/science/">과학</a><a href="jeonnam/damyang/social/">사회</a><a href="jeonnam/damyang/elementary/">초등</a><a href="jeonnam/damyang/middle/">중등</a><a href="jeonnam/damyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/gokseong/">곡성군</a><a href="jeonnam/gokseong/korean/">국어</a><a href="jeonnam/gokseong/english/">영어</a><a href="jeonnam/gokseong/math/">수학</a><a href="jeonnam/gokseong/science/">과학</a><a href="jeonnam/gokseong/social/">사회</a><a href="jeonnam/gokseong/elementary/">초등</a><a href="jeonnam/gokseong/middle/">중등</a><a href="jeonnam/gokseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/gurye/">구례군</a><a href="jeonnam/gurye/korean/">국어</a><a href="jeonnam/gurye/english/">영어</a><a href="jeonnam/gurye/math/">수학</a><a href="jeonnam/gurye/science/">과학</a><a href="jeonnam/gurye/social/">사회</a><a href="jeonnam/gurye/elementary/">초등</a><a href="jeonnam/gurye/middle/">중등</a><a href="jeonnam/gurye/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/goheung/">고흥군</a><a href="jeonnam/goheung/korean/">국어</a><a href="jeonnam/goheung/english/">영어</a><a href="jeonnam/goheung/math/">수학</a><a href="jeonnam/goheung/science/">과학</a><a href="jeonnam/goheung/social/">사회</a><a href="jeonnam/goheung/elementary/">초등</a><a href="jeonnam/goheung/middle/">중등</a><a href="jeonnam/goheung/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/boseong/">보성군</a><a href="jeonnam/boseong/korean/">국어</a><a href="jeonnam/boseong/english/">영어</a><a href="jeonnam/boseong/math/">수학</a><a href="jeonnam/boseong/science/">과학</a><a href="jeonnam/boseong/social/">사회</a><a href="jeonnam/boseong/elementary/">초등</a><a href="jeonnam/boseong/middle/">중등</a><a href="jeonnam/boseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/hwasun/">화순군</a><a href="jeonnam/hwasun/korean/">국어</a><a href="jeonnam/hwasun/english/">영어</a><a href="jeonnam/hwasun/math/">수학</a><a href="jeonnam/hwasun/science/">과학</a><a href="jeonnam/hwasun/social/">사회</a><a href="jeonnam/hwasun/elementary/">초등</a><a href="jeonnam/hwasun/middle/">중등</a><a href="jeonnam/hwasun/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/jangheung/">장흥군</a><a href="jeonnam/jangheung/korean/">국어</a><a href="jeonnam/jangheung/english/">영어</a><a href="jeonnam/jangheung/math/">수학</a><a href="jeonnam/jangheung/science/">과학</a><a href="jeonnam/jangheung/social/">사회</a><a href="jeonnam/jangheung/elementary/">초등</a><a href="jeonnam/jangheung/middle/">중등</a><a href="jeonnam/jangheung/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/gangjin/">강진군</a><a href="jeonnam/gangjin/korean/">국어</a><a href="jeonnam/gangjin/english/">영어</a><a href="jeonnam/gangjin/math/">수학</a><a href="jeonnam/gangjin/science/">과학</a><a href="jeonnam/gangjin/social/">사회</a><a href="jeonnam/gangjin/elementary/">초등</a><a href="jeonnam/gangjin/middle/">중등</a><a href="jeonnam/gangjin/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/haenam/">해남군</a><a href="jeonnam/haenam/korean/">국어</a><a href="jeonnam/haenam/english/">영어</a><a href="jeonnam/haenam/math/">수학</a><a href="jeonnam/haenam/science/">과학</a><a href="jeonnam/haenam/social/">사회</a><a href="jeonnam/haenam/elementary/">초등</a><a href="jeonnam/haenam/middle/">중등</a><a href="jeonnam/haenam/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/yeongam/">영암군</a><a href="jeonnam/yeongam/korean/">국어</a><a href="jeonnam/yeongam/english/">영어</a><a href="jeonnam/yeongam/math/">수학</a><a href="jeonnam/yeongam/science/">과학</a><a href="jeonnam/yeongam/social/">사회</a><a href="jeonnam/yeongam/elementary/">초등</a><a href="jeonnam/yeongam/middle/">중등</a><a href="jeonnam/yeongam/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/muan/">무안군</a><a href="jeonnam/muan/korean/">국어</a><a href="jeonnam/muan/english/">영어</a><a href="jeonnam/muan/math/">수학</a><a href="jeonnam/muan/science/">과학</a><a href="jeonnam/muan/social/">사회</a><a href="jeonnam/muan/elementary/">초등</a><a href="jeonnam/muan/middle/">중등</a><a href="jeonnam/muan/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/hampyeong/">함평군</a><a href="jeonnam/hampyeong/korean/">국어</a><a href="jeonnam/hampyeong/english/">영어</a><a href="jeonnam/hampyeong/math/">수학</a><a href="jeonnam/hampyeong/science/">과학</a><a href="jeonnam/hampyeong/social/">사회</a><a href="jeonnam/hampyeong/elementary/">초등</a><a href="jeonnam/hampyeong/middle/">중등</a><a href="jeonnam/hampyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/yeonggwang/">영광군</a><a href="jeonnam/yeonggwang/korean/">국어</a><a href="jeonnam/yeonggwang/english/">영어</a><a href="jeonnam/yeonggwang/math/">수학</a><a href="jeonnam/yeonggwang/science/">과학</a><a href="jeonnam/yeonggwang/social/">사회</a><a href="jeonnam/yeonggwang/elementary/">초등</a><a href="jeonnam/yeonggwang/middle/">중등</a><a href="jeonnam/yeonggwang/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/jangseong/">장성군</a><a href="jeonnam/jangseong/korean/">국어</a><a href="jeonnam/jangseong/english/">영어</a><a href="jeonnam/jangseong/math/">수학</a><a href="jeonnam/jangseong/science/">과학</a><a href="jeonnam/jangseong/social/">사회</a><a href="jeonnam/jangseong/elementary/">초등</a><a href="jeonnam/jangseong/middle/">중등</a><a href="jeonnam/jangseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/wando/">완도군</a><a href="jeonnam/wando/korean/">국어</a><a href="jeonnam/wando/english/">영어</a><a href="jeonnam/wando/math/">수학</a><a href="jeonnam/wando/science/">과학</a><a href="jeonnam/wando/social/">사회</a><a href="jeonnam/wando/elementary/">초등</a><a href="jeonnam/wando/middle/">중등</a><a href="jeonnam/wando/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/jindo/">진도군</a><a href="jeonnam/jindo/korean/">국어</a><a href="jeonnam/jindo/english/">영어</a><a href="jeonnam/jindo/math/">수학</a><a href="jeonnam/jindo/science/">과학</a><a href="jeonnam/jindo/social/">사회</a><a href="jeonnam/jindo/elementary/">초등</a><a href="jeonnam/jindo/middle/">중등</a><a href="jeonnam/jindo/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeonnam/sinan/">신안군</a><a href="jeonnam/sinan/korean/">국어</a><a href="jeonnam/sinan/english/">영어</a><a href="jeonnam/sinan/math/">수학</a><a href="jeonnam/sinan/science/">과학</a><a href="jeonnam/sinan/social/">사회</a><a href="jeonnam/sinan/elementary/">초등</a><a href="jeonnam/sinan/middle/">중등</a><a href="jeonnam/sinan/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-gyeongbuk">
+          <summary><span class="ex-name">경북</span><span class="ex-count">22개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="gyeongbuk/">경북 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="gyeongbuk/pohang/">포항시</a><a href="gyeongbuk/pohang/korean/">국어</a><a href="gyeongbuk/pohang/english/">영어</a><a href="gyeongbuk/pohang/math/">수학</a><a href="gyeongbuk/pohang/science/">과학</a><a href="gyeongbuk/pohang/social/">사회</a><a href="gyeongbuk/pohang/elementary/">초등</a><a href="gyeongbuk/pohang/middle/">중등</a><a href="gyeongbuk/pohang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/gyeongju/">경주시</a><a href="gyeongbuk/gyeongju/korean/">국어</a><a href="gyeongbuk/gyeongju/english/">영어</a><a href="gyeongbuk/gyeongju/math/">수학</a><a href="gyeongbuk/gyeongju/science/">과학</a><a href="gyeongbuk/gyeongju/social/">사회</a><a href="gyeongbuk/gyeongju/elementary/">초등</a><a href="gyeongbuk/gyeongju/middle/">중등</a><a href="gyeongbuk/gyeongju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/gimcheon/">김천시</a><a href="gyeongbuk/gimcheon/korean/">국어</a><a href="gyeongbuk/gimcheon/english/">영어</a><a href="gyeongbuk/gimcheon/math/">수학</a><a href="gyeongbuk/gimcheon/science/">과학</a><a href="gyeongbuk/gimcheon/social/">사회</a><a href="gyeongbuk/gimcheon/elementary/">초등</a><a href="gyeongbuk/gimcheon/middle/">중등</a><a href="gyeongbuk/gimcheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/andong/">안동시</a><a href="gyeongbuk/andong/korean/">국어</a><a href="gyeongbuk/andong/english/">영어</a><a href="gyeongbuk/andong/math/">수학</a><a href="gyeongbuk/andong/science/">과학</a><a href="gyeongbuk/andong/social/">사회</a><a href="gyeongbuk/andong/elementary/">초등</a><a href="gyeongbuk/andong/middle/">중등</a><a href="gyeongbuk/andong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/gumi/">구미시</a><a href="gyeongbuk/gumi/korean/">국어</a><a href="gyeongbuk/gumi/english/">영어</a><a href="gyeongbuk/gumi/math/">수학</a><a href="gyeongbuk/gumi/science/">과학</a><a href="gyeongbuk/gumi/social/">사회</a><a href="gyeongbuk/gumi/elementary/">초등</a><a href="gyeongbuk/gumi/middle/">중등</a><a href="gyeongbuk/gumi/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/yeongju/">영주시</a><a href="gyeongbuk/yeongju/korean/">국어</a><a href="gyeongbuk/yeongju/english/">영어</a><a href="gyeongbuk/yeongju/math/">수학</a><a href="gyeongbuk/yeongju/science/">과학</a><a href="gyeongbuk/yeongju/social/">사회</a><a href="gyeongbuk/yeongju/elementary/">초등</a><a href="gyeongbuk/yeongju/middle/">중등</a><a href="gyeongbuk/yeongju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/yeongcheon/">영천시</a><a href="gyeongbuk/yeongcheon/korean/">국어</a><a href="gyeongbuk/yeongcheon/english/">영어</a><a href="gyeongbuk/yeongcheon/math/">수학</a><a href="gyeongbuk/yeongcheon/science/">과학</a><a href="gyeongbuk/yeongcheon/social/">사회</a><a href="gyeongbuk/yeongcheon/elementary/">초등</a><a href="gyeongbuk/yeongcheon/middle/">중등</a><a href="gyeongbuk/yeongcheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/sangju/">상주시</a><a href="gyeongbuk/sangju/korean/">국어</a><a href="gyeongbuk/sangju/english/">영어</a><a href="gyeongbuk/sangju/math/">수학</a><a href="gyeongbuk/sangju/science/">과학</a><a href="gyeongbuk/sangju/social/">사회</a><a href="gyeongbuk/sangju/elementary/">초등</a><a href="gyeongbuk/sangju/middle/">중등</a><a href="gyeongbuk/sangju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/mungyeong/">문경시</a><a href="gyeongbuk/mungyeong/korean/">국어</a><a href="gyeongbuk/mungyeong/english/">영어</a><a href="gyeongbuk/mungyeong/math/">수학</a><a href="gyeongbuk/mungyeong/science/">과학</a><a href="gyeongbuk/mungyeong/social/">사회</a><a href="gyeongbuk/mungyeong/elementary/">초등</a><a href="gyeongbuk/mungyeong/middle/">중등</a><a href="gyeongbuk/mungyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/gyeongsan/">경산시</a><a href="gyeongbuk/gyeongsan/korean/">국어</a><a href="gyeongbuk/gyeongsan/english/">영어</a><a href="gyeongbuk/gyeongsan/math/">수학</a><a href="gyeongbuk/gyeongsan/science/">과학</a><a href="gyeongbuk/gyeongsan/social/">사회</a><a href="gyeongbuk/gyeongsan/elementary/">초등</a><a href="gyeongbuk/gyeongsan/middle/">중등</a><a href="gyeongbuk/gyeongsan/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/uiseong/">의성군</a><a href="gyeongbuk/uiseong/korean/">국어</a><a href="gyeongbuk/uiseong/english/">영어</a><a href="gyeongbuk/uiseong/math/">수학</a><a href="gyeongbuk/uiseong/science/">과학</a><a href="gyeongbuk/uiseong/social/">사회</a><a href="gyeongbuk/uiseong/elementary/">초등</a><a href="gyeongbuk/uiseong/middle/">중등</a><a href="gyeongbuk/uiseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/cheongsong/">청송군</a><a href="gyeongbuk/cheongsong/korean/">국어</a><a href="gyeongbuk/cheongsong/english/">영어</a><a href="gyeongbuk/cheongsong/math/">수학</a><a href="gyeongbuk/cheongsong/science/">과학</a><a href="gyeongbuk/cheongsong/social/">사회</a><a href="gyeongbuk/cheongsong/elementary/">초등</a><a href="gyeongbuk/cheongsong/middle/">중등</a><a href="gyeongbuk/cheongsong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/yeongyang/">영양군</a><a href="gyeongbuk/yeongyang/korean/">국어</a><a href="gyeongbuk/yeongyang/english/">영어</a><a href="gyeongbuk/yeongyang/math/">수학</a><a href="gyeongbuk/yeongyang/science/">과학</a><a href="gyeongbuk/yeongyang/social/">사회</a><a href="gyeongbuk/yeongyang/elementary/">초등</a><a href="gyeongbuk/yeongyang/middle/">중등</a><a href="gyeongbuk/yeongyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/yeongdeok/">영덕군</a><a href="gyeongbuk/yeongdeok/korean/">국어</a><a href="gyeongbuk/yeongdeok/english/">영어</a><a href="gyeongbuk/yeongdeok/math/">수학</a><a href="gyeongbuk/yeongdeok/science/">과학</a><a href="gyeongbuk/yeongdeok/social/">사회</a><a href="gyeongbuk/yeongdeok/elementary/">초등</a><a href="gyeongbuk/yeongdeok/middle/">중등</a><a href="gyeongbuk/yeongdeok/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/cheongdo/">청도군</a><a href="gyeongbuk/cheongdo/korean/">국어</a><a href="gyeongbuk/cheongdo/english/">영어</a><a href="gyeongbuk/cheongdo/math/">수학</a><a href="gyeongbuk/cheongdo/science/">과학</a><a href="gyeongbuk/cheongdo/social/">사회</a><a href="gyeongbuk/cheongdo/elementary/">초등</a><a href="gyeongbuk/cheongdo/middle/">중등</a><a href="gyeongbuk/cheongdo/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/goryeong/">고령군</a><a href="gyeongbuk/goryeong/korean/">국어</a><a href="gyeongbuk/goryeong/english/">영어</a><a href="gyeongbuk/goryeong/math/">수학</a><a href="gyeongbuk/goryeong/science/">과학</a><a href="gyeongbuk/goryeong/social/">사회</a><a href="gyeongbuk/goryeong/elementary/">초등</a><a href="gyeongbuk/goryeong/middle/">중등</a><a href="gyeongbuk/goryeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/seongju/">성주군</a><a href="gyeongbuk/seongju/korean/">국어</a><a href="gyeongbuk/seongju/english/">영어</a><a href="gyeongbuk/seongju/math/">수학</a><a href="gyeongbuk/seongju/science/">과학</a><a href="gyeongbuk/seongju/social/">사회</a><a href="gyeongbuk/seongju/elementary/">초등</a><a href="gyeongbuk/seongju/middle/">중등</a><a href="gyeongbuk/seongju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/chilgok/">칠곡군</a><a href="gyeongbuk/chilgok/korean/">국어</a><a href="gyeongbuk/chilgok/english/">영어</a><a href="gyeongbuk/chilgok/math/">수학</a><a href="gyeongbuk/chilgok/science/">과학</a><a href="gyeongbuk/chilgok/social/">사회</a><a href="gyeongbuk/chilgok/elementary/">초등</a><a href="gyeongbuk/chilgok/middle/">중등</a><a href="gyeongbuk/chilgok/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/yecheon/">예천군</a><a href="gyeongbuk/yecheon/korean/">국어</a><a href="gyeongbuk/yecheon/english/">영어</a><a href="gyeongbuk/yecheon/math/">수학</a><a href="gyeongbuk/yecheon/science/">과학</a><a href="gyeongbuk/yecheon/social/">사회</a><a href="gyeongbuk/yecheon/elementary/">초등</a><a href="gyeongbuk/yecheon/middle/">중등</a><a href="gyeongbuk/yecheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/bonghwa/">봉화군</a><a href="gyeongbuk/bonghwa/korean/">국어</a><a href="gyeongbuk/bonghwa/english/">영어</a><a href="gyeongbuk/bonghwa/math/">수학</a><a href="gyeongbuk/bonghwa/science/">과학</a><a href="gyeongbuk/bonghwa/social/">사회</a><a href="gyeongbuk/bonghwa/elementary/">초등</a><a href="gyeongbuk/bonghwa/middle/">중등</a><a href="gyeongbuk/bonghwa/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/uljin/">울진군</a><a href="gyeongbuk/uljin/korean/">국어</a><a href="gyeongbuk/uljin/english/">영어</a><a href="gyeongbuk/uljin/math/">수학</a><a href="gyeongbuk/uljin/science/">과학</a><a href="gyeongbuk/uljin/social/">사회</a><a href="gyeongbuk/uljin/elementary/">초등</a><a href="gyeongbuk/uljin/middle/">중등</a><a href="gyeongbuk/uljin/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongbuk/ulleung/">울릉군</a><a href="gyeongbuk/ulleung/korean/">국어</a><a href="gyeongbuk/ulleung/english/">영어</a><a href="gyeongbuk/ulleung/math/">수학</a><a href="gyeongbuk/ulleung/science/">과학</a><a href="gyeongbuk/ulleung/social/">사회</a><a href="gyeongbuk/ulleung/elementary/">초등</a><a href="gyeongbuk/ulleung/middle/">중등</a><a href="gyeongbuk/ulleung/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-gyeongnam">
+          <summary><span class="ex-name">경남</span><span class="ex-count">18개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="gyeongnam/">경남 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="gyeongnam/changwon/">창원시</a><a href="gyeongnam/changwon/korean/">국어</a><a href="gyeongnam/changwon/english/">영어</a><a href="gyeongnam/changwon/math/">수학</a><a href="gyeongnam/changwon/science/">과학</a><a href="gyeongnam/changwon/social/">사회</a><a href="gyeongnam/changwon/elementary/">초등</a><a href="gyeongnam/changwon/middle/">중등</a><a href="gyeongnam/changwon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/jinju/">진주시</a><a href="gyeongnam/jinju/korean/">국어</a><a href="gyeongnam/jinju/english/">영어</a><a href="gyeongnam/jinju/math/">수학</a><a href="gyeongnam/jinju/science/">과학</a><a href="gyeongnam/jinju/social/">사회</a><a href="gyeongnam/jinju/elementary/">초등</a><a href="gyeongnam/jinju/middle/">중등</a><a href="gyeongnam/jinju/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/tongyeong/">통영시</a><a href="gyeongnam/tongyeong/korean/">국어</a><a href="gyeongnam/tongyeong/english/">영어</a><a href="gyeongnam/tongyeong/math/">수학</a><a href="gyeongnam/tongyeong/science/">과학</a><a href="gyeongnam/tongyeong/social/">사회</a><a href="gyeongnam/tongyeong/elementary/">초등</a><a href="gyeongnam/tongyeong/middle/">중등</a><a href="gyeongnam/tongyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/sacheon/">사천시</a><a href="gyeongnam/sacheon/korean/">국어</a><a href="gyeongnam/sacheon/english/">영어</a><a href="gyeongnam/sacheon/math/">수학</a><a href="gyeongnam/sacheon/science/">과학</a><a href="gyeongnam/sacheon/social/">사회</a><a href="gyeongnam/sacheon/elementary/">초등</a><a href="gyeongnam/sacheon/middle/">중등</a><a href="gyeongnam/sacheon/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/gimhae/">김해시</a><a href="gyeongnam/gimhae/korean/">국어</a><a href="gyeongnam/gimhae/english/">영어</a><a href="gyeongnam/gimhae/math/">수학</a><a href="gyeongnam/gimhae/science/">과학</a><a href="gyeongnam/gimhae/social/">사회</a><a href="gyeongnam/gimhae/elementary/">초등</a><a href="gyeongnam/gimhae/middle/">중등</a><a href="gyeongnam/gimhae/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/miryang/">밀양시</a><a href="gyeongnam/miryang/korean/">국어</a><a href="gyeongnam/miryang/english/">영어</a><a href="gyeongnam/miryang/math/">수학</a><a href="gyeongnam/miryang/science/">과학</a><a href="gyeongnam/miryang/social/">사회</a><a href="gyeongnam/miryang/elementary/">초등</a><a href="gyeongnam/miryang/middle/">중등</a><a href="gyeongnam/miryang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/geoje/">거제시</a><a href="gyeongnam/geoje/korean/">국어</a><a href="gyeongnam/geoje/english/">영어</a><a href="gyeongnam/geoje/math/">수학</a><a href="gyeongnam/geoje/science/">과학</a><a href="gyeongnam/geoje/social/">사회</a><a href="gyeongnam/geoje/elementary/">초등</a><a href="gyeongnam/geoje/middle/">중등</a><a href="gyeongnam/geoje/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/yangsan/">양산시</a><a href="gyeongnam/yangsan/korean/">국어</a><a href="gyeongnam/yangsan/english/">영어</a><a href="gyeongnam/yangsan/math/">수학</a><a href="gyeongnam/yangsan/science/">과학</a><a href="gyeongnam/yangsan/social/">사회</a><a href="gyeongnam/yangsan/elementary/">초등</a><a href="gyeongnam/yangsan/middle/">중등</a><a href="gyeongnam/yangsan/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/uiryeong/">의령군</a><a href="gyeongnam/uiryeong/korean/">국어</a><a href="gyeongnam/uiryeong/english/">영어</a><a href="gyeongnam/uiryeong/math/">수학</a><a href="gyeongnam/uiryeong/science/">과학</a><a href="gyeongnam/uiryeong/social/">사회</a><a href="gyeongnam/uiryeong/elementary/">초등</a><a href="gyeongnam/uiryeong/middle/">중등</a><a href="gyeongnam/uiryeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/haman/">함안군</a><a href="gyeongnam/haman/korean/">국어</a><a href="gyeongnam/haman/english/">영어</a><a href="gyeongnam/haman/math/">수학</a><a href="gyeongnam/haman/science/">과학</a><a href="gyeongnam/haman/social/">사회</a><a href="gyeongnam/haman/elementary/">초등</a><a href="gyeongnam/haman/middle/">중등</a><a href="gyeongnam/haman/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/changnyeong/">창녕군</a><a href="gyeongnam/changnyeong/korean/">국어</a><a href="gyeongnam/changnyeong/english/">영어</a><a href="gyeongnam/changnyeong/math/">수학</a><a href="gyeongnam/changnyeong/science/">과학</a><a href="gyeongnam/changnyeong/social/">사회</a><a href="gyeongnam/changnyeong/elementary/">초등</a><a href="gyeongnam/changnyeong/middle/">중등</a><a href="gyeongnam/changnyeong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/goseong/">고성군</a><a href="gyeongnam/goseong/korean/">국어</a><a href="gyeongnam/goseong/english/">영어</a><a href="gyeongnam/goseong/math/">수학</a><a href="gyeongnam/goseong/science/">과학</a><a href="gyeongnam/goseong/social/">사회</a><a href="gyeongnam/goseong/elementary/">초등</a><a href="gyeongnam/goseong/middle/">중등</a><a href="gyeongnam/goseong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/namhae/">남해군</a><a href="gyeongnam/namhae/korean/">국어</a><a href="gyeongnam/namhae/english/">영어</a><a href="gyeongnam/namhae/math/">수학</a><a href="gyeongnam/namhae/science/">과학</a><a href="gyeongnam/namhae/social/">사회</a><a href="gyeongnam/namhae/elementary/">초등</a><a href="gyeongnam/namhae/middle/">중등</a><a href="gyeongnam/namhae/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/hadong/">하동군</a><a href="gyeongnam/hadong/korean/">국어</a><a href="gyeongnam/hadong/english/">영어</a><a href="gyeongnam/hadong/math/">수학</a><a href="gyeongnam/hadong/science/">과학</a><a href="gyeongnam/hadong/social/">사회</a><a href="gyeongnam/hadong/elementary/">초등</a><a href="gyeongnam/hadong/middle/">중등</a><a href="gyeongnam/hadong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/sancheong/">산청군</a><a href="gyeongnam/sancheong/korean/">국어</a><a href="gyeongnam/sancheong/english/">영어</a><a href="gyeongnam/sancheong/math/">수학</a><a href="gyeongnam/sancheong/science/">과학</a><a href="gyeongnam/sancheong/social/">사회</a><a href="gyeongnam/sancheong/elementary/">초등</a><a href="gyeongnam/sancheong/middle/">중등</a><a href="gyeongnam/sancheong/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/hamyang/">함양군</a><a href="gyeongnam/hamyang/korean/">국어</a><a href="gyeongnam/hamyang/english/">영어</a><a href="gyeongnam/hamyang/math/">수학</a><a href="gyeongnam/hamyang/science/">과학</a><a href="gyeongnam/hamyang/social/">사회</a><a href="gyeongnam/hamyang/elementary/">초등</a><a href="gyeongnam/hamyang/middle/">중등</a><a href="gyeongnam/hamyang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/geochang/">거창군</a><a href="gyeongnam/geochang/korean/">국어</a><a href="gyeongnam/geochang/english/">영어</a><a href="gyeongnam/geochang/math/">수학</a><a href="gyeongnam/geochang/science/">과학</a><a href="gyeongnam/geochang/social/">사회</a><a href="gyeongnam/geochang/elementary/">초등</a><a href="gyeongnam/geochang/middle/">중등</a><a href="gyeongnam/geochang/high/">고등</a></li>
+              <li><a class="ex-gu" href="gyeongnam/hapcheon/">합천군</a><a href="gyeongnam/hapcheon/korean/">국어</a><a href="gyeongnam/hapcheon/english/">영어</a><a href="gyeongnam/hapcheon/math/">수학</a><a href="gyeongnam/hapcheon/science/">과학</a><a href="gyeongnam/hapcheon/social/">사회</a><a href="gyeongnam/hapcheon/elementary/">초등</a><a href="gyeongnam/hapcheon/middle/">중등</a><a href="gyeongnam/hapcheon/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="ex-panel" id="ex-jeju">
+          <summary><span class="ex-name">제주</span><span class="ex-count">2개 지역</span><span class="ex-toggle" aria-hidden="true"></span></summary>
+          <div class="ex-body">
+            <a class="ex-whole" href="jeju/">제주 지역 안내 전체 보기 <span aria-hidden="true">→</span></a>
+            <ul class="ex-rows">
+              <li><a class="ex-gu" href="jeju/jeju-city/">제주시</a><a href="jeju/jeju-city/korean/">국어</a><a href="jeju/jeju-city/english/">영어</a><a href="jeju/jeju-city/math/">수학</a><a href="jeju/jeju-city/science/">과학</a><a href="jeju/jeju-city/social/">사회</a><a href="jeju/jeju-city/elementary/">초등</a><a href="jeju/jeju-city/middle/">중등</a><a href="jeju/jeju-city/high/">고등</a></li>
+              <li><a class="ex-gu" href="jeju/seogwipo/">서귀포시</a><a href="jeju/seogwipo/korean/">국어</a><a href="jeju/seogwipo/english/">영어</a><a href="jeju/seogwipo/math/">수학</a><a href="jeju/seogwipo/science/">과학</a><a href="jeju/seogwipo/social/">사회</a><a href="jeju/seogwipo/elementary/">초등</a><a href="jeju/seogwipo/middle/">중등</a><a href="jeju/seogwipo/high/">고등</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="ex-block" id="ex-cities">
+      <h3 class="ex-h3"><span class="ex-num" aria-hidden="true">2</span>주요 도시에서 찾기</h3>
+      <ul class="ex-cities">
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/suwon/">수원시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/suwon/korean/">국어</a><a href="gyeonggi/suwon/english/">영어</a><a href="gyeonggi/suwon/math/">수학</a><a href="gyeonggi/suwon/science/">과학</a><a href="gyeonggi/suwon/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/seongnam/">성남시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/seongnam/korean/">국어</a><a href="gyeonggi/seongnam/english/">영어</a><a href="gyeonggi/seongnam/math/">수학</a><a href="gyeonggi/seongnam/science/">과학</a><a href="gyeonggi/seongnam/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/goyang/">고양시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/goyang/korean/">국어</a><a href="gyeonggi/goyang/english/">영어</a><a href="gyeonggi/goyang/math/">수학</a><a href="gyeonggi/goyang/science/">과학</a><a href="gyeonggi/goyang/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/yongin/">용인시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/yongin/korean/">국어</a><a href="gyeonggi/yongin/english/">영어</a><a href="gyeonggi/yongin/math/">수학</a><a href="gyeonggi/yongin/science/">과학</a><a href="gyeonggi/yongin/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/bucheon/">부천시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/bucheon/korean/">국어</a><a href="gyeonggi/bucheon/english/">영어</a><a href="gyeonggi/bucheon/math/">수학</a><a href="gyeonggi/bucheon/science/">과학</a><a href="gyeonggi/bucheon/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/ansan/">안산시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/ansan/korean/">국어</a><a href="gyeonggi/ansan/english/">영어</a><a href="gyeonggi/ansan/math/">수학</a><a href="gyeonggi/ansan/science/">과학</a><a href="gyeonggi/ansan/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/anyang/">안양시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/anyang/korean/">국어</a><a href="gyeonggi/anyang/english/">영어</a><a href="gyeonggi/anyang/math/">수학</a><a href="gyeonggi/anyang/science/">과학</a><a href="gyeonggi/anyang/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeonggi/hwaseong/">화성시<small>경기</small></a><span class="ex-city-links"><a href="gyeonggi/hwaseong/korean/">국어</a><a href="gyeonggi/hwaseong/english/">영어</a><a href="gyeonggi/hwaseong/math/">수학</a><a href="gyeonggi/hwaseong/science/">과학</a><a href="gyeonggi/hwaseong/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="chungbuk/cheongju/">청주시<small>충북</small></a><span class="ex-city-links"><a href="chungbuk/cheongju/korean/">국어</a><a href="chungbuk/cheongju/english/">영어</a><a href="chungbuk/cheongju/math/">수학</a><a href="chungbuk/cheongju/science/">과학</a><a href="chungbuk/cheongju/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="chungnam/cheonan/">천안시<small>충남</small></a><span class="ex-city-links"><a href="chungnam/cheonan/korean/">국어</a><a href="chungnam/cheonan/english/">영어</a><a href="chungnam/cheonan/math/">수학</a><a href="chungnam/cheonan/science/">과학</a><a href="chungnam/cheonan/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="jeonbuk/jeonju/">전주시<small>전북</small></a><span class="ex-city-links"><a href="jeonbuk/jeonju/korean/">국어</a><a href="jeonbuk/jeonju/english/">영어</a><a href="jeonbuk/jeonju/math/">수학</a><a href="jeonbuk/jeonju/science/">과학</a><a href="jeonbuk/jeonju/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeongbuk/pohang/">포항시<small>경북</small></a><span class="ex-city-links"><a href="gyeongbuk/pohang/korean/">국어</a><a href="gyeongbuk/pohang/english/">영어</a><a href="gyeongbuk/pohang/math/">수학</a><a href="gyeongbuk/pohang/science/">과학</a><a href="gyeongbuk/pohang/social/">사회</a></span></li>
+        <li class="ex-city"><a class="ex-city-name" href="gyeongnam/changwon/">창원시<small>경남</small></a><span class="ex-city-links"><a href="gyeongnam/changwon/korean/">국어</a><a href="gyeongnam/changwon/english/">영어</a><a href="gyeongnam/changwon/math/">수학</a><a href="gyeongnam/changwon/science/">과학</a><a href="gyeongnam/changwon/social/">사회</a></span></li>
+      </ul>
+    </div>
+    <div class="ex-block" id="ex-grades">
+      <h3 class="ex-h3"><span class="ex-num" aria-hidden="true">3</span>학년으로 찾기</h3>
+      <ul class="ex-grades">
+        <li class="ex-grade is-elementary"><strong>초등학생</strong><a class="ex-grade-main" href="../grade/elementary.html">초등학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="elementary" hidden>지역별 초등 페이지 보기</a></li>
+        <li class="ex-grade is-middle"><strong>중학생</strong><a class="ex-grade-main" href="../grade/middle.html">중학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="middle" hidden>지역별 중등 페이지 보기</a></li>
+        <li class="ex-grade is-high"><strong>고등학생</strong><a class="ex-grade-main" href="../grade/high.html">고등학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="high" hidden>지역별 고등 페이지 보기</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1765,6 +2341,59 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   bar.querySelector('.tb-lt-close').addEventListener('click', close);
   bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
   setVar(); check();
+})();
+</script>
+<script>
+/* [758차] 지역 + 과목 통합 탐색 — 스크립트가 없으면 시·도 칩은 아래 상자로 이동하는 일반 앵커, 상자는 직접 눌러 펼침(링크는 모두 HTML에 있음)
+   · 시·도 칩: 그 시·도 상자만 펼치고(다른 상자 접음) 상자 제목으로 초점 이동 · 과목·학년 버튼: 모든 상자에서 그 링크만 남김(aria-pressed)
+   · 학년 카드 '지역별 … 보기' = 학년 버튼과 같은 동작 후 시·도 선택 영역으로 이동 · 주소 #ex-시도 로 들어오면 그 상자를 펼침 · 브라우저 저장 없음 */
+(function () {
+  var root = document.getElementById('topics'), wrap = document.getElementById('exPanels');
+  if (!root || !wrap) return;
+  var panels = [].slice.call(wrap.querySelectorAll('.ex-panel')), sidos = [].slice.call(root.querySelectorAll('.ex-sido')),
+    subjs = [].slice.call(root.querySelectorAll('.ex-subj')), step = document.getElementById('exSubjStep'), status = document.getElementById('exStatus'),
+    reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function label(k) { for (var i = 0; i < subjs.length; i++) if (subjs[i].getAttribute('data-k') === k) return subjs[i].textContent; return ''; }
+  function sync() {
+    var open = panels.filter(function (p) { return p.open; }).map(function (p) { return p.id.slice(3); });
+    sidos.forEach(function (a) { var on = open.indexOf(a.getAttribute('data-sido')) >= 0; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function say() {
+    var k = wrap.getAttribute('data-pick'), open = panels.filter(function (p) { return p.open; });
+    var names = open.map(function (p) { return p.querySelector('.ex-name').textContent; });
+    status.textContent = names.length ? names.join('·') + ' ' + (k === 'all' ? '과목·학년 전체' : label(k)) + ' 페이지를 보여 드립니다.' : (k === 'all' ? '' : label(k) + ' 페이지만 보이도록 골랐습니다. 시·도를 선택해 주세요.');
+  }
+  function openSido(id, focus) {
+    var target = document.getElementById('ex-' + id);
+    if (!target) return;
+    panels.forEach(function (p) { p.open = p === target; });
+    sync(); say();
+    var s = target.querySelector('summary');
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (focus && s) s.focus({ preventScroll: true });
+  }
+  function pick(k) {
+    wrap.setAttribute('data-pick', k);
+    subjs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === k ? 'true' : 'false'); });
+    say();
+  }
+  sidos.forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openSido(a.getAttribute('data-sido'), true); });
+  });
+  subjs.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-k')); }); });
+  panels.forEach(function (p) { p.addEventListener('toggle', function () { sync(); if (!p.open && !panels.some(function (x) { return x.open; })) say(); }); });
+  [].slice.call(root.querySelectorAll('.ex-grade-pick')).forEach(function (a) {
+    a.hidden = false;
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); pick(a.getAttribute('data-k'));
+      var box = document.getElementById('ex-pick');
+      box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      var first = root.querySelector('.ex-sido'); if (first) first.focus({ preventScroll: true });
+    });
+  });
+  step.hidden = false;
+  var m = /^#ex-([a-z]+)$/.exec(location.hash);
+  if (m && document.getElementById('ex-' + m[1]) && m[1] !== 'pick' && m[1] !== 'cities' && m[1] !== 'grades') openSido(m[1], false);
 })();
 </script>
 </body>

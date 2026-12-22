@@ -35,6 +35,17 @@ const GRADE_FEES = [
   { file: 'grade/elementary.html', grades: [0] },
   { file: 'grade/middle.html', grades: [1] },
   { file: 'grade/high.html', grades: [2, 3] },
+  // [759차] 시·도 수학·영어 허브 10쪽 — 초등·중등·고1·2·고3 네 행
+  { file: 'area/seoul/math/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/seoul/english/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/gyeonggi/math/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/gyeonggi/english/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/incheon/math/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/incheon/english/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/busan/math/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/busan/english/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/daegu/math/index.html', grades: [0, 1, 2, 3] },
+  { file: 'area/daegu/english/index.html', grades: [0, 1, 2, 3] },
 ];
 
 const errors = [];
@@ -180,7 +191,7 @@ function checkGradeFee(g, src) {
   for (const a of text(box[0]).match(/\d{1,3}(?:,\d{3})+원/g) || []) if (!allowed.has(a.replace('원', ''))) fail(g.file, '기본 수업료 금액', `이 학년 원본에 없는 금액 ${a}`);
   const { perWeek, minutes, perMonth } = src.basis;
   if (!text(box[0]).includes(`주 ${perWeek}회 · 1회 ${minutes}분 · 월 ${perMonth}회 기준`)) fail(g.file, '기본 수업료 기준', `'주 ${perWeek}회 · 1회 ${minutes}분 · 월 ${perMonth}회 기준' 없음`);
-  if (!/href="\.\.\/tutoring\/#price"/.test(box[0])) fail(g.file, '기본 수업료', '전체 수업료 안내(/tutoring/#price) 링크 없음');
+  if (!/href="(?:\.\.\/)+tutoring\/#price"/.test(box[0])) fail(g.file, '기본 수업료', '전체 수업료 안내(/tutoring/#price) 링크 없음');
 }
 
 const src = readSource();

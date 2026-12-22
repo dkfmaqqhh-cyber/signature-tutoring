@@ -541,7 +541,6 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
 .tu-cmp-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;border:1px solid var(--cmp-line);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.55}
 .tu-cmp-table th,.tu-cmp-table td{padding:12px 14px;border-bottom:1px solid var(--cmp-line);text-align:center;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;color:#2F3A4A}
 .tu-cmp-table thead th{background:var(--cmp-navy);color:#fff;font-weight:800;font-size:15.5px}
-.tu-cmp-table thead th.is-online{background:var(--cmp-mint);color:var(--cmp-teal)}
 .tu-cmp-table tbody th{width:17%;color:var(--cmp-navy);font-weight:800;background:#FAF8F3;text-align:left}
 .tu-cmp-table td.is-online{background:var(--cmp-mint);color:var(--cmp-teal);font-weight:700}
 .tu-cmp-table tbody tr:last-child th,.tu-cmp-table tbody tr:last-child td{border-bottom:0}
@@ -551,7 +550,7 @@ html:not(.tu-loaded) { scroll-behavior: auto; }
 .tu-onl-desc{max-width:640px;margin:10px auto 20px;color:#4A5568;font-size:15.5px;line-height:1.7;word-break:keep-all}
 .tu-onl-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;text-align:left}
 .tu-onl-cards li{padding:18px 16px;border:1px solid var(--cmp-line,#E4E8EE);border-radius:14px;background:#fff}
-.tu-onl-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:10px;border-radius:10px;background:#EAF6F2;color:#0B5E58}
+.tu-onl-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto 12px;border-radius:10px;background:#EAF6F2;color:#0B5E58}
 .tu-onl-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tu-onl-cards h4{margin:0 0 6px;color:#102a4b;font-size:16.5px;line-height:1.4;word-break:keep-all}
 .tu-onl-cards p{margin:0;color:#4A5568;font-size:14.5px;line-height:1.6;word-break:keep-all}
@@ -1226,7 +1225,7 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
         <p class="tu-choose-fit"><strong>이런 학생에게 잘 맞아요</strong>이동 시간을 줄이거나 지역에 관계없이 수업을 받고 싶은 학생</p>
       </article>
     </div>
-    <!-- [717차] 학원·인강·방문과외·실시간 화상과외 비교표 → [763차] 운영자 지정 문구로 간결화(7항목·짧은 칸) · 실시간 화상과외 열(.is-online)만 연한 민트 · ≤640 비교 항목별 2×2 카드(같은 표 재배치) -->
+    <!-- [717차] 학원·인강·방문과외·실시간 화상과외 비교표 → [763차] 운영자 지정 문구로 간결화(7항목·짧은 칸) · 실시간 화상과외 본문 칸(.is-online)만 연한 민트(열 제목은 다른 열과 같은 네이비·흰 글자) · ≤640 비교 항목별 2×2 카드(같은 표 재배치) -->
     <div class="tu-cmp">
       <h3 class="tu-cmp-title">우리 아이에게 맞는 수업 방식은?</h3>
       <p class="tu-cmp-desc">수업 방식에 따라 선생님 선택의 폭과 학습 환경이 달라집니다.</p>

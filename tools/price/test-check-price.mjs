@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const ROOT = path.resolve(here, '../..');
 const CHECK = path.join(here, 'check-price-consistency.mjs');
-const FILES = ['tutoring/index.html', 'area/ulsan/nam/math/index.html', 'index.html', 'coding/index.html', 'grade/elementary.html', 'grade/middle.html', 'grade/high.html', ...['seoul', 'gyeonggi', 'incheon', 'busan', 'daegu'].flatMap(s => [`area/${s}/math/index.html`, `area/${s}/english/index.html`])]; // [759차] 시·도 수학·영어 허브 10쪽(GRADE_FEES 대상) // [730차] 홈(표 사본·FAQ)·코딩(전문수업 가격 보호) 추가 · [750차] 학년 페이지 3개(기본 수업료 상자·FAQ)
+const FILES = ['tutoring/index.html', 'area/ulsan/nam/math/index.html', 'index.html', 'coding/index.html', 'grade/elementary.html', 'grade/middle.html', 'grade/high.html', ...['seoul', 'gyeonggi', 'incheon', 'busan', 'daegu', 'daejeon', 'gwangju', 'ulsan', 'gangwon', 'chungbuk', 'chungnam', 'jeonbuk', 'jeonnam', 'gyeongbuk', 'gyeongnam', 'jeju'].flatMap(s => [`area/${s}/math/index.html`, `area/${s}/english/index.html`])]; // [759차] 시·도 수학·영어 허브 10쪽(GRADE_FEES 대상) // [730차] 홈(표 사본·FAQ)·코딩(전문수업 가격 보호) 추가 · [750차] 학년 페이지 3개(기본 수업료 상자·FAQ)
 const Q = '초등학생·중학생·고등학생 과외비용은 어떻게 달라지나요?';
 
 function makeRoot(mutate, file = 'tutoring/index.html') {

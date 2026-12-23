@@ -1,0 +1,95 @@
+{
+ "note": "NEIS 학교코드 → URL 식별자 대응표. 한 번 정한 식별자는 교명이 바뀌어도 바꾸지 않습니다. 이전·폐교는 status로 따로 표시합니다.",
+ "schools": {
+  "7010058": {
+   "slug": "gaepo-hs",
+   "path": "/school/seoul/gangnam/gaepo-hs/",
+   "sido": "seoul",
+   "sgg": "gangnam",
+   "nameAtAssign": "개포고등학교",
+   "engAtAssign": "Gaepo High School",
+   "assigned": "2026-12-23"
+  },
+  "7010917": {
+   "slug": "apgujeong-hs",
+   "path": "/school/seoul/gangnam/apgujeong-hs/",
+   "sido": "seoul",
+   "sgg": "gangnam",
+   "nameAtAssign": "압구정고등학교",
+   "engAtAssign": "Apgujeong High School",
+   "assigned": "2026-12-23"
+  },
+  "7150160": {
+   "slug": "haeundae-hs",
+   "path": "/school/busan/haeundae/haeundae-hs/",
+   "sido": "busan",
+   "sgg": "haeundae",
+   "nameAtAssign": "해운대고등학교",
+   "engAtAssign": "Haeundae High School",
+   "assigned": "2026-12-23"
+  },
+  "7150428": {
+   "slug": "centum-hs",
+   "path": "/school/busan/haeundae/centum-hs/",
+   "sido": "busan",
+   "sgg": "haeundae",
+   "nameAtAssign": "센텀고등학교",
+   "engAtAssign": "Centum High School",
+   "assigned": "2026-12-23"
+  },
+  "7240065": {
+   "slug": "siji-hs",
+   "path": "/school/daegu/suseong/siji-hs/",
+   "sido": "daegu",
+   "sgg": "suseong",
+   "nameAtAssign": "시지고등학교",
+   "engAtAssign": "Siji High School",
+   "assigned": "2026-12-23"
+  },
+  "7240259": {
+   "slug": "suseong-hs",
+   "path": "/school/daegu/suseong/suseong-hs/",
+   "sido": "daegu",
+   "sgg": "suseong",
+   "nameAtAssign": "수성고등학교",
+   "engAtAssign": "Suseong High School",
+   "assigned": "2026-12-23"
+  },
+  "7310048": {
+   "slug": "bupyeong-hs",
+   "path": "/school/incheon/bupyeong/bupyeong-hs/",
+   "sido": "incheon",
+   "sgg": "bupyeong",
+   "nameAtAssign": "부평고등학교",
+   "engAtAssign": "Bupyeong High School",
+   "assigned": "2026-12-23"
+  },
+  "7310190": {
+   "slug": "samsan-hs",
+   "path": "/school/incheon/bupyeong/samsan-hs/",
+   "sido": "incheon",
+   "sgg": "bupyeong",
+   "nameAtAssign": "삼산고등학교",
+   "engAtAssign": "Samsan High School",
+   "assigned": "2026-12-23"
+  },
+  "7530089": {
+   "slug": "sunae-hs",
+   "path": "/school/gyeonggi/seongnam/sunae-hs/",
+   "sido": "gyeonggi",
+   "sgg": "seongnam",
+   "nameAtAssign": "수내고등학교",
+   "engAtAssign": "Sunae High School",
+   "assigned": "2026-12-23"
+  },
+  "7530149": {
+   "slug": "naksaeng-hs",
+   "path": "/school/gyeonggi/seongnam/naksaeng-hs/",
+   "sido": "gyeonggi",
+   "sgg": "seongnam",
+   "nameAtAssign": "낙생고등학교",
+   "engAtAssign": "Naksaeng High School",
+   "assigned": "2026-12-23"
+  }
+ }
+}

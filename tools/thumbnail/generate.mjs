@@ -34,12 +34,13 @@ await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1080, deviceScaleFactor: 1, mobile: false });
 const report = []; let fail = 0;
 for (const it of list) {
-  const qs = new URLSearchParams({ place: it.place, subject: it.subject, ...(it.label ? { label: it.label } : {}), ...(it.foot ? { foot: it.foot } : {}) });
+  const qs = new URLSearchParams({ place: it.imageName || it.place, // [770차] 이미지용 이름(공식 약칭 확인 시만) 우선
+    subject: it.subject, ...(it.label ? { label: it.label } : {}), ...(it.foot ? { foot: it.foot } : {}) });
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/tools/thumbnail/template.html?${qs}` });
   await new Promise(r => setTimeout(r, 1200));
   const fit = await ev('window.__fit');
   if (!fit || !fit.font || !fit.fits) { console.error('실패(글꼴 또는 글자 넘침):', it.path, JSON.stringify(fit)); fail++; continue; }
-  const out = path.join(ROOT, OUT, it.path); fs.mkdirSync(path.dirname(out), { recursive: true });
+  const out = path.resolve(ROOT, OUT, it.path); fs.mkdirSync(path.dirname(out), { recursive: true }); // [770차] --out 절대 경로 지원(전에는 저장소 경로 뒤에 붙음)
   const clip = { x: 0, y: 0, width: 1080, height: 1080 };
   const j = await send('Page.captureScreenshot', { format: 'jpeg', quality: JPG_Q, clip: { ...clip, scale: JPG_PX / 1080 } });
   fs.writeFileSync(out + '.jpg', Buffer.from(j.result.data, 'base64'));

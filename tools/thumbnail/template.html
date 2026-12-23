@@ -60,15 +60,39 @@ card.style.setProperty('--bg', p.bg); card.style.setProperty('--accent', p.accen
 card.style.setProperty('--subject', p.subject); card.style.setProperty('--place', p.place);
 document.getElementById('motif').innerHTML = p.motif;
 document.getElementById('en').textContent = p.en;
-document.getElementById('place').textContent = q.get('place') || '부평구';
+// [770차] place에 '|'를 넣으면 그 자리에서 줄을 나눔(수동 지정) · 화면용 공식 학교명과 별도인 이미지용 이름(imageName)은 목록에서 지정
+const PLACE = (q.get('place') || '부평구').trim();
+document.getElementById('place').textContent = PLACE.replace(/\|/g, '');
 document.getElementById('subject').textContent = q.get('label') || p.label;
 document.getElementById('foot').innerHTML = q.get('foot') || '방문·화상 <b>1:1</b> 맞춤수업';
+// [770차] 두 줄일 때 나눌 자리: 수동 '|' → 띄어쓰기 → 학교명 의미 단위(…대학교 / 사범대학 / 부속·부설 / 여자 앞) 중 가운데에 가장 가까운 곳 · 단어 중간에서 나누지 않음
+const UNITS = ['대학교', '사범대학', '부속', '부설'];
+function breakAt(t) {
+  if (t.includes('|')) return t.indexOf('|');
+  const c = new Set();
+  for (let i = 1; i < t.length; i++) if (t[i] === ' ') c.add(i);
+  for (const u of UNITS) { let k = t.indexOf(u); while (k >= 0) { if (k > 0) c.add(k); if (k + u.length < t.length - 3) c.add(k + u.length); k = t.indexOf(u, k + 1); } }
+  const fem = t.indexOf('여자'); if (fem > 1) c.add(fem);
+  const hs = t.search(/(고등학교|영재학교)$/); if (hs > 1) c.add(hs);
+  let best = -1; for (const i of c) if (best < 0 || Math.abs(i - t.length / 2) < Math.abs(best - t.length / 2)) best = i;
+  return best;
+}
+function fitTwo(el, max) {
+  const k = breakAt(PLACE); if (k < 0) return 0;
+  const a = PLACE.slice(0, k).replace(/\|/g, '').trim(), b = PLACE.slice(k).replace(/\|/g, '').trim();
+  el.textContent = ''; for (const x of [a, b]) { const sp = document.createElement('span'); sp.style.display = 'block'; sp.style.whiteSpace = 'nowrap'; sp.textContent = x; el.appendChild(sp); }
+  const box = el.parentElement.clientWidth; let s = max; el.style.fontSize = s + 'px';
+  while ([...el.children].some(sp => sp.scrollWidth > box) && s > 48) { s -= 2; el.style.fontSize = s + 'px'; }
+  return s;
+}
 // 긴 지역명·학교명: 한 줄 폭에 맞게 줄이고, 최소 크기에서도 넘치면 두 줄 허용(잘림 없음)
 function fit(el, max, min, lines) {
+  if (el.id === 'place' && PLACE.includes('|')) return fitTwo(el, max); // 수동 줄 나눔
   const box = el.parentElement.clientWidth;
   el.style.whiteSpace = 'nowrap';
   let s = max; el.style.fontSize = s + 'px';
   while (el.scrollWidth > box && s > min) { s -= 2; el.style.fontSize = s + 'px'; }
+  if (el.scrollWidth > box && el.id === 'place') { const t2 = fitTwo(el, Math.min(max, Math.round(min * 1.25))); if (t2) return t2; }
   if (el.scrollWidth > box) { el.style.whiteSpace = 'normal'; s = Math.min(max, Math.round(min * 1.25));
     el.style.fontSize = s + 'px';
     const lh = () => Math.round(el.getBoundingClientRect().height / (parseFloat(getComputedStyle(el).lineHeight)));

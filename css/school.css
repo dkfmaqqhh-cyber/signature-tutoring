@@ -1,0 +1,156 @@
+/* [771차] 학교별 내신과외 페이지(/school/…) 전용 — style.css(지역 페이지 공통 틀) 뒤에 불러옴 · 네이비 #102a4b · 골드 #8A642D/#F4C542 · 아이보리 */
+body.page-school .sc-center { margin: 24px 0 0; text-align: center; }
+body.page-school .sc-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #102a4b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+body.page-school .sc-more:focus-visible, body.page-school .sc-chips a:focus-visible, body.page-school .sc-posts a:focus-visible { outline: 3px solid #8A642D; outline-offset: 3px; border-radius: 6px; }
+
+/* 학교 기본 정보 */
+body.page-school .sc-info { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; max-width: 1000px; margin: 0 auto; }
+body.page-school .sc-info-img { margin: 0; }
+body.page-school .sc-info-img img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 20px; box-shadow: 0 12px 28px rgba(16, 35, 63, .14); }
+body.page-school .sc-facts { margin: 0; border-top: 2px solid #102a4b; }
+body.page-school .sc-facts > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding: 13px 4px; border-bottom: 1px solid #E5E7EB; }
+body.page-school .sc-facts dt { color: #646B76; font-size: 15px; font-weight: 700; }
+body.page-school .sc-facts dd { margin: 0; color: #10233F; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+body.page-school .sc-facts dd a { color: #102a4b; text-decoration: underline; text-underline-offset: 3px; }
+body.page-school .sc-type-note { margin: 18px 0 0; padding: 14px 16px; border-radius: 12px; background: #FFF8E6; color: #10233F; font-size: 15.5px; line-height: 1.65; text-align: left; }
+body.page-school .sc-source { margin: 10px 0 0; color: #646B76; font-size: 13.5px; line-height: 1.6; text-align: left; }
+
+/* 과목 카드 */
+body.page-school .sc-subjects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; max-width: 1160px; margin: 0 auto; padding: 0; list-style: none; }
+body.page-school .sc-subjects > li::before { content: none; display: none; }
+body.page-school .sc-subj { display: flex; flex-direction: column; margin: 0; padding: 22px 18px 16px; border: 1px solid #E5E7EB; border-radius: 18px; background: #FFFFFF; }
+body.page-school .sc-subj h3 { margin: 0 0 8px; color: #102a4b; font-size: 19px; text-align: center; }
+body.page-school .sc-subj p { flex: 1; margin: 0 0 10px; color: #3F4754; font-size: 15px; line-height: 1.6; text-align: left; word-break: keep-all; }
+body.page-school .sc-subj .sc-more { justify-content: center; font-size: 14.5px; }
+
+/* 학습관리 3종 · 방문/화상 */
+body.page-school .sc-care { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+body.page-school .sc-care-item, body.page-school .sc-mode article { display: flex; flex-direction: column; padding: 24px 22px 16px; border: 1px solid #E5E7EB; border-radius: 18px; background: #FFFFFF; }
+body.page-school .sc-care-item h3, body.page-school .sc-mode h3 { margin: 0 0 10px; color: #102a4b; font-size: 19px; text-align: center; }
+body.page-school .sc-care-item p, body.page-school .sc-mode p { margin: 0 0 8px; color: #3F4754; font-size: 15.5px; line-height: 1.65; text-align: left; word-break: keep-all; }
+body.page-school .sc-care-item .sc-care-note { flex: 1; color: #646B76; font-size: 14.5px; }
+body.page-school .sc-care-item .sc-more { justify-content: center; }
+body.page-school .sc-mode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 860px; margin: 0 auto; }
+
+/* 같은 지역 학교 · 학습정보 */
+body.page-school .sc-near .ar-topic.is-current { border-color: #102a4b; background: #102a4b; color: #FFFFFF; }
+body.page-school .sc-near .ar-topic.is-current::before { background: #F4C542; }
+.ar-topic.is-school-link, a.is-school-link { border-color: #8A642D; background: #FFF6DF; color: #102a4b; text-decoration: underline; text-underline-offset: 3px; }
+body.page-school .sc-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
+body.page-school .sc-posts > li::before { content: none; display: none; }
+body.page-school .sc-posts a { display: flex; align-items: center; min-height: 56px; padding: 12px 18px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; color: #10233F; font-size: 15.5px; font-weight: 700; line-height: 1.5; text-decoration: none; word-break: keep-all; }
+body.page-school .sc-posts a:hover { border-color: #F4C542; background: #FFFCF0; }
+
+/* 마지막 상담 띠 */
+body.page-school .sc-cta { background: #102a4b; color: #FFFFFF; text-align: center; }
+body.page-school .sc-cta h2 { margin: 0 0 12px; color: #FFFFFF; }
+body.page-school .sc-cta p { max-width: 640px; margin: 0 auto 20px; color: #D7DEEA; line-height: 1.7; }
+body.page-school .sc-cta .sc-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F4C542; color: #102a4b; font-weight: 800; text-decoration: none; }
+body.page-school .sc-cta .sc-chip-label { margin: 26px auto 10px; font-size: 14.5px; }
+body.page-school .sc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+body.page-school .sc-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; }
+body.page-school .sc-chips a:hover { border-color: #F4C542; color: #F4C542; }
+
+/* 탐색 페이지: 검색 · 시·도 → 시·군·구 → 학교 */
+body.page-school-hub .sc-search { max-width: 560px; margin: 26px auto 0; text-align: left; }
+body.page-school-hub .sc-search label { display: block; margin-bottom: 8px; color: #FFFFFF; font-weight: 700; }
+body.page-school-hub .sc-search input { width: 100%; min-height: 52px; padding: 0 18px; border: 2px solid transparent; border-radius: 14px; background: #FFFFFF; color: #10233F; font-size: 16px; }
+body.page-school-hub .sc-search input:focus-visible { outline: none; border-color: #F4C542; box-shadow: 0 0 0 3px rgba(244, 197, 66, .35); }
+body.page-school-hub .sc-search-help { margin: 8px 0 0; color: #D7DEEA; font-size: 14px; }
+body.page-school-hub .sc-results { max-width: 560px; margin: 12px auto 0; text-align: left; }
+body.page-school-hub .sc-results:empty { display: none; }
+body.page-school-hub .sc-results ul { margin: 0; padding: 6px; border-radius: 14px; background: #FFFFFF; list-style: none; max-height: 360px; overflow-y: auto; }
+body.page-school-hub .sc-results li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 10px 12px; border-bottom: 1px solid #EEF0F3; color: #10233F; font-size: 15px; }
+body.page-school-hub .sc-results li:last-child { border-bottom: 0; }
+body.page-school-hub .sc-results li::before { content: none; display: none; }
+body.page-school-hub .sc-results .sc-r-region { color: #646B76; font-size: 13.5px; }
+body.page-school-hub .sc-results a { color: #102a4b; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; }
+body.page-school-hub .sc-results .sc-r-msg { padding: 12px; background: #FFFFFF; border-radius: 14px; color: #10233F; font-size: 15px; }
+body.page-school-hub .sc-region-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1040px; margin: 0 auto; }
+body.page-school-hub .sc-sido { border: 1px solid #E5E7EB; border-radius: 16px; background: #FFFFFF; }
+body.page-school-hub .sc-sido > summary, body.page-school-hub .sc-sgg > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 18px; cursor: pointer; list-style: none; color: #102a4b; font-weight: 800; }
+body.page-school-hub .sc-sido > summary::-webkit-details-marker, body.page-school-hub .sc-sgg > summary::-webkit-details-marker { display: none; }
+body.page-school-hub .sc-sido > summary::after, body.page-school-hub .sc-sgg > summary::after { content: "+"; flex: none; color: #8A642D; font-size: 22px; font-weight: 600; }
+body.page-school-hub .sc-sido[open] > summary::after, body.page-school-hub .sc-sgg[open] > summary::after { content: "−"; }
+body.page-school-hub .sc-sido > summary:focus-visible, body.page-school-hub .sc-sgg > summary:focus-visible { outline: 3px solid #8A642D; outline-offset: -3px; border-radius: 14px; }
+body.page-school-hub .sc-sido-name { font-size: 18px; }
+body.page-school-hub .sc-count { margin-left: auto; color: #646B76; font-size: 13.5px; font-weight: 600; }
+body.page-school-hub .sc-sgg-list { padding: 0 12px 12px; }
+body.page-school-hub .sc-sgg { border-top: 1px solid #EEF0F3; }
+body.page-school-hub .sc-sgg > summary { min-height: 48px; padding: 0 8px; font-size: 16px; font-weight: 700; }
+body.page-school-hub .sc-sgg ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 8px 14px; list-style: none; }
+body.page-school-hub .sc-sgg li { margin: 0; }
+body.page-school-hub .sc-sgg li::before { content: none; display: none; }
+body.page-school-hub .sc-sgg li > a, body.page-school-hub .sc-sgg li > span { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border: 1px solid #E5E7EB; border-radius: 999px; color: #10233F; font-size: 14.5px; font-weight: 600; }
+body.page-school-hub .sc-sgg li > a { min-height: 44px; font-weight: 800; }
+body.page-school-hub .sc-sgg .sc-area-link { display: block; width: 100%; padding: 2px 4px 0; font-size: 14px; }
+body.page-school-hub .sc-sgg .sc-area-link a { color: #102a4b; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (max-width: 980px) {
+  body.page-school .sc-subjects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.page-school .sc-care { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+}
+@media (max-width: 760px) {
+  body.page-school .sc-info { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  body.page-school .sc-info-img { max-width: 260px; margin: 0 auto; }
+  body.page-school .sc-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  body.page-school .sc-mode, body.page-school .sc-posts, body.page-school-hub .sc-region-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  body.page-school .sc-facts > div { grid-template-columns: 5.6em minmax(0, 1fr); gap: 8px; padding: 11px 2px; }
+  body.page-school .sc-facts dt { font-size: 14px; }
+  body.page-school .sc-facts dd { font-size: 15px; }
+  body.page-school .sc-subjects { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  body.page-school .sc-subj { padding: 16px 16px 8px; }
+  body.page-school .sc-subj h3 { margin-bottom: 6px; }
+  body.page-school .sc-subj p { margin-bottom: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { body.page-school * { scroll-behavior: auto; } }
+@media (min-width: 981px) { body.page-school-hub #about .ar-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 980px; margin-left: auto; margin-right: auto; } }
+body.page-school-hub .sc-sgg li { max-width: 100%; min-width: 0; }
+body.page-school-hub .sc-sgg li > a, body.page-school-hub .sc-sgg li > span { max-width: 100%; overflow-wrap: anywhere; }
+
+/* [771차 보완] 학년 고민 목록 · 지역 학습정보 요약 · 과목 이미지 카드 */
+body.page-school .sc-local { background: #F3F6FB; }
+body.page-school .sc-grades { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; padding: 0; list-style: none; }
+body.page-school .sc-grades > li { display: flex; align-items: center; gap: 16px; margin: 0; padding: 16px 20px; border: 1px solid #E5E7EB; border-radius: 16px; background: #FFFFFF; }
+body.page-school .sc-grades > li::before { content: none; display: none; }
+body.page-school .sc-grade-badge { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #102a4b; color: #F4C542; font-size: 17px; }
+body.page-school .sc-grades h3 { margin: 0; color: #102a4b; font-size: 17.5px; line-height: 1.45; text-align: left; word-break: keep-all; }
+body.page-school .sc-grade-local { margin: 4px 0 0; color: #646B76; font-size: 15px; line-height: 1.55; text-align: left; word-break: keep-all; }
+body.page-school .sc-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 1000px; margin: 0 auto; }
+body.page-school .sc-guide-item { display: flex; flex-direction: column; padding: 22px 22px 14px; border: 1px solid #E5E7EB; border-radius: 18px; background: #FFFFFF; }
+body.page-school .sc-guide-item h3 { margin: 0 0 12px; color: #102a4b; font-size: 18.5px; text-align: center; word-break: keep-all; }
+body.page-school .sc-guide-list { flex: 1; margin: 0 0 8px; padding: 0 0 0 20px; color: #3F4754; font-size: 15.5px; line-height: 1.75; text-align: left; }
+body.page-school .sc-guide-list > li::before { content: none; }
+body.page-school .sc-guide-item .sc-more { justify-content: center; }
+body.page-school .sc-guide .sc-posts { grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: none; }
+body.page-school .sc-guide .sc-posts a { min-height: 48px; padding: 10px 14px; font-size: 15px; flex-wrap: wrap; gap: 4px 8px; }
+body.page-school .sc-post-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #EEF1F6; color: #4B5563; font-size: 12.5px; font-weight: 700; }
+body.page-school .sc-area-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; }
+body.page-school .sc-subj { padding: 0 0 14px; overflow: hidden; }
+body.page-school .sc-subj-link { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 0 4px; color: #102a4b; text-decoration: none; }
+body.page-school .sc-subj-link img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #102a4b; }
+body.page-school .sc-subj-tag { margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: #FFF6DF; color: #7A5A22; font-size: 12.5px; font-weight: 700; }
+body.page-school .sc-subj-name { padding: 0 10px; font-size: 16.5px; font-weight: 800; line-height: 1.4; text-align: center; text-decoration: underline; text-decoration-color: rgba(16, 42, 75, .25); text-underline-offset: 4px; word-break: keep-all; }
+body.page-school .sc-subj-link:hover .sc-subj-name { text-decoration-color: #F4C542; }
+body.page-school .sc-subj-link:focus-visible { outline: 3px solid #8A642D; outline-offset: -3px; border-radius: 18px; }
+body.page-school .sc-subj p { margin: 4px 14px 0; font-size: 14.5px; }
+body.page-school .sc-cta-price { margin: 16px 0 0; }
+body.page-school .sc-cta-price a { color: #FFFFFF; font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 980px) {
+  body.page-school .sc-guide { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+}
+@media (max-width: 760px) {
+  body.page-school .sc-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  body.page-school .sc-subj { padding: 0 0 10px; }
+  body.page-school .sc-subj-name { font-size: 15px; }
+  body.page-school .sc-subj p { margin: 2px 10px 0; font-size: 13.5px; }
+  body.page-school .sc-grades > li { gap: 12px; padding: 14px 14px; }
+  body.page-school .sc-grade-badge { width: 44px; height: 44px; font-size: 15px; }
+  body.page-school .sc-grades h3 { font-size: 16px; }
+}
+body.page-school .sc-guide .sc-posts { width: 100%; margin: 0; }
+body.page-school .sc-guide .sc-posts > li { width: 100%; }
+body.page-school .sc-guide .sc-posts a { width: 100%; box-sizing: border-box; }
+body.page-school .sc-cta .sc-cta-price { margin: 20px auto 0; }

@@ -8424,3 +8424,25 @@ body.page-gu-hub .gh-school-tags a.is-school-link { display: inline-flex; align-
 .gr-school-find { margin: 18px 0 0; text-align: center; }
 .gr-school-find a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; color: #102a4b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .gr-school-find a:focus-visible { outline: 3px solid #8A642D; outline-offset: 2px; border-radius: 6px; }
+
+/* [772차] 시·도 과목 허브(/area/{시도}/{과목}/) 같은 시·도 다른 과목 이미지 카드 — .tc-sido-grid 안에서만 적용(부평구 768차 #related .tc-grid는 페이지 내 style 그대로)
+   · PC 4열 균등 · 640px 이하 2열 · 카드 제목 = 이미지 문구 = 연결 페이지 H1 */
+.tc-sido { max-width: 1000px; margin: 40px auto 0; }
+.tc-sido-title { margin: 0 0 18px; color: #10233F; font-size: 20px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+.tc-sido-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto; padding: 0; list-style: none; }
+.tc-sido-grid > li { margin: 0; min-width: 0; }
+.tc-sido-grid > li::before { content: none; display: none; }
+.tc-sido-grid .tc-link { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #E5E7EB; border-radius: 18px; background: #FFFFFF; color: #10233F; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.tc-sido-grid .tc-link:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(16, 35, 63, .12); }
+.tc-sido-grid .tc-link:focus-visible { outline: 3px solid #8A642D; outline-offset: 3px; }
+.tc-sido-grid .tc-link img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #F3F4F6; }
+.tc-sido-grid .tc-name { display: flex; flex: 1; align-items: center; justify-content: center; padding: 14px 12px 16px; font-size: 16px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+.tc-sido-grid + .ar-topic-list { margin-top: 22px; }
+@media (max-width: 980px) { .tc-sido-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; } }
+@media (max-width: 640px) {
+  .tc-sido { margin-top: 32px; }
+  .tc-sido-title { margin-bottom: 14px; font-size: 18px; }
+  .tc-sido-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tc-sido-grid .tc-name { padding: 12px 8px 14px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .tc-sido-grid .tc-link { transition: none; } .tc-sido-grid .tc-link:hover { transform: none; } }

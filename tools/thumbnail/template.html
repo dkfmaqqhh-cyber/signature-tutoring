@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<!-- [768차] 과외마루 대표 이미지 공통 템플릿 (1080×1080) — generate.mjs가 ?place=&subject= 로 열어 캡처합니다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1080px; height: 1080px; overflow: hidden; font-family: "Pretendard Variable", Pretendard, sans-serif; -webkit-font-smoothing: antialiased; }
+  .card { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: var(--bg); color: #fff; }
+  .card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 60%); pointer-events: none; }
+  .motif { position: absolute; right: -70px; bottom: 150px; width: 560px; height: 560px; color: var(--accent); opacity: .16; }
+  .motif svg { width: 100%; height: 100%; }
+  .brand { position: absolute; left: 76px; top: 76px; display: flex; align-items: center; height: 92px; padding: 0 30px; border-radius: 46px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.14); z-index: 2; }
+  .brand img { display: block; height: 60px; width: auto; }
+  .en { position: absolute; right: 80px; top: 104px; font-size: 34px; font-weight: 800; letter-spacing: .18em; color: var(--accent); z-index: 2; }
+  .text { position: absolute; left: 76px; right: 76px; top: 300px; bottom: 210px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+  .bar { width: 120px; height: 14px; border-radius: 7px; background: var(--accent); margin-bottom: 44px; }
+  .place { font-size: 150px; font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; color: var(--place); word-break: keep-all; overflow-wrap: anywhere; }
+  .subject { margin-top: 18px; font-size: 196px; font-weight: 900; line-height: 1.04; letter-spacing: -0.045em; color: var(--subject); word-break: keep-all; overflow-wrap: anywhere; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 168px; display: flex; align-items: center; padding: 0 76px; background: rgba(0,0,0,.20); z-index: 2; }
+  .foot span { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; color: rgba(255,255,255,.92); }
+  .foot b { color: var(--accent); font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="motif" id="motif"></div>
+  <div class="brand"><img src="../../images/logo.webp" alt=""></div>
+  <div class="en" id="en"></div>
+  <div class="text">
+    <div class="bar"></div>
+    <div class="place" id="place"></div>
+    <div class="subject" id="subject"></div>
+  </div>
+  <div class="foot"><span id="foot"></span></div>
+</div>
+<script>
+// 과목 프리셋: 배경·포인트 색, 영문 라벨, 배경 무늬(SVG, 선 굵기만 사용)
+const S = 'fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"';
+const PRESETS = {
+  math:    { label: '수학과외',        en: 'MATH',       bg: '#13284A', accent: '#8EC1F0', subject: '#FFFFFF', place: '#DCE9F8',
+             motif: `<svg viewBox="0 0 200 200" ${S}><path d="M50 30v40M30 50h40"/><path d="M130 50h40"/><path d="M36 136l28 28M64 136l-28 28"/><path d="M130 140h40M130 160h40"/></svg>` },
+  english: { label: '영어과외',        en: 'ENGLISH',    bg: '#1C56B0', accent: '#BFE0FF', subject: '#FFFFFF', place: '#E3F0FF',
+             motif: `<svg viewBox="0 0 200 200" ${S}><path d="M30 40h140a12 12 0 0 1 12 12v72a12 12 0 0 1-12 12H90l-36 30v-30H30a12 12 0 0 1-12-12V52a12 12 0 0 1 12-12z"/><path d="M62 112l18-48 18 48M68 96h24M124 82a14 14 0 1 1 0 28 14 14 0 0 1 0-28M138 82v30"/></svg>` },
+  korean:  { label: '국어과외',        en: 'KOREAN',     bg: '#55368F', accent: '#E2D2FF', subject: '#FFFFFF', place: '#EEE5FF',
+             motif: `<svg viewBox="0 0 200 200" ${S}><path d="M100 54c-22-14-50-18-78-12v112c28-6 56-2 78 12 22-14 50-18 78-12V42c-28-6-56-2-78 12z"/><path d="M100 54v112"/><path d="M44 78h34M44 104h34M122 78h34M122 104h34"/></svg>` },
+  science: { label: '과학과외',        en: 'SCIENCE',    bg: '#0E6F64', accent: '#A9F0E2', subject: '#FFFFFF', place: '#DDF7F1',
+             motif: `<svg viewBox="0 0 200 200" ${S}><ellipse cx="100" cy="100" rx="82" ry="32"/><ellipse cx="100" cy="100" rx="82" ry="32" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="82" ry="32" transform="rotate(-60 100 100)"/><circle cx="100" cy="100" r="8"/></svg>` },
+  social:  { label: '사회·한국사과외', en: 'SOCIAL · HISTORY', bg: '#6E4526', accent: '#F3D3A8', subject: '#FFFFFF', place: '#F8E8D4',
+             motif: `<svg viewBox="0 0 200 200" ${S}><path d="M24 70l76-42 76 42z"/><path d="M40 82v74M76 82v74M124 82v74M160 82v74"/><path d="M20 172h160"/></svg>` },
+  high:    { label: '고등학생과외',    en: 'HIGH SCHOOL', bg: '#0F2240', accent: '#E8BE52', subject: '#F4C95D', place: '#FFFFFF',
+             motif: `<svg viewBox="0 0 200 200" ${S}><path d="M100 30l84 40-84 40-84-40z"/><path d="M52 88v40c28 24 68 24 96 0V88"/><path d="M184 70v54"/></svg>` },
+};
+const q = new URLSearchParams(location.search);
+const p = PRESETS[q.get('subject')] || PRESETS.math;
+const card = document.getElementById('card');
+card.style.setProperty('--bg', p.bg); card.style.setProperty('--accent', p.accent);
+card.style.setProperty('--subject', p.subject); card.style.setProperty('--place', p.place);
+document.getElementById('motif').innerHTML = p.motif;
+document.getElementById('en').textContent = p.en;
+document.getElementById('place').textContent = q.get('place') || '부평구';
+document.getElementById('subject').textContent = q.get('label') || p.label;
+document.getElementById('foot').innerHTML = q.get('foot') || '방문·화상 <b>1:1</b> 맞춤수업';
+// 긴 지역명·학교명: 한 줄 폭에 맞게 줄이고, 최소 크기에서도 넘치면 두 줄 허용(잘림 없음)
+function fit(el, max, min, lines) {
+  const box = el.parentElement.clientWidth;
+  el.style.whiteSpace = 'nowrap';
+  let s = max; el.style.fontSize = s + 'px';
+  while (el.scrollWidth > box && s > min) { s -= 2; el.style.fontSize = s + 'px'; }
+  if (el.scrollWidth > box) { el.style.whiteSpace = 'normal'; s = Math.min(max, Math.round(min * 1.25));
+    el.style.fontSize = s + 'px';
+    const lh = () => Math.round(el.getBoundingClientRect().height / (parseFloat(getComputedStyle(el).lineHeight)));
+    while ((lh() > lines || el.scrollWidth > box) && s > 48) { s -= 2; el.style.fontSize = s + 'px'; } }
+  return s;
+}
+window.__fit = document.fonts.ready.then(() => {
+  const ps = fit(document.getElementById('place'), 150, 96, 2);
+  const ss = fit(document.getElementById('subject'), 196, 120, 2);
+  const t = document.querySelector('.text');
+  const ok = t.scrollHeight <= t.clientHeight + 1;
+  return { place: ps, subject: ss, fits: ok, font: document.fonts.check('900 100px "Pretendard Variable"') };
+});
+</script>
+</body>
+</html>

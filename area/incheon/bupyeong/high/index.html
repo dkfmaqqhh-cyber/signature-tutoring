@@ -11,10 +11,10 @@
 <meta property="og:url" content="https://signaturetutoring.co.kr/area/incheon/bupyeong/high/">
 <meta property="og:title" content="부평구 고등학생과외 | 부평·삼산·부개동 내신·모의고사 1:1 맞춤수업 | 과외마루">
 <meta property="og:description" content="부평구 부평·산곡·청천·삼산·부개동 고등학생의 내신과 모의고사, 취약영역과 학습 우선순위를 먼저 확인하고 국어·영어·수학·사회·한국사·과학 가운데 필요한 과목의 1:1 고등학생과외 방향을 방문과외·화상과외로 상담합니다.">
-<meta property="og:image" content="https://signaturetutoring.co.kr/images/og-share-safe.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="과외마루 방문·화상 1:1 과외 - 초·중·고 맞춤수업 · 무료 상담">
+<meta property="og:image" content="https://signaturetutoring.co.kr/images/thumb/area/incheon/bupyeong/high.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="과외마루 부평구 고등학생과외 대표 이미지">
 <meta property="og:site_name" content="과외마루">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#102a4b">
@@ -182,6 +182,20 @@
   body.page-gu-hub .gh-school-tags li, body.page-subject .mt-school .ar-topic-list > li, body.page-subject .mt-school .ar-topic { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
 }
 </style>
+<style>/* [768차] 부평구 시범: 관련 과목 이미지 카드(.tc-*) — 부평구 6쪽 전용 · 기존 관련 링크(주소·글자·data 속성)를 카드로 옮겨 중복 없이 표시 · 되돌리기: 이 style과 .tc-grid 목록을 기존 ar-topic 목록으로 */
+#related .tc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto 22px; padding: 0; list-style: none; }
+#related .tc-grid > li { margin: 0; }
+#related .tc-grid > li::before { content: none; display: none; }
+#related .tc-link { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #E5E7EB; border-radius: 18px; background: #FFFFFF; color: #10233F; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+#related .tc-link:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(16, 35, 63, .12); }
+#related .tc-link:focus-visible { outline: 3px solid #8A642D; outline-offset: 3px; }
+#related .tc-link img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #F3F4F6; }
+#related .tc-name { display: block; padding: 14px 14px 2px; font-size: 16px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+#related .tc-sub { display: block; padding: 0 14px 16px; color: #646B76; font-size: 14px; line-height: 1.5; text-align: center; word-break: keep-all; }
+@media (max-width: 980px) { #related .tc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 720px; } }
+@media (max-width: 640px) { #related .tc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } #related .tc-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); } #related .tc-name { padding: 12px 10px 2px; font-size: 15px; } #related .tc-sub { padding: 0 10px 14px; font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { #related .tc-link { transition: none; } #related .tc-link:hover { transform: none; } }
+</style>
 </head>
 <body class="page-area page-region page-subarea page-subject gu-v2 vz297">
 
@@ -303,14 +317,16 @@
       <!-- [298차] 대표 이미지(공통 파일 · 297-3차 시범과 같은 사진, 사용자 제공 학습 책상 사진) · 장식용 alt="" -->
       <div class="vz-media"><img src="../../../../images/area/visual/more-options-study-desk.webp" alt="햇살이 드는 책상 위에 펼친 노트와 책, 연필꽂이" width="960" height="600" loading="lazy" decoding="async"></div>
     </div>
+    <ul class="tc-grid" aria-label="부평구 다른 과목 과외">
+      <li><a class="tc-link" href="../korean/" data-area="incheon-bupyeong" data-topic="korean"><img src="../../../../images/thumb/area/incheon/bupyeong/korean.webp" alt="과외마루 부평구 국어과외 대표 이미지" width="540" height="540" loading="lazy" decoding="async"><span class="tc-name">부평구 국어과외</span><span class="tc-sub">독해·내신</span></a></li>
+      <li><a class="tc-link" href="../english/" data-area="incheon-bupyeong" data-topic="english"><img src="../../../../images/thumb/area/incheon/bupyeong/english.webp" alt="과외마루 부평구 영어과외 대표 이미지" width="540" height="540" loading="lazy" decoding="async"><span class="tc-name">부평구 영어과외</span><span class="tc-sub">초등·중등·고등</span></a></li>
+      <li><a class="tc-link" href="../math/" data-area="incheon-bupyeong" data-topic="math"><img src="../../../../images/thumb/area/incheon/bupyeong/math.webp" alt="과외마루 부평구 수학과외 대표 이미지" width="540" height="540" loading="lazy" decoding="async"><span class="tc-name">부평구 수학과외</span><span class="tc-sub">초등·중등·고등</span></a></li>
+      <li><a class="tc-link" href="../social/" data-area="incheon-bupyeong" data-topic="social"><img src="../../../../images/thumb/area/incheon/bupyeong/social.webp" alt="과외마루 부평구 사회·한국사과외 대표 이미지" width="540" height="540" loading="lazy" decoding="async"><span class="tc-name">부평구 사회·한국사과외</span><span class="tc-sub">개념·내신</span></a></li>
+      <li><a class="tc-link" href="../science/" data-area="incheon-bupyeong" data-topic="science"><img src="../../../../images/thumb/area/incheon/bupyeong/science.webp" alt="과외마루 부평구 과학과외 대표 이미지" width="540" height="540" loading="lazy" decoding="async"><span class="tc-name">부평구 과학과외</span><span class="tc-sub">개념·내신</span></a></li>
+    </ul>
     <ul class="ar-topic-list">
       <li><a class="ar-topic" href="../elementary/" data-area="incheon-bupyeong" data-topic="elementary">부평구 초등학생과외</a></li>
       <li><a class="ar-topic" href="../middle/" data-area="incheon-bupyeong" data-topic="middle">부평구 중학생과외</a></li>
-      <li><a class="ar-topic" href="../korean/" data-area="incheon-bupyeong" data-topic="korean">부평구 국어과외</a></li>
-      <li><a class="ar-topic" href="../english/" data-area="incheon-bupyeong" data-topic="english">부평구 영어과외</a></li>
-      <li><a class="ar-topic" href="../math/" data-area="incheon-bupyeong" data-topic="math">부평구 수학과외</a></li>
-      <li><a class="ar-topic" href="../social/" data-area="incheon-bupyeong" data-topic="social">부평구 사회·한국사과외</a></li>
-      <li><a class="ar-topic" href="../science/" data-area="incheon-bupyeong" data-topic="science">부평구 과학과외</a></li>
     </ul>
   </div>
 </section>

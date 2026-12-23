@@ -8347,3 +8347,71 @@ body.page-area-hub .ar-hero-consult:hover, body.page-area-hub .ar-hero-consult:f
   body.page-area-hub .ar-hero-actions { gap: 8px; margin-top: 18px; }
   body.page-area-hub .ar-hero-btn { min-height: 48px; padding: 0 10px; font-size: 15px; }
 }
+
+/* ---------- [767차] 지역 페이지 카드 정렬 통일 (지역 페이지 body.page-area.page-region 전용 · HTML·문구 변경 없음)
+   기준: 섹션 제목·소개 가운데 / 번호·아이콘·짧은 카드 제목 가운데 / 긴 설명·FAQ 왼쪽 / 같은 줄 카드는 번호·제목·설명 시작 높이 공유(subgrid)
+   번호 배지 36px · 선형 아이콘 원 44px · 아이콘↔제목 12px · 제목↔설명 8px
+   1) 249차 #consult-check 버그: justify-content:flex-start가 카드 안 1열 트랙을 글자 폭으로 줄여 번호·제목이 왼쪽으로 쏠림 → 열을 카드 폭 전체로
+   되돌리기: 이 블록 삭제 */
+body.page-area.page-region main:not(#_767) :is(.mt-check-grid > li.mt-check, .ar-steps.mt-steps > .ar-step) {
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: center; align-content: start; align-items: start;
+  row-gap: 0; text-align: center;
+}
+body.page-area.page-region main:not(#_767) :is(.mt-check-num, .ar-step-num) { width: 36px; height: 36px; margin: 0 0 12px; font-size: 15px; grid-row: auto; }
+body.page-area.page-region main:not(#_767) .vz-sico { width: 44px; height: 44px; margin: 0 0 12px; }
+body.page-area.page-region main:not(#_767) :is(.mt-check, .ar-step) > h3 { margin: 0; text-align: center; }
+body.page-area.page-region main:not(#_767) :is(.mt-check, .ar-step) > p { justify-self: stretch; margin: 8px 0 0; text-align: left; }
+@supports (grid-template-rows: subgrid) {
+  body.page-area.page-region main:not(#_767) :is(.mt-check-grid > li.mt-check, .ar-steps.mt-steps > .ar-step) { grid-template-rows: subgrid; grid-row: span 2; }
+  body.page-area.page-region main:not(#_767) :is(.mt-check-grid > li.mt-check, .ar-steps.mt-steps > .ar-step):has(> p) { grid-row: span 3; }
+}
+/* 2) 과목별 안내 카드(.en-area) — 아이콘·영문 라벨·제목 가운데, 설명 왼쪽, 태그·링크는 카드 아래쪽 같은 높이 */
+body.page-area.page-region main:not(#_767) .en-area { display: flex; flex-direction: column; align-items: stretch; text-align: center; }
+body.page-area.page-region main:not(#_767) .en-area > .vz-ico { align-self: center; margin: 0 0 12px; }
+body.page-area.page-region main:not(#_767) .en-area > :is(.en-area-en, h3) { text-align: center; }
+body.page-area.page-region main:not(#_767) .en-area > p:not(.en-area-tags) { text-align: left; }
+body.page-area.page-region main:not(#_767) .en-area > .en-area-tags { margin-top: auto; padding-top: 4px; text-align: center; }
+body.page-area.page-region main:not(#_767) .en-area > .en-area-link { align-self: center; }
+/* 3) 학년별 학습 방향 카드(.mt-grade) — 제목·태그·링크 가운데, 설명 왼쪽, 태그·링크 아래쪽 정렬 */
+body.page-area.page-region main:not(#_767) .mt-grade { text-align: center; }
+body.page-area.page-region main:not(#_767) .mt-grade > p { text-align: left; }
+body.page-area.page-region main:not(#_767) .mt-grade > .tu-area-tags { justify-content: center; margin-top: auto; }
+body.page-area.page-region main:not(#_767) .mt-grade > .gj-card-link { align-self: center; }
+/* 4) 학습 점검 카드(LOCAL GUIDE .sc-card.vz-card) — 아이콘·제목 가운데, 설명 왼쪽 */
+body.page-area.page-region main:not(#_767) .sc-card.vz-card { text-align: center; }
+body.page-area.page-region main:not(#_767) .sc-card.vz-card > .vz-cico { align-self: center; width: 44px; height: 44px; margin-bottom: 4px; }
+body.page-area.page-region main:not(#_767) .sc-card.vz-card > p { text-align: left; }
+/* 5) 방문·화상수업 안내(.sh-mode) — 짧은 제목 가운데, 설명 왼쪽, 링크는 카드 아래쪽 같은 높이 */
+body.page-area.page-region main:not(#_767) .sh-mode { display: flex; flex-direction: column; text-align: center; }
+body.page-area.page-region main:not(#_767) .sh-mode > p { text-align: left; }
+body.page-area.page-region main:not(#_767) .sh-mode > a { align-self: center; margin-top: auto; }
+/* 6) 학습 원칙 카드(.sg-card) — 같은 줄 카드끼리 점검 목록 시작 높이 맞춤 (긴 제목이라 왼쪽 유지) */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 981px) {
+    body.page-area.page-region main:not(#_767) .sg-grid:has(> .sg-card) { grid-auto-rows: auto; }
+    body.page-area.page-region main:not(#_767) .sg-grid > .sg-card:has(> .sg-checks):not(:has(> :nth-child(6))) { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+  }
+}
+/* 7) 모바일·태블릿 */
+@media (max-width: 640px) {
+  /* 시험 대비 단계(번호 배지형): 기존 가로형 유지 — 번호는 왼쪽에서 카드 세로 가운데, 제목·설명 왼쪽 (선형 아이콘형 vz297은 기존 세로형 유지) */
+  body.page-area.page-region main:not(#_767) .ar-steps.mt-steps > .ar-step:has(> .ar-step-num) { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; grid-row: auto; justify-items: start; align-content: center; column-gap: 12px; padding: 16px; text-align: left; }
+  body.page-area.page-region main:not(#_767) .ar-steps.mt-steps > .ar-step:has(> .ar-step-num) > .ar-step-num { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  body.page-area.page-region main:not(#_767) .ar-steps.mt-steps > .ar-step:has(> .ar-step-num) > :is(h3, p) { grid-column: 2; justify-self: stretch; text-align: left; }
+  body.page-area.page-region main:not(#_767) .ar-steps.mt-steps > .ar-step:has(> .ar-step-num):not(:has(> p)) > h3 { grid-row: 1 / span 2; align-self: center; }
+  body.page-area.page-region main:not(#_767) .ar-steps.mt-steps > .ar-step:has(> .ar-step-num) > p { margin-top: 4px; }
+  body.page-area.page-region main:not(#_767) :is(.mt-check-num, .ar-step-num) { width: 34px; height: 34px; margin-bottom: 10px; }
+  body.page-area.page-region main:not(#_767) .vz-sico { width: 40px; height: 40px; margin-bottom: 10px; }
+}
+/* 8) 학년 카드·과목 카드: 같은 줄 카드끼리 제목·설명·태그·링크 행 높이 공유 (태그 줄 수가 달라도 링크 높이 같음) */
+@supports (grid-template-rows: subgrid) {
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area) { display: grid; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area) > :not(.gj-card-media) { margin-top: 0; margin-bottom: 0; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area) > :is(.tu-area-tags, .en-area-tags) { align-self: start; padding-top: 0; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area) > :is(.gj-card-link, .en-area-link) { align-self: end; justify-self: center; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(3)):not(:has(> :nth-child(4))) { grid-row: span 3; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(4)):not(:has(> :nth-child(5))) { grid-row: span 4; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(5)):not(:has(> :nth-child(6))) { grid-row: span 5; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(6)):not(:has(> :nth-child(7))) { grid-row: span 6; }
+  body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(7)) { grid-row: span 7; }
+}

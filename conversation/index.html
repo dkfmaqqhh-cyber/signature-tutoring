@@ -627,6 +627,22 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
 @media (max-width:760px){.aud-list{grid-template-columns:1fr}.aud-title{font-size:19px}.aud-list li{padding:14px 16px;font-size:15px}}
 </style>
 <style>/* [719차] 한글·한국어 상담 버튼 */ .cv7-ko-btn{margin-top:16px} @media (max-width:520px){.cv7-ko-btn{display:flex;width:100%;padding:0 16px}}</style>
+<!-- [773차] 영어회화 목적별 안내 요약(#purpose 안 .enp) — /english/#purpose 6유형으로 연결 · 이 페이지 전용 .enp-* -->
+<style>
+.enp{max-width:1040px;margin:26px auto 0;padding:22px 24px;border:1px solid #ece3d2;border-top:3px solid #C9A45C;border-radius:16px;background:#fff;text-align:center}
+.enp-title{margin:0 0 6px;color:#102a4b;font-size:20px;line-height:1.4;word-break:keep-all}
+.enp-lead{margin:0 auto 14px;max-width:760px;color:#4A5568;font-size:15.5px;line-height:1.7;word-break:keep-all}
+.enp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.enp-list a{display:flex;flex-direction:column;justify-content:center;gap:2px;height:100%;min-height:64px;padding:10px 12px;border:1px solid #e1e5ec;border-radius:12px;background:#f7f9fc;color:#102a4b;text-decoration:none;text-align:left;word-break:keep-all}
+.enp-list a:hover{border-color:#102a4b}
+.enp-list a:focus-visible,.enp-all a:focus-visible{outline:3px solid #102a4b;outline-offset:2px}
+.enp-list strong{font-size:15.5px;font-weight:800;line-height:1.4}
+.enp-list span{color:#5a6475;font-size:13.5px;line-height:1.5}
+.enp-all{margin:14px 0 0}
+.enp-all a{display:inline-flex;align-items:center;min-height:44px;color:#102a4b;font-size:15.5px;font-weight:800;text-decoration:underline;text-decoration-color:#C9A24A;text-underline-offset:4px}
+@media (max-width:760px){.enp{padding:18px 14px}.enp-title{font-size:18.5px}.enp-lead{font-size:15px;text-align:left}.enp-list{grid-template-columns:repeat(2,minmax(0,1fr))}.enp-list strong{font-size:14.5px}.enp-list span{font-size:12.5px}}
+@media (max-width:359px){.enp-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="page-subject page-en page-cv">
 
@@ -782,7 +798,21 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
       </ul>
       <p class="aud-note">1회 20분부터 주 2회·3회·5회 중 일정에 맞게 고를 수 있으며, 수업 언어와 방식은 상담에서 함께 정합니다.</p>
     </div>
-·언어 안내 박스·해외 안내 박스·어학 시험 박스를 이 영역에서 분리(국제학교·해외 생활 → #global, 한국어 → #korean, 해외 상담 → #start 준비사항, 언어 안내 → 위 설명 문장, 어학 시험 → FAQ 유지) -->
+    <!-- [773차] 영어회화 목적별 안내 요약 → /english/ 카드(#ep-…)로 연결 · 세부 범위·제공 확인 항목은 영어회화 페이지에만 -->
+    <div class="enp" role="group" aria-labelledby="cvEnPurposeTitle">
+      <h3 class="enp-title" id="cvEnPurposeTitle">영어회화가 필요한 목적이 분명하다면</h3>
+      <p class="enp-lead">주재원 파견, 국제학교, 회사 말하기 평가, 학교 발표·면접처럼 목적이 정해져 있다면 영어회화 페이지에서 유형별 상담 내용을 확인해 보세요.</p>
+      <ul class="enp-list">
+        <li><a href="../english/#ep-abroad"><strong>주재원·해외생활</strong><span>파견 전 준비·가족 수업</span></a></li>
+        <li><a href="../english/#ep-intl"><strong>국제학교·유학 준비</strong><span>입학·전학·인터뷰</span></a></li>
+        <li><a href="../english/#ep-business"><strong>기업 영어평가·비즈니스</strong><span>오픽·미팅·프레젠테이션</span></a></li>
+        <li><a href="../english/#ep-school"><strong>학교 영어·진로</strong><span>수행평가·발표·영어면접</span></a></li>
+        <li><a href="../english/#ep-interest"><strong>좋아하는 주제로 영어</strong><span>스포츠·애니메이션·뉴스</span></a></li>
+        <li><a href="../english/#ep-career"><strong>취업·직업 영어</strong><span>외국계 이직·직무 표현</span></a></li>
+      </ul>
+      <p class="enp-all"><a href="../english/#purpose">영어회화 목적별 안내 전체 보기 <span aria-hidden="true">→</span></a></p>
+    </div>
+<!-- [773차] 482차부터 화면에 글자로 보이던 주석 조각을 주석으로 되돌림: [482차] 목적 영역의 ·언어 안내 박스·해외 안내 박스·어학 시험 박스를 이 영역에서 분리(국제학교·해외 생활 → #global, 한국어 → #korean, 해외 상담 → #start 준비사항, 언어 안내 → 위 설명 문장, 어학 시험 → FAQ 유지) -->
   </div>
 </section>
 

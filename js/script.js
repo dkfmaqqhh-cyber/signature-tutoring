@@ -483,7 +483,8 @@ window.addEventListener("load", function(){
       if (!map || !document.referrer || f.region.value.trim()) return;
       var ref = new URL(document.referrer);
       if (ref.origin !== location.origin) return;
-      var m = ref.pathname.match(/\/area\/([a-z-]+)\/(?:([a-z-]+)\/)?(?:([a-z-]+)\/)?/);
+      /* [771차] 학교별 내신과외 페이지(/school/{시도}/{시군구}/{학교}/)도 같은 지역 표로 채움 — 학교 칸(3번째)은 표에 없어 시·군·구까지만 */
+      var m = ref.pathname.match(/\/(?:area|school)\/([a-z-]+)\/(?:([a-z-]+)\/)?(?:([a-z-]+)\/)?/);
       if (!m) return;
       /* [599차] 세 칸 키(예: gwangju/dong/coding)가 표에 있을 때만 먼저 사용 — 없으면 기존과 같이 구 키 → 시·도 키 */
       var name = (m[2] && m[3] && map[m[1] + '/' + m[2] + '/' + m[3]]) || (m[2] && map[m[1] + '/' + m[2]]) || map[m[1]];

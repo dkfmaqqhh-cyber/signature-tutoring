@@ -1,0 +1,226 @@
+{
+ "note": "770차 시범 10곳: 기존 목록 × NEIS 대조 결과(build.mjs 산출)",
+ "neisLoad": "20260423",
+ "schools": [
+  {
+   "code": "7150428",
+   "name": "센텀고등학교",
+   "sido": "busan",
+   "sgg": "haeundae",
+   "siteSgg": [
+    "haeundae"
+   ],
+   "slug": "centum-hs",
+   "path": "/school/busan/haeundae/centum-hs/",
+   "eng": "Centum High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남",
+   "addr": "부산광역시 해운대구 해운대로 246",
+   "homepage": "www.centum.hs.kr",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7150160",
+   "name": "해운대고등학교",
+   "sido": "busan",
+   "sgg": "haeundae",
+   "siteSgg": [
+    "haeundae"
+   ],
+   "slug": "haeundae-hs",
+   "path": "/school/busan/haeundae/haeundae-hs/",
+   "eng": "Haeundae High School",
+   "fond": "사립",
+   "hsType": "자율고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남",
+   "addr": "부산광역시 해운대구 우동3로11번길 43",
+   "homepage": "http://school.busanedu.net/haeundae-h",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7240259",
+   "name": "수성고등학교",
+   "sido": "daegu",
+   "sgg": "suseong",
+   "siteSgg": [
+    "suseong"
+   ],
+   "slug": "suseong-hs",
+   "path": "/school/daegu/suseong/suseong-hs/",
+   "eng": "Suseong High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "여",
+   "addr": "대구광역시 수성구 용학로28길 36",
+   "homepage": "https://suseong.dge.hs.kr/",
+   "homonym": true,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7240065",
+   "name": "시지고등학교",
+   "sido": "daegu",
+   "sgg": "suseong",
+   "siteSgg": [
+    "suseong"
+   ],
+   "slug": "siji-hs",
+   "path": "/school/daegu/suseong/siji-hs/",
+   "eng": "Siji High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남여공학",
+   "addr": "대구광역시 수성구 신매로 6",
+   "homepage": "https://siji.dge.hs.kr/",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7530149",
+   "name": "낙생고등학교",
+   "sido": "gyeonggi",
+   "sgg": "seongnam",
+   "siteSgg": [
+    "seongnam"
+   ],
+   "slug": "naksaeng-hs",
+   "path": "/school/gyeonggi/seongnam/naksaeng-hs/",
+   "eng": "Naksaeng High School",
+   "fond": "사립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남여공학",
+   "addr": "경기도 성남시 분당구 대왕판교로 477",
+   "homepage": "https://naksaeng-h.goesn.kr",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7530089",
+   "name": "수내고등학교",
+   "sido": "gyeonggi",
+   "sgg": "seongnam",
+   "siteSgg": [
+    "seongnam"
+   ],
+   "slug": "sunae-hs",
+   "path": "/school/gyeonggi/seongnam/sunae-hs/",
+   "eng": "Sunae High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남여공학",
+   "addr": "경기도 성남시 분당구 발이봉북로 15",
+   "homepage": "http://sunae-h.goesn.kr",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7310048",
+   "name": "부평고등학교",
+   "sido": "incheon",
+   "sgg": "bupyeong",
+   "siteSgg": [
+    "bupyeong"
+   ],
+   "slug": "bupyeong-hs",
+   "path": "/school/incheon/bupyeong/bupyeong-hs/",
+   "eng": "Bupyeong High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남",
+   "addr": "인천광역시 부평구 부흥북로 43",
+   "homepage": "http://bupyeong.icehs.kr",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7310190",
+   "name": "삼산고등학교",
+   "sido": "incheon",
+   "sgg": "bupyeong",
+   "siteSgg": [
+    "bupyeong"
+   ],
+   "slug": "samsan-hs",
+   "path": "/school/incheon/bupyeong/samsan-hs/",
+   "eng": "Samsan High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남여공학",
+   "addr": "인천광역시 부평구 영성중로 54",
+   "homepage": "http://samsan.icehs.kr",
+   "homonym": true,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7010058",
+   "name": "개포고등학교",
+   "sido": "seoul",
+   "sgg": "gangnam",
+   "siteSgg": [
+    "gangnam"
+   ],
+   "slug": "gaepo-hs",
+   "path": "/school/seoul/gangnam/gaepo-hs/",
+   "eng": "Gaepo High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남여공학",
+   "addr": "서울특별시 강남구 개포로 402",
+   "homepage": "http://gaepo.sen.hs.kr",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  },
+  {
+   "code": "7010917",
+   "name": "압구정고등학교",
+   "sido": "seoul",
+   "sgg": "gangnam",
+   "siteSgg": [
+    "gangnam"
+   ],
+   "slug": "apgujeong-hs",
+   "path": "/school/seoul/gangnam/apgujeong-hs/",
+   "eng": "Apgujeong High School",
+   "fond": "공립",
+   "hsType": "일반고",
+   "gen": "일반계",
+   "special": null,
+   "coedu": "남여공학",
+   "addr": "서울특별시 강남구 압구정로39길 20",
+   "homepage": "http://apgujeong.sen.hs.kr",
+   "homonym": false,
+   "status": "운영(NEIS 등재)",
+   "neisLoad": "20260423"
+  }
+ ]
+}

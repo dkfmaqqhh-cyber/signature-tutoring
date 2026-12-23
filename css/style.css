@@ -8415,3 +8415,12 @@ body.page-area.page-region main:not(#_767) .sh-mode > a { align-self: center; ma
   body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(6)):not(:has(> :nth-child(7))) { grid-row: span 6; }
   body.page-area.page-region main:not(#_767) :is(.mt-grade-grid > .mt-grade, .en-area-grid:not(.is-five) > .en-area):has(> :nth-child(7)) { grid-row: span 7; }
 }
+
+/* [771차] 지역 페이지 학교 목록: 학교별 내신과외 페이지가 있는 학교만 링크(.is-school-link) — 링크 없는 학교 태그와 구분(골드 테두리·밑줄) · 학교 페이지 자체 스타일은 css/school.css */
+.mt-school a.ar-topic.is-school-link, body.page-gu-hub .gh-school-tags a.is-school-link { border-color: #8A642D; background: #FFF6DF; color: #102a4b; text-decoration: underline; text-underline-offset: 3px; }
+body.page-gu-hub .gh-school-tags li:has(> a.is-school-link) { padding: 0; border-color: #8A642D; background: #FFF6DF; }
+body.page-gu-hub .gh-school-tags a.is-school-link { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 12px; border-radius: 999px; }
+.mt-school a.ar-topic.is-school-link:focus-visible, body.page-gu-hub .gh-school-tags a.is-school-link:focus-visible { outline: 3px solid #8A642D; outline-offset: 2px; }
+.gr-school-find { margin: 18px 0 0; text-align: center; }
+.gr-school-find a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; color: #102a4b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.gr-school-find a:focus-visible { outline: 3px solid #8A642D; outline-offset: 2px; border-radius: 6px; }

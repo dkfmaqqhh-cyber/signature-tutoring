@@ -8446,3 +8446,132 @@ body.page-gu-hub .gh-school-tags a.is-school-link { display: inline-flex; align-
   .tc-sido-grid .tc-name { padding: 12px 8px 14px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .tc-sido-grid .tc-link { transition: none; } .tc-sido-grid .tc-link:hover { transform: none; } }
+
+/* ---------- [787차→788차] 상담 버튼·고정 상담 버튼 전국 공통 (787차 css/consult-ui.css 규격을 공통 CSS로 이동 · 대표 8곳 개별 연결은 삭제)
+   · 브랜드: 딥네이비 #142E4B · 골드 #E5BD68 · 아이보리 #FAF8F2 · 흰색
+   · 일반 상담 버튼 — 밝은 바탕: 네이비+흰 글자 / 어두운 바탕: 골드+네이비 글자 / 보조: 테두리형(어두운 바탕은 흰 테두리)
+     규격: 기본 52px(모바일 50px) · 마지막 상담 구역 56px(모바일 54px) · 라운드 999px · 글자 16px(17px) 800 · 화살표는 오른쪽 하나
+     화살표: ::after(글자에 화살표가 없는 버튼) · 지역·학교 하단 .ar-cta-btn은 글자에 이미 "→"가 있어 ::after 제외
+   · 바탕 예외(788차 대표 템플릿 조사): 밝은 바탕 = 시·도 대문 .rg-hero-common · 지역/과목 허브 하단 상자(.page-area-hub·.page-sj .sj-trial)
+     어두운 바탕 = 구·과목·학교 대문 .rg-hero-solid · 하단 .ar-cta·.sc-cta·.cta-band · 영어 전문 10쪽 대문 · 학습정보 글 .post-cta(기존 !important라 같은 방식)
+   · 고정 상담 버튼 — 카카오 노랑 유지 · 시범수업/상담·전화 네이비 · 흰 선형 아이콘(카카오는 기존 면 아이콘)
+     PC(1025px~) 64px 정사각 세로 묶음 · 1024px 이하 화면 아래 56px 가로 띠(본문 아래 여백 같은 높이) · 페이지별 채널 구성(3개/2개) 그대로
+   · 시범수업 안내 띠(.hm-tb·.cv-lt·.tb-lt·.cd-lt·.jp-lt) — PC는 고정 버튼 옆 작은 말풍선 9초 후 자동 숨김(고정 버튼은 항상 보임) · 모바일은 기존 자리, 한 줄로 압축
+   · 범용 a·button 선택자 없음 — 확인한 클래스만 · body:not(#cu787):not(#cu787b)는 페이지별 기존 규칙(id 포함 선택자)보다 우선하기 위한 범위 표시 */
+:root { --cu-navy: #142E4B; --cu-navy-h: #0D2138; --cu-gold: #E5BD68; --cu-gold-h: #D9AE52; --cu-ivory: #FAF8F2; --cu-line: #E6DDC8; --cu-shadow: 0 6px 16px rgba(20, 46, 75, .16); }
+
+/* 1. 일반 상담 버튼 공통 규격 */
+body:not(#cu787):not(#cu787b) :is(.hero-cta-trial, .tu-trial-btn, .tu-onl-btn, .ar-hero-btn, .ar-cta-btn, .ls-cta, .os-cta, .lp-cta-btn, .vs-hf-btn, .cd-hero-cta, .sj-trial-btn, .btn-navy, .btn-line, .btn-gold, .cv7-kp-btn, .tc-bottom-btn, .lp-consult-btn, .jp-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border: 1.5px solid transparent; border-radius: 999px;
+  font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; text-decoration: none; box-shadow: none; text-shadow: none; transition: background-color .15s, color .15s, border-color .15s, transform .15s;
+}
+body:not(#cu787):not(#cu787b) :is(.tu-trial-btn, .ar-cta-btn, .ls-cta, .lp-cta-btn, .sj-trial-btn) { min-height: 56px; padding: 0 30px; font-size: 17px; }
+body:not(#cu787):not(#cu787b) :is(.hero-cta-trial, .tu-trial-btn, .tu-onl-btn, .ar-hero-btn, .ar-cta-btn, .ls-cta, .os-cta, .lp-cta-btn, .vs-hf-btn, .cd-hero-cta, .sj-trial-btn, .btn-navy, .btn-line, .btn-gold, .cv7-kp-btn, .tc-bottom-btn, .lp-consult-btn, .jp-btn):focus-visible { outline: 3px solid var(--cu-gold); outline-offset: 3px; }
+
+/* 밝은 바탕 — 네이비 주 버튼 */
+body:not(#cu787):not(#cu787b) :is(.hero-cta-trial.hero-cta-secondary, .tu-trial-btn, .tu-onl-btn, .ar-hero-consult, .cd-hero-cta, .btn-navy, .cv7-kp-btn.is-navy, .tc-bottom-btn, .lp-consult-btn, .jp-btn-navy) {
+  border-color: var(--cu-navy); background: var(--cu-navy); color: #fff; box-shadow: var(--cu-shadow);
+}
+body:not(#cu787):not(#cu787b) :is(.hero-cta-trial.hero-cta-secondary, .tu-trial-btn, .tu-onl-btn, .ar-hero-consult, .cd-hero-cta, .btn-navy, .cv7-kp-btn.is-navy, .tc-bottom-btn, .lp-consult-btn, .jp-btn-navy):hover { border-color: var(--cu-navy-h); background: var(--cu-navy-h); color: #fff; transform: translateY(-1px); }
+
+/* 어두운 바탕 — 골드 주 버튼 */
+body:not(#cu787):not(#cu787b) :is(.ls-cta, .os-cta, .lp-cta-btn, .vs-hf-btn, .ar-cta-btn, .sj-trial-btn, .btn-gold) {
+  border-color: var(--cu-gold); background: var(--cu-gold); color: var(--cu-navy); box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+}
+body:not(#cu787):not(#cu787b) :is(.ls-cta, .os-cta, .lp-cta-btn, .vs-hf-btn, .ar-cta-btn, .sj-trial-btn, .btn-gold):hover { border-color: var(--cu-gold-h); background: var(--cu-gold-h); color: var(--cu-navy); transform: translateY(-1px); }
+
+/* 보조 버튼 — 테두리형 */
+body:not(#cu787):not(#cu787b) :is(.hero-cta-trial:not(.hero-cta-secondary), .ar-hero-find, .btn-line, .cv7-kp-btn.is-line) { border-color: var(--cu-navy); background: #fff; color: var(--cu-navy); box-shadow: none; }
+body:not(#cu787):not(#cu787b) :is(.hero-cta-trial:not(.hero-cta-secondary), .ar-hero-find, .btn-line, .cv7-kp-btn.is-line):hover { border-color: var(--cu-navy); background: #F3EFE6; color: var(--cu-navy); }
+
+/* 바탕 예외 — 밝은 바탕에 놓인 기본 골드 계열(시·도 대문 · 지역/과목 허브 하단 상자) → 네이비 */
+body:not(#cu787):not(#cu787b) :is(.rg-hero-common .rgs-btn, .page-area-hub .sj-trial-btn, .page-sj .sj-trial-btn) { border-color: var(--cu-navy); background: var(--cu-navy); color: #fff; box-shadow: var(--cu-shadow); }
+body:not(#cu787):not(#cu787b) :is(.rg-hero-common .rgs-btn, .page-area-hub .sj-trial-btn, .page-sj .sj-trial-btn):hover { border-color: var(--cu-navy-h); background: var(--cu-navy-h); color: #fff; }
+/* 바탕 예외 — 어두운 대문(영어 전문 10쪽)의 주 버튼 → 골드 · 어두운 바탕 보조 버튼 → 흰 테두리 */
+body:not(#cu787):not(#cu787b) .en-hero:is(.ad-hero, .bz-hero, .cr-hero, .xp-hero, .it-hero, .is-hero, .iv-hero, .pt-hero, .sc-hero, .st-hero) .btn-navy { border-color: var(--cu-gold); background: var(--cu-gold); color: var(--cu-navy); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+body:not(#cu787):not(#cu787b) .en-hero:is(.ad-hero, .bz-hero, .cr-hero, .xp-hero, .it-hero, .is-hero, .iv-hero, .pt-hero, .sc-hero, .st-hero) .btn-navy:hover { border-color: var(--cu-gold-h); background: var(--cu-gold-h); color: var(--cu-navy); }
+body:not(#cu787):not(#cu787b) :is(.en-hero:is(.ad-hero, .bz-hero, .cr-hero, .xp-hero, .it-hero, .is-hero, .iv-hero, .pt-hero, .sc-hero, .st-hero), .cta-band) .btn-line { border-color: rgba(255, 255, 255, .6); background: transparent; color: #fff; }
+body:not(#cu787):not(#cu787b) :is(.en-hero:is(.ad-hero, .bz-hero, .cr-hero, .xp-hero, .it-hero, .is-hero, .iv-hero, .pt-hero, .sc-hero, .st-hero), .cta-band) .btn-line:hover { border-color: #fff; background: rgba(255, 255, 255, .10); color: #fff; }
+/* 학습정보 글 하단 상자(어두운 바탕) — 기존 [357차] 밝은 노랑이 !important라 같은 방식으로만 덮음 */
+body:not(#cu787):not(#cu787b) .post-cta .btn-navy { border-color: var(--cu-gold) !important; background: var(--cu-gold) !important; color: var(--cu-navy) !important; font-weight: 800; box-shadow: 0 6px 16px rgba(0, 0, 0, .18) !important; }
+body:not(#cu787):not(#cu787b) .post-cta .btn-navy:hover, body:not(#cu787):not(#cu787b) .post-cta .btn-navy:active { border-color: var(--cu-gold-h) !important; background: var(--cu-gold-h) !important; color: var(--cu-navy) !important; }
+
+/* 상담 주 버튼 화살표 — 오른쪽 하나(글자에 화살표가 없는 버튼만) */
+body:not(#cu787):not(#cu787b) :is(.hero-cta-secondary, .tu-trial-btn, .tu-onl-btn, .ar-hero-consult, .lp-cta-btn, .vs-hf-btn, .cd-hero-cta, .sj-trial-btn, .btn-navy[href*="consult"], .btn-gold[href*="consult"], .cv7-kp-btn.is-navy[href*="consult"], .tc-bottom-btn, .lp-consult-btn, .jp-btn-navy[href*="consult"])::after {
+  content: "→"; position: static; display: inline-block; width: auto; height: auto; margin: 0; background: none; border: 0; opacity: 1; font-size: 1em; font-weight: 800; line-height: 1; transform: none; transition: transform .15s;
+}
+body:not(#cu787):not(#cu787b) :is(.hero-cta-secondary, .tu-trial-btn, .tu-onl-btn, .ar-hero-consult, .lp-cta-btn, .vs-hf-btn, .cd-hero-cta, .sj-trial-btn, .btn-navy[href*="consult"], .btn-gold[href*="consult"], .cv7-kp-btn.is-navy[href*="consult"], .tc-bottom-btn, .lp-consult-btn, .jp-btn-navy[href*="consult"]):hover::after { transform: translateX(3px); }
+
+@media (max-width: 640px) {
+  body:not(#cu787):not(#cu787b) :is(.hero-cta-trial, .tu-trial-btn, .tu-onl-btn, .ar-hero-btn, .ar-cta-btn, .ls-cta, .os-cta, .lp-cta-btn, .vs-hf-btn, .cd-hero-cta, .sj-trial-btn, .btn-navy, .btn-line, .btn-gold, .cv7-kp-btn, .tc-bottom-btn, .lp-consult-btn, .jp-btn) { min-height: 50px; padding: 0 22px; font-size: 15.5px; }
+  body:not(#cu787):not(#cu787b) :is(.tu-trial-btn, .ar-cta-btn, .ls-cta, .lp-cta-btn, .sj-trial-btn) { min-height: 54px; font-size: 16px; }
+}
+
+/* 2. 고정 상담 버튼 (.sig-float 공통 3개 · .rg-float 지역·학교 2개 — 구성 그대로) */
+body:not(#cu787):not(#cu787b) .sig-float :is(.sf-trial, .sf-phone, .rgf-consult, .rgf-phone) { background: var(--cu-navy); color: #fff; }
+body:not(#cu787):not(#cu787b) .sig-float .sf-kakao { background: #FEE500; color: #191600; }
+body:not(#cu787):not(#cu787b) .sig-float :is(.sf-trial, .sf-phone, .rgf-consult, .rgf-phone) svg, body:not(#cu787):not(#cu787b) .sig-float :is(.sf-trial, .sf-phone, .rgf-consult, .rgf-phone) svg * { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+body:not(#cu787):not(#cu787b) .sig-float .sf-kakao svg, body:not(#cu787):not(#cu787b) .sig-float .sf-kakao svg * { fill: #191600; stroke: none; }
+@media (min-width: 1025px) {
+  body:not(#cu787):not(#cu787b) .sig-float, body:not(#cu787):not(#cu787b) .sig-float.rg-float { left: auto; right: 16px; bottom: 24px; flex-direction: column; align-items: stretch; gap: 8px; padding: 0; background: none; box-shadow: none; }
+  body:not(#cu787):not(#cu787b) .sig-float a, body:not(#cu787):not(#cu787b) .sig-float.rg-float a { flex: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 64px; min-width: 0; height: 64px; padding: 0 4px; border-radius: 18px; font-size: 11.5px; font-weight: 800; line-height: 1.15; white-space: normal; text-align: center; word-break: keep-all; box-shadow: 0 8px 20px rgba(20, 46, 75, .20); }
+  body:not(#cu787):not(#cu787b) .sig-float a:hover, body:not(#cu787):not(#cu787b) .sig-float a:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20, 46, 75, .26); }
+  body:not(#cu787):not(#cu787b) .sig-float svg, body:not(#cu787):not(#cu787b) .sig-float.rg-float svg { width: 22px; height: 22px; }
+}
+@media (max-width: 1024px) {
+  body:not(#cu787):not(#cu787b) .sig-float, body:not(#cu787):not(#cu787b) .sig-float.rg-float { left: 0; right: 0; bottom: 0; flex-direction: row; align-items: stretch; gap: 0; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--cu-line); background: #fff; box-shadow: 0 -6px 18px rgba(20, 46, 75, .10); }
+  body:not(#cu787):not(#cu787b) .sig-float a, body:not(#cu787):not(#cu787b) .sig-float.rg-float a { flex: 1 1 0; flex-direction: row; justify-content: center; align-items: center; gap: 7px; width: auto; min-width: 0; height: 56px; padding: 0 4px; border-radius: 0; font-size: 14.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; box-shadow: none; }
+  body:not(#cu787):not(#cu787b) .sig-float a + a:not(.sf-kakao) { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .18); }
+  body:not(#cu787):not(#cu787b) .sig-float a:hover, body:not(#cu787):not(#cu787b) .sig-float a:focus-visible { transform: none; }
+  body:not(#cu787):not(#cu787b) .sig-float svg, body:not(#cu787):not(#cu787b) .sig-float.rg-float svg { width: 19px; height: 19px; }
+  body:not(#cu787):not(#cu787b):has(> .sig-float) { padding-bottom: calc(56px + env(safe-area-inset-bottom)) !important; } /* 고정 띠가 페이지 끝 본문·상담 버튼을 가리지 않게 */
+}
+@media (max-width: 360px) { body:not(#cu787):not(#cu787b) .sig-float a { gap: 5px; font-size: 13px; } body:not(#cu787):not(#cu787b) .sig-float svg { width: 17px; height: 17px; } }
+@media (max-width: 360px) { body:not(#cu787):not(#cu787b) :is(.hero-cta-trial, .tu-trial-btn, .tu-onl-btn, .ar-hero-btn, .ar-cta-btn, .ls-cta, .os-cta, .lp-cta-btn, .vs-hf-btn, .cd-hero-cta, .sj-trial-btn, .btn-navy, .btn-line, .btn-gold, .cv7-kp-btn, .tc-bottom-btn, .lp-consult-btn, .jp-btn) { padding: 0 14px; font-size: 14.5px; white-space: normal; text-align: center; word-break: keep-all; } } /* 320px대: 기존 좁은 버튼(예: 시·도 허브 하단 154px)에서 글자 넘침 방지 — 여백 축소, 필요 시 두 줄 */
+
+/* 3. 시범수업 안내 띠 (.hm-tb 홈 · .cv-lt 통합 회화 · .tb-lt 지역 · .cd-lt 코딩 · .jp-lt 일본어) */
+body:not(#cu787):not(#cu787b) :is(.hm-tb, .cv-lt, .tb-lt, .cd-lt, .jp-lt) { border-color: var(--cu-line); background: var(--cu-ivory); color: var(--cu-navy); }
+body:not(#cu787):not(#cu787b) :is(.hm-tb-cta, .cv-lt-cta, .tb-lt-btn, .cd-lt-btn, .jp-lt-btn) { border: 1.5px solid var(--cu-navy); background: var(--cu-navy); color: #fff; font-weight: 800; }
+body:not(#cu787):not(#cu787b) :is(.hm-tb-link:hover .hm-tb-cta, .cv-lt-link:hover .cv-lt-cta, .tb-lt-btn:hover, .cd-lt-btn:hover, .jp-lt-btn:hover) { border-color: var(--cu-navy-h); background: var(--cu-navy-h); color: #fff; }
+body:not(#cu787):not(#cu787b) :is(.hm-tb-q, .tb-lt-title, .cd-lt-title, .jp-lt-title) { color: var(--cu-navy); }
+@keyframes cuPeek { 0% { opacity: 0; visibility: visible; transform: translateY(12px); } 6% { opacity: 1; transform: none; } 88% { opacity: 1; visibility: visible; transform: none; } 100% { opacity: 0; visibility: hidden; transform: translateY(6px); } }
+@media (min-width: 1025px) {
+  /* PC: 화면 가운데 넓은 띠 → 오른쪽 고정 버튼 옆 작은 말풍선, 9초 뒤 저절로 사라짐(닫기 버튼 그대로) */
+  body:not(#cu787):not(#cu787b) :is(.hm-tb, .cv-lt, .tb-lt, .cd-lt, .jp-lt) { left: auto; right: 96px; bottom: 24px; display: block; width: auto; max-width: 340px; min-height: 0; padding: 14px 50px 14px 18px; border: 1px solid var(--cu-line); border-radius: 18px; box-shadow: 0 12px 28px rgba(20, 46, 75, .18); transform: translateY(12px); }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb, .cv-lt, .tb-lt, .cd-lt, .jp-lt).is-shown { transform: none; animation: cuPeek 9s ease forwards; }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb, .cv-lt, .tb-lt, .cd-lt, .jp-lt)::after { content: ""; position: absolute; right: -8px; bottom: 26px; width: 14px; height: 14px; border-top: 1px solid var(--cu-line); border-right: 1px solid var(--cu-line); background: var(--cu-ivory); transform: rotate(45deg); }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb-guide, .cv-lt-guide, .tb-lt-guide, .cd-lt-guide, .jp-lt-ico, .jp-lt-desc) { display: none; }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb-link, .cv-lt-link) { display: block; padding: 0; }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb-text, .cv-lt-text) { flex-direction: column; align-items: flex-start; gap: 10px; }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb-q, .cv-lt-q) { font-size: 15.5px; white-space: normal; }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb-cta, .cv-lt-cta) { padding: 9px 16px; font-size: 14.5px; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-inner, .cd-lt-inner, .jp-lt-inner) { flex-direction: column; align-items: flex-start; gap: 10px; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-title, .cd-lt-title, .jp-lt-title) { font-size: 15.5px; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-btn, .cd-lt-btn, .jp-lt-btn) { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+  body:not(#cu787):not(#cu787b) :is(.hm-tb-close, .cv-lt-close, .tb-lt-close, .cd-lt-close, .jp-lt-close) { top: 8px; right: 6px; width: 40px; height: 40px; transform: none; }
+}
+@media (min-width: 1560px) { body:not(#cu787):not(#cu787b) :is(.hm-tb, .cv-lt, .tb-lt, .cd-lt, .jp-lt) { right: 100px; } }
+@media (max-width: 640px) {
+  /* 모바일: 지역·코딩·일본어 안내 띠(제목+버튼 두세 줄 약 100px) → 한 줄로 압축해 하단 고정 띠와 비슷한 높이 */
+  body:not(#cu787):not(#cu787b) :is(.tb-lt, .cd-lt, .jp-lt) { padding: 8px 48px calc(8px + env(safe-area-inset-bottom)) 14px; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-inner, .cd-lt-inner, .jp-lt-inner) { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-title, .cd-lt-title, .jp-lt-title) { display: block; flex: 1 1 auto; min-height: 0; padding: 0; font-size: 13.5px; line-height: 1.35; text-align: left; }
+  body:not(#cu787):not(#cu787b) .jp-lt-text { flex: 1 1 auto; padding-right: 0; }
+  body:not(#cu787):not(#cu787b) :is(.jp-lt-desc, .jp-lt-ico) { display: none; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-btn, .cd-lt-btn, .jp-lt-btn) { flex: 0 0 auto; width: auto; min-height: 40px; padding: 0 14px; font-size: 14px; }
+  body:not(#cu787):not(#cu787b) :is(.tb-lt-close, .cd-lt-close, .jp-lt-close) { top: 50%; right: 4px; height: 40px; transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) { body:not(#cu787):not(#cu787b) :is(.hm-tb, .cv-lt, .tb-lt, .cd-lt, .jp-lt).is-shown { animation: none; opacity: 1; visibility: visible; } }
+
+/* 4. 홈 대문 버튼 — 기존 [51차]가 !important라 같은 방식으로만 덮음(홈 대문 2개 한정) */
+body:not(#cu787):not(#cu787b).page-home .hero-cta-trial.hero-cta-secondary { background: var(--cu-navy) !important; color: #fff !important; border: 1.5px solid var(--cu-navy) !important; box-shadow: var(--cu-shadow) !important; }
+body:not(#cu787):not(#cu787b).page-home .hero-cta-trial.hero-cta-secondary:hover { background: var(--cu-navy-h) !important; border-color: var(--cu-navy-h) !important; color: #fff !important; }
+body:not(#cu787):not(#cu787b).page-home .hero-cta-trial:not(.hero-cta-secondary) { background: #fff !important; color: var(--cu-navy) !important; border: 1.5px solid var(--cu-navy) !important; box-shadow: none !important; }
+body:not(#cu787):not(#cu787b).page-home .hero-cta-trial:not(.hero-cta-secondary):hover { background: #F3EFE6 !important; border-color: var(--cu-navy) !important; }
+body:not(#cu787):not(#cu787b).page-home .hero-cta-trial:not(.hero-cta-secondary)::before { color: var(--cu-navy) !important; }
+/* 홈 .ls-cta·.os-cta는 ::after가 빛 지나가는 효과라 화살표를 HTML(.cu-arrow)로 · 코딩 대문 버튼의 노란 빛 애니메이션 제거 */
+body:not(#cu787):not(#cu787b) .cu-arrow { display: inline-block; font-weight: 800; line-height: 1; transition: transform .15s; }
+body:not(#cu787):not(#cu787b) :is(.ls-cta, .os-cta):hover .cu-arrow { transform: translateX(3px); }
+body:not(#cu787):not(#cu787b) .cd-hero-cta { animation: none; }
+/* 지역·학교 상담 버튼 안 글자 화살표(span)는 버튼 글자색을 따름 — 시·군·구 대표 대문처럼 화살표만 골드로 지정돼 골드 버튼 위에서 안 보이던 문제 방지 */
+body:not(#cu787):not(#cu787b) .ar-cta-btn span[aria-hidden="true"] { color: inherit; }

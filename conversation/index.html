@@ -642,6 +642,12 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
 .enp-all a{display:inline-flex;align-items:center;min-height:44px;color:#102a4b;font-size:15.5px;font-weight:800;text-decoration:underline;text-decoration-color:#C9A24A;text-underline-offset:4px}
 @media (max-width:760px){.enp{padding:18px 14px}.enp-title{font-size:18.5px}.enp-lead{font-size:15px;text-align:left}.enp-list{grid-template-columns:repeat(2,minmax(0,1fr))}.enp-list strong{font-size:14.5px}.enp-list span{font-size:12.5px}}
 @media (max-width:359px){.enp-list{grid-template-columns:1fr}}
+/* [784차] 영어회화 전문 과정 10개 — 10개가 나누어떨어지도록 PC 5열(2줄) · 860px 이하 2열(5줄) + 전체 보기 버튼 */
+.enp-list--10{grid-template-columns:repeat(5,minmax(0,1fr))}
+.enp-all .enp-btn{min-height:46px;padding:0 22px;border:1px solid #102a4b;border-radius:999px;background:#102a4b;color:#fff;font-size:15px;text-decoration:none}
+.enp-all .enp-btn:hover{background:#1d3d66}
+@media (max-width:860px){.enp-list--10{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.enp-list--10{grid-template-columns:repeat(2,minmax(0,1fr))}.enp-list--10 a{padding:9px 9px}.enp-list--10 strong{font-size:13.5px}}
 </style>
 </head>
 <body class="page-subject page-en page-cv">
@@ -801,16 +807,21 @@ body.page-cv .cv7-hero .cv7-cta .cv7-quick .cv7-textlink { min-height: 40px; }
     <!-- [773차] 영어회화 목적별 안내 요약 → /english/ 카드(#ep-…)로 연결 · 세부 범위·제공 확인 항목은 영어회화 페이지에만 -->
     <div class="enp" role="group" aria-labelledby="cvEnPurposeTitle">
       <h3 class="enp-title" id="cvEnPurposeTitle">영어회화가 필요한 목적이 분명하다면</h3>
-      <p class="enp-lead">주재원 파견, 국제학교, 회사 말하기 평가, 학교 발표·면접처럼 목적이 정해져 있다면 영어회화 페이지에서 유형별 상담 내용을 확인해 보세요.</p>
-      <ul class="enp-list">
+      <p class="enp-lead">주재원 파견, 국제학교, 회사 말하기 평가, 학교 발표·면접처럼 목적이 정해져 있다면 영어회화 전문 과정에서 대상별 연습 내용을 확인해 보세요.</p>
+      <!-- [784차] 영어회화 전문 과정 10개 간결 링크(전 6개: expat·international-school·business·school·interest·interview + enp-all의 career) → speaking-test·proficiency-test·adult 추가 · 순서 = /english/ #en-courses 그룹 순서 · PC 5열 2줄 -->
+      <ul class="enp-list enp-list--10">
+        <li><a href="../english/adult/"><strong>성인·왕초보 영어</strong><span>기초·생활·여행 회화</span></a></li>
+        <li><a href="../english/business/"><strong>직장인·비즈니스 영어</strong><span>회의·이메일·프레젠테이션</span></a></li>
+        <li><a href="../english/career/"><strong>직업별 맞춤 영어</strong><span>항공·의료·호텔·IT 직무</span></a></li>
+        <li><a href="../english/interview/"><strong>취업·영어면접</strong><span>자기소개·외국계·승무원 면접</span></a></li>
+        <li><a href="../english/speaking-test/"><strong>영어 말하기 인증시험</strong><span>오픽·토익스피킹</span></a></li>
+        <li><a href="../english/proficiency-test/"><strong>영어 공인시험</strong><span>토익·토플·아이엘츠</span></a></li>
         <li><a href="../english/expat/"><strong>주재원·해외생활</strong><span>파견 전 준비·가족 수업</span></a></li>
         <li><a href="../english/international-school/"><strong>국제학교·유학 준비</strong><span>입학·전학·인터뷰</span></a></li>
-        <li><a href="../english/business/"><strong>직장인·비즈니스 영어</strong><span>회의·이메일·프레젠테이션</span></a></li><!-- [777차] 전문 페이지 연결(말하기 평가는 대학생·직장인 항목 링크) -->
-        <li><a href="../english/school/"><strong>학교 영어·진로</strong><span>수행평가·발표·영어면접</span></a></li><!-- [782차] 학교 영어 전문 페이지 연결(전: ../english/#ep-school) -->
-        <li><a href="../english/interest/"><strong>좋아하는 주제로 영어</strong><span>스포츠·애니메이션·뉴스</span></a></li><!-- [783차] 관심사 전문 페이지 연결(전: ../english/#ep-interest) -->
-        <li><a href="../english/interview/"><strong>취업·영어면접</strong><span>자기소개·외국계·승무원 면접</span></a></li><!-- [780차] 영어면접 전문 페이지 연결(전: ../english/#ep-career, 직무 영어는 비즈니스 카드) -->
+        <li><a href="../english/school/"><strong>학교 영어·진로</strong><span>수행평가·발표·영어면접</span></a></li>
+        <li><a href="../english/interest/"><strong>좋아하는 주제로 영어</strong><span>스포츠·애니메이션·뉴스</span></a></li>
       </ul>
-      <p class="enp-all"><a href="../english/#purpose">영어회화 목적별 안내 전체 보기 <span aria-hidden="true">→</span></a> · <a href="../english/career/">직업별 영어회화 보기 <span aria-hidden="true">→</span></a></p><!-- [781차] 직무 영어 바로가기 -->
+      <p class="enp-all"><a class="enp-btn" href="../english/#en-courses">영어회화 전문 과정 전체 보기 <span aria-hidden="true">→</span></a></p><!-- [784차] 전: '목적별 안내 전체 보기'(../english/#purpose) · '직업별 영어회화 보기'(career → 위 목록으로 이동) -->
     </div>
 <!-- [773차] 482차부터 화면에 글자로 보이던 주석 조각을 주석으로 되돌림: [482차] 목적 영역의 ·언어 안내 박스·해외 안내 박스·어학 시험 박스를 이 영역에서 분리(국제학교·해외 생활 → #global, 한국어 → #korean, 해외 상담 → #start 준비사항, 언어 안내 → 위 설명 문장, 어학 시험 → FAQ 유지) -->
   </div>

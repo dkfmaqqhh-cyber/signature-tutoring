@@ -273,6 +273,7 @@
 .page-cd .cd-case-photo { aspect-ratio: 11 / 6; } /* 원본 사진 비율(1100×600) 그대로 → 좌우 잘림 없음, 3:2 강제 높이로 생기던 빈 공간 축소 */
 .page-cd .cd-case-body { padding: 26px 30px; }
 .page-cd .cd-case-body strong { margin: 10px 0 6px; }
+.page-cd .cd-case-body > strong:first-child { margin-top: 0; } /* [795차] CASE 02 배지 삭제 뒤 제목 위 여백 정리 */
 .page-cd .cd-case-tags { margin-top: 12px; }
 .page-cd .en-steps .ged-step { padding: 18px 16px 16px; }
 .page-cd .en-steps .ged-step h3 { margin: 10px 0 6px; }
@@ -977,7 +978,6 @@ html.cd-lt-html { scroll-padding-bottom: calc(var(--cd-lt-sp, 0px) + 16px); } /*
     <figure class="cd-case is-reverse">
       <div class="cd-case-photo"><img src="../images/coding-data.png" alt="노트북으로 파이썬 코드와 실행 결과를 함께 확인하는 수업" width="1100" height="600" loading="lazy" decoding="async"></div>
       <figcaption class="cd-case-body">
-        <span class="cd-case-badge">CASE 02 · 파이썬 실습</span>
         <strong>코드를 실행하고 결과를 함께 확인</strong>
         <p>직접 작성한 코드를 실행해 보고, 결과가 왜 그렇게 나왔는지 선생님과 함께 짚어 봅니다.</p>
         <ul class="cd-case-tags"><li>파이썬</li><li>실행·확인</li><li>문제 해결</li></ul>

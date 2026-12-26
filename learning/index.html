@@ -124,6 +124,44 @@
 @media (max-width: 720px) { .lp-concerns { padding: 14px 16px; } .lp-concerns ul { grid-template-columns: 1fr; gap: 8px; } }
 /* [626차] 코딩 학습정보 영역 글 카드 — 위 안내 상자와 간격 */
 .lp-coding-posts { margin-top: 28px; }
+/* [789차] 학습정보 목록 카드 — 자동 생성 영역(AUTO-POSTS) HTML은 그대로 두고 이 페이지 CSS만 변경
+   · PC: 기존 이미지 카드 유지 + 제목 2줄 최소 높이로 같은 줄 카드의 설명 시작 위치 통일(카드 높이·'자세히 보기' 위치는 기존 그리드로 이미 통일) · 641~980px 2열
+   · 모바일(640px 이하): 왼쪽 썸네일 96px + 오른쪽 분류·제목 가로 목록 · 얇은 구분선 · 설명·'자세히 보기'는 HTML에 그대로 두고 화면에서만 숨김
+   · 카드 전체 클릭: 제목 링크(h3 a)를 카드 전체로 넓힘(::after) — 링크 주소·순서·문구 변경 없음 · 키보드는 제목 링크 하나로 초점 표시 */
+.page-lp .lp-post { position: relative; }
+.page-lp .lp-post h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.page-lp .lp-post h3 a:focus-visible { outline: none; }
+.page-lp .lp-post h3 a:focus-visible::after { outline: 3px solid #142E4B; outline-offset: -3px; }
+.page-lp .lp-post .lp-more { position: relative; z-index: 2; }
+.page-lp .lp-post h3 { min-height: 2.8em; }
+@media (max-width: 980px) and (min-width: 641px) {
+  .page-lp .lp-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .page-lp .lp-post { padding: 22px 20px 20px; }
+  .page-lp .lp-post-img { margin: -22px -20px 16px; }
+  .page-lp .lp-post h3 { font-size: 18px; }
+  .page-lp .lp-post p { font-size: 15px; }
+}
+@media (max-width: 640px) {
+  .page-lp .lp-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .page-lp .lp-topics a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; font-size: 13.5px; text-align: center; word-break: keep-all; }
+  .page-lp .lp-posts { display: block; border-top: 1px solid #E6DDC8; }
+  .page-lp .lp-post { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 5px; align-items: start; padding: 14px 4px; border: 0; border-bottom: 1px solid #E6DDC8; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+  .page-lp .lp-post:hover { background: #FAF8F2; }
+  .page-lp .lp-post-img { grid-column: 1; grid-row: 1 / span 2; width: 96px; margin: 0; aspect-ratio: 4 / 3; border-radius: 10px; }
+  .page-lp .lp-post-img img { object-position: left center; }
+  .page-lp .lp-post:hover .lp-post-img img { transform: none; }
+  .page-lp .lp-post-cat { grid-column: 2; align-self: start; padding: 0; background: none; color: #8A642D; font-size: 12.5px; line-height: 1.4; }
+  .page-lp .lp-post h3 { grid-column: 2; min-height: 0; margin: 0; color: #142E4B; font-size: 15.5px; line-height: 1.45; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .page-lp .lp-post h3 a { color: #142E4B; }
+  .page-lp .lp-post p, .page-lp .lp-post .lp-more { display: none; }
+  .page-lp .lp-coding-posts { margin-top: 20px; }
+}
+@media (max-width: 360px) {
+  .page-lp .lp-post { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; }
+  .page-lp .lp-post-img { width: 88px; }
+  .page-lp .lp-post h3 { font-size: 15px; }
+  .page-lp .lp-topics a { font-size: 12.5px; }
+}
 </style>
 </head>
 <body class="page-subject page-lp">

@@ -577,6 +577,65 @@ html.cd-lt-html { scroll-padding-bottom: calc(var(--cd-lt-sp, 0px) + 16px); } /*
 @media (max-width:760px){.aud-list{grid-template-columns:1fr}.aud-title{font-size:19px}.aud-list li{padding:14px 16px;font-size:15px}}
 </style>
 <link rel="stylesheet" href="../css/card-793.css?v=793"><!-- [793차] 대표 8쪽 전용 카드 규격 -->
+<style>/* [794차] 코딩 페이지 모바일 구성 — 이 페이지 전용 · 커리큘럼 본문은 HTML에 그대로(모바일에서만 단계별 접기) · 791 아이콘·793 카드 라운드 유지 */
+.page-cd .cd-jump-title { margin: 0 0 10px; color: #102B4E; font-size: 14px; font-weight: 800; text-align: center; }
+.page-cd .cd-jump-sub { margin-left: 6px; color: #8a6a2c; font-size: 12px; font-weight: 800; }
+.page-cd .cd-curri-toggle, .page-cd .cd-curri-all { display: none; }
+@media (max-width: 640px) {
+  .page-cd .page-section:not(.cd-startpath):not(.cd-plan) { padding-top: 48px; padding-bottom: 48px; }
+  .page-cd .page-section .section-head { margin-bottom: 24px; }
+  /* 과정 바로가기: 3열 */
+  .page-cd .cd-jump ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .page-cd .cd-jump li { display: flex; }
+  .page-cd .cd-jump a { width: 100%; justify-content: center; flex-wrap: wrap; min-height: 44px; padding: 4px 6px; font-size: 14px; line-height: 1.25; text-align: center; border-radius: 12px; }
+  .page-cd .cd-jump-sub { display: block; width: 100%; margin: 1px 0 0; font-size: 11.5px; }
+  /* 커리큘럼: 단계 제목은 항상 표시, 세부 내용은 선택해서 펼치기 */
+  .page-cd .cd-curri-card { display: flex; flex-direction: column; padding: 16px 16px 14px; }
+  .page-cd .cd-curri-card h3 { margin: 10px 0 8px; }
+  .page-cd .cd-curri-card.is-acc:not(.is-open) dl { display: none; }
+  .page-cd .cd-curri-card.is-acc.is-open dl { margin-top: 2px; }
+  .page-cd .cd-curri-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid rgba(16, 45, 78, .16); border-radius: 12px; background: rgba(255, 255, 255, .75); color: #102D4E; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .page-cd .cd-curri-card.is-open .cd-curri-toggle { margin-bottom: 12px; }
+  .page-cd .cd-curri-toggle::after, .page-cd .cd-curri-all::after { content: "+"; display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: #102D4E; color: #fff; font-size: 16px; line-height: 1; }
+  .page-cd .cd-curri-toggle[aria-expanded="true"]::after, .page-cd .cd-curri-all[aria-expanded="true"]::after { content: "−"; }
+  .page-cd .cd-curri-toggle:focus-visible, .page-cd .cd-curri-all:focus-visible { outline: 3px solid #102D4E; outline-offset: 2px; }
+  .page-cd .cd-curri-all { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0 auto 12px; padding: 8px 16px; border: 0; border-radius: 999px; background: #102D4E; color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .page-cd .cd-curri-all::after { background: #fff; color: #102D4E; }
+  .page-cd .cd-curri-grid { gap: 10px; }
+  /* 짧은 카드만 2열 */
+  .page-cd #recommend .rec-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .page-cd #recommend .rec-card { padding: 16px 12px 14px; }
+  .page-cd #recommend .rec-card h3 { font-size: 16.5px; line-height: 1.4; }
+  .page-cd #recommend .rec-card p { font-size: 15px; line-height: 1.6; }
+  .page-cd #coding-practice .cd-three-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .page-cd #coding-practice .cd-pcard { padding: 18px 12px 16px; }
+  .page-cd #coding-practice .cd-pcard:last-child { grid-column: 1 / -1; }
+  .page-cd #coding-practice .cd-pcard h3 { font-size: 17px; }
+  .page-cd #coding-practice .cd-pcard p { font-size: 15px; }
+  .page-cd #project .ged-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .page-cd #project .ged-step { padding: 16px 12px 14px; }
+  .page-cd #project .ged-step:last-child { grid-column: 1 / -1; }
+}
+/* [794차 추가] 수업 분야 구역 — 과정 비교표·자바·블록코딩·정보올림피아드·자격증 안내 모바일 접기(접기 안에 접기 없음) · 과정 카드 9개·사진 사례는 그대로 */
+.page-cd .cd-fold-btn { display: none; }
+.page-cd :is(#block-coding, #informatics-olympiad, #coding-certificate) { scroll-margin-top: 92px; } /* 과정 바로가기에 새로 연결한 안내도 머리글 아래에 맞춤(#java-start와 같은 92px) */
+@media (max-width: 640px) {
+  .page-cd .cd-fold-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; margin: 12px 0 0; padding: 8px 14px; border: 1px solid rgba(16, 45, 78, .18); border-radius: 12px; background: #fff; color: #102D4E; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .page-cd .cd-fold-btn::after { content: "+"; display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: #102D4E; color: #fff; font-size: 16px; line-height: 1; }
+  .page-cd .cd-fold-btn[aria-expanded="true"]::after { content: "−"; }
+  .page-cd .cd-fold-btn:focus-visible { outline: 3px solid #102D4E; outline-offset: 2px; }
+  /* 비교표: 제목·안내 문장은 항상, 표·주석·관련 글은 펼쳐서 */
+  .page-cd .cd-compare.cd-fold:not(.is-open) > :not(h3):not(.cd-compare-lead):not(.cd-fold-btn) { display: none; }
+  .page-cd .cd-compare.cd-fold.is-open > .cd-fold-btn { margin-bottom: 14px; }
+  /* 과정 안내: 과정명 + 첫 문단 3줄(대상·핵심 학습 목표)은 항상, 나머지는 펼쳐서 */
+  .page-cd .cd-note-box.cd-fold:not(.is-open) > h3 + p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .page-cd .cd-note-box.cd-fold:not(.is-open) > h3 + p ~ p { display: none; }
+}
+@media (max-width: 359px) {
+  .page-cd .cd-jump ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-cd #recommend .rec-track, .page-cd #coding-practice .cd-three-grid, .page-cd #project .ged-steps { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body class="page-subject page-en page-cd">
 
@@ -643,12 +702,17 @@ html.cd-lt-html { scroll-padding-bottom: calc(var(--cd-lt-sp, 0px) + 16px); } /*
   </div>
 </section>
 
-<!-- [572차] 대문 아래 본문 바로가기(실제 앵커 링크 5개) -->
-<nav class="cd-jump" aria-label="코딩 페이지 바로가기">
+<!-- [572차] 대문 아래 본문 바로가기(실제 앵커 링크 5개) · [794차] 과정 바로가기로 정리 — 기존 5개 유지 + 이 페이지에 이미 있는 과정 안내(자바·블록코딩·정보올림피아드·자격증)만 추가, 새 과정 없음 -->
+<nav class="cd-jump" aria-label="코딩 과정 바로가기">
   <div class="container">
+    <p class="cd-jump-title">과정 바로가기</p>
     <ul>
-      <li><a href="#app-game-curriculum">앱·게임</a></li>
-      <li><a href="#python-curriculum">파이썬</a></li>
+      <li><a href="#app-game-curriculum">앱·게임<span class="cd-jump-sub">STEP 1~4</span></a></li>
+      <li><a href="#python-curriculum">파이썬<span class="cd-jump-sub">STEP 1~4</span></a></li>
+      <li><a href="#java-start">자바</a></li>
+      <li><a href="#block-coding">블록코딩</a></li>
+      <li><a href="#informatics-olympiad">정보올림피아드</a></li>
+      <li><a href="#coding-certificate">자격증</a></li>
       <li><a href="#adult-coding">성인·직장인</a></li>
       <li><a href="#coding-fee">수업료</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -1466,6 +1530,92 @@ html.cd-lt-html { scroll-padding-bottom: calc(var(--cd-lt-sp, 0px) + 16px); } /*
   setPlaying(!reduce, false);
   btn.hidden = false;
   btn.addEventListener('click', function () { setPlaying(!playing, true); });
+})();
+</script>
+<script>
+/* [794차] 커리큘럼 단계별 접기 — 본문(dl)은 HTML에 그대로, 640px 이하에서만 접힘 · 단계 제목(STEP·Lv·과정명)은 항상 표시
+   · 버튼: aria-expanded·aria-controls · '모두 펼치기' 버튼 · #app-game-curriculum·#python-curriculum 앵커로 들어오면 그 과정 전체 펼침 */
+(function () {
+  var secs = document.querySelectorAll('.cd-curri');
+  if (!secs.length) return;
+  function setCard(card, open) {
+    card.classList.toggle('is-open', open);
+    var b = card.querySelector('.cd-curri-toggle');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.firstChild.textContent = open ? '세부 내용 접기' : '세부 내용 보기'; }
+  }
+  function syncAll(sec) {
+    var cards = sec.querySelectorAll('.cd-curri-card'), all = sec.querySelector('.cd-curri-all'), n = 0;
+    for (var i = 0; i < cards.length; i++) if (cards[i].classList.contains('is-open')) n++;
+    if (all) { var on = n === cards.length; all.setAttribute('aria-expanded', on ? 'true' : 'false'); all.firstChild.textContent = on ? 'STEP 1~4 모두 접기' : 'STEP 1~4 모두 펼치기'; }
+  }
+  function openSec(sec, open) { var c = sec.querySelectorAll('.cd-curri-card'); for (var i = 0; i < c.length; i++) setCard(c[i], open); syncAll(sec); }
+  Array.prototype.forEach.call(secs, function (sec) {
+    var grid = sec.querySelector('.cd-curri-grid'); if (!grid) return;
+    var ids = [];
+    Array.prototype.forEach.call(sec.querySelectorAll('.cd-curri-card'), function (card, i) {
+      var dl = card.querySelector('dl'), h3 = card.querySelector('h3'); if (!dl || !h3) return;
+      dl.id = dl.id || (sec.id + '-step' + (i + 1));
+      ids.push(dl.id);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cd-curri-toggle'; b.setAttribute('aria-controls', dl.id);
+      b.appendChild(document.createTextNode('세부 내용 보기'));
+      h3.parentNode.insertBefore(b, dl);
+      card.classList.add('is-acc'); setCard(card, false);
+      b.addEventListener('click', function () { setCard(card, !card.classList.contains('is-open')); syncAll(sec); });
+    });
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'cd-curri-all'; all.setAttribute('aria-controls', ids.join(' '));
+    all.appendChild(document.createTextNode('STEP 1~4 모두 펼치기'));
+    grid.parentNode.insertBefore(all, grid);
+    all.addEventListener('click', function () { openSec(sec, all.getAttribute('aria-expanded') !== 'true'); });
+    syncAll(sec);
+  });
+  function fromHash() {
+    var id = (location.hash || '').slice(1); if (!id) return;
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var el = document.getElementById(id); if (!el) return;
+    var sec = el.closest ? el.closest('.cd-curri') : null;
+    if (sec) openSec(sec, true);
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+})();
+</script>
+<script>
+/* [794차 추가] 수업 분야 구역 모바일 접기 — 본문은 HTML 그대로, 640px 이하에서만 접힘(CSS) · 버튼 aria-expanded·aria-controls
+   · 과정 바로가기·앵커(#course-compare·#java-start·#block-coding·#informatics-olympiad·#coding-certificate)로 이동하면 해당 안내 펼침
+   · 같은 앵커를 다시 눌러도(해시 변화 없음) 펼침 — 커리큘럼(.cd-curri)도 같은 방식으로 펼침 */
+(function () {
+  var folds = [];
+  var cmp = document.getElementById('course-compare');
+  if (cmp) folds.push({ box: cmp, after: cmp.querySelector('.cd-compare-lead'), ctrl: cmp.querySelector('table'), open: '과정 비교표 보기', close: '과정 비교표 접기' });
+  Array.prototype.forEach.call(document.querySelectorAll('#fields .cd-note-box'), function (box) {
+    folds.push({ box: box, after: null, ctrl: box, open: '자세히 보기', close: '접기' });
+  });
+  function set(f, on) { f.box.classList.toggle('is-open', on); f.btn.setAttribute('aria-expanded', on ? 'true' : 'false'); f.btn.firstChild.textContent = on ? f.close : f.open; }
+  folds.forEach(function (f, i) {
+    if (!f.ctrl) return;
+    if (!f.ctrl.id) f.ctrl.id = 'cdFold' + (i + 1);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cd-fold-btn'; b.setAttribute('aria-controls', f.ctrl.id);
+    b.appendChild(document.createTextNode(f.open));
+    if (f.after && f.after.parentNode === f.box) f.box.insertBefore(b, f.after.nextSibling); else f.box.appendChild(b);
+    f.btn = b; f.box.classList.add('cd-fold'); set(f, false);
+    b.addEventListener('click', function () { set(f, !f.box.classList.contains('is-open')); });
+  });
+  function openFor(id) {
+    var el = id && document.getElementById(id); if (!el) return;
+    folds.forEach(function (f) { if (f.box === el || f.box.contains(el)) set(f, true); });
+    var sec = el.closest ? el.closest('.cd-curri') : null;
+    if (sec) { var all = sec.querySelector('.cd-curri-all'); if (all && all.getAttribute('aria-expanded') !== 'true') all.click(); }
+  }
+  function fromHash() { var id = (location.hash || '').slice(1); try { id = decodeURIComponent(id); } catch (e) {} openFor(id); }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a) return;
+    var id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (x) {} openFor(id);
+  });
 })();
 </script>
 <script src="../js/script.js"></script>

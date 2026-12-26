@@ -1053,6 +1053,129 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
   #trial .tu-trial-btn { width: 100%; max-width: 360px; min-height: 56px; font-size: 18px; }
 }
 </style>
+<style>/* [790차] 메인 홈 디자인 정리 — 이 페이지 전용(공통 css/style.css 미수정) · 대문(#hero-slider)·혜택 카드·슬라이드·고정 상담 버튼(789차 3색)·상담 버튼 색(788차)은 건드리지 않음
+   · 브랜드 색: 딥네이비 #142E4B · 골드 #E5BD68 · 아이보리 #FAF8F2 · 딥민트 #287A70 · 오프화이트 #F2F5F9 · 화이트
+   · 검정 배경 → 딥네이비, 형광 라임 → 골드 · 서비스별 포인트 색(앱티핏 보라·스쿨핏 파랑·1:1 초록·독서실 주황, 과목 카드 색)은 유지
+   · 카드 라운드 20(큰 카드·패널) / 16(보조 카드) / 12(안쪽 작은 상자) · 그림자 기본형·강조형 2종 */
+body.page-home { --hm-navy: #142E4B; --hm-navy-deep: #0E2238; --hm-gold: #E5BD68; --hm-ivory: #FAF8F2; --hm-mint: #287A70; --hm-off: #F2F5F9;
+  --hm-sh: 0 1px 2px rgba(20, 46, 75, .04), 0 8px 22px rgba(20, 46, 75, .07); --hm-sh-strong: 0 16px 36px rgba(20, 46, 75, .13); }
+
+/* 1. 색 정리 — '일주일에 두 번의 과외' 배너(.ls-beyond)와 온라인독서실 운영 시간 상자(.os-hours)는 사용자 지시로 기존 블랙·라임 색 유지(색 덮어쓰기 없음, 여백·라운드만 790차 적용) */
+/* 학습관리 카드 안 '과외 수업 회원 추가 비용 없이 이용' 검정 상자 → 딥네이비 + 골드 */
+body.page-home #learning-system .ls-perk { background: var(--hm-navy); }
+body.page-home #learning-system .ls-perk strong { color: var(--hm-gold); }
+/* 수업 진행 과정 아래 상담 상자: 진초록 → 딥민트 */
+body.page-home .home-tu #process.lp .lp-cta { background: linear-gradient(160deg, #287A70 0%, #1F665D 100%); }
+
+/* 2. 구역 제목 통일 — 장식 영문 대제목(OUR TEACHER·SPECIAL PROGRAM)을 한국어로 바꾼 뒤 같은 크기·자간 */
+body.page-home main :is(.section-head h2, h2.sig-en-title) { color: var(--hm-navy); font-size: 38px !important; font-weight: 800 !important; line-height: 1.3 !important; letter-spacing: -.035em !important; }
+body.page-home .home-tu #areas .section-head h2 { margin-bottom: 0; }
+body.page-home main :is(#learning-system .ls-title, #process.lp .lp-title) { font-size: 44px; line-height: 1.28; letter-spacing: -.045em; }
+body.page-home .tp-head { align-items: flex-end; }
+body.page-home .home-tu .vs-grade-card h3 { margin-top: 18px; }
+body.page-home #special-categories .sig-category-copy { align-self: flex-start; } /* 특별 프로그램 카드 3장 제목 높이 맞춤(설명 길이와 무관) */
+body.page-home .home-tu .tu-choose-card h3 { margin-top: 16px; }
+
+/* 3. 카드 라운드·그림자 정리 */
+body.page-home main :is(#learning-system .ls-card, .vs-grade-card, .tu-area, .tuition-plan-card, .tu-choose-card, .tp-card, .lux-card, .rvx-panel, .home-results, .sig-category-card, #online-study .os-steps, #online-study .os-hours, #learning-system .ls-week, #process.lp .lp-cta, #trial .tu-trial-box) { border-radius: 20px; }
+body.page-home #online-study .os-frame { border-radius: 20px; }
+body.page-home main :is(.tuition-plan-card, .tp-card, .sig-category-card) { border-radius: 20px !important; } /* 공통 CSS의 24px !important 대체 */
+body.page-home main :is(.rvx-item, .rs-card, .rs-proof-card, #process.lp .lp-step, #features .ft-lesson, .tu-ptable-wrap, .home-about-guide, #faq details, #online-study .os-hours-card, #learning-system .ls-map li) { border-radius: 16px; }
+body.page-home .home-tu #results .rs-card { border-radius: 16px; }
+body.page-home main :is(#learning-system .ls-perk, .rs-result, .tu-price-guide, .tu-price-check > div, .home-about-guide .hag-col, #features .ft-lesson img, #online-study .os-plate, #learning-system .ls-day) { border-radius: 12px; }
+/* 기본형: 일반 정보 카드 */
+body.page-home main :is(.vs-grade-card, .tu-area, .tu-choose-card, .lux-card, .rvx-item, .rs-card, .rs-proof-card, #process.lp .lp-step, .tu-ptable-wrap, #trial .tu-trial-box, .rvx-panel, .home-results, #features .ft-lesson) { box-shadow: var(--hm-sh); }
+body.page-home .home-tu #results .rs-card, body.page-home #learning-system .ls-card { box-shadow: var(--hm-sh); }
+/* 강조형: 선택·이동 카드(수업 선택·선생님·특별 프로그램) */
+body.page-home main :is(.tuition-plan-card, .tp-card, .sig-category-card) { box-shadow: var(--hm-sh-strong) !important; }
+body.page-home #online-study :is(.os-steps, .os-frame) { box-shadow: 0 16px 36px rgba(5, 15, 30, .32); }
+
+/* 4. PC 폭 — 좁게 가운데 몰린 카드 구역을 본문 폭(1112px)으로 */
+body.page-home #lesson-program .tuition-card-grid { max-width: none; gap: 24px; }
+body.page-home #lesson-program .tuition-plan-card { padding: 30px 32px; }
+body.page-home #lesson-program .tuition-plan-card ul { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 10px 36px; }
+body.page-home .home-tu #choose { padding-top: 84px; padding-bottom: 84px; }
+body.page-home .home-tu #choose .section-head { margin-bottom: 36px; }
+body.page-home .home-tu .tu-choose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: none; }
+body.page-home .home-tu .tu-choose-img { height: 240px; }
+body.page-home .home-tu .tu-choose-card { padding-bottom: 26px; }
+body.page-home .home-tu .tu-choose-desc { margin: 0 28px 16px; font-size: 16px; }
+body.page-home .home-tu .tu-choose-card ul.tu-kw { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: calc(100% - 48px); max-width: none; }
+body.page-home .home-tu .tu-choose-card .tu-kw li { padding: 8px 4px; }
+body.page-home #features .ft-lesson { max-width: none; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 40px; padding: 20px 40px 20px 20px; }
+body.page-home #reviews .rvx-panel { max-width: none; }
+body.page-home .home-about-guide, body.page-home .home-tu #process.lp .lp-cta { max-width: 1112px; }
+/* 구역 위아래 여백 통일(PC 84px) */
+body.page-home main :is(#features, #reviews, #faq, #teacher-preview, #lesson-program) { padding-top: 84px !important; padding-bottom: 84px !important; }
+body.page-home .home-tu #process.lp { padding-top: 84px; padding-bottom: 84px; }
+body.page-home main #special-categories { padding: 72px 0 80px !important; }
+body.page-home #learning-system .ls-beyond { padding-top: 96px; padding-bottom: 96px; }
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+  body.page-home main :is(.section-head h2, h2.sig-en-title) { font-size: 34px !important; }
+  body.page-home main :is(#learning-system .ls-title, #process.lp .lp-title) { font-size: 38px; }
+  body.page-home #lesson-program .tuition-plan-card ul { grid-template-columns: max-content; }
+  body.page-home .home-tu .tu-choose-card ul.tu-kw { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 380px; }
+  body.page-home #features .ft-lesson { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; padding: 18px 28px 18px 18px; }
+}
+
+/* 5. 모바일 — 구역 여백 축소·짧은 카드만 2열·제목/설명/이미지 간격 통일 (글자 크기 유지, 고정 상담 띠 보호) */
+@media (max-width: 760px) {
+  body.page-home main :is(.section-head h2, h2.sig-en-title) { font-size: 28px !important; }
+  body.page-home .home-tu #areas .section-head h2 { font-size: 28px !important; }
+  body.page-home main :is(#learning-system .ls-title, #process.lp .lp-title) { font-size: clamp(27px, 7.8vw, 31px); }
+  body.page-home #features .ft-lesson { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+}
+@media (max-width: 640px) {
+  body.page-home main :is(#by-grade, #areas, #lesson-program, #price, #features, #reviews, #faq) { padding-top: 52px !important; padding-bottom: 52px !important; }
+  body.page-home .home-tu #choose { padding-top: 52px; padding-bottom: 52px; }
+  body.page-home main #teacher-preview { padding-top: 52px !important; padding-bottom: 56px !important; }
+  body.page-home main #special-categories { padding: 52px 0 56px !important; }
+  body.page-home .home-tu #process.lp { padding-top: 56px; padding-bottom: 56px; }
+  body.page-home #learning-system .ls-main { padding: 56px 0 56px; }
+  body.page-home #learning-system .ls-beyond { padding-top: 60px; padding-bottom: 64px; }
+  body.page-home #online-study { padding-top: 52px; padding-bottom: 52px; }
+  body.page-home main .section-head { margin-bottom: 26px; }
+  body.page-home .home-tu #choose .section-head { margin-bottom: 26px; }
+  body.page-home main .section-head h2 { margin-bottom: 10px; }
+  /* 학년 카드: 1열 유지, 사진 높이만 16:9 */
+  body.page-home .home-tu .vs-grade-img { aspect-ratio: 16 / 9; }
+  body.page-home .home-tu .vs-grade-img img { height: 100%; object-fit: cover; }
+  body.page-home .home-tu .vs-grade-card h3 { margin-top: 14px; }
+  /* 수업 방식 카드: 1열 유지(설명 있음), 사진 높이 축소 */
+  body.page-home .home-tu .tu-choose-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  body.page-home .home-tu .tu-choose-img { height: 180px; }
+  body.page-home .home-tu .tu-choose-card { padding-bottom: 20px; }
+  body.page-home .home-tu .tu-choose-desc { margin: 0 18px 12px; font-size: 15px; }
+  body.page-home .home-tu .tu-choose-card ul.tu-kw { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: calc(100% - 36px); }
+  body.page-home .home-tu .tu-choose-card .tu-kw li { padding: 8px 6px; }
+  /* 1:1 과외 선택 카드: 1열, 목록 1줄씩 */
+  body.page-home #lesson-program .tuition-plan-card { padding: 24px 22px; }
+  /* 성적 기록 카드 4개: 짧은 수치 카드 → 2열 */
+  body.page-home .home-tu #results .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.page-home .home-tu #results .rs-card { padding: 16px 12px 14px; }
+  body.page-home .home-tu #results .rs-after { font-size: 28px; }
+  body.page-home .home-tu #results .rs-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  body.page-home .home-tu #results .rs-result { padding: 12px 10px 10px; }
+  body.page-home .home-tu #results .rs-gain { white-space: nowrap; padding: 4px 8px; }
+  /* 수업료 아래 안내 배지 3개: 세로 3줄 → 짧은 배지 줄바꿈 배치 */
+  body.page-home .home-tu .tu-price-notes { flex-direction: row; justify-content: center; gap: 8px; }
+  body.page-home .home-tu .tu-price-notes li { border-radius: 999px; padding: 9px 14px; font-size: 14.5px; }
+  body.page-home #process.lp .lp-cta { margin-top: 40px; }
+  /* 카드 안쪽·사이 여백 정리(글자 크기 그대로) */
+  body.page-home #features .lux-card { padding: 26px 20px 22px; }
+  body.page-home #features .ft-lesson { margin-bottom: 20px; }
+  body.page-home #process.lp .lp-steps { gap: 22px; }
+  body.page-home .home-tu #results.home-results { margin-top: 32px; }
+  body.page-home .home-about-guide { margin-top: 28px; }
+  body.page-home .tp-head { margin-bottom: 22px; }
+}
+@media (max-width: 359px) {
+  body.page-home .home-tu #results .rs-grid { grid-template-columns: minmax(0, 1fr); }
+  body.page-home .home-tu .tu-choose-card ul.tu-kw { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body class="page-home">
 
@@ -1229,7 +1352,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
   <div class="ls-main">
     <div class="container">
       <div class="ls-head ls-rv" data-ls-rv>
-        <p class="ls-kicker">SIGNATURE LEARNING SYSTEM</p>
         <h2 id="lsTitle" class="ls-title">과외, 수업만으로<br>끝나지 않습니다.</h2>
         <p class="ls-sub">진로 탐색부터 학교별 내신 설계,<br>수업과 자기주도학습까지.</p>
         <p class="ls-scope">초·중·고 학생의 <strong>학년별·과목별 1:1 교과수업</strong>을 중심으로, 학교별 시험 대비와 수업 후 공부 습관 관리까지 하나로 연결합니다.</p>
@@ -1294,7 +1416,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
   <section class="ls-beyond" aria-labelledby="lsBeyondTitle">
     <div class="container">
       <div class="ls-rv" data-ls-rv>
-        <p class="ls-bkicker">BEYOND TUTORING</p>
         <h2 id="lsBeyondTitle" class="ls-btitle">일주일에 두 번의 과외,<br>나머지 공부는<br><span class="ls-lime">어떻게 하고 있나요?</span></h2>
       </div>
       <figure class="ls-week ls-rv" data-ls-rv aria-labelledby="lsWeekCap">
@@ -1426,7 +1547,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section class="page-section soft" id="by-grade">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">BY GRADE</div>
       <h2>학년별 1:1 수업</h2>
       <p>학년마다 필요한 공부가 다릅니다. 아래는 일반적인 학습 목표이며, 실제 수업 방향은 학생 상황에 맞춰 정합니다.<br>학년별 수업 안내는 <a href="grade/elementary.html">초등학생과외</a> · <a href="grade/middle.html">중학생과외</a> · <a href="grade/high.html">고등학생과외</a>에서 볼 수 있습니다.</p><!-- [754차] 초등 학년 페이지 연결 추가 --><!-- [473-2차] 옛 #tuition 설명의 [309차] 학년별 전국 안내 텍스트 링크 2개 복원 -->
     </div>
@@ -1434,7 +1554,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <article class="vs-grade-card tu-grade is-pre">
         <div class="vs-grade-img"><img src="images/visit-grade-preschool.webp" alt="유아가 집에서 숫자 블록과 한글·영어 카드로 즐겁게 공부하는 모습" width="800" height="600" loading="lazy" decoding="async"></div>
         <div class="vs-grade-body">
-          <span class="vs-grade-tag">PRESCHOOL</span>
           <h3>유아</h3>
           <p>한글·수학·영어 기초와 학교생활 준비를 아이에게 맞는 속도로 진행합니다.</p>
           <ul class="vs-grade-points">
@@ -1448,7 +1567,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <article class="vs-grade-card tu-grade is-ele">
         <div class="vs-grade-img"><img src="images/visit-grade-elementary.webp" alt="초등학생이 선생님과 함께 책을 보며 공부하는 모습" width="800" height="600" loading="lazy" decoding="async"></div>
         <div class="vs-grade-body">
-          <span class="vs-grade-tag">ELEMENTARY</span>
           <h3>초등</h3>
           <p>교과 기초를 탄탄히 하고 스스로 공부하는 습관을 만들어 갑니다.</p>
           <ul class="vs-grade-points">
@@ -1461,7 +1579,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <article class="vs-grade-card tu-grade is-mid">
         <div class="vs-grade-img"><img src="images/visit-grade-middle.webp" alt="중학생이 책상에서 집중해 문제를 푸는 모습" width="800" height="600" loading="lazy" decoding="async"></div>
         <div class="vs-grade-body">
-          <span class="vs-grade-tag">MIDDLE</span>
           <h3>중등</h3>
           <p>과목별 개념 이해를 바탕으로 학교 내신과 시험 준비를 시작합니다.</p>
           <ul class="vs-grade-points">
@@ -1474,7 +1591,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <article class="vs-grade-card tu-grade is-high">
         <div class="vs-grade-img"><img src="images/visit-grade-high.webp" alt="교복을 입은 고등학생이 내신과 수능 공부를 하는 모습" width="800" height="600" loading="lazy" decoding="async"></div>
         <div class="vs-grade-body">
-          <span class="vs-grade-tag">HIGH</span>
           <h3>고등</h3>
           <p>내신과 수능 목표에 맞춰 과목별 학습 계획과 취약 단원을 관리합니다. 일반고·특목고·과학고·외고 학교 진도와 시험 일정에 맞춰 설계합니다.</p><!-- [473-2차] 삭제한 대문 아래 카드 '내신 · 시험 대비'(일반고·특목고·과학고·외고 학교 진도와 시험 일정에 맞춘 학습 설계) 문구를 여기로 통합 -->
           <ul class="vs-grade-points">
@@ -1493,7 +1609,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section class="page-section tu-areas" id="areas">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">LEARNING AREAS</div>
       <h2>과외마루 가능 수업</h2>
 
     </div>
@@ -1581,7 +1696,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <!-- [731차] 운영 시간·이용 안내 — 운영자 확정: 공식 상품 온라인독서실 운영 시간·이용 조건 동일 적용(공급사명 미노출, 내부 기록만) · 공식 FAQ: 평일 20:00~24:00 / 주말 10:00~12:00·14:00~18:00, 주 최대 5회, 감독선생님 입실·학습 준비 확인, 수업료 포함, 학생별 편성·상담 최종 안내
            · Zoom·1:1 채팅은 사이트 기존 안내(721차 운영자 자료) · 카메라·출결 기준·학년 제한·1회 시간·질문 답변 범위는 확인 자료 없어 미기재 · 기존 os-note(무료·상담 확인) 문장은 이 상자로 통합 -->
       <div class="os-hours" role="group" aria-labelledby="osHoursTitle">
-        <p class="os-hours-kicker">OPERATING HOURS</p>
         <h3 id="osHoursTitle" class="os-hours-title">온라인독서실 운영 시간</h3>
         <p class="os-hours-perk"><span>과외 수업 회원</span><strong>추가 비용 없이 이용</strong></p>
         <ul class="os-hours-grid">
@@ -1614,7 +1728,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section id="lesson-program" class="signature-tuition home-program">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">LESSON PROGRAM</div>
       <h2>우리 아이에게 맞는 1:1 과외를 선택하세요</h2>
       <p>학년과 과목, 목표에 맞춰 두 가지 1:1 과외 중 알맞은 수업을 안내해 드립니다.<br>무료 상담에서 학생 상황을 확인한 뒤 수업 방향을 함께 정합니다.</p>
     </div>
@@ -1647,7 +1760,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section class="page-section tu-choose" id="choose">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">CHOOSE YOUR CLASS</div>
       <h2>과외마루 수업 두가지 방식</h2>
       <p>두 방식 모두 전문 과외 선생님이 학생과 1:1로 진행합니다. 학생의 상황에 맞는 방식을 골라보세요.</p><!-- [315차] 전문 과외 선생님 명시 -->
     </div>
@@ -1655,7 +1767,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <!-- [82차] 카드 상단 대표 이미지: 기존 방문·화상 수업 이미지(images/lesson-visit.jpg, lesson-online.jpg · 과목과외 수업 방식 카드와 같은 파일) 재사용 · 아이콘 삭제 · 가운데 정렬 -->
       <article class="tu-choose-card is-visit" id="visit">
         <span class="tu-choose-img"><img src="images/lesson-visit.jpg" alt="선생님이 학생 옆에서 직접 지도하는 방문과외 수업" width="1200" height="900" loading="lazy" decoding="async"></span>
-        <span class="tu-choose-tag">VISIT</span>
         <h3>방문과외</h3>
         <p class="tu-choose-desc">선생님이 학생의 집으로 찾아가 마주 앉아 진행하는 1:1 수업</p>
         <ul class="tu-kw" aria-label="방문과외 핵심 키워드">
@@ -1667,7 +1778,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       </article>
       <article class="tu-choose-card is-online" id="online">
         <span class="tu-choose-img"><img src="images/lesson-online.jpg" alt="노트북으로 실시간 1:1 화상수업을 하는 학생" width="1200" height="900" loading="lazy" decoding="async"></span>
-        <span class="tu-choose-tag">ONLINE</span>
         <h3>실시간 화상수업</h3>
         <p class="tu-choose-desc">각자의 공간에서 화상으로 연결해 실시간으로 진행하는 1:1 수업</p>
         <ul class="tu-kw" aria-label="실시간 화상수업 핵심 키워드">
@@ -1686,7 +1796,7 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
   <div class="container">
     <div class="tp-head">
       <div>
-        <h2 class="sig-en-title tp-title">OUR TEACHER</h2>
+        <h2 class="sig-en-title tp-title">과외마루 선생님</h2><!-- [790차] 장식 영문 대제목 OUR TEACHER → 한국어 -->
         <p class="tp-lead">아이와 잘 맞는 선생님과 <strong>1:1로 시작하세요</strong></p>
       </div>
       <div class="tp-arrows" aria-label="선생님 카드 넘기기">
@@ -1782,7 +1892,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section id="features" class="soft bg-b">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">LESSON FEATURES</div>
       <h2>성적뿐 아니라 공부하는 과정까지 관리합니다.</h2>
       <p>맞춤 커리큘럼, 취약점 진단, 수업 현황 공유로 학생의 공부 과정을 함께 관리합니다.</p>
     </div>
@@ -1861,12 +1970,10 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
     </div>
     <!-- [48차] 학생 후기: 가로 슬라이드 제거 → 하나의 패널 안에 후기 박스가 위에서 아래로 순차 등장 (등장 효과: js/script.js '[48차] 순차 등장·카운트업') -->
     <div class="section-head center">
-      <div class="kicker">LEARNING CASES</div>
       <h2>학습 사례로 보는 수업 변화</h2>
       <p>학생들이 자주 겪는 학습 고민과 1:1 수업에서 함께 바꿔 가는 과정을 사례로 정리했습니다.</p>
     </div>
     <div class="rv-part-head"><!-- [473-3차] 재구성 예시와 실제 성적 기록을 소제목으로 구분 -->
-      <span class="rv-part-label">CASE EXAMPLES</span>
       <h3 class="rv-part-title">재구성한 학습 사례 예시</h3>
     </div>
     <div class="rvx-panel" id="rvxPanel">
@@ -1895,7 +2002,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <div class="home-tu">
 <div class="home-results" id="results">
     <div class="rv-part-head">
-      <span class="rv-part-label">REAL RESULTS</span>
       <h3 class="rv-part-title">실제 수업으로 확인한 학습 변화</h3>
       <p>학생에게 맞는 공부 방법을 찾고 꾸준히 관리한 결과입니다.</p>
     </div>
@@ -1925,7 +2031,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
          PC 3열 2줄 · 모바일 가로 스와이프 -->
     <div class="rs-proof">
       <div class="rs-proof-head"><!-- [90차] 결과 카드와 이어지는 근거 영역 라벨 -->
-        <span class="rs-proof-label">STUDY RECORDS</span>
         <h3>점수 뒤에 있는 <em>실제 공부 기록</em></h3>
         <p>성적이 오르기까지 학생이 직접 남긴 수업 화면, 노트, 계획표입니다.</p>
       </div>
@@ -2026,7 +2131,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section class="page-section tu-price" id="price" aria-labelledby="tuPriceTitle">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">TUITION</div>
       <h2 id="tuPriceTitle">수업료 안내</h2>
       <p>학년별 1:1 방문과외·화상과외 수업료의 시작 금액을 안내합니다.</p><!-- [321차] 공개 금액 = 시작 금액, 최종 수업료 = 상담 확정 (금액·기준 미변경) · [328차] '세부 조건·최종 수업료는 상담에서 확정' 문장은 표 아래 '방문과외 수업료 안내'로 통합(중복 제거) -->
     </div>
@@ -2095,7 +2199,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section class="page-section lp" id="process" aria-labelledby="lpTitle">
   <div class="container">
     <div class="lp-head">
-      <p class="lp-kicker">SIGNATURE LEARNING PROCESS</p>
       <h2 id="lpTitle" class="lp-title">아이마다 다른 학습 고민,<br>수업의 시작도 달라야 합니다.</h2>
       <span class="lp-bar" aria-hidden="true"></span>
       <p class="lp-sub">상담부터 맞춤수업까지<br>학생에게 필요한 학습 방향을 찾아갑니다.</p>
@@ -2164,7 +2267,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
       <p class="hag-after">상담 신청만으로 등록이나 선생님 배정이 확정되지는 않습니다. 위 순서처럼 상담 내용을 바탕으로 선생님을 안내하고, 무료 시범수업 후 정식 수업 진행 여부를 결정합니다.</p>
     </div>
     <div class="lp-cta">
-      <p class="lp-cta-kicker">THE RIGHT START</p>
       <h3 class="lp-cta-title">수업 선택은 신중하게,<br>시작은 부담 없이.</h3>
       <p class="lp-cta-sub">우리 아이에게 맞는 수업을<br>직접 경험해 보세요.</p>
       <a class="lp-cta-btn" href="consult.html">무료 시범수업 신청</a>
@@ -2196,7 +2298,7 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section id="special-categories" class="sig-category-section">
   <div class="container">
     <div class="section-head center">
-      <h2 class="sig-en-title">SPECIAL PROGRAM</h2>
+      <h2 class="sig-en-title">특별 프로그램</h2><!-- [790차] 장식 영문 대제목 SPECIAL PROGRAM → 한국어 -->
     </div>
 
     <div class="sig-category-grid">
@@ -2249,7 +2351,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section id="faq">
   <div class="container">
     <div class="section-head center">
-      <div class="kicker">FAQ</div>
       <h2>자주 묻는 질문</h2>
       <p>방문과외·화상과외 상담 전에 학부모님이 자주 물어보시는 내용을 정리했습니다.</p>
     </div>
@@ -2269,7 +2370,6 @@ body.page-home .home-tu #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 <section class="tu-trial" id="trial" aria-labelledby="tuTrialTitle">
   <div class="container">
     <div class="tu-trial-box">
-      <span class="tu-trial-kicker">TRIAL CLASS</span>
       <h2 id="tuTrialTitle">우리 아이에게 맞는 수업, <em>먼저 경험해보세요.</em></h2><!-- [101차] 강조 문구 · [740차] 옐로우 2초 반복 pulse 제거 → 에메랄드 글자(움직임 없음) -->
       <p>정식 수업 전에 무료 시범수업을 진행합니다. 학년과 학습 수준을 확인한 후 학생에게 맞는 1:1 수업 방향을 안내해드립니다.</p><!-- [315차] 정식 수업 전 무료 시범수업 명시 -->
       <a class="tu-trial-btn" href="consult.html">무료 시범수업 신청</a><!-- [321차] 무료 시범수업으로 통일 -->

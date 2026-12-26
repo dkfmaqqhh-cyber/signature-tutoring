@@ -1,0 +1,48 @@
+/* [793차] 대표 8쪽 카드 디자인 정리 — 이 파일은 대표 8쪽에서만 연결(공통 style.css 미수정)
+   · 라운드: 기본 카드 12px · 이미지 카드 16px · 주요 강조 카드 20px
+   · 그림자: 기본형(--c793-sh) · 강조형(--c793-sh-strong) 두 종류 — 원래 그림자가 없던 평면 카드는 그대로 평면
+   · 블랙·라임 학습관리 구역 색, 상담 버튼 3색, 서비스별 포인트 색, 790~792차 아이콘은 건드리지 않음 */
+body { --c793-sh: 0 1px 2px rgba(20, 46, 75, .05), 0 6px 18px rgba(20, 46, 75, .07); --c793-sh-strong: 0 14px 32px rgba(20, 46, 75, .12); }
+
+/* 1. 기본 카드 12px */
+body :is(.tu-core-item, .tu-area, .rs-card, .rvx-item, .lp-step, .sc-card, .ar-region, .ex-grade, .ex-city, .point-card, .rg-faq-item,
+  .rec-card, .ged-subject, .ged-step, .ged-start-item, .ged-course-item, .cv7-gl, .cv7-panel, .cv7-rv-card, .cv7-zh-box, .cv7-zh-ex,
+  .jp-panel, .jp-scripts, .cd-pcard, .cd-pcard-check, .cd-curri-card, .cd-story, .en-level, .cd-region, .post-related-card,
+  .scf-detail, .rs-result, .ls-perk, .ar-find,
+  .tu-why-list > li, .tu-onl-cards > li, .tu-trial-qa > li, .step-flow > li, .glx-list > li, .gfee-list > li, .ged-plan-list > li,
+  .cv7-keys > li, .aud-list > li, .cv7-kp > li, .cv7-loop > li, .cv7-levels > article, .jp-glyphs > li, .jp-steps > li, .jp-flow > li,
+  .cd-adult-list > li, .cd-season-list > li, .tu-price-check > div) { border-radius: 12px !important; }
+
+/* 2. 이미지 카드 16px (사진·큰 그림이 카드 위에 있는 카드) */
+body :is(.vs-grade-card, .gr-card, .tch-card, .rs-proof-card, .cv7-purpose, .jp-card) { border-radius: 16px !important; }
+
+/* 3. 주요 강조 카드 20px (수업료·혜택·핵심 안내) */
+body :is(.ged-price-card, .cv7-fee-price, .jp-fee-lead, .gfee, .scf-card, .ls-card, .wy-card, .sj-reach-item) { border-radius: 20px !important; }
+
+/* 그림자 2종 — 기존에 그림자가 있던 카드만 */
+body :is(.tu-core-item, .tu-area, .rs-card, .rvx-item, .lp-step, .ar-region, .ar-find, .point-card, .rec-card, .ged-step, .cv7-gl, .cv7-panel,
+  .cv7-rv-card, .cv7-zh-box, .cv7-purpose, .jp-panel, .jp-scripts, .jp-card, .jp-steps > li, .en-level, .tch-card, .rs-proof-card, .ged-subject) { box-shadow: var(--c793-sh) !important; }
+body :is(.cv7-kp > li) { box-shadow: var(--c793-sh) !important; }
+body :is(.ged-price-card, .scf-card, .vs-grade-card, .gr-card, .wy-card) { box-shadow: var(--c793-sh-strong) !important; }
+body #learning-system .ls-card { box-shadow: var(--c793-sh) !important; }
+
+/* 4. 영문 배지 삭제 뒤 아이콘·제목 간격 통일(14px) */
+body .rec-card > img + h3, body .rec-card > .ged-rec-ico + h3 { margin-top: 14px; }
+body .gr-card .gr-icon + h3 { margin-top: 12px; }
+body .point-card > h3:first-child { margin-top: 0; }
+body .vs-grade-card .vs-grade-body > h3:first-child { margin-top: 0; }
+body .cv7-ph { margin-bottom: 8px; }
+/* 같은 줄 링크 카드: '자세히 보기'를 카드 아래쪽에 맞춤 */
+body a.point-card-link { display: flex; flex-direction: column; }
+body a.point-card-link > .point-card-more { margin-top: auto; padding-top: 12px; }
+
+/* 5. 모바일 — 짧은 카드만 2열, 긴 설명은 1열 유지 */
+@media (max-width: 640px) {
+  body #strategy .ged-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body #strategy .ged-steps > .ged-step { padding: 16px 12px 14px; }
+  body .cv7-keys { gap: 8px; }
+  body .rec-track .rec-card, body .point-card, body .ged-subject { padding-left: 20px; padding-right: 20px; }
+}
+@media (max-width: 359px) {
+  body #strategy .ged-steps { grid-template-columns: minmax(0, 1fr); }
+}

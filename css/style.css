@@ -8510,6 +8510,9 @@ body:not(#cu787):not(#cu787b) :is(.hero-cta-secondary, .tu-trial-btn, .tu-onl-bt
 /* 2. 고정 상담 버튼 (.sig-float 공통 3개 · .rg-float 지역·학교 2개 — 구성 그대로) */
 body:not(#cu787):not(#cu787b) .sig-float :is(.sf-trial, .sf-phone, .rgf-consult, .rgf-phone) { background: var(--cu-navy); color: #fff; }
 body:not(#cu787):not(#cu787b) .sig-float .sf-kakao { background: #FEE500; color: #191600; }
+/* [789차] 고정 상담 버튼 전화상담만 딥민트 #287A70 + 흰 글자·아이콘(대비 약 5.1:1) — PC·태블릿·모바일 공통 · 지역·학교 .rgf-phone 포함 · 크기·위치·문구·연결 그대로 · 일반 상담 버튼 색은 변경 없음 */
+body:not(#cu787):not(#cu787b) .sig-float :is(.sf-phone, .rgf-phone) { background: #287A70; color: #fff; }
+body:not(#cu787):not(#cu787b) .sig-float :is(.sf-phone, .rgf-phone):hover { background: #1F665D; color: #fff; }
 body:not(#cu787):not(#cu787b) .sig-float :is(.sf-trial, .sf-phone, .rgf-consult, .rgf-phone) svg, body:not(#cu787):not(#cu787b) .sig-float :is(.sf-trial, .sf-phone, .rgf-consult, .rgf-phone) svg * { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 body:not(#cu787):not(#cu787b) .sig-float .sf-kakao svg, body:not(#cu787):not(#cu787b) .sig-float .sf-kakao svg * { fill: #191600; stroke: none; }
 @media (min-width: 1025px) {

@@ -984,3 +984,74 @@ if(!reduce)start();})();
     once(cta, function () { cta.classList.add('is-in'); }, 0.25);
   }
 })();
+/* [799차] 대표 서비스 페이지 FAQ 더보기 — 아래 경로 목록(21쪽)에만 적용 · 지역 페이지·FAQ 6개 이하 페이지 제외
+   · 기본 6개 = 기존 첫 4개 + 5~6번째는 ①무료 시범·체험 ②수업료·비용 ③수업 방식(방문·화상) 순으로 앞 4개에 없는 주제를 골라 올림(없으면 기존 순서)
+   · 질문·답변(details) 통째로 화면 순서만 옮김 → 읽기·Tab 순서 일치 · 최초 HTML 원문과 JSON-LD는 그대로
+   · 나머지 질문은 한 묶음(목록 바로 뒤 같은 class 목록)에 넣고 hidden="until-found" → Ctrl+F·텍스트 조각 주소로 찾으면 자동 펼침(beforematch)
+     미지원 브라우저는 일반 숨김 + 더보기 버튼 · JS가 없거나 오류면 FAQ 전체가 원래대로 보임
+   · 숨김은 hidden 속성으로 처리해 style.css 캐시가 옛 버전이어도 기능은 동작(버튼 모양만 기본) */
+(function () {
+  var PAGES = ['/tutoring/', '/subject/korean', '/subject/science', '/grade/elementary', '/grade/middle', '/grade/high',
+    '/ged/', '/coding/', '/conversation/', '/conversation/japanese/', '/english/', '/english/adult/', '/english/business/',
+    '/english/career/', '/english/expat/', '/english/interest/', '/english/international-school/', '/english/interview/',
+    '/english/proficiency-test/', '/english/school/', '/english/speaking-test/'];
+  var p = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  if (PAGES.indexOf(p) < 0) return;
+  var list = document.querySelector('#faq .faq-list');
+  if (!list || list.getAttribute('data-faq-more') || document.querySelector('#faq .ah-faq-more, #faq .fm-group')) return;
+  var items = [];
+  for (var c = list.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName !== 'DETAILS') return; items.push(c); } // FAQ 카드(details)만 있는 목록에만
+  var SHOW = 6;
+  if (items.length <= SHOW) return;
+  // 화상 전용(방문 없음) 서비스 = 코딩·검정고시·회화·영어회화 → 수업 방식은 화상·전화 질문으로
+  var remote = /^\/(coding|ged|conversation|english)\//.test(p);
+  var TOPICS = [/시범|체험/, /수업료|비용|가격/, remote ? /화상|전화/ : /방문|화상/];
+  function q(d) { var s = d.querySelector('summary'); return s ? s.textContent : ''; }
+  var head = items.slice(0, 4), rest = items.slice(4), pick = [];
+  TOPICS.forEach(function (re) {
+    if (pick.length >= 2) return;
+    if (head.some(function (d) { return re.test(q(d)); }) || pick.some(function (d) { return re.test(q(d)); })) return; // 앞 4개·이미 고른 질문에 있는 주제는 건너뜀
+    for (var i = 0; i < rest.length; i++) if (pick.indexOf(rest[i]) < 0 && re.test(q(rest[i]))) { pick.push(rest[i]); return; }
+  });
+  rest.forEach(function (d) { if (pick.length < 2 && pick.indexOf(d) < 0) pick.push(d); });
+  var shown = head.concat(pick), extra = items.filter(function (d) { return shown.indexOf(d) < 0; });
+  shown.concat(extra).forEach(function (d) { list.appendChild(d); }); // 화면 순서 = 읽기·Tab 순서
+  list.setAttribute('data-faq-more', '1');
+  var group = document.createElement('div');
+  group.className = list.className + ' fm-group';
+  group.id = 'faq-more-list';
+  extra.forEach(function (d) { group.appendChild(d); });
+  list.parentNode.insertBefore(group, list.nextSibling);
+  var wrap = document.createElement('div'), btn = document.createElement('button');
+  wrap.className = 'fm-wrap';
+  btn.type = 'button';
+  btn.className = 'fm-btn';
+  btn.setAttribute('aria-controls', group.id);
+  wrap.appendChild(btn);
+  group.parentNode.insertBefore(wrap, group.nextSibling);
+  var UF = 'onbeforematch' in document.body; // hidden="until-found" 지원(Chrome·Edge 102+, Firefox 139+)
+  var gap = parseFloat(getComputedStyle(list).rowGap) || 12;
+  function set(open) {
+    if (open) { group.removeAttribute('hidden'); group.style.display = ''; group.style.marginTop = gap + 'px'; }
+    else { group.style.marginTop = '0'; if (UF) group.setAttribute('hidden', 'until-found'); else { group.hidden = true; group.style.display = 'none'; } }
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.innerHTML = open ? '추가 질문 접기 <span class="fm-arrow" aria-hidden="true">∧</span>' : '자주 묻는 질문 ' + extra.length + '개 더보기 <span class="fm-arrow" aria-hidden="true">∨</span>';
+  }
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    var had = group.contains(document.activeElement);
+    set(open);
+    if (open) { var s = extra[0].querySelector('summary'); if (s) s.focus({ preventScroll: true }); }
+    else if (had) btn.focus({ preventScroll: true });
+  });
+  group.addEventListener('beforematch', function () { set(true); }); // 찾기로 펼쳐질 때 버튼 상태 맞춤
+  function fromHash() {
+    var h = location.hash.slice(1), t = null;
+    if (!h) return;
+    try { t = document.getElementById(decodeURIComponent(h)); } catch (e) {}
+    if (t && group.contains(t)) { set(true); var d = t.closest('details'); if (d) d.open = true; t.scrollIntoView(); }
+  }
+  set(false);
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+})();

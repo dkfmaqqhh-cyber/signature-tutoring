@@ -8578,3 +8578,15 @@ body:not(#cu787):not(#cu787b) :is(.ls-cta, .os-cta):hover .cu-arrow { transform:
 body:not(#cu787):not(#cu787b) .cd-hero-cta { animation: none; }
 /* 지역·학교 상담 버튼 안 글자 화살표(span)는 버튼 글자색을 따름 — 시·군·구 대표 대문처럼 화살표만 골드로 지정돼 골드 버튼 위에서 안 보이던 문제 방지 */
 body:not(#cu787):not(#cu787b) .ar-cta-btn span[aria-hidden="true"] { color: inherit; }
+/* [799차] 대표 서비스 페이지 FAQ 더보기(js/script.js 같은 차수) — 797차 테두리형 버튼 · 기존 FAQ 카드 디자인은 그대로
+   · .fm-group = 접히는 추가 질문 묶음(기존 목록과 같은 class라 카드 모양·열 수 동일) · 숨김은 hidden 속성(아래 규칙 없이도 동작) */
+#faq .fm-group[hidden] { margin-top: 0; }
+#faq .fm-group[hidden="until-found"] { display: block !important; } /* 공통 [hidden]{display:none!important} 예외 — 찾기(Ctrl+F)로 숨은 질문을 찾을 수 있게(내용은 숨김·높이 0) */
+#faq .fm-group > details { scroll-margin-top: 92px; }
+.fm-wrap { display: flex; justify-content: center; margin: 20px 0 0; }
+.fm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1.5px solid #16233a; border-radius: 999px; background: #fff; color: #16233a; font: inherit; font-size: 15.5px; font-weight: 800; line-height: 1.3; cursor: pointer; }
+.fm-btn:hover { background: #f4f1ea; }
+.fm-btn:focus-visible { outline: 3px solid #b78a46; outline-offset: 3px; }
+.fm-btn .fm-arrow { font-size: 13px; line-height: 1; }
+.fm-wrap + p { margin-top: 18px; }
+@media (max-width: 760px) { .fm-btn { width: 100%; max-width: 360px; } }

@@ -565,6 +565,36 @@ window.addEventListener("load", function(){
     } catch (e) {}
   })();
 
+  /* [811차] 선생님 소개(teachers.html)의 카드 '무료 시범수업 상담하기'(consult.html?teacher=t020) → 희망 선생님 표시
+     · 고유 번호(t + 숫자 3자리)만 받음 · 이름은 js/teachers-data.json(공개 프로필, tools/teachers/build.mjs 생성)에서 찾음 · 찾지 못하면 번호만 표시
+     · 전송은 새 필드 없이 message 첫 줄 다음에 '희망 선생님: …' 한 줄 추가(buildMessage) · '선택 해제'를 누르면 보내지 않음 */
+  var teacherPick = null;
+  (function prefillTeacher() {
+    try {
+      var id = String(new URLSearchParams(location.search).get('teacher') || '').trim();
+      if (!/^t\d{3}$/.test(id)) return;
+      teacherPick = { id: id, name: '' };
+      var box = document.createElement('div');
+      box.className = 'cf-teacher';
+      box.setAttribute('role', 'status');
+      var p = document.createElement('p'), label = document.createElement('strong'), rm = document.createElement('button'), note = document.createElement('p');
+      label.textContent = '희망 선생님: ' + id;
+      p.appendChild(label);
+      rm.type = 'button'; rm.className = 'cf-teacher-x'; rm.textContent = '선택 해제';
+      rm.addEventListener('click', function () { teacherPick = null; box.parentNode && box.parentNode.removeChild(box); });
+      p.appendChild(rm);
+      note.className = 'cf-teacher-note';
+      note.textContent = '희망 선생님의 수업 가능 여부는 학생의 학년, 과목, 일정 등을 확인한 후 안내드립니다.';
+      box.appendChild(p); box.appendChild(note);
+      var headEl = form.querySelector('.cf-head');
+      if (headEl && headEl.parentNode) headEl.parentNode.insertBefore(box, headEl.nextSibling); else form.insertBefore(box, form.firstChild);
+      if (window.fetch) fetch('js/teachers-data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (map) {
+        var t = map && map[id];
+        if (t && teacherPick && teacherPick.id === id && /^[가-힣]\*[가-힣]{1,2}$/.test(t.name)) { teacherPick.name = t.name; label.textContent = '희망 선생님: ' + t.name + ' 선생님'; }
+      }).catch(function () {});
+    } catch (e) { teacherPick = null; }
+  })();
+
   /* [465차] 10분 학습 진단 신청 화면(?type=diagnosis 분기·PURPOSES·applyPurpose) 삭제 — 무료 시범수업과 중복 · ?type=diagnosis로 들어와도 일반 상담 화면·접수 그대로 */
 
   /* [102차] 간소화한 폼에는 문의내용 칸이 없으므로 message = "학교: ○○ / 신청자: 학부모" (학교 미입력 시 '미입력')
@@ -580,6 +610,8 @@ window.addEventListener("load", function(){
   function buildMessage() {
     var who = f.applicant.value, note = who === '학부모' ? '(만 14세 미만 시 법정대리인 동의)' : who === '학생' ? '(만 14세 이상 확인)' : '';
     var base = '학교: ' + (f.school.value.trim() || '미입력') + ' / 신청자: ' + who + note + ' / 동의: 수집·이용(고지 ' + CONSENT_VERSION + '판)';
+    /* [811차] 희망 선생님(선생님 소개 카드의 상담 버튼으로 온 경우만) — 첫 줄(동의 기록) 형식은 그대로 두고 다음 줄에 추가 */
+    if (teacherPick) base += '\n희망 선생님: ' + (teacherPick.name ? safeLine(teacherPick.name, 10) + ' 선생님 ' : '') + '(' + teacherPick.id + ') · 수업 가능 여부 확인 필요';
     if (typeof JOURNEY_IN_MESSAGE === 'undefined' || JOURNEY_IN_MESSAGE !== true) return base;
     var block = '';
     try { block = journeyBlock(); } catch (err) { block = ''; }

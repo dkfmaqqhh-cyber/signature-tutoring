@@ -8590,3 +8590,10 @@ body:not(#cu787):not(#cu787b) .ar-cta-btn span[aria-hidden="true"] { color: inhe
 .fm-btn .fm-arrow { font-size: 13px; line-height: 1; }
 .fm-wrap + p { margin-top: 18px; }
 @media (max-width: 760px) { .fm-btn { width: 100%; max-width: 360px; } }
+
+/* [811차] 상담 신청서 희망 선생님 표시(consult.html?teacher=tNNN 일 때만 js/script.js가 넣음) */
+.cf-teacher { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #e6d5b5; border-left: 3px solid #c9a15f; border-radius: 10px; background: #fbf8f2; }
+.cf-teacher p { margin: 0; }
+.cf-teacher > p:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; color: #132b63; font-size: 15.5px; }
+.cf-teacher-x { min-height: 36px; padding: 0 12px; border: 1px solid #cfd6e4; border-radius: 999px; background: #fff; color: #132b63; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.cf-teacher-note { margin-top: 6px !important; color: #5a6475; font-size: 13.5px; line-height: 1.6; word-break: keep-all; }

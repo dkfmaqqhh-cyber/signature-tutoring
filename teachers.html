@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>선생님 소개 | 과외마루</title>
-<meta name="description" content="과외마루 선생님들의 학력과 지도 경험, 수업 스타일을 한눈에 비교해 보세요. 학생의 학년·과목·수업 방식에 맞는 선생님은 상담에서 안내해 드립니다.">
+<meta name="description" content="과외마루 선생님의 학력·경력과 수업 특징을 한눈에 살펴보고, 과목·학년·학습 고민으로 우리 아이에게 맞는 선생님을 찾아보세요. 수업 가능 여부는 상담에서 안내합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://signaturetutoring.co.kr/teachers.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signaturetutoring.co.kr/teachers.html">
 <meta property="og:title" content="선생님 소개 | 과외마루">
-<meta property="og:description" content="과외마루 선생님들의 학력과 지도 경험, 수업 스타일을 한눈에 비교해 보세요. 학생의 학년·과목·수업 방식에 맞는 선생님은 상담에서 안내해 드립니다.">
+<meta property="og:description" content="과외마루 선생님의 학력·경력과 수업 특징을 한눈에 살펴보고, 과목·학년·학습 고민으로 우리 아이에게 맞는 선생님을 찾아보세요. 수업 가능 여부는 상담에서 안내합니다.">
 <meta property="og:site_name" content="과외마루">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://signaturetutoring.co.kr/images/og-share-safe.jpg">
@@ -23,111 +23,28 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('tc-js');</script><!-- [671차] 자바스크립트가 켜진 경우에만 '8명 먼저 보기'·과목 필터를 적용(꺼져 있으면 18명 전체가 그대로 보임) -->
-<!-- [323차] 선생님 소개 페이지 · 구조화 데이터는 BreadcrumbList만 사용 (Person 스키마 만들지 않음) -->
+<link rel="stylesheet" href="css/teachers.css?v=811">
+<script>document.documentElement.classList.add('tt-js');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://signaturetutoring.co.kr/"},{"@type":"ListItem","position":2,"name":"선생님 소개","item":"https://signaturetutoring.co.kr/teachers.html"}]}
 </script>
-<style>
-/* [323차] 선생님 소개 페이지 전용 스타일 · PC 1200px 이상 4열 / 태블릿 2열 / 모바일(640px 이하) 1명씩 손으로 넘기는 슬라이드(자동 넘김 없음) */
-.tc-hero{background:linear-gradient(115deg,#fdfbf5,#f5f8fd);padding:56px 0 50px;text-align:center}
-.tc-crumb{display:flex;justify-content:center;gap:6px;list-style:none;margin:0 0 18px;padding:0;font-size:13px;color:#7f8b97}
-.tc-crumb li+li::before{content:'›';margin-right:6px;color:#b3bcc7}
-.tc-crumb a{color:#5d6d82;text-decoration:none}
-.tc-crumb a:hover{text-decoration:underline}
-.tc-eyebrow{margin:0;font-size:12px;font-weight:800;letter-spacing:3px;color:#aa9162}
-.tc-hero h1{margin:13px 0;font-size:clamp(29px,3.7vw,44px);line-height:1.3;color:#102a4b;letter-spacing:-.02em;word-break:keep-all}
-.tc-lead{margin:0 auto;max-width:720px;font-size:18px;line-height:1.7;color:#627187;word-break:keep-all}
-.tc-notice{max-width:980px;margin:20px auto 0;font-size:13px;line-height:1.6;color:#7f8b97;word-break:keep-all}
-.tc-list{background:#f6f8fb;padding:46px 0 90px}
-.tc-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 26px}
-.tc-intro h2{margin:0;font-size:22px;color:#102a4b}
-.tc-intro p{margin:4px 0 0;font-size:14px;color:#718198}
-.tc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
-.tc-card{background:#fff;border:1px solid #e7ebf1;border-radius:20px;overflow:hidden;box-shadow:0 9px 27px rgba(33,59,88,.07);display:flex;flex-direction:column;min-width:0}
-.tc-portrait{position:relative;height:220px;overflow:hidden;background:var(--bg,#e8ecf8)}
-.tc-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%}
-.tc-num{position:absolute;top:14px;left:15px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#445876;background:rgba(255,255,255,.88);border-radius:50px;padding:5px 11px}
-.tc-ai{position:absolute;right:12px;bottom:10px;font-size:10px;font-weight:700;color:#5b6b80;background:rgba(255,255,255,.85);border-radius:50px;padding:3px 9px}
-.tc-body{flex:1;display:flex;flex-direction:column;padding:20px 20px 22px}
-.tc-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:2px 0 12px;font-size:20px;font-weight:850;color:#102a4b;letter-spacing:-.01em}
-.tc-facts{display:grid;gap:7px;margin:0;padding:12px 0 0;border-top:1px solid #edf0f4;list-style:none}
-.tc-facts li{display:flex;gap:7px;font-size:13px;line-height:1.55;color:#53637a;word-break:keep-all}
-.tc-facts li::before{content:'·';font-weight:900;color:#90b2d9}
-.tc-desc{margin:15px 0 0;padding:11px 13px;border-radius:10px;background:#f6f8fb;font-size:13px;line-height:1.6;color:#4b647d;word-break:keep-all}
-.tc-controls{display:none}
-.tc-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:45px 0 0;padding:24px 26px;background:#fff;border:1px solid #e8edf2;border-radius:17px}
-.tc-bottom strong{color:#102a4b;font-size:17px}
-.tc-bottom p{margin:4px 0 0;font-size:14px;color:#718198}
-.tc-bottom-btn{flex-shrink:0;display:block;min-width:190px;padding:12px 16px;border-radius:9px;background:#102a4b;color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none}
-.tc-bottom-btn:hover{background:#1d3d68}
-/* [323차-3] PC·태블릿(641px 이상): 8명만 먼저 보이고 나머지 10명은 '선생님 더 보기'로 펼침 · 모바일은 버튼 없이 슬라이드로 18명 전체 */
-/* [671차] 'tc-js'(자바스크립트 켜짐)일 때만 접어 둠 · 꺼져 있으면 18명 전체 표시 + 더 보기 버튼 숨김 */
-.tc-js .tc-grid:not(.is-open):not(.is-filtered) .tc-extra{display:none}
-html:not(.tc-js) .tc-more-wrap{display:none}
-.tc-more-wrap{margin:34px 0 0;text-align:center}
-/* [671차] 지도 과목 필터: 프로필에 적힌 지도 과목 기준(data-subjects) · 기존 '선생님 더 보기' 버튼 모양 재사용 */
-.tc-filter{margin:0 0 24px}
-.tc-filter-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.tc-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid #d9cdb6;border-radius:999px;background:#fff;color:#102a4b;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.tc-chip:hover{border-color:#102a4b}
-.tc-chip[aria-pressed="true"]{background:#102a4b;border-color:#102a4b;color:#fff}
-.tc-chip:focus-visible{outline:3px solid #295fe7;outline-offset:3px}
-.tc-filter-status{margin:12px 0 0;font-size:14px;color:#536783}
-.tc-filter-status strong{color:#102a4b}
-.tc-card[hidden]{display:none!important}
-.tc-more{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1px solid #d9cdb6;border-radius:999px;background:#fff;color:#102a4b;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:.2s}
-.tc-more:hover{background:#102a4b;border-color:#102a4b;color:#fff}
-.tc-more-ico{display:inline-block;transition:transform .2s}
-.tc-more[aria-expanded="true"] .tc-more-ico{transform:rotate(180deg)}
-.tc-slide-btn:focus-visible,.tc-grid:focus-visible,.tc-bottom-btn:focus-visible,.tc-crumb a:focus-visible,.tc-more:focus-visible{outline:3px solid #295fe7;outline-offset:3px}
-@media (min-width:1200px){
-  .tc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  .tc-portrait{height:190px}
-  .tc-body{padding:18px 16px 20px}
-  .tc-name{font-size:18px}
-  .tc-facts{gap:6px}
-}
-@media (max-width:640px){
-  .tc-hero{padding:40px 0 36px}
-  .tc-lead{font-size:18px;line-height:1.65;max-width:34ch}
-  .tc-notice{font-size:12.5px}
-  .tc-list{padding:31px 0 65px}
-  .tc-intro{align-items:flex-start;margin-bottom:16px}
-  .tc-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin:0 0 14px}
-  .tc-slide-btn{width:40px;height:40px;border:1px solid #dbe2e9;border-radius:50%;background:#fff;color:#183250;font-size:24px;line-height:1;cursor:pointer;padding:0}
-  .tc-slide-btn:disabled{opacity:.3;cursor:default}
-  .tc-pos{min-width:58px;text-align:center;font-size:14px;font-weight:700;color:#536783;font-variant-numeric:tabular-nums}
-  .tc-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:2px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .tc-grid::-webkit-scrollbar{display:none}
-  .tc-card{flex:0 0 calc(100% - 4px);scroll-snap-align:start;scroll-snap-stop:always;box-shadow:0 5px 15px rgba(33,59,88,.07)}
-  .tc-portrait{height:240px}
-  .tc-js .tc-grid:not(.is-open):not(.is-filtered) .tc-extra{display:flex}
-  .tc-more-wrap{display:none}
-  .tc-filter{margin-bottom:18px}
-  .tc-filter-list{gap:7px}
-  .tc-chip{min-height:38px;padding:0 14px;font-size:14px}
-  .tc-bottom{flex-direction:column;align-items:stretch;text-align:center}
-  .tc-bottom-btn{width:100%;min-width:0}
-}
-@media (prefers-reduced-motion:reduce){.tc-grid{scroll-behavior:auto}}
-</style>
 </head>
-<body>
-
-
+<body class="page-teachers">
+<a class="skip-link" href="#ttList">선생님 목록으로 건너뛰기</a>
+<!-- [811차] tools/teachers/build.mjs 생성 · 직접 수정 금지(데이터 tools/teachers/teachers.json) · [738차] 기존 18명 학력·경력·자격은 운영자 확인 실제 정보(성함만 변경) — 운영자 승인 없이 삭제·축소·변경 금지 -->
 <header class="sig-header">
   <div class="container sig-nav">
     <a href="./" class="sig-logo" aria-label="과외마루 홈">
       <img src="images/logo.webp" alt="과외마루 로고">
     </a>
-    <nav class="sig-menu" aria-label="주 메뉴">
+    <nav class="sig-menu tt-menu" aria-label="주 메뉴">
       <a href="tutoring/">1:1과외수업</a>
+      <a href="teachers.html" aria-current="page">선생님 소개</a>
       <a href="area/">지역별 과외</a>
-      <a href="ged/index.html">검정고시</a>
-      <a href="conversation/index.html">원어민회화</a>
-      <a href="/coding/">코딩</a>
-      <a href="learning/index.html">학습정보</a>
+      <a href="ged/">검정고시</a>
+      <a href="conversation/">회화전문</a>
+      <a href="coding/">코딩천재</a>
+      <a href="learning/">학습정보</a>
     </nav>
     <button class="sig-mobile-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sigMobileMenu">
       <span></span><span></span><span></span>
@@ -135,217 +52,482 @@ html:not(.tc-js) .tc-more-wrap{display:none}
   </div>
   <nav class="sig-mobile-menu" id="sigMobileMenu" aria-label="모바일 메뉴">
     <a href="tutoring/">1:1과외수업</a>
+    <a href="teachers.html" aria-current="page">선생님 소개</a>
     <a href="area/">지역별 과외</a>
-    <a href="ged/index.html">검정고시</a>
-    <a href="conversation/index.html">원어민회화</a>
-    <a href="/coding/">코딩</a>
-    <a href="learning/index.html">학습정보</a>
+    <a href="ged/">검정고시</a>
+    <a href="conversation/">회화전문</a>
+    <a href="coding/">코딩천재</a>
+    <a href="learning/">학습정보</a>
     <a class="sig-mobile-cta" href="consult.html">무료 상담 신청</a>
   </nav>
 </header>
 
 <main id="top">
-
-<section class="tc-hero">
+<section class="tt-hero">
   <div class="container">
-    <ol class="tc-crumb">
-      <li><a href="./">홈</a></li>
-      <li aria-current="page">선생님 소개</li>
-    </ol>
-    <p class="tc-eyebrow">OUR TEACHERS</p>
-    <h1>좋은 선생님을 만나는 것부터,<br>변화는 시작됩니다.</h1>
-    <p class="tc-lead">학력과 지도 경험, 수업 스타일을 비교하고 우리 아이에게 맞는 선생님을 찾아보세요.</p>
-    <p class="tc-notice">※ 선생님 프로필 이미지(AI 생성)와 성함은 개인정보 보호를 위해 예시로 표시됩니다. 실제 배정 선생님은 상담 시 학력·경력·수업 스타일을 자세히 안내해 드릴게요.</p><!-- [738차] 운영자 확인: 18명 학력·경력·자격·지도 경험은 실제 정보 → 735차 삭제분을 735차 이전 원문 그대로 복원 · 이미지(AI 생성)·성함(예시) 고지만 유지 · 운영자 승인 없이 프로필 삭제·축소·변경 금지 -->
+    <ol class="tt-crumb"><li><a href="./">홈</a></li><li aria-current="page">선생님 소개</li></ol>
+    <h1>성적보다 먼저,<br>우리 아이를 이해하는 선생님</h1>
+    <p class="tt-lead">공부가 어려운 이유도, 이해하는 속도도 학생마다 다릅니다. 아이의 현재 수준과 성향에 맞는 선생님을 만나보세요.</p>
+    <a class="tt-cta" href="consult.html">우리 아이에게 맞는 선생님 추천받기</a>
   </div>
 </section>
 
-<section class="tc-list" aria-labelledby="tcListTitle">
+<section class="tt-list" id="ttList" aria-labelledby="ttListTitle">
   <div class="container">
-    <div class="tc-intro">
-      <div>
-        <h2 id="tcListTitle">과외마루 선생님 소개</h2>
-        <p>찾으시는 과목을 선택해 선생님의 프로필을 살펴보세요.</p><!-- [672차] 671차 과목 필터에 맞춰 소개 문구 교체(이전: 과목별 구분 없이 한눈에 살펴보는 전문 선생님 프로필) -->
+    <div class="tt-listhead">
+      <h2 id="ttListTitle" class="tt-h2">과외마루 선생님 소개</h2>
+      <button type="button" class="tt-findbtn" id="ttFind" aria-expanded="false" aria-controls="ttFilter" hidden>내게 맞는 선생님 찾기 <span class="tt-findsum" id="ttFilterSum"></span></button>
+    </div>
+    <p class="tt-notice">선생님의 개인정보 및 초상권 보호를 위해 성함은 일부 변경하거나 비공개 처리했으며, 프로필 이미지는 실제 사진을 대신한 AI 생성 이미지입니다.</p>
+    <div class="tt-filter" id="ttFilter" hidden>
+      <div class="tt-filter-in">
+        <div class="tt-fg" role="group" aria-labelledby="tt-fg-subjects">
+          <p class="tt-fg-t" id="tt-fg-subjects">과목</p>
+          <div class="tt-fg-list">
+            <button type="button" class="tt-chip" data-group="subjects" data-value="" aria-pressed="true">전체</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="국어" aria-pressed="false">국어</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="영어" aria-pressed="false">영어</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="수학" aria-pressed="false">수학</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="과학" aria-pressed="false">과학</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="사회" aria-pressed="false">사회</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="논술" aria-pressed="false">논술</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="코딩" aria-pressed="false">코딩</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="영어회화" aria-pressed="false">영어회화</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="일본어" aria-pressed="false">일본어</button>
+            <button type="button" class="tt-chip" data-group="subjects" data-value="검정고시" aria-pressed="false">검정고시</button>
+          </div>
+        </div>
+        <div class="tt-fg" role="group" aria-labelledby="tt-fg-grades">
+          <p class="tt-fg-t" id="tt-fg-grades">학년</p>
+          <div class="tt-fg-list">
+            <button type="button" class="tt-chip" data-group="grades" data-value="" aria-pressed="true">전체</button>
+            <button type="button" class="tt-chip" data-group="grades" data-value="초등" aria-pressed="false">초등</button>
+            <button type="button" class="tt-chip" data-group="grades" data-value="중등" aria-pressed="false">중등</button>
+            <button type="button" class="tt-chip" data-group="grades" data-value="고등" aria-pressed="false">고등</button>
+            <button type="button" class="tt-chip" data-group="grades" data-value="성인" aria-pressed="false">성인</button>
+          </div>
+        </div>
+        <div class="tt-fg" role="group" aria-labelledby="tt-fg-concerns">
+          <p class="tt-fg-t" id="tt-fg-concerns">학습 고민</p>
+          <div class="tt-fg-list">
+            <button type="button" class="tt-chip" data-group="concerns" data-value="" aria-pressed="true">전체</button>
+            <button type="button" class="tt-chip" data-group="concerns" data-value="기초 보완" aria-pressed="false">기초 보완</button>
+            <button type="button" class="tt-chip" data-group="concerns" data-value="중하위권" aria-pressed="false">중하위권</button>
+            <button type="button" class="tt-chip" data-group="concerns" data-value="내신 대비" aria-pressed="false">내신 대비</button>
+            <button type="button" class="tt-chip" data-group="concerns" data-value="수능 대비" aria-pressed="false">수능 대비</button>
+            <button type="button" class="tt-chip" data-group="concerns" data-value="공부 습관" aria-pressed="false">공부 습관</button>
+            <button type="button" class="tt-chip" data-group="concerns" data-value="학습 동기" aria-pressed="false">학습 동기</button>
+          </div>
+        </div>
+        <div class="tt-fg" role="group" aria-labelledby="tt-fg-methods">
+          <p class="tt-fg-t" id="tt-fg-methods">수업 방식</p>
+          <div class="tt-fg-list">
+            <button type="button" class="tt-chip" data-group="methods" data-value="" aria-pressed="true">전체</button>
+            <button type="button" class="tt-chip" data-group="methods" data-value="방문" aria-pressed="false">방문</button>
+            <button type="button" class="tt-chip" data-group="methods" data-value="화상" aria-pressed="false">화상</button>
+          </div>
+        </div>
+        <button type="button" class="tt-reset" id="ttReset">필터 초기화</button>
       </div>
     </div>
-    <!-- [671차] 지도 과목 필터 · 과목 = 각 프로필에 적힌 지도 과목만(카드 data-subjects) · 지도 과목이 적혀 있지 않은 프로필(09·11·12·15)은 '전체'에서만 표시 · 자바스크립트가 꺼져 있으면 hidden 그대로(전체 목록만 보임) -->
-    <div class="tc-filter" id="tcFilter" hidden>
-      <ul class="tc-filter-list" role="group" aria-label="지도 과목으로 선생님 보기">
-        <li><button type="button" class="tc-chip" data-subject="" aria-pressed="true" aria-controls="tcGrid">전체</button></li>
-        <li><button type="button" class="tc-chip" data-subject="국어" aria-pressed="false" aria-controls="tcGrid">국어</button></li>
-        <li><button type="button" class="tc-chip" data-subject="영어" aria-pressed="false" aria-controls="tcGrid">영어</button></li>
-        <li><button type="button" class="tc-chip" data-subject="수학" aria-pressed="false" aria-controls="tcGrid">수학</button></li>
-        <li><button type="button" class="tc-chip" data-subject="과학" aria-pressed="false" aria-controls="tcGrid">과학</button></li>
-        <li><button type="button" class="tc-chip" data-subject="사회" aria-pressed="false" aria-controls="tcGrid">사회</button></li>
-        <li><button type="button" class="tc-chip" data-subject="논술" aria-pressed="false" aria-controls="tcGrid">논술</button></li>
-        <li><button type="button" class="tc-chip" data-subject="회화" aria-pressed="false" aria-controls="tcGrid">회화</button></li>
-        <li><button type="button" class="tc-chip" data-subject="검정고시" aria-pressed="false" aria-controls="tcGrid">검정고시</button></li>
-      </ul>
-      <p class="tc-filter-status" id="tcFilterStatus" role="status" aria-live="polite"><strong>전체</strong> 선생님 프로필을 보고 있어요.</p>
+    <p class="tt-count" id="ttCount" role="status" aria-live="polite">선생님 33명</p>
+    <div class="tt-grid" id="ttGrid">
+      <article class="tt-card" id="teacher-t001" data-id="t001" data-subjects="검정고시" data-grades="초등 중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t001.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="eager" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">한*서 선생님</h3>
+          <p class="tt-subj">검정고시</p>
+          <ul class="tt-facts"><li>서울대학교 경영학과 졸업</li><li>현대고등학교 졸업 · 상위권 학습전략 지도</li><li>초등~고3 · 검정고시 전과목</li></ul>
+          <p class="tt-line">학생 목표에 맞춰 공부 계획과 실전 문제 해결을 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t001" data-consult-subject="검정고시">무료 시범수업 상담하기<span class="tt-sr"> — 한*서 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t002" data-id="t002" data-subjects="영어 영어회화 검정고시" data-grades="초등 중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t002.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="eager" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">김*승 선생님</h3>
+          <p class="tt-subj">영어 · 영어회화 · 검정고시</p>
+          <ul class="tt-facts"><li>이화여자대학교 국제학 전공</li><li>해외영업 · 한국마사회 한영 통역 경험</li><li>초등~고3 영어 · 회화 · 검정고시</li></ul>
+          <p class="tt-line">실제 커뮤니케이션 경험을 바탕으로 영어를 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t002" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 김*승 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t003" data-id="t003" data-subjects="국어 논술" data-grades="중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t003.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="eager" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">박*현 선생님</h3>
+          <p class="tt-subj">국어 · 논술</p>
+          <ul class="tt-facts"><li>고려대학교 어문계열 졸업</li><li>언론사 기자 20년 · 데스크·취재팀장 경력</li><li>중1~고2 국어 · 논술 · 구술면접</li></ul>
+          <p class="tt-line">지문 구조 분석과 오답·요약 노트로 독해력을 기릅니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t003" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 박*현 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t004" data-id="t004" data-subjects="수학 과학" data-grades="초등 중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t004.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="eager" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">안*영 선생님</h3>
+          <p class="tt-subj">수학 · 과학</p>
+          <ul class="tt-facts"><li>서울여자대학교 수학과 졸업</li><li>성적 수준별 맞춤 학습 지도</li><li>초·중 수학 · 초·중·고 과학</li></ul>
+          <p class="tt-line">기초 원리부터 응용·심화까지 수준에 맞게 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t004" data-consult-subject="수학">무료 시범수업 상담하기<span class="tt-sr"> — 안*영 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t005" data-id="t005" data-subjects="국어 영어 수학 검정고시" data-grades="중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t005.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">정*윤 선생님</h3>
+          <p class="tt-subj">국어 · 영어 · 수학 · 검정고시</p>
+          <ul class="tt-facts"><li>AI 수학·국어·독서 수업 운영</li><li>중·고등 국어·영어·수학 · 검정고시</li></ul>
+          <p class="tt-line">교과서·기출·모의고사를 토대로 개인별 약점을 보완합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t005" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 정*윤 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t006" data-id="t006" data-subjects="영어 영어회화 검정고시" data-grades="초등 중등 고등" data-concerns="기초 보완" data-methods="">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t006.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">하*선 선생님</h3>
+          <p class="tt-subj">영어 · 영어회화 · 검정고시</p>
+          <ul class="tt-facts"><li>대구대학교 영어교육 전공</li><li>초·중등 학원 10년 이상 · 방과후 강사 11년</li><li>초등~고3 영어 · 회화 · 검정고시</li></ul>
+          <p class="tt-line">영어의 기초부터 눈높이에 맞춰 단계별로 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t006" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 하*선 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t007" data-id="t007" data-subjects="수학" data-grades="초등 중등 고등" data-concerns="내신 대비" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t007.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">서*아 선생님</h3>
+          <p class="tt-subj">수학</p>
+          <ul class="tt-facts"><li>한양대학교 응용수학과 전공</li><li>초·중·고 수학 과외 및 학습지도 경험</li><li>수학 내신 · 학습 계획 관리</li></ul>
+          <p class="tt-line">질문 중심의 쌍방향 수업으로 개념 이해를 돕습니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t007" data-consult-subject="수학">무료 시범수업 상담하기<span class="tt-sr"> — 서*아 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t008" data-id="t008" data-subjects="국어 영어 영어회화" data-grades="중등 고등" data-concerns="공부 습관" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t008.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">최*영 선생님</h3>
+          <p class="tt-subj">국어 · 영어 · 영어회화</p>
+          <ul class="tt-facts"><li>고려대학교 세종캠퍼스 경제정책학 전공</li><li>통역 10년 · 영어회화 강의 2년 · 미국 유학</li><li>중등~고2 국어·영어 · 회화</li></ul>
+          <p class="tt-line">수업·과제·피드백을 연결해 꾸준한 학습습관을 돕습니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t008" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 최*영 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t009" data-id="t009" data-subjects="" data-grades="초등 중등 고등" data-concerns="내신 대비" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t009.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">장*원 선생님</h3>
+          <p class="tt-subj">지도 과목은 상담 시 안내</p>
+          <ul class="tt-facts"><li>수학과 전공</li><li>학원·과외 지도 경력 20년</li><li>초등 사고력 · 중·고등 내신</li></ul>
+          <p class="tt-line">즐겁게 공부하며 모르는 문제를 끝까지 함께 풉니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t009">무료 시범수업 상담하기<span class="tt-sr"> — 장*원 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t010" data-id="t010" data-subjects="영어" data-grades="중등 고등" data-concerns="내신 대비" data-methods="">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t010.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">신*하 선생님</h3>
+          <p class="tt-subj">영어</p>
+          <ul class="tt-facts"><li>고양외고 · 대학 어문계열 졸업</li><li>쓰리제이에듀 2년 · 입시 컨설팅 1년</li><li>중·고등 영어 · 수행평가 · 진로상담</li></ul>
+          <p class="tt-line">학부모와 소통하며 내신·학습방향을 함께 관리합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t010" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 신*하 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t011" data-id="t011" data-subjects="" data-grades="" data-concerns="" data-methods="방문 화상">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t011.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">이*진 선생님</h3>
+          <p class="tt-subj">지도 과목은 상담 시 안내</p>
+          <ul class="tt-facts"><li>상명대학교 국어교육과 졸업</li><li>국어교육 전공 · 방문·화상수업 가능</li><li>수행평가 · 온라인 독서실 · 3자 소통</li></ul>
+          <p class="tt-line">학생 반응에 맞춰 쉽게 설명하고 학습 현황을 공유합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t011">무료 시범수업 상담하기<span class="tt-sr"> — 이*진 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t012" data-id="t012" data-subjects="" data-grades="" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t012.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">윤*희 선생님</h3>
+          <p class="tt-subj">지도 과목은 상담 시 안내</p>
+          <ul class="tt-facts"><li>수업 후 학습·과제 공유 및 오답관리</li><li>취약 단원 관리 · 학부모 피드백</li></ul>
+          <p class="tt-line">“못 풀겠어요”를 “한번 풀어볼게요”로 바꾸는 수업.</p>
+          <a class="tt-consult" href="consult.html?teacher=t012">무료 시범수업 상담하기<span class="tt-sr"> — 윤*희 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t013" data-id="t013" data-subjects="사회 수학" data-grades="" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t013.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">오*민 선생님</h3>
+          <p class="tt-subj">사회 · 수학</p>
+          <ul class="tt-facts"><li>경제 자격증 강의 경험</li><li>경제·사회문화 자료 해석 · 수학 지도</li></ul>
+          <p class="tt-line">개념의 원리와 도표·그래프 해석력을 함께 기릅니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t013" data-consult-subject="사회·한국사">무료 시범수업 상담하기<span class="tt-sr"> — 오*민 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t014" data-id="t014" data-subjects="영어 검정고시" data-grades="" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t014.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">안*민 선생님</h3>
+          <p class="tt-subj">영어 · 검정고시</p>
+          <ul class="tt-facts"><li>고졸 검정고시 합격 · 국어·영어·수학 각 100점</li><li>수능 영어 1등급 · 외고·특목고 입시 학습 경험</li><li>학원·개인과외 지도 경력 · 취약점 맞춤 지도</li></ul>
+          <p class="tt-line">직접 경험한 시험 대비 노하우를 바탕으로 영어·검정고시 학습을 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t014" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 안*민 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t015" data-id="t015" data-subjects="" data-grades="초등 중등 고등" data-concerns="내신 대비 수능 대비" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t015.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">조*빈 선생님</h3>
+          <p class="tt-subj">지도 과목은 상담 시 안내</p>
+          <ul class="tt-facts"><li>부경대학교 인문학 전공</li><li>수능 국어 1등급 · TOEIC 900점 이상</li><li>초등~고3 · 내신·수능 대비</li></ul>
+          <p class="tt-line">학교별 진도와 수행평가, 숙제·학습계획을 관리합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t015">무료 시범수업 상담하기<span class="tt-sr"> — 조*빈 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t016" data-id="t016" data-subjects="영어 영어회화" data-grades="초등 중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t016.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">권*주 선생님</h3>
+          <p class="tt-subj">영어 · 영어회화</p>
+          <ul class="tt-facts"><li>서울대학교 대학원 의학과 석사</li><li>필리핀 약 13년 거주 · TOEIC 990 · OPIc AL</li><li>초등~고3 영어 · 실용회화</li></ul>
+          <p class="tt-line">독해·어휘·쓰기와 자신 있게 말하는 영어를 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t016" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 권*주 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t017" data-id="t017" data-subjects="검정고시" data-grades="" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t017.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">김*은 선생님</h3>
+          <p class="tt-subj">검정고시</p>
+          <ul class="tt-facts"><li>AI 관련 학과 전공</li><li>한국영상대학교 전임교수 및 대학 강의 경력</li><li>AI 디지털튜터·검정고시·진로 코칭</li></ul>
+          <p class="tt-line">다과목 학습과 수행평가, 학생별 학습 방향을 함께 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t017" data-consult-subject="검정고시">무료 시범수업 상담하기<span class="tt-sr"> — 김*은 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t018" data-id="t018" data-subjects="국어 사회" data-grades="중등 고등" data-concerns="" data-methods="화상">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t018.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">임*연 선생님</h3>
+          <p class="tt-subj">국어 · 사회</p>
+          <ul class="tt-facts"><li>국어 지도 경력 4년 이상</li><li>다양한 학년과 성적대의 학생 지도</li><li>중등~고3 국어 · 화상 국어·사회</li></ul>
+          <p class="tt-line">독서·문학·화법과 작문을 영역별로 지도합니다.</p>
+          <a class="tt-consult" href="consult.html?teacher=t018" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 임*연 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t020" data-id="t020" data-subjects="국어" data-grades="중등 고등" data-concerns="내신 대비 수능 대비" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t020.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">김*영 선생님</h3>
+          <p class="tt-subj">국어</p>
+          <ul class="tt-facts"><li>서울 소재 대학 국어국문학과 졸업</li><li>국어 전문 지도 경력 7년</li><li>중고등 내신·모의고사 지도</li></ul>
+          <p class="tt-line">기출 분석과 영역별 균형 학습으로 국어 실력을 다집니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>추가 학력·경력</h4><ul><li>문법 방학 특강·고2 수능 대비 지도</li></ul></div><div class="tt-x"><h4>지도 가능 학년</h4><p>중등 · 고등</p></div><div class="tt-x"><h4>수업 스타일</h4><p>문학, 비문학, 문법, 독서를 한쪽으로 치우치지 않게 지도하고, 기출문제를 분석해 자주 나오는 문제 유형을 익힙니다.</p><p>글을 읽고 이해하는 힘(문해력)을 함께 키우며, 칭찬과 부드러운 조언으로 부담 없이 질문할 수 있는 분위기를 만듭니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>내신과 모의고사를 함께 준비하는 중고등학생</li><li>방학 동안 국어 문법을 정리하고 싶은 학생</li><li>고2부터 수능 국어를 준비하려는 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>기출문제 분석으로 약한 유형 확인</li><li>문학·비문학·문법·독서 영역별 균형 점검</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t020" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 김*영 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t021" data-id="t021" data-subjects="국어 논술" data-grades="고등" data-concerns="기초 보완 수능 대비 공부 습관" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t021.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">정*하 선생님</h3>
+          <p class="tt-subj">국어 · 논술</p>
+          <ul class="tt-facts"><li>인하대학교 수석입학</li><li>국어국문학·창작학 복수전공</li><li>국어·논술 전문강사 23년차</li></ul>
+          <p class="tt-line">학생·학부모와 소통하며 독해력과 공부 습관을 함께 관리합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>지도 가능 학년</h4><p>고등</p></div><div class="tt-x"><h4>자격증 및 주요 이력</h4><ul><li>TLC 청소년 학습코칭 3급</li></ul></div><div class="tt-x"><h4>수업 스타일</h4><p>기초가 부족한 학생부터 상위권 학생까지 현재 수준에 맞춰 단계를 나누어 지도합니다.</p><p>수능과 모의고사 독해를 집중적으로 관리하며, 꼼꼼하면서도 재미있게 수업을 진행합니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>국어 기초를 처음부터 다시 잡고 싶은 학생</li><li>수능·모의고사 독해에서 시간이 부족한 고등학생</li><li>논술 준비가 필요한 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>학생·학부모·선생님이 함께 소통하는 공부 습관 관리</li><li>수능·모의고사 독해 집중 관리</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t021" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 정*하 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t023" data-id="t023" data-subjects="국어 영어" data-grades="중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t023.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">나*랑 선생님</h3>
+          <p class="tt-subj">국어 · 영어</p>
+          <ul class="tt-facts"><li>국어국문학과 졸업</li><li>한국어 교원과정 수료</li><li>중1~고3 국어·영어 지도</li></ul>
+          <p class="tt-line">학생의 마음과 학습 속도를 살피며 중1~고3 국어·영어를 지도합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>지도 가능 학년</h4><p>중등 · 고등</p></div><div class="tt-x"><h4>자격증 및 주요 이력</h4><ul><li>심리분석사 1급</li><li>다문화심리상담사 1급</li></ul></div><div class="tt-x"><h4>수업 스타일</h4><p>중고등 입시 흐름에 맞춰 학습을 관리하고, 학생의 마음과 학습 속도를 고려해 수업 속도를 조절합니다.</p><blockquote>“지치지 않게, 놓치지 않게. 아이의 마음을 먼저 살피는, 조용하지만 든든한 선생님이 되고 싶습니다.”</blockquote></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>차분하게 자기 속도에 맞춰 배우고 싶은 중고등학생</li><li>국어와 영어를 함께 관리받고 싶은 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>중고등 입시 흐름에 맞춘 학습 관리</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t023" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 나*랑 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t024" data-id="t024" data-subjects="국어" data-grades="" data-concerns="기초 보완 학습 동기" data-methods="">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t024.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">김*수 선생님</h3>
+          <p class="tt-subj">국어</p>
+          <ul class="tt-facts"><li>국문과 졸업</li><li>정교사 2급 자격증</li></ul>
+          <p class="tt-line">테스트 수업으로 강점과 약점을 먼저 확인하고 맞춤 커리큘럼을 짭니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>수업 스타일</h4><p>테스트 수업에서 학생의 강점과 약점을 세밀하게 파악한 뒤, 학생에게 맞춘 커리큘럼으로 수업을 구성합니다.</p><p>국어에 흥미를 느낄 수 있도록 지도하고, 기초가 부족한 학생이 학습 자신감을 얻도록 돕습니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>국어 기초가 부족해 자신감이 떨어진 학생</li><li>국어에 흥미를 붙이고 싶은 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>테스트 수업으로 강점·약점 파악</li><li>학생별 맞춤 커리큘럼 운영</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t024" data-consult-subject="국어">무료 시범수업 상담하기<span class="tt-sr"> — 김*수 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t026" data-id="t026" data-subjects="수학 영어 과학" data-grades="초등 중등 고등" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t026.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">김*수 선생님</h3>
+          <p class="tt-subj">수학 · 영어 · 과학</p>
+          <ul class="tt-facts"><li>고려대학교 생명공학 전공 졸업(장학금 수혜)</li><li>개인과외 지도 경력 약 6~7년</li><li>중고등 영어·수학·과학 지도</li></ul>
+          <p class="tt-line">공식 암기보다 원리와 사고력을 중심으로 수학을 설명합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>추가 학력·경력</h4><ul><li>초중고 수준별 수학 지도</li></ul></div><div class="tt-x"><h4>지도 가능 학년</h4><p>초등 · 중등 · 고등</p></div><div class="tt-x"><h4>수업 스타일</h4><p>공식을 외우게 하기보다 원리와 수학적 사고력을 중심으로 설명합니다.</p><p>학생별 취약 단원을 분석해 개념 이해에서 유형별 문제, 심화 학습까지 단계적으로 이어 갑니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>공식을 외워도 응용 문제에서 막히는 학생</li><li>수학과 함께 영어·과학 관리가 필요한 중고등학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>학생별 취약 단원 분석</li><li>개념 → 유형별 문제 → 심화 단계별 진행</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t026" data-consult-subject="수학">무료 시범수업 상담하기<span class="tt-sr"> — 김*수 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t027" data-id="t027" data-subjects="영어 수학" data-grades="초등 중등 고등" data-concerns="학습 동기" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t027.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">배*진 선생님</h3>
+          <p class="tt-subj">영어 · 수학</p>
+          <ul class="tt-facts"><li>초중고 학원 강사 경력</li><li>캐나다 거주 경험</li></ul>
+          <p class="tt-line">눈높이에 맞춘 단계별 설명으로 개념과 응용력을 함께 키웁니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>지도 가능 학년</h4><p>초등 · 중등 · 고등</p></div><div class="tt-x"><h4>수업 스타일</h4><p>학생 눈높이에 맞춰 개념을 단계별로 설명하고, 개념과 응용력을 함께 키우는 수업을 합니다.</p><p>캐나다 거주 경험을 살려 실생활 영어도 지도할 수 있습니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>영어와 수학을 함께 배우고 싶은 초중고 학생</li><li>칭찬과 피드백으로 힘을 얻는 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>오답 원인 분석과 맞춤형 수업</li><li>칭찬과 피드백으로 학습 동기 관리</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t027" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 배*진 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t028" data-id="t028" data-subjects="수학" data-grades="초등 중등 고등" data-concerns="공부 습관" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t028.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">이*숙 선생님</h3>
+          <p class="tt-subj">수학</p>
+          <ul class="tt-facts"><li>국제중학교·국제고등학교 졸업</li><li>초중고 수학 지도(초중등 수학 전문)</li><li>유럽 해외봉사 1년</li></ul>
+          <p class="tt-line">다정한 소통으로 틀리는 과정에서도 배우는 수학 수업을 합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>지도 가능 학년</h4><p>초등 · 중등 · 고등</p></div><div class="tt-x"><h4>수업 스타일</h4><p>틀리는 과정을 성장의 기회로 삼는 수업을 지향합니다.</p><p>학생과 친근하고 다정하게 소통하며 스스로 공부하는 습관을 기르도록 돕습니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>수학에 부담을 느끼는 초중등 학생</li><li>스스로 공부하는 습관이 필요한 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>자기주도학습 습관 형성</li><li>학부모와 정기적인 소통</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t028" data-consult-subject="수학">무료 시범수업 상담하기<span class="tt-sr"> — 이*숙 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t032" data-id="t032" data-subjects="영어" data-grades="" data-concerns="기초 보완" data-methods="">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t032.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">임*진 선생님</h3>
+          <p class="tt-subj">영어</p>
+          <ul class="tt-facts"><li>English Immersion School 출신</li><li>CANADA TESOL</li></ul>
+          <p class="tt-line">학생의 성향과 실력에 맞춰 기초 영어와 영어독서를 지도합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>자격증 및 주요 이력</h4><ul><li>PHONICS 지도사 자격증</li><li>영어독서 지도사 자격증</li><li>TOEIC 고득점</li><li>OPIc AL</li></ul></div><div class="tt-x"><h4>수업 스타일</h4><p>아이들의 눈높이를 고려해 수업하고, 학생의 성향과 실력에 맞춰 영어를 지도합니다.</p><p>기초 영어와 영어독서 지도에 강점이 있습니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>영어를 처음 시작하거나 기초가 필요한 학생</li><li>영어독서 습관을 들이고 싶은 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>성향과 실력에 맞춘 수업 구성</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t032" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 임*진 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t033" data-id="t033" data-subjects="영어 영어회화" data-grades="" data-concerns="중하위권 기초 보완" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t033.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">권*민 선생님</h3>
+          <p class="tt-subj">영어 · 영어회화</p>
+          <ul class="tt-facts"><li>미국 Illinois State University 석사</li><li>미국 Delta State University 학사</li></ul>
+          <p class="tt-line">쉬운 예문과 시각 자료로 이해도와 속도에 맞춰 단계별로 수업합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>수업 스타일</h4><p>이해도와 학습 속도에 맞춰 단계별로 수업하고, 쉬운 예문과 시각 자료를 활용해 설명합니다.</p><p>기초회화부터 생활영어까지 수업할 수 있습니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>중하위권에서 영어 기초를 다시 잡고 싶은 학생</li><li>기초 영어회화와 생활영어를 배우고 싶은 학습자</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>과제 진행 상황을 꼼꼼하게 점검</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t033" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 권*민 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t034" data-id="t034" data-subjects="영어" data-grades="초등 중등 고등" data-concerns="내신 대비 수능 대비" data-methods="">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t034.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">조*현 선생님</h3>
+          <p class="tt-subj">영어</p>
+          <ul class="tt-facts"><li>서울 소재 대학교 졸업</li><li>영어 지도 경력 6년</li><li>초중고 영어 내신·수능 대비 지도</li></ul>
+          <p class="tt-line">단권화와 반복 학습, 매 수업 학습 리포트로 내신·수능 영어를 관리합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>지도 가능 학년</h4><p>초등 · 중등 · 고등</p></div><div class="tt-x"><h4>자격증 및 주요 이력</h4><ul><li>수능 영어 1등급</li></ul></div><div class="tt-x"><h4>수업 스타일</h4><p>교재를 단권화하고 반복 학습으로 개념을 굳힙니다. 문법은 개념을 정리한 뒤 구술 테스트로 확인합니다.</p><p>어휘는 반복 학습과 암기 방법을 함께 지도하고, 독해는 오답노트와 지문 분석으로 보완합니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>학교 내신 영어를 꼼꼼하게 준비하려는 학생</li><li>수능 영어 독해를 체계적으로 연습하려는 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>매 수업 후 학습 리포트 발송(진도·이해도·과제 이행·태도)</li><li>학교별 내신·부교재 관련 자료 제공</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t034" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 조*현 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t036" data-id="t036" data-subjects="영어" data-grades="" data-concerns="중하위권 학습 동기" data-methods="화상">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t036.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">박*미 선생님</h3>
+          <p class="tt-subj">영어</p>
+          <ul class="tt-facts"><li>동국대학교 영어영문학과 졸업</li><li>YBM 잉글루 영어 영재 학습관 지도 4년 이상</li><li>현대어학원 그룹수업 1년</li></ul>
+          <p class="tt-line">학생의 장점을 살려 약점을 채우는 화상 영어 수업을 합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>추가 학력·경력</h4><ul><li>논술학원 교육상담·지점관리 경험</li><li>학원 경력 6년 이상</li></ul></div><div class="tt-x"><h4>수업 방식</h4><p>화상 수업</p></div><div class="tt-x"><h4>수업 스타일</h4><p>학생의 장점을 활용해 약점을 보완하는 방식으로 수업합니다.</p><p>활발하고 친근하게 소통하며 중하위권 학생의 학습 동기를 끌어올리는 데 힘씁니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>영어에 흥미를 잃은 중하위권 학생</li><li>화상으로 영어 수업을 받고 싶은 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>학생의 장점을 활용한 약점 보완</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t036" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 박*미 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t037" data-id="t037" data-subjects="영어" data-grades="중등 고등" data-concerns="" data-methods="화상">
+        <div class="tt-ph" style="--bg:#e6f4f0"><img src="images/teachers/ai/t037.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">김*숙 선생님</h3>
+          <p class="tt-subj">영어</p>
+          <ul class="tt-facts"><li>영어교육 경력 6년 이상</li><li>로제타스톤 어학원 영어강사</li><li>도요새잉글리쉬 화상영어 전문강사</li></ul>
+          <p class="tt-line">어학원과 화상영어 강의 경험으로 중고등 영어와 TOEIC을 지도합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>추가 학력·경력</h4><ul><li>리딩스타캠퍼스 영어강사</li><li>교육 콘텐츠 연구개발 경험</li></ul></div><div class="tt-x"><h4>지도 가능 학년</h4><p>중등 · 고등</p></div><div class="tt-x"><h4>수업 방식</h4><p>화상 수업</p></div><div class="tt-x"><h4>수업 스타일</h4><p>중고등 영어를 전문으로 지도하며 TOEIC 수업도 할 수 있습니다.</p><p>어학원·화상영어 강의와 교육 콘텐츠 연구개발 경험을 수업에 활용합니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>화상으로 중고등 영어를 배우려는 학생</li><li>TOEIC 준비가 필요한 학습자</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t037" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 김*숙 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t038" data-id="t038" data-subjects="영어 코딩 검정고시" data-grades="중등 고등" data-concerns="기초 보완" data-methods="">
+        <div class="tt-ph" style="--bg:#eeeaf8"><img src="images/teachers/ai/t038.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">홍*대 선생님</h3>
+          <p class="tt-subj">영어 · 코딩 · 검정고시</p>
+          <ul class="tt-facts"><li>입시 및 어학원 경력 1년 이상</li><li>중고등 영어·코딩·검정고시 지도</li></ul>
+          <p class="tt-line">기초가 부족한 원인을 먼저 찾고 듣기·문법·어휘·독해를 고르게 지도합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>지도 가능 학년</h4><p>중등 · 고등</p></div><div class="tt-x"><h4>수업 스타일</h4><p>기초가 부족한 학생의 학습 문제를 먼저 분석하고, 듣기·문법·어휘·독해를 고르게 지도합니다.</p><p>기초 파닉스와 발음, 기출문제 해석과 문법 분석도 함께 다룹니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>영어 기초가 부족한 중고등학생</li><li>검정고시 영어를 준비하는 학생</li><li>영어와 함께 코딩을 배우고 싶은 학생</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>매 수업 어휘 테스트와 문법 복습</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t038" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 홍*대 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t039" data-id="t039" data-subjects="일본어" data-grades="성인" data-concerns="" data-methods="화상">
+        <div class="tt-ph" style="--bg:#f8f4ea"><img src="images/teachers/ai/t039.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">영*학 선생님</h3>
+          <p class="tt-subj">일본어</p>
+          <ul class="tt-facts"><li>나가사키대학교 NISP 과정 수료(교환학생)</li><li>일본어회화·자격증 지도 경력 10년</li><li>중학교 방과후 일본어 지도</li></ul>
+          <p class="tt-line">학습자 중심 소통으로 일본어 회화와 JLPT를 수준별로 지도합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>추가 학력·경력</h4><ul><li>학생·성인 JLPT 지도</li></ul></div><div class="tt-x"><h4>지도 가능 학년</h4><p>성인</p></div><div class="tt-x"><h4>수업 방식</h4><p>화상 수업</p></div><div class="tt-x"><h4>수업 스타일</h4><p>학습자 중심으로 소통하며 수준에 맞춰 회화와 자격증 준비를 지도합니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>JLPT를 준비하는 학생과 성인</li><li>일본어 회화를 화상으로 배우고 싶은 학습자</li></ul></div><div class="tt-x"><h4>학습 관리 방법</h4><ul><li>수준별 맞춤 지도</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t039" data-consult-subject="일본어">무료 시범수업 상담하기<span class="tt-sr"> — 영*학 선생님</span></a>
+        </div>
+      </article>
+      <article class="tt-card" id="teacher-t041" data-id="t041" data-subjects="영어" data-grades="" data-concerns="" data-methods="">
+        <div class="tt-ph" style="--bg:#e8f1fa"><img src="images/teachers/ai/t041.webp" alt="AI 생성 프로필 이미지(실제 선생님 사진 아님)" width="800" height="600" loading="lazy" decoding="async"></div>
+        <div class="tt-body">
+          <h3 class="tt-name">이*록 선생님</h3>
+          <p class="tt-subj">영어</p>
+          <ul class="tt-facts"><li>홍익대학교 사범대 영어교육과 졸업</li><li>대일외국어고등학교 출신</li><li>외국어고등학교 학생 멘토링 가능</li></ul>
+          <p class="tt-line">문법 원리와 독해 요령을 이해할 때까지 끈기 있게 지도합니다.</p>
+          <details class="tt-xbox">
+            <summary><span class="tt-x-open">수업 특징 더보기 <span aria-hidden="true">∨</span></span><span class="tt-x-close">접기 <span aria-hidden="true">∧</span></span></summary>
+            <div class="tt-xin"><div class="tt-x"><h4>자격증 및 주요 이력</h4><ul><li>중등학교 정교사 2급</li><li>평생교육사 2급</li></ul></div><div class="tt-x"><h4>수업 스타일</h4><p>문법 원리와 독해 요령, 발음 교정을 지도하며 영어를 근본부터 이해하도록 돕습니다.</p><p>학생이 이해할 때까지 끈기 있게 지도해 학습 자신감을 길러 줍니다.</p></div><div class="tt-x"><h4>이런 학생에게 추천합니다</h4><ul><li>문법을 원리부터 이해하고 싶은 학생</li><li>외국어고등학교에 다니는 학생</li></ul></div></div>
+          </details>
+          <a class="tt-consult" href="consult.html?teacher=t041" data-consult-subject="영어">무료 시범수업 상담하기<span class="tt-sr"> — 이*록 선생님</span></a>
+        </div>
+      </article>
     </div>
-    <div class="tc-controls" role="group" aria-label="선생님 프로필 넘기기">
-      <button type="button" class="tc-slide-btn" id="tcPrev" aria-label="이전 선생님" aria-controls="tcGrid">‹</button>
-      <span class="tc-pos" id="tcPos" aria-live="polite">1 / 18</span>
-      <button type="button" class="tc-slide-btn" id="tcNext" aria-label="다음 선생님" aria-controls="tcGrid">›</button>
+    <div class="tt-empty" id="ttEmpty" hidden>
+      <p>선택한 조건에 맞는 선생님 프로필이 아직 없습니다. 상담에서 학년·과목·일정을 확인해 맞는 선생님을 추천해 드릴게요.</p>
+      <a class="tt-cta is-line" href="consult.html">상담으로 선생님 추천받기</a>
     </div>
-    <!-- [323차] 프로필 이미지: AI 생성 이미지 6종(images/teachers/teacher-ai-01~06.webp)을 반복 사용 → 실제 선생님 사진이 아님. alt에도 실제 사진이 아님을 표시 -->
-    <!-- [323차-2] 성함은 대표 프로필용 예시 표기(시안 이름 그대로)이며 실제 선생님 이름이 아님 → 상단 안내문에 "예시로 표시" 명시 -->
-    <!-- [323차-3] 과목이 섞이도록 재배열(사진·이름·내용은 카드째 이동, 같은 사진이 한 줄·이웃 칸에 겹치지 않게) · 과목 분류 문구 삭제 · PC·태블릿은 8명만 먼저 보이고 9~18번째(tc-extra)는 '선생님 더 보기'로 펼침 · 모바일 슬라이드는 18명 전체 -->
-    <div class="tc-grid" id="tcGrid" aria-label="선생님 프로필">
-      <article class="tc-card" data-subjects="검정고시" aria-label="선생님 프로필 1 / 18">
-        <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 01</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">한*서 선생님</h3>
-          <ul class="tc-facts"><li>서울대학교 경영학과 졸업</li><li>현대고등학교 졸업 · 상위권 학습전략 지도</li><li>초등~고3 · 검정고시 전과목</li></ul>
-          <p class="tc-desc">학생 목표에 맞춰 공부 계획과 실전 문제 해결을 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="영어 회화 검정고시" aria-label="선생님 프로필 2 / 18">
-        <div class="tc-portrait" style="--bg:#e3eeea"><img src="images/teachers/teacher-ai-03.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 02</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">김*승 선생님</h3>
-          <ul class="tc-facts"><li>이화여자대학교 국제학 전공</li><li>해외영업 · 한국마사회 한영 통역 경험</li><li>초등~고3 영어 · 회화 · 검정고시</li></ul>
-          <p class="tc-desc">실제 커뮤니케이션 경험을 바탕으로 영어를 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="국어 논술" aria-label="선생님 프로필 3 / 18">
-        <div class="tc-portrait" style="--bg:#f2e5eb"><img src="images/teachers/teacher-ai-02.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 03</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">박*현 선생님</h3>
-          <ul class="tc-facts"><li>고려대학교 어문계열 졸업</li><li>언론사 기자 20년 · 데스크·취재팀장 경력</li><li>중1~고2 국어 · 논술 · 구술면접</li></ul>
-          <p class="tc-desc">지문 구조 분석과 오답·요약 노트로 독해력을 기릅니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="수학 과학" aria-label="선생님 프로필 4 / 18">
-        <div class="tc-portrait" style="--bg:#f8e9df"><img src="images/teachers/teacher-ai-06.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 04</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">안*영 선생님</h3>
-          <ul class="tc-facts"><li>서울여자대학교 수학과 졸업</li><li>성적 수준별 맞춤 학습 지도</li><li>초·중 수학 · 초·중·고 과학</li></ul>
-          <p class="tc-desc">기초 원리부터 응용·심화까지 수준에 맞게 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="국어 영어 수학 검정고시" aria-label="선생님 프로필 5 / 18">
-        <div class="tc-portrait" style="--bg:#e5ecf4"><img src="images/teachers/teacher-ai-05.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 05</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">정*윤 선생님</h3>
-          <ul class="tc-facts"><li>AI 수학·국어·독서 수업 운영</li><li>중·고등 국어·영어·수학 · 검정고시</li></ul>
-          <p class="tc-desc">교과서·기출·모의고사를 토대로 개인별 약점을 보완합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="영어 회화 검정고시" aria-label="선생님 프로필 6 / 18">
-        <div class="tc-portrait" style="--bg:#f2e5eb"><img src="images/teachers/teacher-ai-02.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 06</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">하*선 선생님</h3>
-          <ul class="tc-facts"><li>대구대학교 영어교육 전공</li><li>초·중등 학원 10년 이상 · 방과후 강사 11년</li><li>초등~고3 영어 · 회화 · 검정고시</li></ul>
-          <p class="tc-desc">영어의 기초부터 눈높이에 맞춰 단계별로 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="수학" aria-label="선생님 프로필 7 / 18">
-        <div class="tc-portrait" style="--bg:#e3eeea"><img src="images/teachers/teacher-ai-03.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 07</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">서*아 선생님</h3>
-          <ul class="tc-facts"><li>한양대학교 응용수학과 전공</li><li>초·중·고 수학 과외 및 학습지도 경험</li><li>수학 내신 · 학습 계획 관리</li></ul>
-          <p class="tc-desc">질문 중심의 쌍방향 수업으로 개념 이해를 돕습니다.</p>
-        </div>
-      </article>
-      <article class="tc-card" data-subjects="국어 영어 회화" aria-label="선생님 프로필 8 / 18">
-        <div class="tc-portrait" style="--bg:#efe8f8"><img src="images/teachers/teacher-ai-04.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 08</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">최*영 선생님</h3>
-          <ul class="tc-facts"><li>고려대학교 세종캠퍼스 경제정책학 전공</li><li>통역 10년 · 영어회화 강의 2년 · 미국 유학</li><li>중등~고2 국어·영어 · 회화</li></ul>
-          <p class="tc-desc">수업·과제·피드백을 연결해 꾸준한 학습습관을 돕습니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 9 / 18">
-        <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 09</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">장*원 선생님</h3>
-          <ul class="tc-facts"><li>수학과 전공</li><li>학원·과외 지도 경력 20년</li><li>초등 사고력 · 중·고등 내신</li></ul>
-          <p class="tc-desc">즐겁게 공부하며 모르는 문제를 끝까지 함께 풉니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="영어" aria-label="선생님 프로필 10 / 18">
-        <div class="tc-portrait" style="--bg:#e5ecf4"><img src="images/teachers/teacher-ai-05.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 10</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">신*하 선생님</h3>
-          <ul class="tc-facts"><li>고양외고 · 대학 어문계열 졸업</li><li>쓰리제이에듀 2년 · 입시 컨설팅 1년</li><li>중·고등 영어 · 수행평가 · 진로상담</li></ul>
-          <p class="tc-desc">학부모와 소통하며 내신·학습방향을 함께 관리합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 11 / 18">
-        <div class="tc-portrait" style="--bg:#e3eeea"><img src="images/teachers/teacher-ai-03.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 11</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">이*진 선생님</h3>
-          <ul class="tc-facts"><li>상명대학교 국어교육과 졸업</li><li>국어교육 전공 · 방문·화상수업 가능</li><li>수행평가 · 온라인 독서실 · 3자 소통</li></ul>
-          <p class="tc-desc">학생 반응에 맞춰 쉽게 설명하고 학습 현황을 공유합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 12 / 18">
-        <div class="tc-portrait" style="--bg:#efe8f8"><img src="images/teachers/teacher-ai-04.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 12</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">윤*희 선생님</h3>
-          <ul class="tc-facts"><li>수업 후 학습·과제 공유 및 오답관리</li><li>취약 단원 관리 · 학부모 피드백</li></ul>
-          <p class="tc-desc">“못 풀겠어요”를 “한번 풀어볼게요”로 바꾸는 수업.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="사회 수학" aria-label="선생님 프로필 13 / 18">
-        <div class="tc-portrait" style="--bg:#f2e5eb"><img src="images/teachers/teacher-ai-02.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 13</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">오*민 선생님</h3>
-          <ul class="tc-facts"><li>경제 자격증 강의 경험</li><li>경제·사회문화 자료 해석 · 수학 지도</li></ul>
-          <p class="tc-desc">개념의 원리와 도표·그래프 해석력을 함께 기릅니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="영어 검정고시" aria-label="선생님 프로필 14 / 18">
-        <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 14</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">안*민 선생님</h3>
-          <ul class="tc-facts"><li>고졸 검정고시 합격 · 국어·영어·수학 각 100점</li><li>수능 영어 1등급 · 외고·특목고 입시 학습 경험</li><li>학원·개인과외 지도 경력 · 취약점 맞춤 지도</li></ul>
-          <p class="tc-desc">직접 경험한 시험 대비 노하우를 바탕으로 영어·검정고시 학습을 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="" aria-label="선생님 프로필 15 / 18">
-        <div class="tc-portrait" style="--bg:#f8e9df"><img src="images/teachers/teacher-ai-06.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 15</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">조*빈 선생님</h3>
-          <ul class="tc-facts"><li>부경대학교 인문학 전공</li><li>수능 국어 1등급 · TOEIC 900점 이상</li><li>초등~고3 · 내신·수능 대비</li></ul>
-          <p class="tc-desc">학교별 진도와 수행평가, 숙제·학습계획을 관리합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="영어 회화" aria-label="선생님 프로필 16 / 18">
-        <div class="tc-portrait" style="--bg:#efe8f8"><img src="images/teachers/teacher-ai-04.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 16</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">권*주 선생님</h3>
-          <ul class="tc-facts"><li>서울대학교 대학원 의학과 석사</li><li>필리핀 약 13년 거주 · TOEIC 990 · OPIc AL</li><li>초등~고3 영어 · 실용회화</li></ul>
-          <p class="tc-desc">독해·어휘·쓰기와 자신 있게 말하는 영어를 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="검정고시" aria-label="선생님 프로필 17 / 18">
-        <div class="tc-portrait" style="--bg:#e8ecf8"><img src="images/teachers/teacher-ai-01.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 17</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">김*은 선생님</h3>
-          <ul class="tc-facts"><li>AI 관련 학과 전공</li><li>한국영상대학교 전임교수 및 대학 강의 경력</li><li>AI 디지털튜터·검정고시·진로 코칭</li></ul>
-          <p class="tc-desc">다과목 학습과 수행평가, 학생별 학습 방향을 함께 지도합니다.</p>
-        </div>
-      </article>
-      <article class="tc-card tc-extra" data-subjects="국어 사회" aria-label="선생님 프로필 18 / 18">
-        <div class="tc-portrait" style="--bg:#e5ecf4"><img src="images/teachers/teacher-ai-05.webp" alt="AI로 생성한 선생님 프로필 예시 이미지(실제 선생님 사진 아님)" loading="lazy" decoding="async"><span class="tc-num">TEACHER 18</span><span class="tc-ai" aria-hidden="true">AI 생성 이미지</span></div>
-        <div class="tc-body">
-          <h3 class="tc-name">임*연 선생님</h3>
-          <ul class="tc-facts"><li>국어 지도 경력 4년 이상</li><li>다양한 학년과 성적대의 학생 지도</li><li>중등~고3 국어 · 화상 국어·사회</li></ul>
-          <p class="tc-desc">독서·문학·화법과 작문을 영역별로 지도합니다.</p>
-        </div>
-      </article>
-    </div>
-    <div class="tc-more-wrap">
-      <button type="button" class="tc-more" id="tcMore" aria-expanded="false" aria-controls="tcGrid"><span class="tc-more-txt">선생님 더 보기</span> <span class="tc-more-ico" aria-hidden="true">▾</span></button>
-    </div>
-    <div class="tc-bottom">
-      <div>
-        <strong>어떤 선생님이 우리 아이에게 맞을까요?</strong>
-        <p>학생의 학년·과목·수업 방식에 맞춰 상담을 안내합니다.</p>
-      </div>
-      <a class="tc-bottom-btn" href="consult.html">무료 시범수업 상담</a>
-    </div>
+    <p class="tt-foot">희망 선생님의 수업 가능 여부는 학생의 학년, 과목, 일정 등을 확인한 후 안내드립니다.</p>
   </div>
 </section>
 </main>
@@ -359,11 +541,11 @@ html:not(.tc-js) .tc-more-wrap{display:none}
         <a href="tutoring/">방문·화상 1:1 수업</a>
         <a href="subject/math.html">수학과외</a>
         <a href="subject/english.html">영어과외</a>
-        <a href="./#tuition">수업안내</a>
+        <a href="#tuition">수업안내</a>
         <a href="teachers.html" aria-current="page">선생님소개</a>
-        <a href="./#reviews">학생 후기</a>
-        <a href="./#faq">자주 묻는 질문</a>
-        <a href="learning/index.html">학습정보</a>
+        <a href="#reviews">학생 후기</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="learning/">학습정보</a>
         <a href="consult.html">상담신청</a>
         <a href="privacy.html" class="site-footer-privacy">개인정보처리방침</a>
       </nav>
@@ -372,120 +554,7 @@ html:not(.tc-js) .tc-more-wrap{display:none}
     <p class="site-footer-copy">© 2026 과외마루. All rights reserved.</p>
   </div>
 </footer>
-
-<script>
-/* [323차] 모바일(640px 이하) 선생님 카드 수동 슬라이드: 손가락 스와이프·이전/다음 버튼·키보드 ←/→ · 자동 넘김 없음 */
-(function () {
-  var track = document.getElementById('tcGrid');
-  if (!track) return;
-  var all = Array.prototype.slice.call(track.querySelectorAll('.tc-card'));
-  var cards = all;
-  var prev = document.getElementById('tcPrev');
-  var next = document.getElementById('tcNext');
-  var pos = document.getElementById('tcPos');
-  var mobile = window.matchMedia('(max-width: 640px)');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function current() {
-    var left = track.scrollLeft, best = 0, diff = Infinity;
-    cards.forEach(function (c, i) {
-      var d = Math.abs(c.offsetLeft - cards[0].offsetLeft - left);
-      if (d < diff) { best = i; diff = d; }
-    });
-    return best;
-  }
-  function show(i) {
-    pos.textContent = (i + 1) + ' / ' + cards.length;
-    prev.disabled = i === 0;
-    next.disabled = i === cards.length - 1;
-  }
-  /* 버튼을 빠르게 여러 번 눌러도 한 장씩 정확히 넘어가도록 목표 번호(idx)를 기억하고, 스크롤이 완전히 멈춘 뒤에만 위치로 번호를 다시 계산 */
-  var idx = 0, timer = 0;
-  function go(step) {
-    idx = Math.min(cards.length - 1, Math.max(0, idx + step));
-    track.scrollTo({ left: cards[idx].offsetLeft - cards[0].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
-    show(idx);
-  }
-  function settle() {
-    clearTimeout(timer);
-    timer = setTimeout(function () { idx = current(); show(idx); }, 120);
-  }
-  function setMode() {
-    if (mobile.matches) {
-      track.setAttribute('tabindex', '0');
-      track.setAttribute('aria-roledescription', '슬라이드');
-    } else {
-      track.removeAttribute('tabindex');
-      track.removeAttribute('aria-roledescription');
-    }
-    track.scrollLeft = 0;
-    idx = 0;
-    show(0);
-  }
-  prev.addEventListener('click', function () { go(-1); });
-  next.addEventListener('click', function () { go(1); });
-  track.addEventListener('keydown', function (e) {
-    if (!mobile.matches) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-  });
-  track.addEventListener('scroll', settle, { passive: true });
-  /* [671차] 과목 필터가 바뀌면 보이는 카드만 다시 세고 첫 장으로 */
-  track.addEventListener('tc:filter', function () {
-    cards = all.filter(function (c) { return !c.hidden; });
-    setMode();
-  });
-  if (mobile.addEventListener) mobile.addEventListener('change', setMode); else mobile.addListener(setMode);
-  setMode();
-})();
-/* [671차] 지도 과목 필터: 카드 data-subjects(프로필에 적힌 지도 과목)에 선택 과목이 있으면 표시 · '전체'는 18명 모두(기존 8명 + 더 보기 그대로)
-   · 선택 상태 = aria-pressed + 버튼 색 + 안내 문장(role=status) · 과목 선택 중에는 해당 선생님을 모두 펼쳐 보여 주고 '더 보기' 버튼은 숨김 */
-(function () {
-  var box = document.getElementById('tcFilter');
-  var grid = document.getElementById('tcGrid');
-  if (!box || !grid) return;
-  var chips = Array.prototype.slice.call(box.querySelectorAll('.tc-chip'));
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.tc-card'));
-  var status = document.getElementById('tcFilterStatus');
-  var moreWrap = document.querySelector('.tc-more-wrap');
-  function apply(subject) {
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-subject') === subject ? 'true' : 'false'); });
-    cards.forEach(function (c) {
-      var list = (c.getAttribute('data-subjects') || '').split(' ');
-      c.hidden = !!subject && list.indexOf(subject) < 0;
-    });
-    grid.classList.toggle('is-filtered', !!subject);
-    if (moreWrap) moreWrap.hidden = !!subject;
-    status.innerHTML = subject
-      ? '<strong>' + subject + '</strong> 지도 과목이 적힌 선생님 프로필을 보고 있어요.'
-      : '<strong>전체</strong> 선생님 프로필을 보고 있어요.';
-    var ev;
-    try { ev = new Event('tc:filter'); } catch (e) { ev = document.createEvent('Event'); ev.initEvent('tc:filter', false, false); }
-    grid.dispatchEvent(ev);
-  }
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () { apply(c.getAttribute('data-subject')); });
-  });
-  box.hidden = false;
-})();
-/* [323차-3] PC·태블릿 '선생님 더 보기' / '접기' · 접을 때는 버튼이 화면의 같은 높이에 남도록 줄어든 만큼 스크롤을 보정 */
-(function () {
-  var grid = document.getElementById('tcGrid');
-  var btn = document.getElementById('tcMore');
-  if (!grid || !btn) return;
-  var txt = btn.querySelector('.tc-more-txt');
-  btn.addEventListener('click', function () {
-    var open = !grid.classList.contains('is-open');
-    var before = btn.getBoundingClientRect().top;
-    grid.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    txt.textContent = open ? '접기' : '선생님 더 보기';
-    if (!open) {
-      var shift = btn.getBoundingClientRect().top - before;
-      if (shift) window.scrollTo({ top: window.pageYOffset + shift, behavior: 'instant' });
-    }
-  });
-})();
-</script>
+<script src="js/teachers.js?v=811" defer></script>
 <script src="js/script.js"></script>
 </body>
 </html>

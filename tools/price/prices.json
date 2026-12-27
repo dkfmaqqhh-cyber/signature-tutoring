@@ -1,0 +1,16 @@
+{
+ "_설명": "교과 1:1 과외(초·중·고) 공개 수업료 원본(814차 운영자 확정). tools/price/fee-block.mjs 가 이 파일만 읽어 지역·학년 페이지의 수업료 카드와 FAQ 수업료 문장을 만듭니다. 금액을 바꾸면 생성기를 한 번 실행하세요. 검정고시·코딩·회화 등 별도 상품 가격은 여기서 관리하지 않습니다.",
+ "basis": { "perWeek": 2, "minutes": 60, "perMonth": 8, "label": "주 2회 · 1회 60분 · 월 8회 기준", "sentence": "주 2회, 회당 60분, 월 8회 기준으로" },
+ "grades": [
+  { "key": "elementary", "label": "초등학생", "faqLabel": "초등학생", "visit": 256000, "online": 236000 },
+  { "key": "middle", "label": "중학생", "faqLabel": "중학생", "visit": 296000, "online": 268000 },
+  { "key": "high12", "label": "고등 1·2학년", "faqLabel": "고등학교 1·2학년", "visit": 336000, "online": 308000 }
+ ],
+ "consultOnly": ["고등학교 3학년", "성인", "90분·120분 수업"],
+ "consultNote": "고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다.",
+ "deferred808": {
+  "_설명": "808차 색인 실험 대상·비교 페이지 중 생성기가 건드리지 않는 쪽(2027-01-24 관찰 종료 전 수정 금지). 메인·/tutoring/은 815차 운영자 결정으로 수업료 정보만 예외 적용(표 칸·가격 안내 문장·FAQ·FAQPage JSON-LD 가격) — 실험 기록 참고",
+  "pages": ["learning/index.html", "ged/index.html", "conversation/index.html", "coding/index.html"],
+  "exception815": ["index.html", "tutoring/index.html"]
+ }
+}

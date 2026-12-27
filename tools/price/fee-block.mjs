@@ -13,7 +13,7 @@ const ONLY = ((process.argv.find(a => a.startsWith('--only=')) || '').slice(7)).
 const P = JSON.parse(fs.readFileSync('tools/price/prices.json', 'utf8'));
 const [E, M, H] = P.grades;
 const w = n => n.toLocaleString('en-US');
-const B = P.basis.sentence, NOTE = P.consultNote;
+const B = P.basis.sentence, NOTE = P.consultNote, FACTOR = P.factor;
 const PROTECT = new Set(P.deferred808.pages);
 const SUBJ = { math: '수학', english: '영어', korean: '국어', science: '과학', social: '사회·한국사' };
 
@@ -70,7 +70,12 @@ const HUB_SENT = [
   ['상담에서 일정을 정하면 그에 맞는 금액을 다시 안내합니다.', V1],
   ['실제 수업료는 학년, 주당 횟수와 수업 시간을 상담에서 확인한 뒤 정해집니다.', V1],
   ['원하는 수업 횟수를 말씀해 주시면 상담에서 정확한 금액을 계산해 드립니다.', V1]
-];function fixSentences(html, kind) {
+];
+// [817차] '학년과 과목, 수업 방식…에 따라 달라집니다' → 과목과 관계없이(교과 과목 같은 수업료)
+const SUBJ_FACTOR = /(비용은|수업료는|과외비는) (?:정해진 한 가지 금액이 아니라 |한 가지로 정해져 있지 않고 )?학년(?:과|,) 과목, 수업 방식\(방문·화상\), 주당 수업 횟수와 1회 수업 시간에 따라 (?:달라집니다|정해집니다)\./g;
+const fixFactor = html => html.replace(SUBJ_FACTOR, (m, a) => `${a} ${FACTOR}`);
+function fixSentences(html, kind) {
+  html = fixFactor(html);
   html = html.replace(/<a href="#fee"[^>]*>(공개 수업료 표|공개 표)<\/a>/g, '$1'); // 문장 안 링크(예전 공개 표 연결)는 풀고 문장째 바꿈
   html = html.replace(/과외마루가 공개한 1:1 방문과외 수업료는 주 2회, 1회 60분·월 8회 기준 시작 금액으로 [^.]*?입니다\. 화상과외와 90분·120분 수업료는 상담 시 안내드리며, 학생에게 맞는 수업 조건과 최종 금액은 상담에서 확인한 뒤 안내드립니다\./g, () => S.all); // 452차 울산 남구 수학 FAQ
   for (const [old, k] of OLD) html = html.replace(new RegExp(tagGap(old), 'g'), () => S[k]);
@@ -137,7 +142,12 @@ const MAIN_TXT = [
   ['학년별 1:1 방문과외·화상과외 수업료의 시작 금액을 안내합니다.', '학년별 1:1 방문과외·화상과외 수업료를 안내합니다.'],
   ['과외마루 1:1 방문과외·화상과외 수업료 비교표 (시작 금액, 최종 수업료는 상담에서 확정, 성인 화상과외는 상담 안내)', `과외마루 1:1 방문과외·화상과외 수업료 비교표 (${P.basis.label}, 고등 3학년·성인은 상담 후 안내)`],
   ['방문과외와 화상과외 모두 기본 수업료는 주 2회, 1회 60분, 월 8회 기준입니다. 학년별 시작 수업료를 확인하신 후 상담을 통해 수업 조건과 최종 금액을 안내받으실 수 있습니다. 성인 과외와 회화·코딩·검정고시 수업료는 각 안내 또는 상담에서 따로 확인해 주세요.', `방문과외와 화상과외 모두 수업료는 주 2회, 1회 60분, 월 8회 기준입니다. ${NOTE} 회화·코딩·검정고시 수업료는 각 안내에서 확인해 주세요.`],
-  ['<li><strong>성인 화상과외</strong> 수업료는 상담 시 안내</li>', '<li><strong>고3·성인</strong> 수업료는 상담 후 안내</li>']
+  ['<li><strong>성인 화상과외</strong> 수업료는 상담 시 안내</li>', '<li><strong>고3·성인</strong> 수업료는 상담 후 안내</li>'],
+  // [817차] '수업료가 정해지는 기준' 목록 첫 항목: 과목 삭제(816 '학년 및 수업 방식'은 아래 '수업 방식(방문·화상)'과 겹쳐 '학년'만)
+  ['<li>학년과 과목</li>', '<li>학년</li>'], ['<li>학년 및 수업 방식</li>', '<li>학년</li>'],
+  ['수학·영어 등 과목별 과외비용은 어떻게 확인하나요?', '수학·영어 등 과목에 따라 과외비용이 달라지나요?'],
+  ['>국어·영어·수학·과학·사회 등 교과 과목은 같은 수업료 기준을 적용합니다. ', '>아니요. 국어·영어·수학·과학·사회 등 교과 과목은 같은 수업료 기준을 적용합니다. '],
+  ['"국어·영어·수학·과학·사회 등 교과 과목은 같은 수업료 기준을 적용합니다. ', '"아니요. 국어·영어·수학·과학·사회 등 교과 과목은 같은 수업료 기준을 적용합니다. ']
 ];
 const MAIN_FAQ = [
   [/위 수업료 안내에 공개한 방문과외 수업료는 시작 금액으로, [^"<]*?확정해 안내드립니다\./g, () => S.all],
@@ -159,6 +169,7 @@ function applyMain(html) {
   }
   for (const [a, b] of MAIN_TXT) html = html.split(a).join(b);
   for (const [re, fn] of MAIN_FAQ) html = html.replace(re, fn);
+  html = fixFactor(html);
   for (const k of Object.keys(S)) html = html.replace(new RegExp(asTemplate(S[k]), 'g'), () => S[k]);
   return html;
 }

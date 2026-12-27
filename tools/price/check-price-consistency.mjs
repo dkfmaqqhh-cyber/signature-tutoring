@@ -86,7 +86,7 @@ for (const r of list) {
   for (const m of text.matchAll(/(\d{1,3}(?:,\d{3})+)(?:\s|<[^>]+>)*원(?:\s|<[^>]+>)*부터/g)) bad(`'${m[1]}원부터' 남음`);
   for (const m of text.matchAll(/\b(\d{3},\d{3})\s*(?:<[^>]+>\s*)*원/g)) if (!ALLOWED.has(m[1])) bad(`원본에 없는 교과 금액 ${m[1]}원(고3·성인 등)`);
   // 3) 예전 문구
-  for (const re of [/화상과외 수업료[^.<"]{0,30}상담/, /시작 수업료|시작 금액/, /최종 (?:금액|수업료)[^.<"]{0,40}상담/, /얼마부터/]) { const m = text.match(re); if (m) bad(`예전 문구 '${m[0].slice(0, 30)}'`); }
+  for (const re of [/화상과외 수업료[^.<"]{0,30}상담/, /시작 수업료|시작 금액/, /최종 (?:금액|수업료)[^.<"]{0,40}상담/, /얼마부터/, /(?:비용|수업료|과외비)[은는] [^.<"]{0,30}학년(?:과|,) 과목/, /과목별 (?:과외비용|수업료)|과목에 따라 (?:수업료|과외비|과외비용|비용)[이가도]? (?:달라집니다|다릅니다)/, /<li>학년 및 수업 방식<\/li>/]) { /* [817차] 과목에 따라 수업료가 달라진다는 문구·816 중복 항목 */ const m = text.match(re); if (m) bad(`예전 문구 '${m[0].slice(0, 30)}'`); }
   // 4) FAQ JSON-LD ↔ 화면
   const bodyText = norm(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' '));
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {

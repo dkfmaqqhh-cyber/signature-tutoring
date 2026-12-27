@@ -201,6 +201,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 })();</script>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="../../../../css/style.css?v=168">
+<link rel="stylesheet" href="../../../../css/exam-schedule.css?v=810">
 <!-- [206차] 긴 학교명 태그 보정: 1024px 이하에서 학교 카드가 그리드 칸 폭에 맞게 줄어들고(min-width:0), 공백 없는 긴 학교명만 칸 안에서 자연스럽게 줄바꿈(overflow-wrap:anywhere) · 서울 서대문구 [202차]·대구 [205차]와 같은 규칙 · 글자 삭제·줄임표 없음 · PC 1025px 이상 영향 없음 · 되돌리기: 이 style 삭제 -->
 <style>
 @media (max-width: 1024px) {
@@ -383,6 +384,138 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 
 <!-- 학교 안내 (동부교육지원청 관내 학교 정보(초·중)·NEIS(고) 기준 강남구 학교 전체 · 압축 태그 · 정보 표시용, 링크 없음 · 학교 전문/기출/성적 보장 표현 없음) -->
 <!-- [238차] 학교 안내: 초(학년 페이지 목록)·중·고(기존 목록) 그대로 · details/summary 아코디언(기본 접힘) · 정보 표시용, 학교별 수업·선생님 배정·성적 보장 표현 없음 -->
+<!-- EXAM-SCHEDULE:START seoul-gangnam-2026.json (tools/school/exam-schedule.mjs 생성 · 직접 수정 금지) -->
+<section class="page-section mt-bg-white es-sec" id="exam-schedule" aria-labelledby="esTitle" data-es-data="seoul-gangnam-2026.json">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="esTitle">강남구 중학교·고등학교 시험 일정</h2>
+      <p class="es-count"><span class="es-badge">2026학년도 · 지난 시험 참고</span> 중학교 4곳 · 고등학교 4곳</p>
+    </div>
+    <div class="es-box">
+      <button type="button" class="es-toggle" aria-expanded="false" aria-controls="es-body" hidden><span class="es-toggle-t">2026학년도 시험 일정 확인하기</span> <span class="es-toggle-i" aria-hidden="true">∨</span></button>
+      <div class="es-body" id="es-body">
+        <p class="es-status">2027학년도 일정은 학교가 확정·공개하면 반영하며, 확정 전 날짜는 싣지 않습니다.</p>
+        <div class="es-tabs" role="tablist" aria-label="학교급 선택" hidden><button type="button" class="es-tab" role="tab" id="es-tab-middle" aria-controls="es-middle" aria-selected="true">중학교</button><button type="button" class="es-tab" role="tab" id="es-tab-high" aria-controls="es-high" aria-selected="false">고등학교</button></div>
+      <div class="es-panel" id="es-middle" role="tabpanel" aria-labelledby="es-tab-middle" data-es-level="middle">
+        <h3 class="es-level">중학교 <span>4곳</span></h3>
+        <div class="es-table-wrap">
+          <table class="es-table">
+            <caption class="es-sr">강남구 중학교 2026학년도 지필고사 기간</caption>
+            <thead><tr><th scope="col">학교</th><th scope="col">1학기 중간</th><th scope="col">1학기 기말</th><th scope="col">2학기 중간</th><th scope="col">2학기 기말</th></tr></thead>
+            <tbody>
+            <tr>
+              <th scope="row">대치중학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-23">4.23</time>~<time datetime="2026-04-24">4.24</time></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-30">6.30</time>~<time datetime="2026-07-02">7.2</time></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-09-28">9.28</time>~<time datetime="2026-09-29">9.29</time></span><span class="es-p"><time datetime="2026-10-26">10.26</time>~<time datetime="2026-10-28">10.28</time></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-12-07">12.7</time>~<time datetime="2026-12-09">12.9</time></span></td>
+            </tr>
+            <tr>
+              <th scope="row">도곡중학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-29">4.29</time>~<time datetime="2026-04-30">4.30</time> <span class="es-gr">2·3학년</span></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-30">6.30</time>~<time datetime="2026-07-02">7.2</time> <span class="es-gr">2·3학년</span></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-09-22">9.22</time>~<time datetime="2026-09-23">9.23</time> <span class="es-gr">1·2학년</span></span><span class="es-p"><time datetime="2026-10-28">10.28</time>~<time datetime="2026-10-30">10.30</time> <span class="es-gr">3학년</span></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-11-27">11.27</time>~<time datetime="2026-12-01">12.1</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">개포중학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-29">4.29</time>~<time datetime="2026-04-30">4.30</time> <span class="es-gr">2·3학년</span></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-30">6.30</time>~<time datetime="2026-07-02">7.2</time> <span class="es-gr">2·3학년</span></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-09-21">9.21</time>~<time datetime="2026-09-22">9.22</time></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-11-03">11.3</time>~<time datetime="2026-11-05">11.5</time> <span class="es-gr">3학년</span></span><span class="es-p"><time datetime="2026-12-15">12.15</time>~<time datetime="2026-12-17">12.17</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">대명중학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-29">4.29</time>~<time datetime="2026-04-30">4.30</time> <span class="es-gr">2·3학년</span></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-07-02">7.2</time>~<time datetime="2026-07-03">7.3</time> <span class="es-gr">2·3학년</span></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-10-01">10.1</time>~<time datetime="2026-10-02">10.2</time> <span class="es-gr">1·2학년</span></span><span class="es-p"><time datetime="2026-10-26">10.26</time>~<time datetime="2026-10-28">10.28</time> <span class="es-gr">3학년</span></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-12-09">12.9</time>~<time datetime="2026-12-11">12.11</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="es-panel" id="es-high" role="tabpanel" aria-labelledby="es-tab-high" data-es-level="high">
+        <h3 class="es-level">고등학교 <span>4곳</span></h3>
+        <div class="es-table-wrap">
+          <table class="es-table">
+            <caption class="es-sr">강남구 고등학교 2026학년도 지필고사 기간</caption>
+            <thead><tr><th scope="col">학교</th><th scope="col">1학기 중간</th><th scope="col">1학기 기말</th><th scope="col">2학기 중간</th><th scope="col">2학기 기말</th></tr></thead>
+            <tbody>
+            <tr>
+              <th scope="row">중동고등학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-22">4.22</time>~<time datetime="2026-04-28">4.28</time></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-25">6.25</time>~<time datetime="2026-07-01">7.1</time></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-10-01">10.1</time>~<time datetime="2026-10-08">10.8</time></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-11-23">11.23</time>~<time datetime="2026-11-27">11.27</time> <span class="es-gr">3학년</span></span><span class="es-p"><time datetime="2026-12-04">12.4</time>~<time datetime="2026-12-10">12.10</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">현대고등학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-23">4.23</time>~<time datetime="2026-04-29">4.29</time></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-26">6.26</time>~<time datetime="2026-07-02">7.2</time></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-10-01">10.1</time>~<time datetime="2026-10-08">10.8</time></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-11-23">11.23</time>~<time datetime="2026-11-27">11.27</time> <span class="es-gr">3학년</span></span><span class="es-p"><time datetime="2026-12-09">12.9</time>~<time datetime="2026-12-15">12.15</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="../../../../school/seoul/gangnam/apgujeong-hs/">압구정고등학교</a></th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-23">4.23</time>~<time datetime="2026-04-29">4.29</time></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-25">6.25</time>~<time datetime="2026-07-01">7.1</time></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-09-30">9.30</time>~<time datetime="2026-10-07">10.7</time></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-11-24">11.24</time>~<time datetime="2026-12-02">12.2</time> <span class="es-gr">3학년</span></span><span class="es-p"><time datetime="2026-12-08">12.8</time>~<time datetime="2026-12-14">12.14</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">휘문고등학교</th>
+              <td data-label="1학기 중간"><span class="es-p"><time datetime="2026-04-23">4.23</time>~<time datetime="2026-04-29">4.29</time></span></td>
+              <td data-label="1학기 기말"><span class="es-p"><time datetime="2026-06-30">6.30</time>~<time datetime="2026-07-06">7.6</time></span></td>
+              <td data-label="2학기 중간"><span class="es-p"><time datetime="2026-09-28">9.28</time>~<time datetime="2026-10-02">10.2</time></span></td>
+              <td data-label="2학기 기말"><span class="es-p"><time datetime="2026-11-23">11.23</time>~<time datetime="2026-11-25">11.25</time> <span class="es-gr">3학년</span></span><span class="es-p"><time datetime="2026-12-03">12.3</time>~<time datetime="2026-12-09">12.9</time> <span class="es-gr">1·2학년</span></span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+        <p class="es-source">자료 출처 — 오늘과외 공개 시험 일정표 (NEIS 학사일정 기반, 2026년 12월 11일 기준)<br>지난 시험 일정 참고용이며 정확한 일정은 해당 학교 공지사항을 확인해 주세요.</p>
+        <p class="es-fit">정규 과외수업을 진행하는 학생에게는 스쿨핏 학교별 내신 리포트로 시험 범위·수행평가 채점 기준·학기 일정을 정리해 드립니다. <a href="../../../../tutoring/#schoolfit">스쿨핏 리포트 구성 보기</a></p>
+        <button type="button" class="es-close" aria-controls="es-body" hidden>시험 일정 접기 <span aria-hidden="true">∧</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section mt-bg-white es-prep" id="naesin-prep" aria-labelledby="npTitle">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="npTitle">강남구 중학생·고등학생 수학 내신 준비 방법</h2>
+      <p>2026학년도 2학기 기말고사는 중학교 11.27~12.17, 고1·2 12.3~12.15, 고3 11.23~12.2였습니다. 학교 시험 첫날에서 거꾸로 4주를 잡습니다.</p>
+    </div>
+    <ol class="es-steps">
+      <li><strong>시험 4주 전</strong><span>시험 범위를 교과서 단원과 맞춰 적고, 개념을 정의·공식의 뜻부터 다시 봅니다.</span></li>
+      <li><strong>시험 3주 전</strong><span>교과서 예제와 학교 학습지를 풀고, 틀린 이유를 한 줄씩 적어 오답 목록을 만듭니다.</span></li>
+      <li><strong>시험 2주 전</strong><span>풀이를 식과 문장으로 끝까지 쓰는 서술형 연습을 하고, 학습지를 다시 풉니다.</span></li>
+      <li><strong>시험 1주 전</strong><span>새 문제집 대신 오답 목록과 학습지를 다시 보고, 시간을 재며 범위 전체를 풉니다.</span></li>
+    </ol>
+    <div class="es-tips">
+      <details class="es-tip">
+        <summary><h3>기초 보완·서술형 준비와 관련 학습정보</h3></summary>
+        <h4>기초 개념이 흔들리는 학생이라면</h4>
+        <ul>
+          <li>지금 단원에 필요한 앞 학년 개념(예: 분수 계산, 일차방정식, 인수분해)이 비어 있는지 먼저 확인합니다.</li>
+          <li>오답을 개념 부족·계산 실수·문제 이해 세 가지로 나누면, 남은 기간에 무엇부터 할지 정하기 쉽습니다.</li>
+          <li>모든 문제를 넓게 풀기보다 교과서 기본 문제를 막힘없이 푸는 것을 먼저 목표로 둡니다.</li>
+        </ul>
+        <h4>교과서·학교 학습지·서술형</h4>
+        <ul>
+          <li>학교 시험은 수업에서 다룬 교과서와 학습지를 기준으로 준비하는 것이 기본입니다.</li>
+          <li>서술형은 답만 맞히는 것이 아니라 풀이 과정과 조건을 빠짐없이 쓰는지가 중요합니다.</li>
+          <li>학교별 출제 범위와 서술형 비중은 학교 공지와 평가계획으로 확인합니다.</li>
+        </ul>
+        <p class="es-more-read">관련 학습정보: <a href="../../../../info/naesin-exam-4-weeks.html">중간·기말고사 4주 전 내신 준비</a> · <a href="../../../../info/final-exam-middle-math.html">중학교 기말고사 수학 4주 공부 순서</a> · <a href="../../../../info/high1-common-math2-final.html">고1 기말고사 수학 점검 단원</a></p>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- EXAM-SCHEDULE:END -->
+
 <section class="page-section mt-bg-blue" id="schools" aria-labelledby="sjSchoolTitle">
   <div class="container">
     <div class="section-head center">
@@ -431,18 +564,14 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
         </ul>
       </details>
       <details class="mt-school">
-        <summary><h3>중학교</h3><span class="mt-acc-side"><span class="mt-acc-ico" aria-hidden="true"></span></span></summary>
+        <summary><h3>그 밖의 중학교</h3><span class="mt-acc-side"><span class="mt-acc-ico" aria-hidden="true"></span></span></summary>
         <ul class="ar-topic-list">
           <li><span class="ar-topic">개원중학교</span></li>
-          <li><span class="ar-topic">개포중학교</span></li>
           <li><span class="ar-topic">구룡중학교</span></li>
           <li><span class="ar-topic">국립국악중학교</span></li>
           <li><span class="ar-topic">단국대학교사범대학부속중학교</span></li>
-          <li><span class="ar-topic">대명중학교</span></li>
           <li><span class="ar-topic">대왕중학교</span></li>
           <li><span class="ar-topic">대청중학교</span></li>
-          <li><span class="ar-topic">대치중학교</span></li>
-          <li><span class="ar-topic">도곡중학교</span></li>
           <li><span class="ar-topic">봉은중학교</span></li>
           <li><span class="ar-topic">세곡중학교</span></li>
           <li><span class="ar-topic">수서중학교</span></li>
@@ -461,7 +590,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
         </ul>
       </details>
       <details class="mt-school">
-        <summary><h3>고등학교</h3><span class="mt-acc-side"><span class="mt-acc-ico" aria-hidden="true"></span></span></summary>
+        <summary><h3>그 밖의 고등학교</h3><span class="mt-acc-side"><span class="mt-acc-ico" aria-hidden="true"></span></span></summary>
         <ul class="ar-topic-list">
           <li><a class="ar-topic is-school-link" href="../../../../school/seoul/gangnam/gaepo-hs/">개포고등학교</a></li>
           <li><span class="ar-topic">경기고등학교</span></li>
@@ -474,16 +603,12 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
           <li><span class="ar-topic">서울세종고등학교</span></li>
           <li><span class="ar-topic">수도전기공업고등학교</span></li>
           <li><span class="ar-topic">숙명여자고등학교</span></li>
-          <li><a class="ar-topic is-school-link" href="../../../../school/seoul/gangnam/apgujeong-hs/">압구정고등학교</a></li>
           <li><span class="ar-topic">영동고등학교</span></li>
           <li><span class="ar-topic">은광여자고등학교</span></li>
-          <li><span class="ar-topic">중동고등학교</span></li>
           <li><span class="ar-topic">중산고등학교</span></li>
           <li><span class="ar-topic">중앙대학교사범대학부속고등학교</span></li>
           <li><span class="ar-topic">진선여자고등학교</span></li>
           <li><span class="ar-topic">풍문고등학교</span></li>
-          <li><span class="ar-topic">현대고등학교</span></li>
-          <li><span class="ar-topic">휘문고등학교</span></li>
         </ul>
       </details>
     </div>
@@ -612,5 +737,6 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 </nav>
 
 <script src="../../../../js/script.js"></script>
+<script src="../../../../js/exam-schedule.js?v=810" defer></script>
 </body>
 </html>

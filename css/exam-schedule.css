@@ -1,0 +1,84 @@
+/* [810차] 학교별 시험 일정(#exam-schedule)·수학 내신 준비(#naesin-prep) — tools/school/exam-schedule.mjs 가 만든 구역 전용
+   색: 네이비(--navy)·화이트·골드(--brand-gold) · PC는 표, 640px 이하는 학교별 카드 · JS 없으면 학교급 표 두 개가 모두 보임 */
+.es-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+#exam-schedule .es-box { max-width: 1080px; margin: 0 auto; padding: 22px 24px; background: #fff; border: 1px solid #e3e7ef; border-radius: 16px; box-shadow: 0 6px 20px rgba(19, 43, 99, .06); }
+#exam-schedule .es-count { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; color: #4a5568; font-size: 15px; }
+#exam-schedule .es-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 18px; border: 1px solid var(--navy, #132b63); border-radius: 12px; background: #fff; color: var(--navy, #132b63); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+#exam-schedule .es-toggle[aria-expanded="true"] { margin-bottom: 16px; background: var(--navy, #132b63); color: #fff; }
+#exam-schedule .es-toggle[hidden], #exam-schedule .es-close[hidden] { display: none !important; }
+#exam-schedule .es-toggle-i { color: var(--brand-gold, #c9a15f); font-size: 15px; }
+#exam-schedule .es-toggle:focus-visible, #exam-schedule .es-close:focus-visible { outline: 3px solid var(--brand-gold, #c9a15f); outline-offset: 2px; }
+#exam-schedule .es-body[hidden="until-found"] { display: block !important; }
+#exam-schedule .es-close { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin: 14px auto 0; padding: 0 20px; border: 1px solid #cfd6e4; border-radius: 999px; background: #fff; color: var(--navy, #132b63); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+#exam-schedule .es-box:has(.es-toggle[aria-expanded="false"]:not([hidden])) { padding: 0; border: 0; box-shadow: none; background: transparent; }
+#exam-schedule .es-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; color: #4a5568; font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+#exam-schedule .es-badge { display: inline-block; padding: 4px 12px; border: 1px solid #e6d5b5; border-radius: 999px; background: var(--accent-gold-soft, #f7f1e8); color: var(--brand-gold-text, #8f6b2f); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+#exam-schedule .es-tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+#exam-schedule .es-tabs[hidden] { display: none !important; }
+#exam-schedule .es-tab { min-height: 44px; padding: 0 22px; border: 1px solid #cfd6e4; border-radius: 999px; background: #fff; color: var(--navy, #132b63); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+#exam-schedule .es-tab[aria-selected="true"] { border-color: var(--navy, #132b63); background: var(--navy, #132b63); color: #fff; }
+#exam-schedule .es-tab:focus-visible, #exam-schedule .es-morebtn:focus-visible { outline: 3px solid var(--brand-gold, #c9a15f); outline-offset: 2px; }
+#exam-schedule .es-level { margin: 18px 0 10px; color: var(--navy, #132b63); font-size: 17px; }
+#exam-schedule .es-level span { margin-left: 4px; color: var(--brand-gold-text, #8f6b2f); font-size: 14px; }
+#exam-schedule.es-js .es-level { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+#exam-schedule .es-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+#exam-schedule .es-table thead th { padding: 11px 12px; background: #f4f6fa; color: var(--ink, #16233a); font-size: 14px; font-weight: 700; text-align: left; white-space: nowrap; }
+#exam-schedule .es-table thead th:first-child { border-radius: 10px 0 0 10px; }
+#exam-schedule .es-table thead th:last-child { border-radius: 0 10px 10px 0; }
+#exam-schedule .es-table tbody th, #exam-schedule .es-table td { padding: 12px; border-bottom: 1px solid #edf0f5; text-align: left; vertical-align: top; }
+#exam-schedule .es-table tbody th { color: var(--ink, #16233a); font-weight: 700; white-space: nowrap; }
+#exam-schedule .es-table tbody th a { color: var(--navy, #132b63); text-decoration: underline; text-underline-offset: 3px; }
+#exam-schedule .es-table td { color: #2d3748; }
+#exam-schedule .es-p { display: block; white-space: nowrap; }
+#exam-schedule .es-p + .es-p { margin-top: 2px; }
+#exam-schedule .es-gr { color: var(--brand-gold-text, #8f6b2f); font-size: 13px; font-weight: 600; }
+#exam-schedule .es-none { color: #98a2b3; }
+#exam-schedule .es-morebtn { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 12px auto 0; padding: 0 22px; border: 1px solid var(--navy, #132b63); border-radius: 999px; background: #fff; color: var(--navy, #132b63); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+#exam-schedule .es-source { margin: 14px 0 0; color: #6b7280; font-size: 13px; line-height: 1.65; word-break: keep-all; }
+#exam-schedule .es-fit { margin: 12px 0 0; padding: 12px 14px; border-left: 3px solid var(--brand-gold, #c9a15f); border-radius: 8px; background: #f6f7fb; color: #2d3748; font-size: 14.5px; line-height: 1.65; word-break: keep-all; }
+#exam-schedule .es-fit a { color: var(--navy, #132b63); font-weight: 700; white-space: nowrap; }
+#naesin-prep .es-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1080px; margin: 0 auto; padding: 0; list-style: none; counter-reset: es; }
+#naesin-prep .es-steps li { padding: 18px; border-top: 3px solid var(--brand-gold, #c9a15f); border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(19, 43, 99, .05); }
+#naesin-prep .es-steps strong { display: block; margin-bottom: 6px; color: var(--navy, #132b63); font-size: 16px; }
+#naesin-prep .es-steps span { display: block; color: #2d3748; font-size: 14.5px; line-height: 1.7; word-break: keep-all; }
+#naesin-prep .es-tips { max-width: 1080px; margin: 12px auto 0; }
+#exam-schedule.page-section { padding-bottom: 28px; }
+#naesin-prep.page-section { padding-top: 28px; }
+#naesin-prep .es-steps li, #naesin-prep .es-tip { border: 1px solid #e3e7ef; }
+#naesin-prep .es-tip { align-self: start; padding: 0 18px; border-radius: 14px; background: #fff; }
+#naesin-prep .es-tip summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; list-style: none; cursor: pointer; }
+#naesin-prep .es-tip summary::-webkit-details-marker { display: none; }
+#naesin-prep .es-tip summary::after { content: "+"; flex: none; color: var(--brand-gold-text, #8f6b2f); font-size: 22px; font-weight: 600; line-height: 1; }
+#naesin-prep .es-tip[open] summary::after { content: "\2212"; }
+#naesin-prep .es-tip summary:focus-visible { outline: 3px solid var(--brand-gold, #c9a15f); outline-offset: 2px; }
+#naesin-prep .es-tip h3 { margin: 0; color: var(--navy, #132b63); font-size: 16px; }
+#naesin-prep .es-tip h4 { margin: 4px 0 6px; color: var(--ink, #16233a); font-size: 15px; }
+#naesin-prep .es-tip ul { margin: 0 0 14px; padding-left: 1.1em; }
+#naesin-prep .es-tip li { color: #2d3748; font-size: 14.5px; line-height: 1.7; word-break: keep-all; }
+#naesin-prep .es-tip li + li { margin-top: 4px; }
+#naesin-prep .es-more-read { margin: 0 0 16px; padding-top: 12px; border-top: 1px solid #edf0f5; color: #4a5568; font-size: 14.5px; line-height: 1.8; word-break: keep-all; }
+#naesin-prep .es-more-read a { color: var(--navy, #132b63); font-weight: 700; }
+@media (max-width: 960px) {
+  #naesin-prep .es-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #exam-schedule .es-box { padding: 16px 14px; border-radius: 14px; }
+  #exam-schedule .es-tab { flex: 1 1 0; padding: 0 12px; }
+  #exam-schedule .es-table, #exam-schedule .es-table tbody, #exam-schedule .es-table tr, #exam-schedule .es-table td, #exam-schedule .es-table tbody th { display: block; }
+  #exam-schedule .es-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  #exam-schedule .es-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0 0 10px; padding: 12px 14px; border: 1px solid #e3e7ef; border-radius: 12px; }
+  #exam-schedule .es-table tr[hidden] { display: none; }
+  #exam-schedule .es-table tbody th { grid-column: 1 / -1; padding: 0 0 8px; font-size: 16px; white-space: normal; }
+  #exam-schedule .es-table td { padding: 0; border: 0; font-size: 14px; line-height: 1.5; }
+  #exam-schedule .es-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: #6b7280; font-size: 12.5px; font-weight: 600; }
+  #exam-schedule .es-p { white-space: normal; }
+  #exam-schedule .es-gr { display: inline-block; font-size: 12px; }
+  #exam-schedule .es-fit a { white-space: normal; }
+  #exam-schedule.page-section { padding-top: 48px; padding-bottom: 16px; }
+  #naesin-prep.page-section { padding-top: 16px; padding-bottom: 48px; }
+  #naesin-prep .es-steps { grid-template-columns: 1fr; gap: 12px; }
+  #naesin-prep .es-steps li { padding: 2px 0 2px 12px; border: 0; border-left: 3px solid var(--brand-gold, #c9a15f); border-radius: 0; background: transparent; box-shadow: none; }
+  #naesin-prep .es-steps strong { display: inline; margin: 0 6px 0 0; font-size: 15px; }
+  #naesin-prep .es-steps span { display: inline; font-size: 14.5px; line-height: 1.65; }
+  #naesin-prep .es-tip { padding: 0 14px; }
+}

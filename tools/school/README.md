@@ -66,3 +66,17 @@ node tools/school/build.mjs --neis=tools/school/data/neis-high-<기준일>.json 
 - 출처: NEIS 교육정보 개방 포털(https://open.neis.go.kr) 학교기본정보
 - 이용 허락 범위는 '제한없음'입니다. 약관 제11조에 따라 저작자와 출처를 표시합니다.
 - 기준일은 NEIS 데이터의 `LOAD_DTM`입니다. 시범 데이터의 기준일은 20260423입니다.
+
+## 학교별 시험 일정 (810차 시안)
+
+| 파일 | 내용 |
+|---|---|
+| `exams/<시도>-<시군구>-<학년도>.json` | 학교별 지필고사 기간 데이터. 학교코드(NEIS)·학교급·학기별 기간(`from`·`to`·`grades`)·출처·확인일·대상 페이지·기존 학교 목록 |
+| `exam-schedule.mjs` | 데이터 → 대상 페이지의 `EXAM-SCHEDULE:START~END` 구역(시험 일정 표 + 수학 내신 준비)과 `#schools` 중·고 목록(일정 없는 학교만) 생성. `--check`는 쓰지 않고 비교만 |
+
+```
+node tools/school/exam-schedule.mjs tools/school/exams/seoul-gangnam-2026.json
+```
+
+- 날짜는 추정하지 않습니다. 이전 학년도 날짜의 연도만 바꿔 넣지 않습니다. 새 학년도는 학교가 확정·공개한 일정만 새 파일로 추가하고 `status`를 `confirmed`로 둡니다.
+- 화면 CSS·JS는 `css/exam-schedule.css`, `js/exam-schedule.js`(학교급 탭, 학교급마다 6곳 넘으면 더보기)입니다.

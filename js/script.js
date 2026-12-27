@@ -998,18 +998,80 @@ if(!reduce)start();})();
   var p = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
   // [800차] 지역 학년(/area/…/elementary|middle|high/ · details name 아코디언 1열)·시·도 검정고시(/area/시·도/ged/ · 화상 전용)로 확대 · 카드형 지역 FAQ·/area/ 허브는 제외
   var SEL = '#faq .faq-list', grade = /^\/area\/.+\/(elementary|middle|high)\/$/.test(p), rged = /^\/area\/[^\/]+\/ged\/$/.test(p);
+  // [801차] 카드형 지역 FAQ(지역 과목·구·군 허브·시·도 대문 · article.rg-faq-item = h3+p 항상 펼침) → 질문별 아코디언 + 더보기 · /area/ 허브·지역 코딩 제외
+  var card = !grade && !rged && /^\/area\/.+\/$/.test(p) && !/\/coding\/$/.test(p);
   if (grade) SEL = '#faq .rg-faq-grid.vz-faq';
+  else if (card) SEL = '#faq .rg-faq-grid:not(.vz-faq)';
   else if (!rged && PAGES.indexOf(p) < 0) return;
   var list = document.querySelector(SEL);
   if (!list || list.getAttribute('data-faq-more') || document.querySelector('#faq .ah-faq-more, #faq .fm-group')) return;
-  var items = [];
-  for (var c = list.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName !== 'DETAILS') return; items.push(c); } // FAQ 카드(details)만 있는 목록에만
+  var items = [], TAG = card ? 'ARTICLE' : 'DETAILS';
+  for (var c = list.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName !== TAG) return; items.push(c); } // FAQ 카드만 있는 목록에만
   var SHOW = 6;
-  if (items.length <= SHOW) return;
+  if (!card) { if (items.length > SHOW) run(); return; }
+  // [802차] 카드형은 전용 CSS(css/faq-card.css)를 이 스크립트가 직접 불러온 뒤 변환 → 옛 style.css 캐시와 섞여도 기본 버튼 모양이 보이지 않음
+  //   · CSS를 못 불러오면 변환하지 않아 기존 카드(답변 펼침) 그대로 · 카드 6개 이하(지역 과목 80쪽)는 아코디언만, 더보기 없음
+  var ln = document.querySelector('link[data-faq-card]');
+  if (!ln) { ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = '/css/faq-card.css?v=802'; ln.setAttribute('data-faq-card', ''); document.head.appendChild(ln); }
+  var ready = function () { var ok = false; try { ok = !!(ln.sheet && ln.sheet.cssRules.length); } catch (e) {} if (ok) run(); }; // 실패해도 빈 sheet가 생길 수 있어 규칙이 실제로 들어왔는지 확인
+  if (ln.sheet) ready(); else ln.addEventListener('load', ready);
+  function run() {
+  if (list.getAttribute('data-faq-more')) return;
+  list.setAttribute('data-faq-more', '1');
+  var UF = 'onbeforematch' in document.body; // hidden="until-found" 지원(Chrome·Edge 102+, Firefox 139+)
+  function hide(el, on) { // on=true 숨김 · until-found 지원 시 찾기(Ctrl+F)로 자동 펼침, 미지원 시 일반 숨김
+    if (!on) { el.removeAttribute('hidden'); el.style.display = ''; }
+    else if (UF) el.setAttribute('hidden', 'until-found');
+    else { el.hidden = true; el.style.display = 'none'; }
+  }
+  var acc = [], openAcc = null;
+  if (card) {
+    // 질문 h3 안 글자 → button(aria-expanded·aria-controls) · 답변(h3 뒤 내용) → div.cf-a로 감싸기 · 원문 노드는 옮기기만 함
+    items.forEach(function (a, i) {
+      var h = a.querySelector('h3');
+      if (!h || h.parentNode !== a) throw new Error('faq card');
+      var b = document.createElement('button'), qt = document.createElement('span'), ic = document.createElement('span'), ans = document.createElement('div');
+      b.type = 'button'; b.className = 'cf-q'; b.id = 'cf-q' + i; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'cf-a' + i);
+      qt.className = 'cf-qt'; ic.className = 'cf-ico'; ic.setAttribute('aria-hidden', 'true');
+      while (h.firstChild) qt.appendChild(h.firstChild);
+      b.appendChild(qt); b.appendChild(ic); h.appendChild(b);
+      ans.className = 'cf-a'; ans.id = 'cf-a' + i;
+      while (h.nextSibling) ans.appendChild(h.nextSibling);
+      a.appendChild(ans);
+      acc.push({ a: a, b: b, ans: ans });
+    });
+    // [802차] PC 2열: 펼친 카드와 같은 줄의 짝 카드를 함께 한 줄 전체 너비로(.cf-wide) → 빈칸·순서 바뀜 없음, 접으면 2열 복원
+    //   · 누른 질문은 화면 위치를 그대로 두도록 스크롤 보정(오른쪽 카드를 펼쳐 한 줄 아래로 내려가도, 위쪽 긴 답변이 접혀도 튀지 않음)
+    var pair = function (x, on) {
+      var sib = x.a.parentNode.children, i = Array.prototype.indexOf.call(sib, x.a), m = sib[i % 2 ? i - 1 : i + 1];
+      x.a.classList.toggle('cf-wide', on);
+      if (m) m.classList.toggle('cf-wide', on);
+    };
+    openAcc = function (x, on, keep) {
+      var t0 = keep ? keep.getBoundingClientRect().top : 0;
+      if (on) acc.forEach(function (y) { if (y !== x && y.b.getAttribute('aria-expanded') === 'true') openAcc(y, false); }); // 다른 질문을 열면 기존 답변 접기
+      hide(x.ans, !on);
+      x.b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      x.a.classList.toggle('is-open', on);
+      pair(x, on);
+      if (keep) {
+        var d = keep.getBoundingClientRect().top - t0;
+        if (Math.abs(d) > 1) { try { window.scrollTo({ top: window.scrollY + d, behavior: 'instant' }); } catch (e) { window.scrollTo(0, window.scrollY + d); } }
+      }
+    };
+    acc.forEach(function (x) {
+      x.b.addEventListener('click', function () { openAcc(x, x.b.getAttribute('aria-expanded') !== 'true', x.b); });
+      x.ans.addEventListener('beforematch', function () { openAcc(x, true); }); // 찾기로 접힌 답변 안 글자를 찾으면 그 답변 펼침
+    });
+    items.forEach(function (a) { a.classList.add('cf-item'); });
+    list.classList.add('cf-on');
+    acc.forEach(function (x) { hide(x.ans, true); }); // 변환을 모두 마친 뒤 한꺼번에 접기 → 도중 오류면 답변이 보인 채로 남음
+    if (items.length <= SHOW) return;
+  }
   // 화상 전용(방문 없음) 서비스 = 코딩·검정고시·회화·영어회화 → 수업 방식은 화상·전화 질문으로
   var remote = rged || /^\/(coding|ged|conversation|english)\//.test(p);
   var TOPICS = [/시범|체험/, /수업료|비용|가격/, remote ? /화상|전화/ : /방문|화상/];
-  function q(d) { var s = d.querySelector('summary'); return s ? s.textContent : ''; }
+  function q(d) { var s = d.querySelector('summary, h3'); return s ? s.textContent : ''; }
   var head = items.slice(0, 4), rest = items.slice(4), pick = [];
   TOPICS.forEach(function (re) {
     if (pick.length >= 2) return;
@@ -1019,7 +1081,6 @@ if(!reduce)start();})();
   rest.forEach(function (d) { if (pick.length < 2 && pick.indexOf(d) < 0) pick.push(d); });
   var shown = head.concat(pick), extra = items.filter(function (d) { return shown.indexOf(d) < 0; });
   shown.concat(extra).forEach(function (d) { list.appendChild(d); }); // 화면 순서 = 읽기·Tab 순서
-  list.setAttribute('data-faq-more', '1');
   var group = document.createElement('div');
   group.className = list.className + ' fm-group';
   group.id = 'faq-more-list';
@@ -1032,11 +1093,10 @@ if(!reduce)start();})();
   btn.setAttribute('aria-controls', group.id);
   wrap.appendChild(btn);
   group.parentNode.insertBefore(wrap, group.nextSibling);
-  var UF = 'onbeforematch' in document.body; // hidden="until-found" 지원(Chrome·Edge 102+, Firefox 139+)
   var gap = parseFloat(getComputedStyle(list).rowGap) || 12;
   function set(open) {
-    if (open) { group.removeAttribute('hidden'); group.style.display = ''; group.style.marginTop = gap + 'px'; }
-    else { group.style.marginTop = '0'; if (UF) group.setAttribute('hidden', 'until-found'); else { group.hidden = true; group.style.display = 'none'; } }
+    group.style.marginTop = open ? gap + 'px' : '0';
+    hide(group, !open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.innerHTML = open ? '추가 질문 접기 <span class="fm-arrow" aria-hidden="true">∧</span>' : '자주 묻는 질문 ' + extra.length + '개 더보기 <span class="fm-arrow" aria-hidden="true">∨</span>';
   }
@@ -1044,7 +1104,7 @@ if(!reduce)start();})();
     var open = btn.getAttribute('aria-expanded') !== 'true';
     var had = group.contains(document.activeElement);
     set(open);
-    if (open) { var s = extra[0].querySelector('summary'); if (s) s.focus({ preventScroll: true }); }
+    if (open) { var s = extra[0].querySelector('summary, .cf-q'); if (s) s.focus({ preventScroll: true }); }
     else if (had) btn.focus({ preventScroll: true });
   });
   group.addEventListener('beforematch', function () { set(true); }); // 찾기로 펼쳐질 때 버튼 상태 맞춤
@@ -1052,9 +1112,10 @@ if(!reduce)start();})();
     var h = location.hash.slice(1), t = null;
     if (!h) return;
     try { t = document.getElementById(decodeURIComponent(h)); } catch (e) {}
-    if (t && group.contains(t)) { set(true); var d = t.closest('details'); if (d) d.open = true; t.scrollIntoView(); }
+    if (t && group.contains(t)) { set(true); var d = t.closest('details'); if (d) d.open = true; if (openAcc) acc.forEach(function (x) { if (x.a.contains(t)) openAcc(x, true); }); t.scrollIntoView(); }
   }
   set(false);
   fromHash();
   window.addEventListener('hashchange', fromHash);
+  }
 })();

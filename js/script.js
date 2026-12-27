@@ -996,15 +996,18 @@ if(!reduce)start();})();
     '/english/career/', '/english/expat/', '/english/interest/', '/english/international-school/', '/english/interview/',
     '/english/proficiency-test/', '/english/school/', '/english/speaking-test/'];
   var p = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
-  if (PAGES.indexOf(p) < 0) return;
-  var list = document.querySelector('#faq .faq-list');
+  // [800차] 지역 학년(/area/…/elementary|middle|high/ · details name 아코디언 1열)·시·도 검정고시(/area/시·도/ged/ · 화상 전용)로 확대 · 카드형 지역 FAQ·/area/ 허브는 제외
+  var SEL = '#faq .faq-list', grade = /^\/area\/.+\/(elementary|middle|high)\/$/.test(p), rged = /^\/area\/[^\/]+\/ged\/$/.test(p);
+  if (grade) SEL = '#faq .rg-faq-grid.vz-faq';
+  else if (!rged && PAGES.indexOf(p) < 0) return;
+  var list = document.querySelector(SEL);
   if (!list || list.getAttribute('data-faq-more') || document.querySelector('#faq .ah-faq-more, #faq .fm-group')) return;
   var items = [];
   for (var c = list.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName !== 'DETAILS') return; items.push(c); } // FAQ 카드(details)만 있는 목록에만
   var SHOW = 6;
   if (items.length <= SHOW) return;
   // 화상 전용(방문 없음) 서비스 = 코딩·검정고시·회화·영어회화 → 수업 방식은 화상·전화 질문으로
-  var remote = /^\/(coding|ged|conversation|english)\//.test(p);
+  var remote = rged || /^\/(coding|ged|conversation|english)\//.test(p);
   var TOPICS = [/시범|체험/, /수업료|비용|가격/, remote ? /화상|전화/ : /방문|화상/];
   function q(d) { var s = d.querySelector('summary'); return s ? s.textContent : ''; }
   var head = items.slice(0, 4), rest = items.slice(4), pick = [];

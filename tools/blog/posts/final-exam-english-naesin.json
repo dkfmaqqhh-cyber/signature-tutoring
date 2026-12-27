@@ -1,7 +1,7 @@
 {
   "no": 7,
   "slug": "final-exam-english-naesin",
-  "date_modified": "2026-11-19",
+  "date_modified": "2026-12-27",
   "title": "영어 내신 공부법, 기말고사 4주 본문·변형문제·서술형 대비",
   "description": "영어 내신 공부법을 기말고사 4주 일정으로 정리했습니다. 교과서 본문 암기 범위, 변형문제 대비, 서술형 감점 요인, 중학생과 고등학생의 준비 차이, 학교에서 확인할 평가 계획까지 담았습니다.",
   "category": "내신 관리 · 영어",
@@ -47,7 +47,7 @@
     {
       "id": "middle-high",
       "h2": "중등 내신과 고등 영어 내신은 어떻게 다르게 준비하나요?",
-      "html": "<p>기본 순서는 같지만, 중학생은 교과서 본문과 문법을 정확히 쓰는 연습에, 고등학생은 범위에 포함된 모든 지문의 구조를 파악하는 연습에 시간을 더 쓰는 경우가 많습니다. 실제 범위와 문항 구성은 학교마다 다릅니다.</p><div class=\"post-table-wrap\"><table class=\"post-table\"><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">중학생</th><th scope=\"col\">고등학생</th></tr></thead><tbody><tr><th scope=\"row\">먼저 확인할 것</th><td>교과서 단원, 학습지, 서술형 비중</td><td>교과서·부교재·외부 지문 포함 여부, 문항별 배점</td></tr><tr><th scope=\"row\">우선 연습</th><td>핵심 문법, 본문 영작, 조건 맞추기</td><td>주제·흐름 파악, 어법·어휘 판단, 긴 문장 해석</td></tr><tr><th scope=\"row\">자주 보는 어려움</th><td>조건을 놓쳐 서술형에서 감점됨</td><td>지문 양이 많아 끝까지 복습하지 못함</td></tr><tr><th scope=\"row\">학부모 확인 포인트</th><td>범위와 쓰기 연습 여부</td><td>지문별 복습 일정과 시간 배분</td></tr></tbody></table></div><p>경기도교육청 지침의 경우 자유학기에는 일제식 정기시험을 실시하지 않는다고 안내합니다. 중학교 1학년이라면 이번 학기에 기말고사가 있는지부터 학교 안내로 확인해 주세요. 고등학교의 성적 산출 방식은 <a href=\"high-school-5-grade-system.html\">고등학교 내신 5등급제 정리</a>에서 따로 볼 수 있습니다.</p>"
+      "html": "<p>기본 순서는 같지만, 중학생은 교과서 본문과 문법을 정확히 쓰는 연습에, 고등학생은 범위에 포함된 모든 지문의 구조를 파악하는 연습에 시간을 더 쓰는 경우가 많습니다. 실제 범위와 문항 구성은 학교마다 다릅니다.</p><div class=\"post-table-wrap\"><table class=\"post-table\"><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">중학생</th><th scope=\"col\">고등학생</th></tr></thead><tbody><tr><th scope=\"row\">먼저 확인할 것</th><td>교과서 단원, 학습지, 서술형 비중</td><td>교과서·부교재·외부 지문 포함 여부, 문항별 배점</td></tr><tr><th scope=\"row\">우선 연습</th><td>핵심 문법, 본문 영작, 조건 맞추기</td><td>주제·흐름 파악, 어법·어휘 판단, 긴 문장 해석</td></tr><tr><th scope=\"row\">자주 보는 어려움</th><td>조건을 놓쳐 서술형에서 감점됨</td><td>지문 양이 많아 끝까지 복습하지 못함</td></tr><tr><th scope=\"row\">학부모 확인 포인트</th><td>범위와 쓰기 연습 여부</td><td>지문별 복습 일정과 시간 배분</td></tr></tbody></table></div><p>경기도교육청 지침의 경우 자유학기에는 일제식 정기시험을 실시하지 않는다고 안내합니다. 중학교 1학년이라면 이번 학기에 기말고사가 있는지부터 학교 안내로 확인해 주세요. 고등학교의 성적 산출 방식은 <a href=\"high-school-5-grade-system.html\">고등학교 내신 5등급제 정리</a>에서 따로 볼 수 있습니다. 고등학교 영어 수행평가와 논술형 문항 준비는 <a href=\"suwon-high-english-assessment.html\">수원 고등 영어 수행평가·논술형 대비법</a>에서 예시와 함께 다루었습니다.</p>"
     },
     {
       "id": "four-week-plan",

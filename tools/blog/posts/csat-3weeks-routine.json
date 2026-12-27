@@ -52,7 +52,7 @@
     {
       "id": "parents",
       "h2": "학부모는 이 시기에 무엇을 도와주면 좋을까요?",
-      "html": "<p>학부모가 할 수 있는 가장 큰 도움은 아이의 생활 리듬을 지켜 주고, 공부 내용보다 컨디션과 시험 당일 준비를 함께 챙기는 것입니다.</p><ul><li>기상·식사·취침 시각이 흔들리지 않도록 집안 일정을 맞춰 주기</li><li>모의고사나 실전 연습 점수에 대해 평가하기보다, 아이가 스스로 정리한 내용을 들어 주기</li><li>시험장 위치와 이동 경로, 이동 시간을 미리 함께 확인하기 (시험장은 수험표로 확인)</li><li>도시락 메뉴를 미리 정하고 비슷한 음식으로 점심을 먹어 보게 하기</li><li>수험생 유의사항과 준비물 목록을 함께 읽어 보기</li></ul><p>고3 학습 상황이나 영역별 보완이 필요할 때는 <a href=\"../grade/high.html\">고등학생과외 안내</a>와 이동 시간을 줄일 수 있는 <a href=\"../tutoring/online.html\">화상과외 안내</a>도 참고할 수 있습니다. 1:1 수업에서는 일반적으로 이 시기에 새 진도를 나가기보다 학생의 오답과 시간 배분을 함께 점검하는 방식으로 진행하는 경우가 많습니다.</p><div class=\"post-related-grid\"><a class=\"post-related-card\" href=\"../grade/high.html\"><span class=\"post-related-cat\">학년별 과외</span><strong>고등학생과외 안내</strong></a><a class=\"post-related-card\" href=\"../tutoring/online.html\"><span class=\"post-related-cat\">수업 방식</span><strong>화상과외 안내</strong></a></div>"
+      "html": "<p>학부모가 할 수 있는 가장 큰 도움은 아이의 생활 리듬을 지켜 주고, 공부 내용보다 컨디션과 시험 당일 준비를 함께 챙기는 것입니다. 수험표·신분증 같은 준비물과 전날·당일 아침 점검 순서는 <a href=\"csat-final-checklist.html\">수능 준비물 체크리스트</a>에 정리해 두었습니다.</p><ul><li>기상·식사·취침 시각이 흔들리지 않도록 집안 일정을 맞춰 주기</li><li>모의고사나 실전 연습 점수에 대해 평가하기보다, 아이가 스스로 정리한 내용을 들어 주기</li><li>시험장 위치와 이동 경로, 이동 시간을 미리 함께 확인하기 (시험장은 수험표로 확인)</li><li>도시락 메뉴를 미리 정하고 비슷한 음식으로 점심을 먹어 보게 하기</li><li>수험생 유의사항과 준비물 목록을 함께 읽어 보기</li></ul><p>고3 학습 상황이나 영역별 보완이 필요할 때는 <a href=\"../grade/high.html\">고등학생과외 안내</a>와 이동 시간을 줄일 수 있는 <a href=\"../tutoring/online.html\">화상과외 안내</a>도 참고할 수 있습니다. 1:1 수업에서는 일반적으로 이 시기에 새 진도를 나가기보다 학생의 오답과 시간 배분을 함께 점검하는 방식으로 진행하는 경우가 많습니다.</p><div class=\"post-related-grid\"><a class=\"post-related-card\" href=\"../grade/high.html\"><span class=\"post-related-cat\">학년별 과외</span><strong>고등학생과외 안내</strong></a><a class=\"post-related-card\" href=\"../tutoring/online.html\"><span class=\"post-related-cat\">수업 방식</span><strong>화상과외 안내</strong></a></div>"
     }
   ],
   "faq": [
@@ -132,5 +132,6 @@
       }
     ],
     "lens": false
-  }
+  },
+  "date_modified": "2026-12-27"
 }

@@ -170,6 +170,7 @@
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../../css/style.css?v=364">
+<link rel="stylesheet" href="../../../css/fee-block.css?v=814">
 <!-- [200차] 장성군 허브 전용 스타일(성북구 허브 최신 기준과 같은 규칙) — HERO CTA 2개 균형 · 신뢰정보 4칸(.sbh-trust, 숫자 없는 정보형 · 추후 검증 수치로 교체 가능) · HERO 아래 안내문(.sbh-intro) · 핵심정보 5칸 상자는 삭제 · 전화상담 버튼 SVG 아이콘(.sbh-tel) -->
 <style>
 body.page-gu-hub .ar-hero.rg-hero-solid { padding-bottom: 56px; }
@@ -495,6 +496,37 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
   </div>
 </section>
 
+<!-- FEE-BLOCK:START (tools/price/fee-block.mjs 생성 · 금액 원본 tools/price/prices.json · 직접 수정 금지) -->
+<section class="page-section mt-bg-white fee-sec" id="fee" aria-labelledby="feeTitle">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="feeTitle">장성군 1:1 맞춤과외 수업료</h2>
+    </div>
+    <p class="fee-basis">주 2회 · 1회 60분 · 월 8회 기준</p>
+    <div class="fee-grid">
+      <article class="fee-card">
+        <h3>초등학생</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>256,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>236,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+      <article class="fee-card">
+        <h3>중학생</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>296,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>268,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+      <article class="fee-card">
+        <h3>고등 1·2학년</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>336,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>308,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+    </div>
+    <p class="fee-note">고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다.</p>
+    <div class="fee-cta">
+      <p class="fee-cta-t">우리 아이에게 맞는 수업인지 먼저 확인해 보세요.</p>
+      <p class="fee-cta-d">무료 시범수업을 통해 선생님의 수업 방식과 아이의 학습 수준을 확인한 후 결정하실 수 있습니다.</p>
+      <div class="fee-cta-b"><a class="fee-btn" href="../../../consult.html">무료 시범수업 신청하기</a><a class="fee-link" href="../../../teachers.html">선생님 소개 보기</a></div>
+    </div>
+  </div>
+</section>
+<!-- FEE-BLOCK:END -->
+
 <!-- 6. 학교 안내 (NEIS 학교기본정보 Q10 · 2026-10-23 조회 · 초·중·고 본교만 · 분교장·특수·방송통신 제외 · 정보 표시용, 학교별 수업·선생님 배정·성적 보장 표현 없음) -->
 <section class="page-section gh-bg-cream" id="schools" aria-labelledby="ghSchoolTitle">
   <div class="container">
@@ -590,7 +622,6 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
         <p>학교와 학원 일정을 피해 가능한 시간을 정하고, 선생님 일정과 맞는 시간으로 확정합니다. 시험 기간처럼 일정이 바뀌는 시기에는 다시 협의합니다.</p>
       </article>
     </div>
-    <p class="tuition-price-link" style="margin:22px 0 0;text-align:center"><a href="../../../tutoring/#price" style="color:#102a4b;font-weight:700;text-decoration:underline;text-underline-offset:4px">방문과외 수업료 확인하기 <span aria-hidden="true">→</span></a></p><!-- [365차] 362차 부산진구와 같은 형식: 공개 수업료 표(/tutoring/#price) 연결 1곳 · 금액 미기재 · FAQ·JSON-LD 미변경 -->
   </div>
 </section>
 

@@ -141,7 +141,7 @@
           "name": "서산시 영어과외 비용은 어떻게 정해지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "서산시 영어과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 방문과외는 학년별 시작 수업료를 공개 수업료 표에서 확인할 수 있고, 화상과외 수업료와 최종 금액은 상담에서 학생 상황을 들은 뒤 안내드립니다."
+            "text": "서산시 영어과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 주 2회, 회당 60분, 월 8회 기준으로 초등학생은 방문 월 256,000원, 화상 월 236,000원이며, 중학생은 방문 월 296,000원, 화상 월 268,000원입니다. 고등학교 1·2학년은 방문 월 336,000원, 화상 월 308,000원입니다. 고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다."
           }
         },
         {
@@ -201,6 +201,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 })();</script>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="../../../../css/style.css?v=168">
+<link rel="stylesheet" href="../../../../css/fee-block.css?v=814">
 <!-- [234차] 긴 학교명 태그 보정: 1024px 이하에서 학교 카드가 그리드 칸 폭에 맞게 줄어들고(min-width:0), 공백 없는 긴 학교명(예: 공주대학교사범대학부설고등학교)만 칸 안에서 자연스럽게 줄바꿈(overflow-wrap:anywhere) · 서울·부산 [206차]·대구 [205차]·인천·광주·대전·울산과 같은 규칙 · 글자 삭제·줄임표 없음 · PC 1025px 이상 영향 없음 · 되돌리기: 이 style 삭제 -->
 <style>
 @media (max-width: 1024px) {
@@ -317,6 +318,37 @@ body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3,
     </div>
   </div>
 </section>
+
+<!-- FEE-BLOCK:START (tools/price/fee-block.mjs 생성 · 금액 원본 tools/price/prices.json · 직접 수정 금지) -->
+<section class="page-section mt-bg-white fee-sec" id="fee" aria-labelledby="feeTitle">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="feeTitle">서산시 영어과외 수업료</h2>
+    </div>
+    <p class="fee-basis">주 2회 · 1회 60분 · 월 8회 기준</p>
+    <div class="fee-grid">
+      <article class="fee-card">
+        <h3>초등학생</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>256,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>236,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+      <article class="fee-card">
+        <h3>중학생</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>296,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>268,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+      <article class="fee-card">
+        <h3>고등 1·2학년</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>336,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>308,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+    </div>
+    <p class="fee-note">고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다.</p>
+    <div class="fee-cta">
+      <p class="fee-cta-t">우리 아이에게 맞는 수업인지 먼저 확인해 보세요.</p>
+      <p class="fee-cta-d">무료 시범수업을 통해 선생님의 수업 방식과 아이의 학습 수준을 확인한 후 결정하실 수 있습니다.</p>
+      <div class="fee-cta-b"><a class="fee-btn" href="../../../../consult.html" data-consult-subject="영어">무료 시범수업 신청하기</a><a class="fee-link" href="../../../../teachers.html">선생님 소개 보기</a></div>
+    </div>
+  </div>
+</section>
+<!-- FEE-BLOCK:END -->
 
 <!-- 4. 영어 고유 영역 4 -->
 <section class="page-section mt-bg-blue" id="areas" aria-labelledby="sjAreaTitle">
@@ -492,7 +524,7 @@ body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3,
       </article>
       <article class="rg-faq-item">
         <h3>서산시 영어과외 비용은 어떻게 정해지나요?</h3>
-        <p>서산시 영어과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 방문과외는 학년별 시작 수업료를 공개 수업료 표에서 확인할 수 있고, 화상과외 수업료와 최종 금액은 상담에서 학생 상황을 들은 뒤 안내드립니다.</p>
+        <p>서산시 영어과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 주 2회, 회당 60분, 월 8회 기준으로 초등학생은 방문 월 256,000원, 화상 월 236,000원이며, 중학생은 방문 월 296,000원, 화상 월 268,000원입니다. 고등학교 1·2학년은 방문 월 336,000원, 화상 월 308,000원입니다. 고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다.</p>
       </article>
       <article class="rg-faq-item">
         <h3>서산시에서는 방문과외와 화상과외를 어떻게 정하나요?</h3>
@@ -511,7 +543,6 @@ body.page-subject .ar-steps.mt-steps.gg-three { grid-template-columns: repeat(3,
         <p>네, 상담 후 무료 시범수업으로 선생님의 설명 방식과 수업 흐름을 먼저 확인하실 수 있습니다. 시범수업 뒤 정식 수업 여부를 정하시면 되며, 세부 조건은 상담 시 안내드립니다.</p>
       </article>
     </div>
-    <p class="tuition-price-link" style="margin:22px 0 0;text-align:center"><a href="../../../../tutoring/#price" style="color:#102a4b;font-weight:700;text-decoration:underline;text-underline-offset:4px">방문과외 수업료 확인하기 <span aria-hidden="true">→</span></a></p><!-- [365차] 362차 부산진구와 같은 형식: 공개 수업료 표(/tutoring/#price) 연결 1곳 · 금액 미기재 · FAQ·JSON-LD 미변경 -->
   </div>
 </section>
 

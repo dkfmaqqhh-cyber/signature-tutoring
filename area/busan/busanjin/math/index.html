@@ -141,7 +141,7 @@
           "name": "부산진구 수학과외 비용은 어떻게 정해지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "부산진구 수학과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 방문과외는 학년별 시작 수업료를 공개 수업료 표에서 확인할 수 있고, 화상과외 수업료와 최종 금액은 상담에서 학생 상황을 들은 뒤 안내드립니다."
+            "text": "부산진구 수학과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 주 2회, 회당 60분, 월 8회 기준으로 초등학생은 방문 월 256,000원, 화상 월 236,000원이며, 중학생은 방문 월 296,000원, 화상 월 268,000원입니다. 고등학교 1·2학년은 방문 월 336,000원, 화상 월 308,000원입니다. 고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다."
           }
         },
         {
@@ -201,6 +201,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 })();</script>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="../../../../css/style.css?v=168">
+<link rel="stylesheet" href="../../../../css/fee-block.css?v=814">
 <style>
 /* [663차] #middle-example 중2 수업 예시 — 이 페이지만 · 공통 css 미수정 · DOM은 중등 카드 바로 다음(1열일 때 중등 카드 바로 아래), 981px 이상은 학년 카드 3개 아래 둘째 줄 전체 폭 · 단계는 3열(640px 이하 공통 1열 목록) */
 #middle-example{grid-row:2;grid-column:1/-1;min-width:0}
@@ -279,7 +280,7 @@ body.page-subject .bmv-link:focus-visible { outline: 2px solid #102a4b; outline-
     <div class="rgs-btns">
       <a class="ar-cta-btn rgs-btn" href="../../../../consult.html">부산진구 수학과외 상담 신청 <span aria-hidden="true">→</span></a>
     </div>
-    <p class="rg-price-link" style="margin:12px 0 0"><a href="../../../../tutoring/#price" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#FFFDF8;font-size:15.5px;font-weight:700;text-decoration:underline;text-decoration-color:#E8C77A;text-underline-offset:5px">학년별 방문과외 수업료 보기 <span aria-hidden="true">→</span></a></p><!-- [644차] 362차 FAQ 아래 수업료 링크를 첫 상담 버튼 아래 보조 링크로 옮김(주 버튼은 상담 그대로) · 학년별 수업료 표 /tutoring/#price · 금액 미기재 -->
+    <p class="rg-price-link" style="margin:12px 0 0"><a href="#fee" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#FFFDF8;font-size:15.5px;font-weight:700;text-decoration:underline;text-decoration-color:#E8C77A;text-underline-offset:5px">학년별 수업료 보기 <span aria-hidden="true">→</span></a></p><!-- [644차] 362차 FAQ 아래 수업료 링크를 첫 상담 버튼 아래 보조 링크로 옮김(주 버튼은 상담 그대로) · 학년별 수업료 표 /tutoring/#price · 금액 미기재 -->
   </div>
 </section>
 
@@ -291,7 +292,7 @@ body.page-subject .bmv-link:focus-visible { outline: 2px solid #102a4b; outline-
       <ul class="bmv-list">
         <li><strong class="bmv-lb">방문 가능 여부</strong><p>부전·전포동 등 희망 동네와 학년, 가능한 요일·시간을 알려주시면 방문 배정 가능 여부를 확인해 드립니다. 방문이 어려우면 실시간 화상수업도 안내합니다.</p></li>
         <li><strong class="bmv-lb">무료 시범수업</strong><p>학생의 수준에 선생님의 설명 방식이 맞는지 확인하고 수업 여부를 결정하세요. 응용문제에서 첫 식을 세우는 과정은 이 페이지의 중2 수학 예시에서 볼 수 있습니다.</p><a class="bmv-link" href="#sjMidExTitle">중2 수학 예시 보기 <span aria-hidden="true">→</span></a></li>
-        <li><strong class="bmv-lb">수업료</strong><p>중학생 방문과외 시작 수업료는 공개 표에서 확인할 수 있습니다. 최종 수업료는 수업 횟수와 시간을 정한 뒤 안내드립니다.</p></li><!-- [689차] 대문 '학년별 방문과외 수업료 보기'(같은 /tutoring/#price)와 겹쳐 카드 링크만 뺌 -->
+        <li><strong class="bmv-lb">수업료</strong><p>주 2회, 회당 60분, 월 8회 기준으로 중학생은 방문 월 296,000원, 화상 월 268,000원입니다. 90분·120분 수업은 상담 후 안내드립니다.</p></li><!-- [689차] 대문 '학년별 방문과외 수업료 보기'(같은 /tutoring/#price)와 겹쳐 카드 링크만 뺌 -->
       </ul>
     </div>
   </div>
@@ -358,6 +359,37 @@ body.page-subject .bmv-link:focus-visible { outline: 2px solid #102a4b; outline-
     </div>
   </div>
 </section>
+
+<!-- FEE-BLOCK:START (tools/price/fee-block.mjs 생성 · 금액 원본 tools/price/prices.json · 직접 수정 금지) -->
+<section class="page-section mt-bg-white fee-sec" id="fee" aria-labelledby="feeTitle">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="feeTitle">부산진구 수학과외 수업료</h2>
+    </div>
+    <p class="fee-basis">주 2회 · 1회 60분 · 월 8회 기준</p>
+    <div class="fee-grid">
+      <article class="fee-card">
+        <h3>초등학생</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>256,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>236,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+      <article class="fee-card">
+        <h3>중학생</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>296,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>268,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+      <article class="fee-card">
+        <h3>고등 1·2학년</h3>
+        <div class="fee-pair"><div class="fee-row"><span class="fee-k">방문과외</span><strong class="fee-v"><span class="fee-m">월</span>336,000<span class="fee-u">원</span></strong></div><div class="fee-row"><span class="fee-k">화상과외</span><strong class="fee-v"><span class="fee-m">월</span>308,000<span class="fee-u">원</span></strong></div></div>
+      </article>
+    </div>
+    <p class="fee-note">고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다.</p>
+    <div class="fee-cta">
+      <p class="fee-cta-t">우리 아이에게 맞는 수업인지 먼저 확인해 보세요.</p>
+      <p class="fee-cta-d">무료 시범수업을 통해 선생님의 수업 방식과 아이의 학습 수준을 확인한 후 결정하실 수 있습니다.</p>
+      <div class="fee-cta-b"><a class="fee-btn" href="../../../../consult.html" data-consult-subject="수학">무료 시범수업 신청하기</a><a class="fee-link" href="../../../../teachers.html">선생님 소개 보기</a></div>
+    </div>
+  </div>
+</section>
+<!-- FEE-BLOCK:END -->
 
 <!-- 4. 수학 고유 영역 4 -->
 <section class="page-section mt-bg-blue" id="areas" aria-labelledby="sjAreaTitle">
@@ -549,7 +581,7 @@ body.page-subject .bmv-link:focus-visible { outline: 2px solid #102a4b; outline-
       </article>
       <article class="rg-faq-item">
         <h3>부산진구 수학과외 비용은 어떻게 정해지나요?</h3>
-        <p>부산진구 수학과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 방문과외는 학년별 시작 수업료를 공개 수업료 표에서 확인할 수 있고, 화상과외 수업료와 최종 금액은 상담에서 학생 상황을 들은 뒤 안내드립니다.</p>
+        <p>부산진구 수학과외 비용은 정해진 한 가지 금액이 아니라 학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다. 주 2회, 회당 60분, 월 8회 기준으로 초등학생은 방문 월 256,000원, 화상 월 236,000원이며, 중학생은 방문 월 296,000원, 화상 월 268,000원입니다. 고등학교 1·2학년은 방문 월 336,000원, 화상 월 308,000원입니다. 고등학교 3학년 및 성인 과외, 90분·120분 수업은 상담 후 안내드립니다.</p>
       </article>
       <article class="rg-faq-item">
         <h3>부산진구에서 방문과외와 화상과외 중 고를 수 있나요?</h3>

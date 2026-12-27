@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { applyKakaoCta } from '../cta/kakao-cta.mjs'; // [818차] 고정 상담 버튼 3개·카카오톡 버튼 — 재생성해도 유지
 
 const SITE = 'https://signaturetutoring.co.kr';
 const TODAY = '2026-12-23';
@@ -381,7 +382,7 @@ ${FAQ_JS}
 `;
   const out = s.path.replace(/^\//, '') + 'index.html';
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html.replace(/\n/g, '\r\n'));
+  fs.writeFileSync(out, applyKakaoCta(html, out).html.replace(/\n/g, '\r\n'));
   return out;
 }
 
@@ -490,7 +491,7 @@ ${footer(P0)}
 </body>
 </html>
 `;
-fs.writeFileSync('school/index.html', exploreHtml.replace(/\n/g, '\r\n'));
+fs.writeFileSync('school/index.html', applyKakaoCta(exploreHtml, 'school/index.html').html.replace(/\n/g, '\r\n'));
 
 const outs = pilot.map(schoolPage);
 console.log('학교 페이지', outs.length, '· 탐색 페이지 school/index.html · 탐색 데이터', idx.sido.reduce((a, s) => a + s.sgg.reduce((b, g) => b + g.schools.length, 0), 0), '개교');

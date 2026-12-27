@@ -98,7 +98,7 @@
 ```bash
 python3 tools/blog/build.py tools/blog/posts/<slug>.json
 ```
-- 글 HTML, 대표 이미지(webp·jpg), 학습정보 목록, sitemap, 로드맵 상태가 한 번에 반영됩니다.
+- 글 HTML, 대표 이미지(webp·jpg), 학습정보 목록, RSS(`rss.xml`, 최신 20편 — 804차), sitemap, 로드맵 상태가 한 번에 반영됩니다.
 - "검사 실패"가 나오면 JSON을 고쳐 다시 실행 (통과할 때까지 푸시 금지).
 - **유사도 검사** [2026-11-30, 네이버 유사문서 판단 예방]: build.py 다음에 `python3 tools/blog/similarity_check.py info/<slug>.html` 을 실행합니다. 기존 글과 본문 유사도 0.15 이상, 같은 소제목 2개 이상, 같은 제목 중 하나라도 있으면 실패입니다. 실패하면 표현·구성·소제목·표 내용을 바꿔 다시 쓰고, build.py와 이 검사를 다시 통과할 때까지 푸시하지 않습니다. 특히 지역 글은 다른 지역 글의 문장·표·FAQ를 지역 이름만 바꿔 재사용하지 않습니다.
 - 화면 확인: Playwright(Chromium `/opt/pw-browsers/...`)로 `info/<slug>.html`을 모바일(390px)과 PC(1280px) 전체 화면 캡처해 직접 보고, 글자 넘침·표 깨짐·이미지 누락이 없는지 확인. 대표 이미지(`images/info/<slug>.jpg`)도 열어서 글자가 잘리지 않는지 확인.
@@ -107,7 +107,7 @@ python3 tools/blog/build.py tools/blog/posts/<slug>.json
 ```bash
 git fetch origin
 git worktree add --no-track -b work/blog-<번호>-<slug> <새 폴더> origin/main   # 이 폴더에서 1~5절 작업
-git add info/<slug>.html images/info/<slug>.* tools/ learning/index.html sitemap.xml
+git add info/<slug>.html images/info/<slug>.* tools/ learning/index.html rss.xml sitemap.xml
 git -c gc.auto=0 commit -m "content: 학습정보 새 글 - <제목> (자동 발행 <번호>번)" -m "<트레일러>"
 git push -u origin work/blog-<번호>-<slug>
 ```

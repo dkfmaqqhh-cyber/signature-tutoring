@@ -4,12 +4,14 @@
 사용법:
   python3 tools/blog/build.py tools/blog/posts/<slug>.json      # 글 생성 + 목록·사이트맵·로드맵 반영
   python3 tools/blog/build.py --rebuild-list                     # 학습정보 목록만 다시 생성
+  python3 tools/blog/build.py --rebuild-rss                      # rss.xml 만 다시 생성 [804차]
 
 글 내용 JSON 형식은 tools/blog/GUIDE.md 참고.
 하는 일:
   1) info/<slug>.html 생성 (post-template.html 사용, 발행일 표시)
   2) tools/cover/covers.json 에 대표 이미지 설정 추가 후 render.mjs 실행
   3) learning/index.html 글 목록 + ItemList 구조화데이터 다시 생성
+  3-1) rss.xml 최신 20편 다시 생성 [804차]
   4) sitemap.xml 에 주소 추가
   5) roadmap.json 상태 done 처리, published.json 기록
   6) 검사 (빈칸·금지어·FAQ 개수·출처·이미지)
@@ -189,6 +191,127 @@ def rebuild_list():
     print(f"학습정보 목록: {len(pub)}개 글")
 
 
+RSS_MAX = 20  # [804차] 네이버 서치어드바이저 RSS(본문 전체 포함·10MB 미만) — 최신 발행 20편
+
+
+def _block(s, tag, cls):
+    """s 안에서 class 가 cls 인 첫 <tag> 블록을 중첩까지 맞춰 통째로 돌려준다 (없으면 빈 문자열)."""
+    m = re.search(r'<' + tag + r'\b[^>]*class="' + re.escape(cls) + r'"[^>]*>', s)
+    if not m:
+        return ""
+    depth = 0
+    for t in re.finditer(r'<(/?)' + tag + r'\b[^>]*>', s[m.start():]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return s[m.start():m.start() + t.end()]
+    return ""
+
+
+def _absolute(fragment, slug):
+    """본문 안 href·src 를 절대 주소로 (../x → 사이트/x, x.html → 사이트/info/x.html, #id → 글 주소#id)."""
+    page = f"{SITE}/info/{slug}.html"
+
+    def fix(m):
+        attr, url = m.group(1), m.group(2)
+        if re.match(r"(?i)^(https?:|mailto:|tel:|data:)", url):
+            return m.group(0)
+        if url.startswith("#"):
+            new = page + url
+        elif url.startswith("/"):
+            new = SITE + url
+        else:
+            path, frag = (url.split("#", 1) + [""])[:2]
+            parts = ["info"]
+            for seg in path.split("/"):
+                if seg == "..":
+                    parts = parts[:-1]
+                elif seg not in ("", "."):
+                    parts.append(seg)
+            new = SITE + "/" + "/".join(parts) + ("/" if path.endswith("/") and parts else "") + ("#" + frag if frag else "")
+        return f'{attr}="{new}"'
+    return re.sub(r'\b(href|src)="([^"]*)"', fix, fragment)
+
+
+def rss_item(slug):
+    """info/<slug>.html 에서 RSS item 정보: 제목·발행일(JSON-LD datePublished)·본문 전체.
+    본문 = 도입문·대표 이미지·핵심 요약·본문·FAQ·참고 자료·안내문 (메뉴·목차·상담 안내·관련 글·푸터 제외)."""
+    s = (ROOT / "info" / f"{slug}.html").read_text(encoding="utf-8").replace("\r\n", "\n")
+    main = _block(s, "main", "post-main")
+    if not main:
+        die(f"RSS: info/{slug}.html 본문(main.post-main)을 찾지 못했습니다.")
+    title = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", main, re.S).group(1))).strip()
+    date = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', s)
+    if not date:
+        die(f"RSS: info/{slug}.html 에 datePublished 가 없습니다.")
+    if not _block(main, "div", "post-body"):
+        die(f"RSS: info/{slug}.html 에 post-body 가 없습니다.")
+    lead = re.search(r'<p class="post-lead">.*?</p>', main, re.S)
+    cover = re.search(r'<figure class="post-cover">.*?</figure>', main, re.S)
+    disc = re.search(r'<p class="post-disclaimer">.*?</p>', main, re.S)
+    parts = [lead.group(0) if lead else "", cover.group(0) if cover else "", _block(main, "div", "post-summary"),
+             _block(main, "div", "post-body"), _block(main, "section", "post-faq"), _block(main, "section", "post-sources"),
+             disc.group(0) if disc else ""]
+    body = "\n".join(p.strip() for p in parts if p)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"<(script|style)\b.*?</\1>", "", body, flags=re.S)
+    return title, dt.date.fromisoformat(date.group(1)), _absolute(body, slug)
+
+
+def rebuild_rss():
+    """[804차] rss.xml (RSS 2.0, UTF-8) — published.json 의 발행 글 중 info/<slug>.html 이 있는 글을
+    발행일 최신순으로 RSS_MAX 편 (같은 날은 published.json 에 나중에 기록된 글이 앞).
+    발행일은 각 글 JSON-LD datePublished 그대로(시각 정보가 없어 00:00 KST로 표기) · guid = 정규 주소.
+    lastBuildDate = 가장 최근 글 발행일이라, 새 글이 없으면 다시 만들어도 파일이 바뀌지 않는다."""
+    pub = load_json(BLOG / "published.json")["posts"]
+    seen, rows = set(), []
+    for i, p in enumerate(pub):
+        slug = p["slug"]
+        if slug in seen or not (ROOT / "info" / f"{slug}.html").exists():
+            continue
+        seen.add(slug)
+        title, day, body = rss_item(slug)
+        if p.get("date") and p["date"] != day.isoformat():
+            die(f"RSS: {slug} 발행일 불일치 (published.json {p['date']} · 글 {day.isoformat()})")
+        rows.append((day, i, slug, title, body))
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    rows = rows[:RSS_MAX]
+    if not rows:
+        die("RSS: 발행된 글이 없습니다.")
+
+    def rfc822(day):
+        wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day.weekday()]
+        mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][day.month - 1]
+        return f"{wd}, {day.day:02d} {mon} {day.year} 00:00:00 +0900"  # 영문 요일·월 고정(실행 환경 로캘과 무관)
+
+    def cdata(x):
+        return "<![CDATA[" + x.replace("]]>", "]]]]><![CDATA[>") + "]]>"
+    items = []
+    for day, _, slug, title, body in rows:
+        url = f"{SITE}/info/{slug}.html"
+        items.append(f"""    <item>
+      <title>{esc(title)}</title>
+      <link>{url}</link>
+      <guid isPermaLink="true">{url}</guid>
+      <pubDate>{rfc822(day)}</pubDate>
+      <description>{cdata(body)}</description>
+    </item>""")
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>과외마루 학습정보</title>
+    <link>{SITE}/learning/index.html</link>
+    <description>초·중·고 내신과 학년별 공부법, 검정고시, 코딩, 영어·일본어 회화 학습정보</description>
+    <language>ko</language>
+    <lastBuildDate>{rfc822(rows[0][0])}</lastBuildDate>
+    <atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>
+""" + "\n".join(items) + """
+  </channel>
+</rss>
+"""
+    (ROOT / "rss.xml").write_text(xml, encoding="utf-8")
+    print(f"RSS: {len(rows)}개 글 (최신 {rows[0][0].isoformat()})")
+
+
 def add_sitemap(slug, today):
     """새 글은 주소 추가, 이미 있는 글은 lastmod가 수정일(today 인자)보다 이르면 그 날짜로만 맞춤 [514차]."""
     p = ROOT / "sitemap.xml"
@@ -250,6 +373,9 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "--rebuild-list":
         rebuild_list()
         return
+    if len(sys.argv) > 1 and sys.argv[1] == "--rebuild-rss":
+        rebuild_rss()
+        return
     if len(sys.argv) < 2:
         die("사용법: python3 tools/blog/build.py tools/blog/posts/<slug>.json")
     spec = load_json(sys.argv[1])
@@ -276,6 +402,7 @@ def main():
         pub["posts"] = [entry if p["slug"] == spec["slug"] else p for p in pub["posts"]]
     save_json(pub_p, pub)
     rebuild_list()
+    rebuild_rss()  # [804차] 새 글·다시 생성한 글이 rss.xml 에 바로 반영
     add_sitemap(spec["slug"], modified)
     rm_p = BLOG / "roadmap.json"
     rm = load_json(rm_p)

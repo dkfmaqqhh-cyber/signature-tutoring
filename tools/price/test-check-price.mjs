@@ -36,6 +36,7 @@ const cases = [
   { name: '카드 2개(중복)', file: T.grade, want: '카드 2개', mutate: h => { const b = h.match(/<!-- FEE-BLOCK:START[\s\S]*?<!-- FEE-BLOCK:END -->/)[0]; return h.replace('</main>', b.replace('id="fee"', 'id="fee2"') + '</main>'); } },
   { name: '메인 표 고3 칸에 금액 복원', file: 'index.html', want: 'is-visit 표 칸', mutate: h => h.replace('<td data-label="고등 3학년·성인"><span class="tu-ptable-price"><span class="tu-ptable-u">상담 후 안내</span></span></td>', '<td data-label="고등 3학년·성인"><span class="tu-ptable-price"><span class="tu-ptable-m">월</span><b>376,000</b><span class="tu-ptable-u">원</span></span></td>') },
   { name: '/tutoring/ 표에 원부터 복원', file: 'tutoring/index.html', want: '원부터', mutate: h => h.replace('<span class="tu-ptable-u">원</span>', '<span class="tu-ptable-u">원부터</span>') },
+  { name: "'학년과 과목' 비용 문구 복원", file: T.gu, want: '예전 문구', mutate: h => h.split(P.factor).join('학년과 과목, 수업 방식(방문·화상), 주당 수업 횟수와 1회 수업 시간에 따라 달라집니다.') },
   { name: '상담 과목 자동 선택 값 틀림', file: T.gu, want: '과목 자동 선택', mutate: h => h.replace('data-consult-subject="수학"', 'data-consult-subject="영어"') }
 ];
 let ok = 0;

@@ -1,5 +1,21 @@
+# AI 안내 파일: https://signaturetutoring.co.kr/llms.txt
+
 User-agent: *
 Allow: /
 Disallow: /backup/
 
 Sitemap: https://signaturetutoring.co.kr/sitemap.xml
+
+# AI 검색·학습 크롤러 명시 허용 (특정 User-agent 그룹은 * 그룹 규칙을 상속하지 않으므로 /backup/ 차단을 같이 적음)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /backup/

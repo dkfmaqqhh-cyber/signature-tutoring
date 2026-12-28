@@ -9,21 +9,34 @@
  },
  "schoolYear": 2026,
  "status": "past",
- "checkedAt": "2026-12-27",
+ "checkedAt": "2026-12-28",
  "source": {
-  "label": "오늘과외 공개 시험 일정표",
-  "basis": "NEIS 학사일정 기반, 2026년 12월 11일 기준",
-  "via": "https://oneulstudy.com/seoul/gangnamgu/math/",
-  "neisCrossChecked": false,
-  "note": "같은 교육 서비스 계열 공개 자료(사용자 승인 810차). NEIS 원자료 직접 대조는 인증키 확보 후 진행"
+  "label": "NEIS 공식 학사일정",
+  "basis": "open.neis.go.kr 직접 조회, 2026년 12월 28일 기준",
+  "via": "https://open.neis.go.kr/",
+  "neisCrossChecked": true,
+  "note": "학교별 SchoolSchedule(서울특별시교육청 B10, 학교코드) 2026-03-01~2027-02-28 전체 행을 받아 중간·기말고사 행만 기간으로 묶음(학년은 행사명의 학년 표기 → 없으면 학년별 해당 여부)"
  },
- "reading": [{"slug": "naesin-exam-4-weeks", "label": "중간·기말고사 4주 전 내신 준비"}, {"slug": "final-exam-middle-math", "label": "중학교 기말고사 수학 4주 공부 순서"}, {"slug": "high1-common-math2-final", "label": "고1 기말고사 수학 점검 단원"}],
+ "reading": [
+  {
+   "slug": "naesin-exam-4-weeks",
+   "label": "중간·기말고사 4주 전 내신 준비"
+  },
+  {
+   "slug": "final-exam-middle-math",
+   "label": "중학교 기말고사 수학 4주 공부 순서"
+  },
+  {
+   "slug": "high1-common-math2-final",
+   "label": "고1 기말고사 수학 점검 단원"
+  }
+ ],
  "targets": [
   "area/seoul/gangnam/math/index.html"
  ],
  "schools": [
   {
-   "code": null,
+   "code": "7010238",
    "name": "중동고등학교",
    "level": "high",
    "exams": {
@@ -65,7 +78,7 @@
    }
   },
   {
-   "code": null,
+   "code": "7010260",
    "name": "현대고등학교",
    "level": "high",
    "exams": {
@@ -149,7 +162,7 @@
    }
   },
   {
-   "code": null,
+   "code": "7010268",
    "name": "휘문고등학교",
    "level": "high",
    "exams": {
@@ -191,49 +204,14 @@
    }
   },
   {
-   "code": null,
+   "code": "7091427",
    "name": "대치중학교",
    "level": "middle",
    "exams": {
     "s1mid": [
      {
       "from": "2026-04-23",
-      "to": "2026-04-24"
-     }
-    ],
-    "s1fin": [
-     {
-      "from": "2026-06-30",
-      "to": "2026-07-02"
-     }
-    ],
-    "s2mid": [
-     {
-      "from": "2026-09-28",
-      "to": "2026-09-29"
-     },
-     {
-      "from": "2026-10-26",
-      "to": "2026-10-28"
-     }
-    ],
-    "s2fin": [
-     {
-      "from": "2026-12-07",
-      "to": "2026-12-09"
-     }
-    ]
-   }
-  },
-  {
-   "code": null,
-   "name": "도곡중학교",
-   "level": "middle",
-   "exams": {
-    "s1mid": [
-     {
-      "from": "2026-04-29",
-      "to": "2026-04-30",
+      "to": "2026-04-24",
       "grades": [
        2,
        3
@@ -252,22 +230,80 @@
     ],
     "s2mid": [
      {
+      "from": "2026-09-28",
+      "to": "2026-09-29",
+      "grades": [
+       1,
+       2
+      ]
+     }
+    ],
+    "s2fin": [
+     {
+      "from": "2026-10-26",
+      "to": "2026-10-28",
+      "grades": [
+       3
+      ]
+     },
+     {
+      "from": "2026-12-07",
+      "to": "2026-12-09",
+      "grades": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": "7091428",
+   "name": "도곡중학교",
+   "level": "middle",
+   "exams": {
+    "s1mid": [
+     {
+      "from": "2026-04-29",
+      "to": "2026-04-30",
+      "grades": [
+       2,
+       3
+      ]
+     }
+    ],
+    "s1fin": [
+     {
+      "from": "2026-06-30",
+      "to": "2026-07-01",
+      "grades": [
+       2,
+       3
+      ]
+     },
+     {
+      "from": "2026-07-02",
+      "to": "2026-07-02"
+     }
+    ],
+    "s2mid": [
+     {
       "from": "2026-09-22",
       "to": "2026-09-23",
       "grades": [
        1,
        2
       ]
-     },
+     }
+    ],
+    "s2fin": [
      {
       "from": "2026-10-28",
       "to": "2026-10-30",
       "grades": [
        3
       ]
-     }
-    ],
-    "s2fin": [
+     },
      {
       "from": "2026-11-27",
       "to": "2026-12-01",
@@ -280,7 +316,7 @@
    }
   },
   {
-   "code": null,
+   "code": "7091421",
    "name": "개포중학교",
    "level": "middle",
    "exams": {
@@ -330,7 +366,7 @@
    }
   },
   {
-   "code": null,
+   "code": "7091424",
    "name": "대명중학교",
    "level": "middle",
    "exams": {
@@ -346,7 +382,7 @@
     ],
     "s1fin": [
      {
-      "from": "2026-07-02",
+      "from": "2026-07-01",
       "to": "2026-07-03",
       "grades": [
        2,
@@ -362,16 +398,16 @@
        1,
        2
       ]
-     },
+     }
+    ],
+    "s2fin": [
      {
       "from": "2026-10-26",
       "to": "2026-10-28",
       "grades": [
        3
       ]
-     }
-    ],
-    "s2fin": [
+     },
      {
       "from": "2026-12-09",
       "to": "2026-12-11",

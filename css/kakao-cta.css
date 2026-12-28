@@ -1,0 +1,60 @@
+/* [818차] 지역·학교 페이지 고정 상담 버튼 3개(무료 시범수업 신청·카카오톡 상담·전화상담) + 상담 영역 카카오톡 버튼
+   · 이 파일을 연결한 페이지(.rgf3)에만 적용 · 공통 style.css 변경 없음 · 일괄 적용 도구 tools/cta/kakao-cta.mjs
+   · 카카오톡 주소는 기존 오픈채팅(js/script.js 공통 버튼과 같음) 재사용
+   · 폭별 배치: 1366px 이상 오른쪽 세로 버튼(글자) · 1280~1365px 오른쪽 아이콘형 46px · 1279px 이하 화면 아래 가로 띠(56px)
+     (1025~1279px는 본문이 화면 폭을 거의 다 써서 오른쪽에 떠 있는 버튼이 본문 끝 글자를 가렸음 → 태블릿과 같은 아래 띠로) */
+
+/* 색: 시범수업 = 기존 네이비 · 카카오톡 = 카카오 옐로 + 짙은 글자 · 전화 = 기존 딥민트 */
+body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-kakao { background: #FEE500; color: #191600; }
+body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-kakao:hover { background: #F5DC00; color: #191600; }
+body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-kakao svg, body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-kakao svg * { fill: #191600; stroke: none; }
+.sig-float.rgf3 a span { pointer-events: none; }
+
+/* 넓은 PC(1366px 이상): 오른쪽 세로 버튼 3개(64px, 긴 문구 2줄) */
+@media (min-width: 1366px) {
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a { height: 66px; padding: 0 5px; line-height: 1.18; white-space: normal; text-align: center; word-break: keep-all; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a span { display: block; font-size: 11px; }
+}
+
+/* 좁은 PC(1280~1365px): 아이콘형 46px(글자는 화면에서만 숨김 · aria-label·title로 안내) */
+@media (min-width: 1280px) and (max-width: 1365px) {
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 { right: 10px; gap: 8px; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a { width: 46px; height: 46px; padding: 0; border-radius: 14px; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 svg { width: 22px; height: 22px; }
+}
+
+/* 1025~1279px: 공통 style.css의 1024px 이하 아래 띠와 같은 모양으로 */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 { left: 0; right: 0; bottom: 0; flex-direction: row; align-items: stretch; gap: 0; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--cu-line, #E8E1D4); background: #fff; box-shadow: 0 -6px 18px rgba(20, 46, 75, .10); }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a { flex: 1 1 0; flex-direction: row; justify-content: center; align-items: center; gap: 7px; width: auto; min-width: 0; height: 56px; padding: 0 4px; border-radius: 0; font-size: 14.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; box-shadow: none; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a:hover, body:not(#cu787):not(#cu787b) .sig-float.rgf3 a:focus-visible { transform: none; box-shadow: none; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 svg { width: 19px; height: 19px; }
+  body:not(#cu787):not(#cu787b):has(> .sig-float.rgf3) { padding-bottom: calc(56px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* 아래 띠(1279px 이하): 시범수업 칸만 조금 넓게 · 칸 구분선 */
+@media (max-width: 1279px) {
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a { white-space: nowrap; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-consult { flex-grow: 1.3; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a + a:not(.sf-kakao) { box-shadow: none; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-phone { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .18); }
+}
+/* 좁은 모바일: 아이콘 위·글자 아래 2단(높이는 그대로 56px) → 320px에서도 글자 안 잘림 */
+@media (max-width: 480px) {
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a { flex-direction: column; gap: 3px; padding: 0 2px; font-size: 12.5px; letter-spacing: -0.02em; }
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 svg { width: 18px; height: 18px; }
+}
+@media (max-width: 340px) {
+  body:not(#cu787):not(#cu787b) .sig-float.rgf3 a { font-size: 11.5px; letter-spacing: -0.04em; }
+}
+
+/* 상담 영역 카카오톡 버튼(하단 #consult 상담 신청 버튼 아래, 없으면 대문 상담 버튼 옆) */
+.kk-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FEE500; color: #191600; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; transition: background .2s, transform .2s; }
+.kk-cta-btn:hover, .kk-cta-btn:focus-visible { background: #F5DC00; color: #191600; transform: translateY(-1px); }
+.kk-cta-btn svg { flex: none; width: 20px; height: 20px; fill: #191600; }
+.ar-cta-box .kk-cta-btn { min-height: 56px; margin-top: 12px; }
+@media (max-width: 640px) {
+  .ar-cta-box .kk-cta-btn { width: auto; max-width: 100%; min-height: 52px; padding: 0 24px; font-size: 15px; }
+  .rgs-btns .kk-cta-btn { width: 100%; max-width: 300px; min-height: 50px; padding: 0 16px; font-size: 15px; }
+}

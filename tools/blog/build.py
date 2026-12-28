@@ -299,7 +299,7 @@ def rebuild_rss():
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>과외마루 학습정보</title>
-    <link>{SITE}/learning/index.html</link>
+    <link>{SITE}/learning/</link>
     <description>초·중·고 내신과 학년별 공부법, 검정고시, 코딩, 영어·일본어 회화 학습정보</description>
     <language>ko</language>
     <lastBuildDate>{rfc822(rows[0][0])}</lastBuildDate>

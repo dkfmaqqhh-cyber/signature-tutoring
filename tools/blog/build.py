@@ -12,7 +12,7 @@
   2) tools/cover/covers.json 에 대표 이미지 설정 추가 후 render.mjs 실행
   3) learning/index.html 글 목록 + ItemList 구조화데이터 다시 생성
   3-1) rss.xml 최신 20편 다시 생성 [804차]
-  4) sitemap.xml 에 주소 추가
+  4) sitemap-info.xml 에 주소 추가 + 목차 sitemap.xml lastmod 갱신 [824차]
   5) roadmap.json 상태 done 처리, published.json 기록
   6) 검사 (빈칸·금지어·FAQ 개수·출처·이미지)
 날짜 [514차]: JSON "date"(발행일, 없으면 published.json 기록 → 새 글은 오늘), "date_modified"(선택, 실제 수정일).
@@ -313,8 +313,9 @@ def rebuild_rss():
 
 
 def add_sitemap(slug, today):
-    """새 글은 주소 추가, 이미 있는 글은 lastmod가 수정일(today 인자)보다 이르면 그 날짜로만 맞춤 [514차]."""
-    p = ROOT / "sitemap.xml"
+    """새 글은 주소 추가, 이미 있는 글은 lastmod가 수정일(today 인자)보다 이르면 그 날짜로만 맞춤 [514차].
+    [824차] sitemap.xml 은 목차(sitemapindex) — 학습정보 글은 sitemap-info.xml 에 쓰고 목차의 lastmod 를 맞춤."""
+    p = ROOT / "sitemap-info.xml"
     s = p.read_text(encoding="utf-8")
     loc = f"{SITE}/info/{slug}.html"
     if loc in s:
@@ -322,11 +323,23 @@ def add_sitemap(slug, today):
         m = pat.search(s)
         if m and m.group(2) < today.isoformat():
             p.write_text(pat.sub(lambda x: x.group(1) + today.isoformat() + x.group(3), s, count=1), encoding="utf-8")
+            touch_sitemap_index("sitemap-info.xml", today)
         return
     entry = f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today.isoformat()}</lastmod>\n  </url>\n"
-    anchor = f"  <url>\n    <loc>{SITE}/area/</loc>"
-    s = s.replace(anchor, entry + anchor, 1) if anchor in s else s.replace("</urlset>", entry + "</urlset>")
-    p.write_text(s, encoding="utf-8")
+    p.write_text(s.replace("</urlset>", entry + "</urlset>"), encoding="utf-8")
+    touch_sitemap_index("sitemap-info.xml", today)
+
+
+def touch_sitemap_index(child, day):
+    """[824차] 목차 sitemap.xml 에서 자식 파일 lastmod 가 day 보다 이르면 day 로 맞춤."""
+    p = ROOT / "sitemap.xml"
+    s = p.read_text(encoding="utf-8")
+    pat = re.compile(r"(<loc>" + re.escape(f"{SITE}/{child}") + r"</loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(</lastmod>)")
+    m = pat.search(s)
+    if not m:
+        die(f"sitemap.xml 목차에 {child} 항목이 없습니다.")
+    if m.group(2) < day.isoformat():
+        p.write_text(pat.sub(lambda x: x.group(1) + day.isoformat() + x.group(3), s, count=1), encoding="utf-8")
 
 
 def check(spec, out_html):

@@ -1,6 +1,6 @@
 // tools/indexnow/test-submit.mjs — 제출 도구 차단 규칙 자체 점검 (746차)
 // 네트워크 전송 없음 · 사이트 파일 수정 없음
-import { prepare, readKey, MAX_URLS, ORIGIN } from './submit.mjs';
+import { prepare, readKey, readSitemap, MAX_URLS, ORIGIN } from './submit.mjs';
 
 globalThis.fetch = () => { throw new Error('점검 중 네트워크 사용 금지'); };
 let fail = 0;
@@ -38,7 +38,7 @@ t('최근 제출 URL 제외', r2.recent.length === 1 && r2.ok.length === 1);
 
 // 한도 초과(사이트맵 일괄 제출) 차단
 import fs from 'node:fs';
-const all = [...fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const all = [...readSitemap()];  // [824차] 목차+자식 사이트맵 전체 페이지 주소
 const r3 = prepare(all, { log: [] });
 t(`사이트맵 전체 ${all.length}개 → 한도 ${MAX_URLS}개 초과로 중단`, r3.overLimit);
 const r4 = prepare(all.slice(0, MAX_URLS + 1), { log: [] });

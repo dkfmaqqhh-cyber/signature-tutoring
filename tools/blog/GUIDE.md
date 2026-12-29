@@ -107,7 +107,7 @@ python3 tools/blog/build.py tools/blog/posts/<slug>.json
 ```bash
 git fetch origin
 git worktree add --no-track -b work/blog-<번호>-<slug> <새 폴더> origin/main   # 이 폴더에서 1~5절 작업
-git add info/<slug>.html images/info/<slug>.* tools/ learning/index.html rss.xml sitemap.xml
+git add info/<slug>.html images/info/<slug>.* tools/ learning/index.html rss.xml sitemap.xml sitemap-info.xml
 git -c gc.auto=0 commit -m "content: 학습정보 새 글 - <제목> (자동 발행 <번호>번)" -m "<트레일러>"
 git push -u origin work/blog-<번호>-<slug>
 ```

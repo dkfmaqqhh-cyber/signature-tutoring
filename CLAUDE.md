@@ -41,6 +41,7 @@ published: false
 - **링크**: 내부 링크·앵커 깨짐 0건, 상담·전화·카카오톡·수업료(`/tutoring/#price`) 링크 정상.
 - **SEO 보존**: title, description, canonical, robots, H1, OG, JSON-LD, FAQ(화면 질문·답변과 FAQ JSON-LD 일치)를 수정 전과 비교해 의도한 변경 외 차이 0건.
 - **sitemap**: XML 파싱 정상, 기존 URL 수·순서 유지, 중복 0건.
+  - [824차] `sitemap.xml`은 목차(`<sitemapindex>`)이고 주소는 자식 4개에 넣습니다: `sitemap-core.xml`(/info/·/area/ 외 서비스·과목), `sitemap-info.xml`(/info/), `sitemap-area-hub.xml`(/area/·시·도·시·도×과목·시·군·구 허브 = 경로 3단계 이하), `sitemap-area-detail.xml`(/area/시도/시군구/과목·학년/). 자식 파일을 바꾸면 목차의 해당 `<lastmod>`도 그 파일의 가장 늦은 날짜로 맞추고, 네 파일 합쳐 중복 0건을 확인합니다.
 - **수업료**: `tutoring/index.html` `#price`나 가격을 적은 FAQ를 바꿨다면 `node tools/price/check-price-consistency.mjs` 통과(불일치 0건). 점검 대상과 함께 볼 위치는 `tools/price/README.md`.
 - **글꼴 지연 블록**: 지역 페이지·`area/index.html`·`consult.html`을 새로 만들거나 다시 생성했다면 `node tools/perf/font-defer.mjs --check` 통과(누락 0개). 누락 시 `--apply` 후 `tools/perf/verify-font-defer.mjs`로 확인 [479차].
 - 검사 스크립트와 임시 파일은 저장소가 아닌 작업용 임시 폴더에 둡니다.

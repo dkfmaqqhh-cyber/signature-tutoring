@@ -1,0 +1,51 @@
+/* [826차] '한눈에 보기' 요약 상자 — 825차 /ged/ .ged-glance와 같은 아이보리·네이비·골드 값 · /subject/math.html·/subject/english.html·/english/ 전용(공통 style.css 미변경) */
+.glance { padding: 36px 0 8px; }
+.glance-box { padding: 26px 30px 24px; border: 1px solid rgba(212, 173, 106, 0.55); border-top: 4px solid #d4ad6a; border-radius: 18px; background: #fdf8ee; color: #102a4b; box-shadow: 0 10px 24px rgba(16, 42, 75, 0.08); }
+.glance-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 16px; }
+main .glance-head h2 { margin: 0; color: #102a4b; font-size: 22px; font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; text-align: left; }
+main .glance-date { margin: 0; color: #5f6775; font-size: 14px; font-weight: 700; }
+.glance-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.glance-list > div { padding: 16px 18px; border: 1px solid #ecdcbc; border-radius: 14px; background: #fff; }
+.glance-list dt { margin: 0 0 6px; color: #173C60; font-size: 14.5px; font-weight: 900; }
+.glance-list dd { margin: 0; color: #34445a; font-size: 15.5px; line-height: 1.7; word-break: keep-all; }
+.glance-list dd strong { color: #102a4b; font-weight: 900; }
+.glance-list dd a { color: #173C60; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .glance { padding: 24px 0 4px; }
+  .glance-box { padding: 20px 16px 18px; }
+  main .glance-head h2 { font-size: 19px; }
+  .glance-list { grid-template-columns: 1fr; gap: 10px; }
+  .glance-list > div { padding: 14px 14px; }
+  .glance-list dd { font-size: 15px; }
+}
+
+/* 방문·화상 비교표(같은 톤) — 640px 이하는 행마다 카드형으로 풀어 가로 스크롤 없음 */
+.glance-cmp { margin: 28px auto 0; max-width: 980px; }
+main .glance-cmp-title { margin: 0 0 12px; color: #102a4b; font-size: 19px; font-weight: 900; text-align: center; word-break: keep-all; }
+.glance-cmp table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #ecdcbc; border-top: 4px solid #d4ad6a; border-radius: 16px; background: #fff; }
+.glance-cmp th, .glance-cmp td { padding: 14px 16px; border-bottom: 1px solid #f1e6cf; color: #34445a; font-size: 15px; line-height: 1.65; text-align: left; vertical-align: top; word-break: keep-all; }
+.glance-cmp thead th { background: #fdf8ee; color: #102a4b; font-size: 15.5px; font-weight: 900; }
+.glance-cmp tbody th { width: 20%; background: #fffcf6; color: #173C60; font-weight: 900; }
+.glance-cmp tbody tr:last-child th, .glance-cmp tbody tr:last-child td { border-bottom: 0; }
+.glance-cmp td strong { color: #102a4b; font-weight: 900; }
+main .glance-cmp-note { margin: 10px 0 0; color: #5f6775; font-size: 14.5px; line-height: 1.7; text-align: center; word-break: keep-all; }
+main .glance-cmp-note a { color: #173C60; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .glance-cmp table, .glance-cmp tbody, .glance-cmp tr, .glance-cmp th, .glance-cmp td { display: block; width: auto; }
+  .glance-cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .glance-cmp tbody th { width: auto; padding: 12px 14px 6px; border-bottom: 0; background: #fdf8ee; }
+  .glance-cmp td { border-bottom: 0; }
+  .glance-cmp td { padding: 4px 14px 10px; }
+  .glance-cmp td::before { content: attr(data-label); display: block; color: #8f6b2f; font-size: 13px; font-weight: 800; }
+  .glance-cmp tbody tr { border-bottom: 1px solid #f1e6cf; }
+  .glance-cmp tbody tr:last-child { border-bottom: 0; }
+  .glance-cmp td:last-child { padding-bottom: 14px; }
+}
+
+/* 학년별 수업 포인트(수학) — 3열 · 1023px 이하 1열 */
+.glance-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.glance-points > li { padding: 18px 18px 16px; border: 1px solid #ecdcbc; border-top: 3px solid #d4ad6a; border-radius: 14px; background: #fdf8ee; }
+main .glance-points h3 { margin: 0 0 8px; color: #102a4b; font-size: 17px; font-weight: 900; }
+.glance-points ul { margin: 0; padding-left: 18px; }
+.glance-points ul li { margin: 0 0 6px; color: #34445a; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+@media (max-width: 1023px) { .glance-points { grid-template-columns: 1fr; gap: 10px; } }

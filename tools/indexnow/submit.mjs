@@ -35,9 +35,12 @@ export function readKey(root = ROOT) {
   return key;
 }
 
+// [824차] sitemap.xml 이 목차(sitemapindex)면 가리키는 자식 사이트맵(저장소 루트 파일)의 페이지 주소를 모음
 export function readSitemap(root = ROOT) {
+  const locs = file => [...fs.readFileSync(path.join(root, file), 'utf8').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]);
   const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  return new Set([...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]));
+  if (!/<sitemapindex[\s>]/.test(xml)) return new Set(locs('sitemap.xml'));
+  return new Set(locs('sitemap.xml').flatMap(u => locs(new URL(u).pathname.slice(1))));
 }
 
 // URL 하나를 검사해 { url } 또는 { reason } 반환

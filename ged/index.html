@@ -27,6 +27,14 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://signaturetutoring.co.kr/ged/#webpage",
+      "url": "https://signaturetutoring.co.kr/ged/",
+      "name": "고졸검정고시·중졸·초졸 검정고시 과외 | 1:1 화상수업 | 과외마루",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-29"
+    },
+    {
       "@type": "Service",
       "name": "검정고시 1:1 화상 과외",
       "serviceType": "검정고시 과외",
@@ -56,6 +64,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "네, 세 과정 모두 상담 가능합니다. 준비하는 과정과 현재 수준에 맞춰 수업 과목과 순서를 안내해드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 제1회 검정고시 일정은 나왔나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 29일 현재 2027년도 제1회 검정고시 시행계획은 아직 공고되지 않았습니다. 지금까지 발표된 것은 출제 계획으로, 초졸·중졸·고졸 모두 2015 개정 교육과정에서 출제하고 시험 목적에 맞는 적정 난이도를 유지한다는 내용입니다. 시험일과 접수 기간은 시·도교육청 공고 후 확정되며, 확인 방법은 2027년 검정고시 일정 정리 글에서 볼 수 있습니다."
           }
         },
         {
@@ -295,6 +311,26 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   .page-ged .ged-plan-list strong { font-size: 16.5px; }
   .page-ged main .ged-plan-list p { font-size: 15px; }
 }
+/* [825차] 대문 바로 아래 '한눈에 보기' 요약 상자 — .ged-plan과 같은 아이보리·네이비·골드 톤 · 이 상자에만 적용 */
+.page-ged .ged-glance { padding: 36px 0 8px; }
+.page-ged .ged-glance-box { padding: 26px 30px 24px; border: 1px solid rgba(212, 173, 106, 0.55); border-top: 4px solid #d4ad6a; border-radius: 18px; background: #fdf8ee; color: #102a4b; box-shadow: 0 10px 24px rgba(16, 42, 75, 0.08); }
+.page-ged .ged-glance-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 16px; }
+.page-ged .ged-glance-head h2 { margin: 0; color: #102a4b; font-size: 22px; font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; }
+.page-ged main .ged-glance-date { margin: 0; color: #5f6775; font-size: 14px; font-weight: 700; }
+.page-ged .ged-glance-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.page-ged .ged-glance-list > div { padding: 16px 18px; border: 1px solid #ecdcbc; border-radius: 14px; background: #fff; }
+.page-ged .ged-glance-list dt { margin: 0 0 6px; color: #173C60; font-size: 14.5px; font-weight: 900; }
+.page-ged .ged-glance-list dd { margin: 0; color: #34445a; font-size: 15.5px; line-height: 1.7; word-break: keep-all; }
+.page-ged .ged-glance-list dd strong { color: #102a4b; font-weight: 900; }
+.page-ged .ged-glance-list dd a { color: #173C60; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .page-ged .ged-glance { padding: 24px 0 4px; }
+  .page-ged .ged-glance-box { padding: 20px 16px 18px; }
+  .page-ged .ged-glance-head h2 { font-size: 19px; }
+  .page-ged .ged-glance-list { grid-template-columns: 1fr; gap: 10px; }
+  .page-ged .ged-glance-list > div { padding: 14px 14px; }
+  .page-ged .ged-glance-list dd { font-size: 15px; }
+}
 </style>
 <link rel="stylesheet" href="../css/card-793.css?v=793"><!-- [793차] 대표 8쪽 전용 카드 규격 -->
 </head>
@@ -349,6 +385,24 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
       </div>
     </div>
     <div class="sj-hero-visual is-cutout is-photo"><img src="../images/ged-hero-study.webp" alt="문제집과 답안지, 필기구가 놓인 검정고시 학습 책상" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async"></div><!-- [494차] 대문 이미지 = 검정고시 학습 책상 사진(원본 1122×1402 → WebP 800×1000) · 하단 상담 인물 사진(consult-guide-portrait.webp)은 그대로 -->
+  </div>
+</section>
+
+<!-- [825차] 한눈에 보기 — 수업료는 아래 #fee·FAQ와 같은 금액(초졸 금액 미공개 유지) · 최종 업데이트는 사용자 지시로 이 상자에만 표시 -->
+<section class="ged-glance" id="glance" aria-labelledby="gedGlanceTitle">
+  <div class="container">
+    <div class="ged-glance-box">
+      <div class="ged-glance-head">
+        <h2 id="gedGlanceTitle">검정고시 과외 한눈에 보기</h2>
+        <p class="ged-glance-date">최종 업데이트: <time datetime="2026-12-29">2026년 12월 29일</time></p>
+      </div>
+      <dl class="ged-glance-list">
+        <div><dt>대상</dt><dd>초졸·중졸·고졸 검정고시를 준비하는 분<br>학교 밖 청소년, 성인, 일과 병행하는 직장인</dd></div>
+        <div><dt>수업 방식</dt><dd><strong>1:1 실시간 화상수업</strong><br>지역에 관계없이 전국 어디서나 수강(방문수업 없음)</dd></div>
+        <div><dt>수업료</dt><dd>중졸 <strong>과목당 월 268,000원</strong> · 고졸 <strong>과목당 월 308,000원</strong><br>주 2회·1회 60분·한 달 기준, 초졸은 상담 시 안내 · <a href="#fee">수업료 자세히 보기</a></dd></div>
+        <div><dt>목표별 준비</dt><dd>평균 60점 합격 목표 · 대입을 위한 고득점·비교내신 대비<br>취약 과목만 골라 집중하는 과목 선택 수업</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -645,6 +699,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
     <div class="faq-list">
       <details><summary>공부를 오래 쉬었거나 기초가 부족해도 검정고시 준비가 가능한가요?</summary><div class="faq-answer">가능합니다. 먼저 과목별 현재 수준을 확인한 뒤, 부족한 기초 개념부터 다시 정리하는 순서로 학습 방향과 계획을 정합니다. 필요한 준비 기간은 현재 학습 수준과 목표, 공부할 수 있는 시간에 따라 달라질 수 있습니다.</div></details>
       <details><summary>초졸·중졸·고졸 검정고시 모두 수업이 가능한가요?</summary><div class="faq-answer">네, 세 과정 모두 상담 가능합니다. 준비하는 과정과 현재 수준에 맞춰 수업 과목과 순서를 안내해드립니다.</div></details>
+      <details><summary>2027년 제1회 검정고시 일정은 나왔나요?</summary><div class="faq-answer">2026년 12월 29일 현재 2027년도 제1회 검정고시 시행계획은 아직 공고되지 않았습니다. 지금까지 발표된 것은 출제 계획으로, 초졸·중졸·고졸 모두 2015 개정 교육과정에서 출제하고 시험 목적에 맞는 적정 난이도를 유지한다는 내용입니다. 시험일과 접수 기간은 시·도교육청 공고 후 확정되며, 확인 방법은 <a href="../info/ged-2027-first-exam.html">2027년 검정고시 일정 정리 글</a>에서 볼 수 있습니다.</div></details><!-- [825차] 출처: 한국교육과정평가원 2026-10-07 · 서울시교육청 2026-10-08 출제 계획 안내 -->
       <details><summary>시험까지 기간이 얼마 남지 않았는데 수업할 수 있나요?</summary><div class="faq-answer">남은 기간과 과목별 수준을 확인해 우선순위를 정하고, 꼭 필요한 개념과 기출 유형 중심으로 단기 학습 계획을 안내해드립니다.</div></details>
       <details><summary>검정고시 과목 중 필요한 과목만 수업받을 수 있나요?</summary><div class="faq-answer">네, 모든 과목을 반드시 수강할 필요는 없습니다. 현재 학습 수준과 준비 상황에 맞춰 수학·영어·국어처럼 어려워하는 과목이나 보완이 필요한 과목만 선택해 수업할 수 있으며, 상담에서 과목 구성을 함께 정합니다. 수업료는 과목당 월 기준이며, 최종 수업료는 선택한 과목과 수업 조건에 따라 안내합니다.</div></details>
       <details><summary>무료 체험 수업에서는 무엇을 확인하나요?</summary><div class="faq-answer">과목별 현재 학습 상태, 수업 방식의 적합도, 시험까지의 학습 계획 방향을 함께 확인할 수 있습니다. 구체적인 진행 방식은 상담 시 안내드립니다.</div></details>

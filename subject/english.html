@@ -27,6 +27,22 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://signaturetutoring.co.kr/subject/english.html#webpage",
+      "url": "https://signaturetutoring.co.kr/subject/english.html",
+      "name": "영어과외 | 초·중·고 1:1 온라인·방문 내신·기초 · 과외비 안내 | 과외마루",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-29"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://signaturetutoring.co.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "과외", "item": "https://signaturetutoring.co.kr/subject/" },
+        { "@type": "ListItem", "position": 3, "name": "영어과외", "item": "https://signaturetutoring.co.kr/subject/english.html" }
+      ]
+    },
+    {
       "@type": "Service",
       "name": "초중고 1:1 영어과외",
       "serviceType": "영어과외",
@@ -99,6 +115,7 @@
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/glance-826.css?v=826"><!-- [826차] 한눈에 보기·방문/화상 비교표 -->
 <style>/* [667차] #region-english 전국 영어과외 접이식 목록 — 이 페이지만 · .faq-list(접이식)·.tu-area-tags(칩) 재사용, 공통 css 미수정 */#region-english .faq-list summary::before{content:none}#region-english .rgn-en-count{margin-left:10px;color:#8f6b2f;font-size:14px;font-weight:700}#region-english .faq-list .faq-answer{padding:0 24px 22px}#region-english .tu-area-tags li{padding:0;white-space:normal}#region-english .tu-area-tags a{display:flex;align-items:center;min-height:40px;padding:6px 14px;color:inherit;text-decoration:none}#region-english .tu-area-tags a:hover,#region-english .tu-area-tags a:focus-visible{text-decoration:underline;text-underline-offset:3px}#region-english .tu-area-tags li.is-hub{background:#fbf6ec;border-color:#e8dcc4}@media (max-width:640px){#region-english .faq-list .faq-answer{padding:0 16px 18px}#region-english .tu-area-tags a{padding:6px 12px}}/* [754차] 교과 영어↔영어회화 안내 문장 링크 표시(이 페이지만) */.sub-en-conv a{color:#102a4b;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 <body>
@@ -161,6 +178,24 @@
         <a href="../consult.html" class="btn-navy">무료 상담·시범수업 신청</a>
         <a href="#lesson-mode" class="btn-line">수업 방식 알아보기</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- [826차] 한눈에 보기 — 교과 영어 수업료는 과목 무관 교과 기준(/tutoring/#price·prices.json) · 회화는 별도 상품(/english/) · 최종 업데이트는 사용자 승인 예외 -->
+<section class="glance" id="glance" aria-labelledby="engGlanceTitle">
+  <div class="container">
+    <div class="glance-box">
+      <div class="glance-head">
+        <h2 id="engGlanceTitle">영어과외 한눈에 보기</h2>
+        <p class="glance-date">최종 업데이트: <time datetime="2026-12-29">2026년 12월 29일</time></p>
+      </div>
+      <dl class="glance-list">
+        <div><dt>대상</dt><dd>초등·중등·고등 학생<br>어휘·문법·독해 기초부터 교과서 본문·서술형 내신 대비까지</dd></div>
+        <div><dt>수업 방식</dt><dd><strong>1:1 방문과외</strong> · <strong>1:1 실시간 화상과외</strong><br>방문 가능 여부는 지역과 일정을 확인해 상담에서 안내</dd></div>
+        <div><dt>수업료 (월, 주 2회·1회 60분·월 8회)</dt><dd>방문 초등 <strong>256,000원</strong> · 중등 <strong>296,000원</strong> · 고1·2 <strong>336,000원</strong><br>화상 초등 <strong>236,000원</strong> · 중등 <strong>268,000원</strong> · 고1·2 <strong>308,000원</strong><br>고3·성인은 상담 후 안내 · <a href="../tutoring/#price">수업료 표 보기</a></dd></div>
+        <div><dt>특징</dt><dd>정식 수업 전 <strong>무료 시범수업</strong><br>말하기 중심 회화는 <a href="../english/">1:1 화상·전화 영어회화</a>에서 따로 안내</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -309,6 +344,19 @@
         <p>화상으로 연결해 실시간 1:1 수업을 합니다. 이동 시간을 줄이고 지문과 자료를 화면으로 함께 보며 수업하고 싶은 학생에게 잘 맞을 수 있습니다.</p>
         <span class="point-card-more">화상과외 자세히 보기 →</span>
       </a>
+    </div>
+    <!-- [826차] 선택 기준 짧은 비교 — 위 카드에 없던 동선·수업료·자료 활용 기준만 · 금액은 /tutoring/#price와 동일 -->
+    <div class="glance-cmp">
+      <h3 class="glance-cmp-title">방문 vs 화상 영어과외 선택 기준</h3>
+      <table>
+        <thead><tr><th scope="col">기준</th><th scope="col">방문 영어과외</th><th scope="col">화상 영어과외</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">동선·시간</th><td data-label="방문">선생님이 집으로 찾아갑니다. 방문 가능한 지역·시간대인지 상담에서 확인합니다.</td><td data-label="화상">이동 없이 지역에 관계없이 수업 시간을 맞추기 쉽습니다.</td></tr>
+          <tr><th scope="row">자료 활용</th><td data-label="방문">교과서·프린트 지문에 직접 표시하며 문장 구조를 함께 분석합니다.</td><td data-label="화상">지문과 자료를 화면으로 함께 보며 표시하고 설명합니다.</td></tr>
+          <tr><th scope="row">수업료 (월)</th><td data-label="방문">초등 <strong>256,000원</strong> · 중등 <strong>296,000원</strong> · 고1·2 <strong>336,000원</strong></td><td data-label="화상">초등 <strong>236,000원</strong> · 중등 <strong>268,000원</strong> · 고1·2 <strong>308,000원</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="glance-cmp-note">두 방식 모두 주 2회·1회 60분·월 8회 기준이며, 고등학교 3학년·성인은 상담 후 안내합니다. <a href="../tutoring/#price">수업료 표 전체 보기</a></p>
     </div>
   </div>
 </section>

@@ -143,6 +143,12 @@ def build_post(spec, today, modified=None):
     # [561차] 작성 정보 줄: 작성 주체(BlogPosting author 과외마루)·작성일(datePublished와 같은 날, time 요소) · 화면 수정일은 표시하지 않음(464차)
     tpl = tpl.replace('<div class="post-meta"><span>작성: 과외마루</span></div>',
                       f'<div class="post-meta"><span>작성: 과외마루</span><span>작성일 <time datetime="{iso}">{today:%Y.%m.%d}</time></span></div>', 1)
+    # [825차] 선택: "summary_title"(요약 상자 제목, 기본 '이 글의 핵심'), "show_updated": true(일정처럼 기준일이 중요한 글만 화면에 최종 업데이트일 표시)
+    if spec.get("summary_title"):
+        tpl = tpl.replace("<strong>이 글의 핵심</strong>", f"<strong>{esc(spec['summary_title'])}</strong>", 1)
+    if spec.get("show_updated"):
+        tpl = tpl.replace("</time></span></div>",
+                          f'</time></span><span>최종 업데이트: <time datetime="{modified.isoformat()}">{modified.year}년 {modified.month}월 {modified.day}일</time></span></div>', 1)
     (ROOT / "info" / f"{slug}.html").write_text(tpl, encoding="utf-8")
     return tpl
 

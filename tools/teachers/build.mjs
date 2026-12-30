@@ -115,6 +115,8 @@ function head({ title, desc, canonical, robots, pre, ld }) {
 <link rel="stylesheet" href="${pre}css/teachers.css?v=${V}">
 <script>document.documentElement.classList.add('tt-js');</script>
 ${ld.map(x => `<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join('\n')}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
+<script src="${pre}js/ga4-828.js"></script>
 </head>`;
 }
 function header(pre) {

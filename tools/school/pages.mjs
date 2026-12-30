@@ -121,6 +121,8 @@ ${JSON.stringify(m.ld, null, 2)}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${p}css/style.css?v=301">
 <link rel="stylesheet" href="${p}css/school.css?v=771">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
+<script src="${p}js/ga4-828.js"></script>
 </head>`;
 const FAQ_JS = `<script>/* FAQ 아코디언: 하나만 열기 */document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.open||!d.matches||!d.matches('details[name="faqsc"]'))return;document.querySelectorAll('details[name="faqsc"][open]').forEach(function(o){if(o!==d)o.open=false;});},true);</script>`;
 

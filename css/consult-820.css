@@ -1,0 +1,74 @@
+/* [820차] 상담 신청서 간소화 시안 (consult.html .cf-820 전용 · style.css 뒤에 로드)
+   · 학년·수업 방식·신청자 = 버튼형 라디오(누르기 영역 44px 이상) · 추가 정보는 접힘 · 머리말·여백 축소
+   · 색은 기존 네이비 #102a4b · 골드 #b78a46/#8f6b2f · 크림 #fdfcf9 그대로 · 되돌리기: 이 파일 연결 삭제 */
+.cf-820 [hidden] { display: none !important; }
+.cf-820 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.consult-form.cf-v2.cf-820 { padding: 26px 30px 24px; }
+.cf-820 .cf-head { margin: 0 0 16px; padding: 0 0 14px; }
+.consult-form.cf-v2.cf-820 .cf-head h2 { margin: 0 0 4px; font-size: 24px; }
+.cf-820 .cf-lead { margin: 0; font-size: 14.5px; }
+.cf-820 .cf-lead strong { color: #102a4b; font-size: 17px; font-weight: 800; }
+.cf-820 .cf-chip-own { border-style: dashed !important; color: #8f6b2f !important; }
+.cf-820 .cf-chip-own[aria-expanded="true"] { display: none !important; }
+.cf-820 .cf-compact { gap: 16px 16px; }
+.cf-820 .form-label { display: block; color: #102a4b; font-size: 15px; font-weight: 800; }
+
+/* 버튼형 라디오·체크(.choice-row) 공통 */
+.cf-820 .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-820 .cf-compact .choice-row label { flex: 0 1 auto; }
+.cf-820 .choice-row span,
+.cf-820 .cf-compact .choice-row span { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 8px 16px; border: 1px solid #cbbda5; border-radius: 12px; background: #fdfcf9; color: #374151; font-size: 15.5px; font-weight: 700; line-height: 1.25; text-align: center; white-space: normal; word-break: keep-all; }
+.cf-820 .choice-row label:hover span { border-color: #b78a46; color: #102a4b; }
+.cf-820 .choice-row input:checked + span { border-color: #102a4b; background: #102a4b; color: #fff; }
+.cf-820 .choice-row input:focus-visible + span { outline: 3px solid #8f6b2f; outline-offset: 2px; box-shadow: none; }
+.cf-820 .choice-row input[aria-invalid="true"] + span { border-color: #c4572f; }
+
+/* 학년: 7칸 2줄 (초1~중1 / 중2~고3·성인·기타) */
+.cf-820 .cf-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cf-820 .cf-grade label { min-width: 0; }
+.cf-820 .cf-grade span, .cf-820 .cf-compact .cf-grade span { padding: 8px 2px; }
+
+/* 수업 방식·신청자: 한 줄에 고르게 */
+.cf-820 .cf-compact .cf-mode label, .cf-820 .cf-compact .cf-who label, .cf-820 .cf-compact .cf-time label { flex: 1 1 0; min-width: 0; }
+.cf-820 .cf-compact .cf-who label:last-child { flex-grow: 1.8; }
+
+/* 추가 정보(선택) 접기 */
+.cf-820 .cf-more { display: block; border: 1px dashed #d6c9b2; border-radius: 12px; background: #fdfcf9; }
+.cf-820 .cf-more > summary { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 16px; color: #102a4b; font-size: 15px; font-weight: 800; cursor: pointer; list-style: none; }
+.cf-820 .cf-more > summary::-webkit-details-marker { display: none; }
+.cf-820 .cf-more > summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #f7f1e7; color: #8f6b2f; font-weight: 900; }
+.cf-820 .cf-more[open] > summary::before { content: "−"; }
+.cf-820 .cf-more > summary .cf-opt { font-weight: 600; }
+.cf-820 .cf-more-body { display: grid; gap: 14px; padding: 2px 16px 16px; }
+.cf-820 .cf-more textarea { width: 100%; min-height: 84px; padding: 12px 14px; border: 1px solid #d8dde6; border-radius: 10px; background: #fff; color: #1f2937; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+
+/* 동의: 제목 줄 없이 체크 한 줄부터 */
+.cf-820 .cf-consent { padding: 4px 16px 2px; }
+.cf-820 .cf-consent-item { border-top: 0; }
+.cf-820 .cf-consent-item > label { font-weight: 700; color: #102a4b; }
+
+/* 신청 버튼 강조 + 바로 상담 링크 */
+.cf-820 .form-submit .btn-navy.cf-submit { width: 100%; min-height: 60px; border-radius: 14px; font-size: 18px; box-shadow: 0 10px 22px rgba(16, 42, 75, 0.18), inset 0 -3px 0 #b78a46; }
+.cf-820 .cf-alt { margin: 6px 0 0; color: #5a6475; font-size: 14px; text-align: center; }
+.cf-820 .cf-alt a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; color: #102a4b; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .page-hero.consult-hero { padding: 18px 0 6px; }
+  .page-hero.consult-hero h1 { font-size: 24px; }
+  .page-hero.consult-hero .consult-steps { margin-top: 4px; font-size: 13.5px; }
+  .consult-form.cf-v2.cf-820 { padding: 18px 14px 18px; }
+  .cf-820 .cf-head { margin-bottom: 12px; padding-bottom: 10px; }
+  .consult-form.cf-v2.cf-820 .cf-head h2 { font-size: 20px; }
+  .cf-820 .cf-compact { gap: 14px; }
+  .cf-820 .choice-row span, .cf-820 .cf-compact .choice-row span { padding: 8px 10px; font-size: 15px; }
+  .cf-820 .cf-grade { gap: 5px; }
+  .cf-820 .cf-grade span, .cf-820 .cf-compact .cf-grade span { padding: 8px 0; font-size: 14.5px; }
+  .cf-820 .cf-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .cf-820 .cf-chip, .cf-v2.cf-820 .cf-chip { min-height: 44px; padding: 6px 4px; font-size: 14.5px; }
+  .cf-v2.cf-820 .cf-chip[aria-pressed="true"]::before { display: none; }
+  .cf-820 .cf-mode span, .cf-820 .cf-compact .cf-mode span, .cf-820 .cf-who span, .cf-820 .cf-compact .cf-who span { padding: 6px 4px; font-size: 14.5px; }
+  .cf-820 .cf-compact .cf-time label { flex: 1 1 calc(50% - 4px); }
+  .cf-820 .cf-more-body { padding: 2px 12px 14px; }
+  /* 신청서 아래 안내 상자는 짧게(신청 후 확인 목록 숨김 · 진행 순서 한 줄과 전화·카카오톡 카드는 유지) */
+  .consult-main .consult-guide h3, .consult-main .consult-guide ul { display: none; }
+}

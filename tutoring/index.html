@@ -693,6 +693,10 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 </style>
 <link rel="stylesheet" href="../css/card-793.css?v=793"><!-- [793차] 대표 8쪽 전용 카드 규격 -->
 <link rel="stylesheet" href="../css/glance-826.css?v=826"><!-- [827차] 한눈에 보기(826 공용) -->
+<style>/* [829차] /tutoring/ #glance 3칸 전용 — 공용 glance-826.css(2열·760px 이하 1열)는 그대로, 이 페이지만 768px 이상 3열 균등 · 767px 이하 1열 */
+.glance-list.glance-list-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) { .glance-list.glance-list-3 { grid-template-columns: 1fr; } }
+</style>
 <link rel="stylesheet" href="../css/guide-827.css?v=827"><!-- [827차] FAQ 아래 관련 학습정보 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
 <script src="../js/ga4-828.js"></script>
@@ -761,7 +765,7 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
   </div>
 </section>
 
-<!-- [827차] 한눈에 보기 — 826 /subject/ 공용 .glance(css/glance-826.css) · 금액 = #price 표·prices.json 그대로 · 최종 업데이트 표시는 사용자 승인 예외(825·826과 같은 규칙) -->
+<!-- [827차] 한눈에 보기 — 826 /subject/ 공용 .glance(css/glance-826.css) · [829차] 수업료 칸 삭제(금액은 #price 표) · 최종 업데이트 표시는 사용자 승인 예외(825·826과 같은 규칙) -->
 <section class="glance" id="glance" aria-labelledby="tuGlanceTitle">
   <div class="container">
     <div class="glance-box">
@@ -769,10 +773,9 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
         <h2 id="tuGlanceTitle">1:1 과외 한눈에 보기</h2>
         <p class="glance-date">최종 업데이트: <time datetime="2026-12-30">2026년 12월 30일</time></p>
       </div>
-      <dl class="glance-list">
+      <dl class="glance-list glance-list-3"><!-- [829차] 수업료 칸 삭제(금액은 아래 #price 표에만) → 대상·수업 방식·진행 순서 3칸 · 3열 배치는 head [829차] style -->
         <div><dt>대상</dt><dd>유아·초등·중등·고등 학생<br>국어·영어·수학·과학·사회 등 교과 과목</dd></div>
         <div><dt>수업 방식</dt><dd><strong>1:1 방문과외</strong> · <strong>1:1 실시간 화상수업</strong><br>방문 가능 여부는 선생님 배정 상황에 따라 상담에서 확인</dd></div>
-        <div><dt>수업료 (월, 주 2회·1회 60분·월 8회)</dt><dd>방문 초등 <strong>256,000원</strong> · 중등 <strong>296,000원</strong> · 고1·2 <strong>336,000원</strong><br>화상 초등 <strong>236,000원</strong> · 중등 <strong>268,000원</strong> · 고1·2 <strong>308,000원</strong><br>고3·성인, 90분·120분 수업은 상담 후 안내 · <a href="#price">수업료 표 보기</a></dd></div>
         <div><dt>진행 순서</dt><dd>상담 → 수업 방향·선생님 안내 → <strong>무료 시범수업</strong> → 정식 수업 여부 결정<br>과외 수업 회원은 온라인독서실을 추가 비용 없이 이용</dd></div>
       </dl>
     </div>

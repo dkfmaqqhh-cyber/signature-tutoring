@@ -111,6 +111,20 @@ const JOURNEY_IN_MESSAGE = true;
         send('page_view', { page_path: PAGE });
       }
     }
+    /* [833차] generate_lead만 828차 공용 GA4(js/ga4-828.js가 head에서 이미 config한 gtag)로 전송
+       · ANALYTICS_ENABLED=false 그대로 — Google 태그 추가 로드·두 번째 config·page_view·클릭 이벤트 전송 없음(클릭 3종은 ga4-828.js 담당)
+       · gtag 함수와 이 측정 ID의 config가 dataLayer에 있을 때만(=개인정보처리방침 12-30판의 GA4 측정이 켜진 페이지) · 허용 키·cleanText 그대로 · 오류는 삼킴 */
+    var sendLead = function (params) {
+      if (GA_ON) { send('generate_lead', params); return; }
+      var dl = window.dataLayer, ready = false;
+      if (typeof window.gtag !== 'function' || !dl || !dl.length) return;
+      for (var i = 0; i < dl.length; i++) { var a = dl[i]; if (a && a[0] === 'config' && a[1] === GA4_ID) { ready = true; break; } }
+      if (!ready) return;
+      var p = {};
+      for (var key in params) if (ALLOW[key] && params[key] != null) p[key] = cleanText(params[key]);
+      p.send_to = GA4_ID;
+      window.gtag('event', 'generate_lead', p);
+    };
     var attribution = function () {
       var lp2 = ssGet(KEY_LP) || {}, c = ssGet(KEY_CTA) || {};
       return {
@@ -185,7 +199,10 @@ const JOURNEY_IN_MESSAGE = true;
           if (!submitId || leadSent[submitId]) return;
           leadSent[submitId] = true;
           var at = attribution();
-          send('generate_lead', { form_id: 'consult', landing_page: at.landing_page, landing_ref: at.landing_ref, cta_page: at.cta_page, cta_type: at.cta_type });
+          /* [833차] 상담 클릭 페이지 = [454차] 이번 신청으로 이어진 것으로 판정된 클릭만(message [접수 경로]와 같은 기준), 아니면 직접 접속·새 탭 구분값 · 모두 cleanPath 정규화 경로 */
+          var ctaPage = entry && entry.status === 'ok' ? entry.clickPage : (entry && entry.status === 'newtab' ? '(new_tab)' : '(direct)');
+          var ctaKind = entry && entry.status === 'ok' ? (entry.clickType || 'unknown') : '(none)';
+          sendLead({ form_id: 'consult', landing_page: at.landing_page, landing_ref: at.landing_ref, cta_page: ctaPage, cta_type: ctaKind });
         } catch (e) {}
       },
       attribution: function () { try { return attribution(); } catch (e) { return null; } },

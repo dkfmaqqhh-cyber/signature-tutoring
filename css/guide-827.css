@@ -1,0 +1,22 @@
+/* [827차] 자주 찾는 학습정보 가이드 — 홈 #guides 카드 6개 · /tutoring/ #faq 아래 관련 글 3개 · 826 한눈에 보기와 같은 아이보리·네이비·골드 톤 (공통 style.css 미변경) */
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.guide-grid > li { margin: 0; }
+.guide-card { display: flex; flex-direction: column; gap: 8px; height: 100%; box-sizing: border-box; padding: 18px 20px 16px; border: 1px solid #ecdcbc; border-top: 3px solid #d4ad6a; border-radius: 14px; background: #fdf8ee; color: #102a4b; text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.guide-card:hover, .guide-card:focus-visible { border-color: #d4ad6a; box-shadow: 0 10px 22px rgba(16, 42, 75, 0.10); transform: translateY(-2px); }
+.guide-card:focus-visible { outline: 2px solid #173C60; outline-offset: 2px; }
+.guide-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #ecdcbc; color: #8f6b2f; font-size: 13px; font-weight: 800; line-height: 1.5; }
+.guide-title { color: #102a4b; font-size: 16.5px; font-weight: 900; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.guide-more { margin-top: auto; color: #173C60; font-size: 14px; font-weight: 800; }
+.guide-all { margin: 18px 0 0; text-align: center; }
+.guide-all a { color: #173C60; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1023px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .guide-grid { grid-template-columns: 1fr; gap: 10px; }
+  .guide-card { padding: 14px 16px; }
+  .guide-title { font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .guide-card { transition: none; } .guide-card:hover, .guide-card:focus-visible { transform: none; } }
+
+/* /tutoring/ FAQ 아래 관련 학습정보(카드 3개) */
+.guide-related { max-width: 980px; margin: 32px auto 0; }
+.guide-related h3 { margin: 0 0 12px; color: #102a4b; font-size: 18px; font-weight: 900; text-align: center; word-break: keep-all; }

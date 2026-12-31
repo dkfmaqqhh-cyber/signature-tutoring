@@ -49,3 +49,7 @@ main .glance-points h3 { margin: 0 0 8px; color: #102a4b; font-size: 17px; font-
 .glance-points ul { margin: 0; padding-left: 18px; }
 .glance-points ul li { margin: 0 0 6px; color: #34445a; font-size: 15px; line-height: 1.65; word-break: keep-all; }
 @media (max-width: 1023px) { .glance-points { grid-template-columns: 1fr; gap: 10px; } }
+
+/* [839차] 3칸 '한눈에 보기' 공용 — 768px 이상 3열 균등 · 767px 이하 1열 (829차 /tutoring/ 인라인 규칙을 공용으로 옮김) */
+.glance-list.glance-list-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) { .glance-list.glance-list-3 { grid-template-columns: 1fr; } }

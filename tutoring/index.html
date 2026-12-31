@@ -692,10 +692,8 @@ body.page-tutoring main #process.lp { --lp-deep: #004D38; --lp-em: #006747; --lp
 }
 </style>
 <link rel="stylesheet" href="../css/card-793.css?v=793"><!-- [793차] 대표 8쪽 전용 카드 규격 -->
-<link rel="stylesheet" href="../css/glance-826.css?v=826"><!-- [827차] 한눈에 보기(826 공용) -->
-<style>/* [829차] /tutoring/ #glance 3칸 전용 — 공용 glance-826.css(2열·760px 이하 1열)는 그대로, 이 페이지만 768px 이상 3열 균등 · 767px 이하 1열 */
-.glance-list.glance-list-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 767px) { .glance-list.glance-list-3 { grid-template-columns: 1fr; } }
+<link rel="stylesheet" href="../css/glance-826.css?v=839"><!-- [827차] 한눈에 보기(826 공용) -->
+<style>/* [829차] #glance 3열 규칙은 [839차]에 css/glance-826.css 공용으로 옮김 */
 /* [831차] 대문 탭 1개만 남아 공용 style.css의 640px 이하 2칸 그리드(1fr 1fr) 빈칸이 생기지 않게 이 페이지만 한 줄 배치 */
 @media (max-width: 640px) { body.page-tutoring .tu-mode-tabs { display: flex; } }
 /* [831차] teacher.patch — 이 페이지 대문 '무료 시범수업 신청'만 흰 바탕·네이비 글자·호버 #E6F2FF (공용 788차 골드 버튼·다른 페이지는 그대로) */
@@ -803,9 +801,8 @@ body.page-tutoring .tu-hero-actions > .tu-hero-sf-link, body.page-tutoring .tu-h
     <div class="glance-box">
       <div class="glance-head">
         <h2 id="tuGlanceTitle">1:1 과외 한눈에 보기</h2>
-        <p class="glance-date">최종 업데이트: <time datetime="2026-12-30">2026년 12월 30일</time></p>
       </div>
-      <dl class="glance-list glance-list-3"><!-- [829차] 수업료 칸 삭제(금액은 아래 #price 표에만) → 대상·수업 방식·진행 순서 3칸 · 3열 배치는 head [829차] style -->
+      <dl class="glance-list glance-list-3"><!-- [829차] 수업료 칸 삭제(금액은 아래 #price 표에만) → 대상·수업 방식·진행 순서 3칸 · 3열 배치는 css/glance-826.css [839차] 공용 규칙 -->
         <div><dt>대상</dt><dd>유아·초등·중등·고등 학생<br>국어·영어·수학·과학·사회 등 교과 과목</dd></div>
         <div><dt>수업 방식</dt><dd><strong>1:1 방문과외</strong> · <strong>1:1 실시간 화상수업</strong><br>방문 가능 여부는 선생님 배정 상황에 따라 상담에서 확인</dd></div>
         <div><dt>진행 순서</dt><dd>상담 → 수업 방향·선생님 안내 → <strong>무료 시범수업</strong> → 정식 수업 여부 결정<br>과외 수업 회원은 온라인독서실을 추가 비용 없이 이용</dd></div>

@@ -35,6 +35,7 @@
 - [화상영어·전화영어](https://signaturetutoring.co.kr/english/): 왕초보·초등·국제학교·직장인·시니어 1:1 영어회화
 - [외국어 회화](https://signaturetutoring.co.kr/conversation/): 영어·일본어·중국어 1:1 회화와 한글·한국어 수업
 - [검정고시 과외](https://signaturetutoring.co.kr/ged/): 초졸·중졸·고졸 검정고시 1:1 화상 과목 수업, 국내·해외 거주자 수강 가능
+- [수업료·과외비 총정리](https://signaturetutoring.co.kr/pricing/): 초등·중등·고1·2 화상·방문 월 수업료(주 2회·1회 60분·월 8회 기준)와 회화·코딩·검정고시 수업료, 자주 묻는 질문
 - [검정고시 과외 비용](https://signaturetutoring.co.kr/ged/cost/): 중졸 과목당 월 268,000원·고졸 과목당 월 308,000원(주 2회·1회 60분·한 달 기준), 과목 수·기간별 예상 합계, 초졸은 상담 안내
 - [코딩 과외](https://signaturetutoring.co.kr/coding/): 초등부터 중·고등학생, 대학생, 성인까지 1:1 화상 코딩 수업(스크래치·엔트리·파이썬·자바)
 - [지역별 과외](https://signaturetutoring.co.kr/area/): 전국 시·도와 시·군·구별 1:1 과외 안내

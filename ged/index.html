@@ -326,7 +326,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 .page-ged .ged-glance-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 16px; }
 .page-ged .ged-glance-head h2 { margin: 0; color: #102a4b; font-size: 22px; font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; }
 .page-ged main .ged-glance-date { margin: 0; color: #5f6775; font-size: 14px; font-weight: 700; }
-.page-ged .ged-glance-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.page-ged .ged-glance-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); /* [839차] 수업료 칸 삭제 → 3열 · 767px 이하 1열 */ gap: 12px; margin: 0; }
 .page-ged .ged-glance-list > div { padding: 16px 18px; border: 1px solid #ecdcbc; border-radius: 14px; background: #fff; }
 .page-ged .ged-glance-list dt { margin: 0 0 6px; color: #173C60; font-size: 14.5px; font-weight: 900; }
 .page-ged .ged-glance-list dd { margin: 0; color: #34445a; font-size: 15.5px; line-height: 1.7; word-break: keep-all; }
@@ -340,6 +340,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   .page-ged .ged-glance-list > div { padding: 14px 14px; }
   .page-ged .ged-glance-list dd { font-size: 15px; }
 }
+@media (max-width: 767px) { .page-ged .ged-glance-list { grid-template-columns: 1fr; } } /* [839차] 761~767px도 1열 */
 </style>
 <link rel="stylesheet" href="../css/card-793.css?v=793"><!-- [793차] 대표 8쪽 전용 카드 규격 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
@@ -405,12 +406,10 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
     <div class="ged-glance-box">
       <div class="ged-glance-head">
         <h2 id="gedGlanceTitle">검정고시 과외 한눈에 보기</h2>
-        <p class="ged-glance-date">최종 업데이트: <time datetime="2026-12-30">2026년 12월 30일</time></p>
       </div>
       <dl class="ged-glance-list">
         <div><dt>대상</dt><dd>초졸·중졸·고졸 검정고시를 준비하는 분<br>학교 밖 청소년, 성인, 일과 병행하는 직장인</dd></div>
         <div><dt>수업 방식</dt><dd><strong>1:1 실시간 화상수업</strong><br>지역에 관계없이 전국 어디서나 수강(방문수업 없음)</dd></div>
-        <div><dt>수업료</dt><dd>중졸 <strong>과목당 월 268,000원</strong> · 고졸 <strong>과목당 월 308,000원</strong><br>주 2회·1회 60분·한 달 기준, 초졸은 상담 시 안내 · <a href="#fee">수업료 자세히 보기</a> · <a href="cost/">과목 수·기간별 비용 보기</a></dd></div>
         <div><dt>목표별 준비</dt><dd>평균 60점 합격 목표 · 대입을 위한 고득점·비교내신 대비<br>취약 과목만 골라 집중하는 과목 선택 수업</dd></div>
       </dl>
     </div>

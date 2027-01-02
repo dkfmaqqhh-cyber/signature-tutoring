@@ -39,6 +39,8 @@
 /* 1024px 이하: 대문 페이지의 떠 있는 상담·전화 버튼(오른쪽 8px·52px)이 글자·버튼·카드를 가리지 않게 본문과 같은 오른쪽 여백 64px ([202차] 규칙과 같은 값) */
 @media (max-width: 1024px) {
   .rg-hero-common .rgc-body { padding-right: 64px; }
+  /* [846차] 고정 버튼이 화면 아래 가로 띠(.rgf3, 1279px 이하)인 페이지는 오른쪽 자리가 필요 없어 해제 — 시·도 대문 17쪽 · 되돌리기: 이 줄 삭제 */
+  body:has(> .sig-float.rgf3) .rg-hero-common .rgc-body { padding-right: 0; }
 }
 @media (max-width: 900px) {
   .ar-hero.rg-hero-common { display: flex; flex-direction: column; }

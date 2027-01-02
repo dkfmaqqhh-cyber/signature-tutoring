@@ -7789,6 +7789,14 @@ body.page-subarea.page-subject .ar-topic-note, body.page-subarea.page-subject .a
   body.page-gu-hub main section:not(.rg-hero-solid) > .container, body.page-gu-hub .rg-updated .container, body.page-gu-hub .site-footer .container,
   body.page-subarea.page-subject main section:not(.rg-hero-solid) > .container, body.page-subarea.page-subject .rg-updated .container, body.page-subarea.page-subject .site-footer .container { padding-right: 64px; }
 }
+/* [846차] 위 64px 예약 여백 해제 — 고정 버튼이 .rgf3(kakao-cta.css)인 페이지는 1279px 이하에서 화면 아래 가로 띠라 오른쪽 자리가 필요 없음(844차 /area/와 같은 기준)
+   대상: 구·시·군 대문(page-gu-hub) · 지역 과목(page-subarea.page-subject, 학년·학교 vz297은 297차에 이미 0) · 시·도 대문(page-region만, 각 HTML 안 [202차] 규칙)
+   · HTML 안 같은 규칙보다 우선하도록 :has()로 한정 · 1025px 이상·대문(.rg-hero-solid/.ar-hero) 안쪽 영향 없음 · 되돌리기: 이 블록 삭제 */
+@media (max-width: 1024px) {
+  body.page-gu-hub:has(> .sig-float.rgf3) main section:not(.rg-hero-solid) > .container, body.page-gu-hub:has(> .sig-float.rgf3) .rg-updated .container, body.page-gu-hub:has(> .sig-float.rgf3) .site-footer .container,
+  body.page-subarea.page-subject:has(> .sig-float.rgf3) main section:not(.rg-hero-solid) > .container, body.page-subarea.page-subject:has(> .sig-float.rgf3) .rg-updated .container, body.page-subarea.page-subject:has(> .sig-float.rgf3) .site-footer .container,
+  body.page-area.page-region:not(.page-subarea):not(.page-subject):has(> .sig-float.rgf3) main section:not(.ar-hero) > .container, body.page-area.page-region:not(.page-subarea):not(.page-subject):has(> .sig-float.rgf3) .rg-updated .container, body.page-area.page-region:not(.page-subarea):not(.page-subject):has(> .sig-float.rgf3) .site-footer .container { padding-right: 0; }
+}
 /* [225차] 메인 푸터 운영자 정보(운영자·이메일) — index.html .site-footer-operator 에만 적용
    PC: 기존 구분선(|) 한 줄 / 모바일(600px 이하): 항목별 한 줄, 구분선 숨김. 메일 링크는 밑줄로 링크임을 표시
    되돌리기: 이 블록 삭제 + index.html의 site-footer-operator 문단을 기존 <p class="site-footer-info"><span>과외마루</span></p>로 */

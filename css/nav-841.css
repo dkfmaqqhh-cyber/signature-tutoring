@@ -1,0 +1,72 @@
+/* [841차] 공통 상단 메뉴 4개 + '일대일수업' 펼침 메뉴(PC 드롭다운 · 모바일 아코디언)
+   · 모든 공개 페이지 <head> 끝에서 불러옴(style.css 뒤) — 공통 style.css·script.js 미변경
+   · 색상: 네이비 #102a4b / 글자 #28364e / 현재·hover 금색 #8A642D(623차 대비 기준) / 하위 메뉴 hover 연하늘 #EAF4FC
+   · 동작: js/nav-841.js (링크는 모두 HTML에 실제 a 태그로 있음) */
+
+/* ---------- PC (981px 이상) ---------- */
+@media (min-width: 981px) {
+  .sig-menu { gap: 36px; font-size: 17px; font-weight: 700; }
+}
+.sig-menu a.is-current,
+.sig-dd.is-current > .sig-dd-btn { color: #8A642D; }
+
+.sig-dd { position: relative; display: flex; align-items: center; }
+.sig-dd-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0; border: 0; background: transparent;
+  color: inherit; font: inherit; line-height: inherit; white-space: nowrap; cursor: pointer;
+}
+.sig-dd-btn:hover,
+.sig-dd.is-open > .sig-dd-btn { color: #8A642D; }
+.sig-dd-btn:focus-visible { outline: 2px solid #8A642D; outline-offset: 4px; border-radius: 4px; }
+.sig-dd-caret { flex: none; width: 12px; height: 12px; transition: transform .18s ease; }
+.sig-dd.is-open .sig-dd-caret { transform: rotate(180deg); }
+
+.sig-dd-menu {
+  position: absolute; top: 100%; left: -14px; z-index: 1200;
+  width: 200px; margin-top: 10px; padding: 6px;
+  background: #fff; border: 1px solid #e3e7ee; border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(16, 42, 75, .10);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+/* 버튼과 메뉴 사이 10px 빈틈을 지날 때 닫히지 않게 투명 다리 */
+.sig-dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.sig-dd.is-open .sig-dd-menu,
+.sig-dd:not(.is-js):hover .sig-dd-menu,
+.sig-dd:not(.is-js):focus-within .sig-dd-menu { /* 스크립트가 없을 때도 hover·Tab으로 열림 */
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s;
+}
+.sig-menu .sig-dd-menu a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border-radius: 8px; color: #28364e; font-size: 15.5px; font-weight: 600; text-align: left; white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease;
+}
+.sig-menu .sig-dd-menu a:hover,
+.sig-menu .sig-dd-menu a:focus-visible { background: #EAF4FC; color: #102a4b; outline: none; }
+.sig-menu .sig-dd-menu a[aria-current="page"] { font-weight: 700; }
+
+/* ---------- 모바일 메뉴 (980px 이하) — 기존 .sig-mobile-menu 구조 안의 아코디언 ---------- */
+.sig-macc { border-bottom: 1px solid #f0ece5; }
+.sig-macc-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 50px; padding: 14px 4px; border: 0; background: transparent;
+  color: #28364e; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer;
+}
+.sig-macc.is-current > .sig-macc-btn { color: #8A642D; }
+@media (hover: hover) { .sig-macc-btn:hover { color: #8A642D; } } /* 터치 화면에서 누른 뒤 금색이 남지 않게 */
+.sig-macc-btn:focus-visible { outline: 2px solid #8A642D; outline-offset: -2px; border-radius: 6px; }
+.sig-macc-btn .sig-dd-caret { width: 14px; height: 14px; }
+.sig-macc.is-open .sig-dd-caret { transform: rotate(180deg); }
+.sig-macc-panel { display: grid; gap: 4px; padding: 0 0 12px; }
+.sig-macc-panel[hidden] { display: none; }
+.sig-mobile-menu .sig-macc-panel a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 16px;
+  border-radius: 10px; background: #f6f8fb; color: #28364e; font-size: 15px; font-weight: 700;
+  transition: background-color .18s ease, color .18s ease;
+}
+.sig-mobile-menu .sig-macc-panel a:active { background: #EAF4FC; color: #102a4b; }
+@media (hover: hover) { .sig-mobile-menu .sig-macc-panel a:hover { background: #EAF4FC; color: #102a4b; } }
+.sig-mobile-menu a.is-current { color: #8A642D; }
+@media (min-width: 981px) { .sig-macc { display: none; } }

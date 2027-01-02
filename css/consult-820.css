@@ -23,8 +23,8 @@
 .cf-820 .choice-row input:focus-visible + span { outline: 3px solid #8f6b2f; outline-offset: 2px; box-shadow: none; }
 .cf-820 .choice-row input[aria-invalid="true"] + span { border-color: #c4572f; }
 
-/* 학년: 7칸 2줄 (초1~중1 / 중2~고3·성인·기타) */
-.cf-820 .cf-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+/* 학년: 8칸 2줄 (유아·초1~중1 / 중2~고3·성인·기타) · [842차] '유아' 추가로 7→8칸(400px 이하는 아래 5칸 3줄) */
+.cf-820 .cf-grade { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .cf-820 .cf-grade label { min-width: 0; }
 .cf-820 .cf-grade span, .cf-820 .cf-compact .cf-grade span { padding: 8px 2px; }
 
@@ -71,4 +71,7 @@
   .cf-820 .cf-more-body { padding: 2px 12px 14px; }
   /* 신청서 아래 안내 상자는 짧게(신청 후 확인 목록 숨김 · 진행 순서 한 줄과 전화·카카오톡 카드는 유지) */
   .consult-main .consult-guide h3, .consult-main .consult-guide ul { display: none; }
+}
+@media (max-width: 400px) { /* [842차] 학년 15개: 좁은 화면은 5칸 3줄(유아~초4 / 초5~중3 / 고1~기타) — 8칸이면 한 칸 28px 안팎이라 글자가 빠듯함 */
+  .cf-820 .cf-grade { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

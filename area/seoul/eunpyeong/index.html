@@ -277,6 +277,8 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
 <script src="../../../js/ga4-828.js"></script>
+<link rel="stylesheet" href="../../../css/nav-841.css?v=841"><!-- [841차] 상단 메뉴 -->
+<script src="../../../js/nav-841.js?v=841" defer></script>
 </head>
 <!-- [187차] page-gu-hub = 구 단위 허브 전용 클래스(147·150·155차 CSS 재사용) -->
 <body class="page-area page-region page-subarea page-gu-hub gu-v2">
@@ -288,25 +290,35 @@ body.page-region .rg-field .rg-field-link:hover, body.page-region .rg-field .rg-
       <img src="../../../images/logo.webp" alt="과외마루 로고">
     </a>
     <nav class="sig-menu" aria-label="주 메뉴">
-      <!-- [114차] 상단 메뉴: 1:1과외수업 / 지역별 과외(/area/) / 검정고시 / 원어민회화 / 코딩 / 학습정보 · PC·모바일 동일 순서 · [135차] 과외수업 메뉴 제거(/subject/ 페이지는 유지) -->
-      <a href="../../../tutoring/">1:1과외수업</a>
+      <!-- [841차] 상단 메뉴 4개: 일대일수업(펼침: 일대일수업 안내·검정고시·학습정보) / 지역별 과외 / 글로벌회화 / 코딩교육 · 링크 주소는 기존 메뉴 그대로 · 동작 js/nav-841.js, 모양 css/nav-841.css -->
+      <div class="sig-dd">
+        <button class="sig-dd-btn" type="button" aria-expanded="false" aria-controls="sigDdMenu">일대일수업<svg class="sig-dd-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="sig-dd-menu" id="sigDdMenu">
+          <a href="../../../tutoring/">일대일수업 안내</a>
+          <a href="../../../ged/index.html">검정고시</a>
+          <a href="../../../learning/index.html">학습정보</a>
+        </div>
+      </div>
       <a href="../../" aria-current="page">지역별 과외</a>
-      <a href="../../../ged/index.html">검정고시</a>
-      <a href="../../../conversation/index.html">원어민회화</a>
-      <a href="/coding/">코딩</a>
-      <a href="../../../learning/index.html">학습정보</a>
+      <a href="../../../conversation/index.html">글로벌회화</a>
+      <a href="/coding/">코딩교육</a>
     </nav>
     <button class="sig-mobile-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sigMobileMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <nav class="sig-mobile-menu" id="sigMobileMenu" aria-label="모바일 메뉴">
-    <a href="../../../tutoring/">1:1과외수업</a>
+    <div class="sig-macc">
+      <button class="sig-macc-btn" type="button" aria-expanded="false" aria-controls="sigMobileSub">일대일수업<svg class="sig-dd-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="sig-macc-panel" id="sigMobileSub" hidden>
+        <a href="../../../tutoring/">일대일수업 안내</a>
+        <a href="../../../ged/index.html">검정고시</a>
+        <a href="../../../learning/index.html">학습정보</a>
+      </div>
+    </div>
     <a href="../../" aria-current="page">지역별 과외</a>
-    <a href="../../../ged/index.html">검정고시</a>
-    <a href="../../../conversation/index.html">원어민회화</a>
-    <a href="/coding/">코딩</a>
-    <a href="../../../learning/index.html">학습정보</a>
+    <a href="../../../conversation/index.html">글로벌회화</a>
+    <a href="/coding/">코딩교육</a>
     <a class="sig-mobile-cta" href="../../../consult.html">무료 상담 신청</a>
   </nav>
 </header>

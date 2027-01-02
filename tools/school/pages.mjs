@@ -44,30 +44,42 @@ const ICON = {
 const ico = (k, cls = 'vz-sico') => `<span class="${cls}" aria-hidden="true"><svg class="vz-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICON[k]}</svg></span>`;
 
 // 공통 머리·꼬리 (지역 고등학생 페이지와 같은 틀 · 헤더 메뉴·푸터·떠 있는 상담 버튼 동일)
+const CARET = '<svg class="sig-dd-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; // [841차]
 const header = p => `<header class="sig-header">
   <div class="container sig-nav">
     <a href="${p}" class="sig-logo" aria-label="과외마루 홈">
       <img src="${p}images/logo.webp" alt="과외마루 로고">
     </a>
     <nav class="sig-menu" aria-label="주 메뉴">
-      <a href="${p}tutoring/">1:1과외수업</a>
+      <!-- [841차] 상단 메뉴 4개: 일대일수업(펼침: 일대일수업 안내·검정고시·학습정보) / 지역별 과외 / 글로벌회화 / 코딩교육 · 링크 주소는 기존 메뉴 그대로 · 동작 js/nav-841.js, 모양 css/nav-841.css -->
+      <div class="sig-dd">
+        <button class="sig-dd-btn" type="button" aria-expanded="false" aria-controls="sigDdMenu">일대일수업${CARET}</button>
+        <div class="sig-dd-menu" id="sigDdMenu">
+          <a href="${p}tutoring/">일대일수업 안내</a>
+          <a href="${p}ged/index.html">검정고시</a>
+          <a href="${p}learning/index.html">학습정보</a>
+        </div>
+      </div>
       <a href="${p}area/">지역별 과외</a>
-      <a href="${p}ged/index.html">검정고시</a>
-      <a href="${p}conversation/index.html">원어민회화</a>
-      <a href="/coding/">코딩</a>
-      <a href="${p}learning/index.html">학습정보</a>
+      <a href="${p}conversation/index.html">글로벌회화</a>
+      <a href="/coding/">코딩교육</a>
     </nav>
     <button class="sig-mobile-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sigMobileMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <nav class="sig-mobile-menu" id="sigMobileMenu" aria-label="모바일 메뉴">
-    <a href="${p}tutoring/">1:1과외수업</a>
+    <div class="sig-macc">
+      <button class="sig-macc-btn" type="button" aria-expanded="false" aria-controls="sigMobileSub">일대일수업${CARET}</button>
+      <div class="sig-macc-panel" id="sigMobileSub" hidden>
+        <a href="${p}tutoring/">일대일수업 안내</a>
+        <a href="${p}ged/index.html">검정고시</a>
+        <a href="${p}learning/index.html">학습정보</a>
+      </div>
+    </div>
     <a href="${p}area/">지역별 과외</a>
-    <a href="${p}ged/index.html">검정고시</a>
-    <a href="${p}conversation/index.html">원어민회화</a>
-    <a href="/coding/">코딩</a>
-    <a href="${p}learning/index.html">학습정보</a>
+    <a href="${p}conversation/index.html">글로벌회화</a>
+    <a href="/coding/">코딩교육</a>
     <a class="sig-mobile-cta" href="${p}consult.html">무료 상담 신청</a>
   </nav>
 </header>`;
@@ -123,6 +135,8 @@ ${JSON.stringify(m.ld, null, 2)}
 <link rel="stylesheet" href="${p}css/school.css?v=771">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
 <script src="${p}js/ga4-828.js"></script>
+<link rel="stylesheet" href="${p}css/nav-841.css?v=841"><!-- [841차] 상단 메뉴 -->
+<script src="${p}js/nav-841.js?v=841" defer></script>
 </head>`;
 const FAQ_JS = `<script>/* FAQ 아코디언: 하나만 열기 */document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.open||!d.matches||!d.matches('details[name="faqsc"]'))return;document.querySelectorAll('details[name="faqsc"][open]').forEach(function(o){if(o!==d)o.open=false;});},true);</script>`;
 

@@ -117,26 +117,42 @@ function head({ title, desc, canonical, robots, pre, ld }) {
 ${ld.map(x => `<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join('\n')}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
 <script src="${pre}js/ga4-828.js"></script>
+<link rel="stylesheet" href="${pre}css/nav-841.css?v=841"><!-- [841차] 상단 메뉴 -->
+<script src="${pre}js/nav-841.js?v=841" defer></script>
 </head>`;
 }
 function header(pre) {
-  // [811차 시안] 선생님 소개 페이지에서만 확인하는 메뉴 구성(전국 공통 메뉴는 그대로)
-  const items = [['tutoring/', '1:1과외수업'], ['teachers.html', '선생님 소개'], ['area/', '지역별 과외'], ['ged/', '검정고시'], ['conversation/', '회화전문'], ['coding/', '코딩천재'], ['learning/', '학습정보']];
-  const a = items.map(([h, l]) => `<a href="${pre}${h}"${h === 'teachers.html' ? ' aria-current="page"' : ''}>${l}</a>`);
+  // [841차] 전국 공통 상단 메뉴 4개(일대일수업 펼침 · 지역별 과외 · 글로벌회화 · 코딩교육)와 같은 구조 · 811차 선생님 소개 전용 7개 메뉴는 종료
+  const CARET = '<svg class="sig-dd-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const sub = ind => [['tutoring/', '일대일수업 안내'], ['ged/', '검정고시'], ['learning/', '학습정보']].map(([h, l]) => `${ind}<a href="${pre}${h}">${l}</a>`).join('\n');
+  const rest = ind => [['area/', '지역별 과외'], ['conversation/', '글로벌회화'], ['coding/', '코딩교육']].map(([h, l]) => `${ind}<a href="${pre}${h}">${l}</a>`).join('\n');
   return `<header class="sig-header">
   <div class="container sig-nav">
     <a href="${pre || './'}" class="sig-logo" aria-label="과외마루 홈">
       <img src="${pre}images/logo.webp" alt="과외마루 로고">
     </a>
-    <nav class="sig-menu tt-menu" aria-label="주 메뉴">
-      ${a.join('\n      ')}
+    <nav class="sig-menu" aria-label="주 메뉴">
+      <!-- [841차] 상단 메뉴 4개: 일대일수업(펼침: 일대일수업 안내·검정고시·학습정보) / 지역별 과외 / 글로벌회화 / 코딩교육 · 링크 주소는 기존 메뉴 그대로 · 동작 js/nav-841.js, 모양 css/nav-841.css -->
+      <div class="sig-dd">
+        <button class="sig-dd-btn" type="button" aria-expanded="false" aria-controls="sigDdMenu">일대일수업${CARET}</button>
+        <div class="sig-dd-menu" id="sigDdMenu">
+${sub('          ')}
+        </div>
+      </div>
+${rest('      ')}
     </nav>
     <button class="sig-mobile-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sigMobileMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <nav class="sig-mobile-menu" id="sigMobileMenu" aria-label="모바일 메뉴">
-    ${a.join('\n    ')}
+    <div class="sig-macc">
+      <button class="sig-macc-btn" type="button" aria-expanded="false" aria-controls="sigMobileSub">일대일수업${CARET}</button>
+      <div class="sig-macc-panel" id="sigMobileSub" hidden>
+${sub('        ')}
+      </div>
+    </div>
+${rest('    ')}
     <a class="sig-mobile-cta" href="${pre}consult.html">무료 상담 신청</a>
   </nav>
 </header>`;

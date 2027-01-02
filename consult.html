@@ -43,7 +43,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 })();</script>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/consult-820.css?v=842"><!-- [820차] 상담 신청서 간소화 시안 전용 -->
+<link rel="stylesheet" href="css/consult-820.css?v=843"><!-- [820차] 상담 신청서 간소화 시안 전용 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ98E36W6G"></script>
 <script src="js/ga4-828.js"></script>
 <link rel="stylesheet" href="css/nav-841.css?v=841"><!-- [841차] 상단 메뉴 -->
@@ -143,9 +143,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
               <button type="button" class="cf-chip" data-subject="수학" aria-pressed="false">수학</button>
               <button type="button" class="cf-chip" data-subject="과학" aria-pressed="false">과학</button>
               <button type="button" class="cf-chip" data-subject="사회·한국사" aria-pressed="false">사회·한국사</button>
-              <button type="button" class="cf-chip" data-subject="영어회화" aria-pressed="false">영어회화</button>
-              <button type="button" class="cf-chip" data-subject="일본어" aria-pressed="false">일본어</button>
-              <button type="button" class="cf-chip" data-subject="중국어" aria-pressed="false">중국어</button>
+              <button type="button" class="cf-chip" data-subject="글로벌회화" aria-pressed="false">글로벌회화</button><!-- [843차] 영어회화·일본어·중국어 버튼 → 글로벌회화 1개(예전 값으로 들어오면 js/script.js가 글로벌회화로 바꾸고 언어는 message에 남김) -->
               <button type="button" class="cf-chip" data-subject="한국어·한글" aria-pressed="false">한국어·한글</button>
               <button type="button" class="cf-chip" data-subject="코딩" aria-pressed="false">코딩</button>
               <button type="button" class="cf-chip" data-subject="검정고시" aria-pressed="false">검정고시</button>
@@ -153,19 +151,13 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
             </div>
             <input type="text" id="cfSubject" name="subject" maxlength="50" placeholder="과목을 직접 입력 (예: 수학, 논술)" required hidden>
           </div>
-          <!-- [820차] 희망 수업 방식(선택) · 검정고시·코딩·회화만 고르면 '방문' 숨김(화상 전용 정책), 회화가 있으면 '전화' 표시 · message 한 줄로 전송 -->
-          <div class="form-field full cf-mode-field">
-            <span class="form-label" id="cfModeLabel">수업 방식 <small class="cf-opt">(선택)</small></span>
-            <div class="choice-row cf-mode" role="radiogroup" aria-labelledby="cfModeLabel">
-              <label data-mode="방문"><input type="radio" name="lesson_mode" value="방문"><span>방문 수업</span></label>
-              <label data-mode="화상"><input type="radio" name="lesson_mode" value="화상"><span>화상 수업</span></label>
-              <label data-mode="전화" hidden><input type="radio" name="lesson_mode" value="전화"><span>전화 수업</span></label>
-              <label data-mode="상담 후 결정"><input type="radio" name="lesson_mode" value="상담 후 결정"><span>상담 후 결정</span></label>
-            </div>
+          <!-- [843차] 수업 방식 라디오 4개(방문·화상·전화·상담 후 결정) → '화상수업을 희망합니다' 체크 1개(선택, 기본 해제) · message '희망 수업 방식: 화상수업 희망 / 미선택' · 과목별 안내(cfModeHint)는 그대로 -->
+          <div class="form-field full cf-online-field">
+            <label class="cf-online"><input type="checkbox" name="lesson_mode" id="cfOnline" value="화상수업 희망"><span>화상수업을 희망합니다 <small class="cf-opt">(선택)</small></span></label>
             <p class="form-hint" id="cfModeHint" hidden></p>
           </div>
           <div class="form-field full" id="cfRegionBox" hidden>
-            <label for="cfRegion">지역<span class="req" id="cfRegionReq" aria-hidden="true" hidden>*</span> <small class="cf-opt" id="cfRegionOpt">(선택)</small></label>
+            <label for="cfRegion">지역<span class="req" id="cfRegionReq" aria-hidden="true" hidden>*</span> <small class="cf-opt" id="cfRegionOpt">(선택)</small></label><!-- [843차] 방문 선택지가 없어져 지역은 항상 선택 · 지역 페이지에서 와서 미리 채워진 경우에만 보임 -->
             <input type="text" id="cfRegion" name="region" maxlength="100" placeholder="예: 부산 해운대구 우동" autocomplete="address-level2" aria-describedby="cfRegionHint">
             <p class="form-hint" id="cfRegionHint">방문 수업은 시·구(군)까지 입력해 주세요 · 동까지 적어 주시면 더 빨리 안내해 드립니다</p><!-- 지역 페이지에서 오면 prefillRegion이 이 안내를 바꿈 -->
           </div>
@@ -285,6 +277,6 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
 </footer>
 
 <script src="js/area-regions.js"></script><!-- [302차] 지역 페이지에서 왔을 때 지역 칸 자동 입력용 이름 표 (상담 페이지에서만 불러옴) -->
-<script src="js/script.js"></script>
+<script src="js/script.js?v=843"></script><!-- [843차] 상담서 수업 방식 체크박스·글로벌회화 변환 반영 — 예전 캐시 script.js 방지(이 페이지만) -->
 </body>
 </html>

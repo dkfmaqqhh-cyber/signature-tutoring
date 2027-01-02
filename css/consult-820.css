@@ -28,6 +28,19 @@
 .cf-820 .cf-grade label { min-width: 0; }
 .cf-820 .cf-grade span, .cf-820 .cf-compact .cf-grade span { padding: 8px 2px; }
 
+/* [843차] 희망 과목 10개(국어~검정고시·직접 입력): 641px 이상 5칸 2줄 · 버튼 안 글자 한 줄 유지(640px 이하는 아래 4칸) */
+@media (min-width: 641px) {
+  .cf-820 .cf-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .cf-820 .cf-chip, .cf-v2.cf-820 .cf-chip { min-width: 0; padding: 10px 6px; white-space: nowrap; }
+  .cf-v2.cf-820 .cf-chip[aria-pressed="true"]::before { margin-right: 6px; }
+}
+/* [843차] '화상수업을 희망합니다 (선택)' 체크 한 줄 — 배경·테두리 없음 · 줄 전체 클릭 · 체크 20px 네이비 */
+.cf-820 .cf-online-field { margin-top: -6px; }
+.cf-820 .cf-online { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; color: #1f2937; font-size: 15.5px; font-weight: 700; line-height: 1.4; cursor: pointer; }
+.cf-820 .cf-online input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #102a4b; cursor: pointer; }
+.cf-820 .cf-online .cf-opt { color: #6b7280; font-size: 13px; font-weight: 600; }
+.cf-820 .cf-online-field .form-hint { margin: 0; }
+
 /* 수업 방식·신청자: 한 줄에 고르게 */
 .cf-820 .cf-compact .cf-mode label, .cf-820 .cf-compact .cf-who label, .cf-820 .cf-compact .cf-time label { flex: 1 1 0; min-width: 0; }
 .cf-820 .cf-compact .cf-who label:last-child { flex-grow: 1.8; }
@@ -74,4 +87,8 @@
 }
 @media (max-width: 400px) { /* [842차] 학년 15개: 좁은 화면은 5칸 3줄(유아~초4 / 초5~중3 / 고1~기타) — 8칸이면 한 칸 28px 안팎이라 글자가 빠듯함 */
   .cf-820 .cf-grade { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 340px) { /* [843차] 과목 버튼: 4칸이면 한 칸 60px 안팎이라 '글로벌회화'가 잘림 → 3칸 · '직접 입력'은 마지막 줄 전체 */
+  .cf-820 .cf-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cf-820 .cf-chip-own { grid-column: 1 / -1; }
 }

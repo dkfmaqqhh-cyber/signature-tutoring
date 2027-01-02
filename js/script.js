@@ -543,41 +543,37 @@ window.addEventListener("load", function(){
      · 숨겨진 지역은 보내지 않음(region = '미입력') · 수업 방식이 없는 예전 화면(.cf-mode 없음)에서는 아무 일도 하지 않음
      [842차] '한국어·한글'은 방문·화상·전화 모두 가능(유아·예비초1 한글 방문 수업) → VISIT_AND_PHONE으로 분리
      · '방문' 숨김 = 고른 과목이 모두 ONLINE_ONLY·PHONE_NO_VISIT일 때만(기존과 같음, 한국어·한글이 하나라도 있으면 방문 표시)
-     · '전화' 표시 = 고른 과목이 모두 화상·전화 가능 과목(ONLINE_ONLY·PHONE_NO_VISIT·VISIT_AND_PHONE)이고 그중 회화·한국어가 있을 때(교과가 섞이면 기존처럼 숨김) */
-  var modeWrap = form.querySelector('.cf-mode'), regionBox = document.getElementById('cfRegionBox');
-  var ONLINE_ONLY = ['검정고시', '코딩'], PHONE_NO_VISIT = ['영어회화', '일본어', '중국어'], VISIT_AND_PHONE = ['한국어·한글'];
+     · '전화' 표시 = 고른 과목이 모두 화상·전화 가능 과목(ONLINE_ONLY·PHONE_NO_VISIT·VISIT_AND_PHONE)이고 그중 회화·한국어가 있을 때(교과가 섞이면 기존처럼 숨김)
+     [843차] 수업 방식 라디오 → '화상수업을 희망합니다' 체크 1개(#cfOnline, name=lesson_mode, 기본 해제)
+     · 체크 = '화상수업 희망', 해제 = 미선택(방문 희망으로 분류하지 않음) · 과목 안내 문구(cfModeHint)는 기존 문구 그대로
+     · 방문 선택지가 없어져 지역은 항상 선택 — 지역 페이지에서 미리 채워진 경우에만 보임(화상 전용·회화 과목만 고르면 숨김)
+     · 회화 버튼: 영어회화·일본어·중국어 → 글로벌회화 1개(예전 값은 LEGACY_CONV로 바꾸고 언어는 message '관심 회화 언어'로 남김) */
+  var regionBox = document.getElementById('cfRegionBox');
+  var ONLINE_ONLY = ['검정고시', '코딩'], PHONE_NO_VISIT = ['글로벌회화', '영어회화', '일본어', '중국어'], VISIT_AND_PHONE = ['한국어·한글'];
+  var LEGACY_CONV = { '영어회화': '영어', '일본어': '일본어', '중국어': '중국어' };
+  var convLang = ''; /* 예전 회화 버튼(영어회화·일본어·중국어)으로 들어온 경우의 언어 — 글로벌회화를 해제하면 보내지 않음 */
   function inList(list) { return function (s) { return list.indexOf(s) >= 0; }; }
   var regionPrefilled = false;
-  function modeVal() { return f.lesson_mode ? f.lesson_mode.value : ''; }
+  function modeVal() { return f.lesson_mode && f.lesson_mode.checked ? '화상수업 희망' : ''; }
   function regionShown() { return !regionBox || !regionBox.hidden; }
   function syncMode() {
-    if (!modeWrap) return;
     var t = f.subject.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
     var noVisit = t.length > 0 && t.every(inList(ONLINE_ONLY.concat(PHONE_NO_VISIT)));
     var phone = t.length > 0 && t.every(inList(ONLINE_ONLY.concat(PHONE_NO_VISIT, VISIT_AND_PHONE))) && t.some(inList(PHONE_NO_VISIT.concat(VISIT_AND_PHONE)));
     var koOnly = t.length > 0 && t.every(inList(VISIT_AND_PHONE));
-    var opts = modeWrap.querySelectorAll('label[data-mode]');
-    for (var i = 0; i < opts.length; i++) {
-      var m = opts[i].getAttribute('data-mode'), off = (m === '방문' && noVisit) || (m === '전화' && !phone);
-      opts[i].hidden = off;
-      if (off) opts[i].querySelector('input').checked = false;
-    }
     var hint = document.getElementById('cfModeHint');
     if (hint) {
       hint.hidden = !noVisit && !koOnly;
       hint.textContent = koOnly ? '한국어·한글은 화상·방문·전화 상담이 가능합니다.' : phone ? '회화 수업은 화상·전화로 진행합니다 (방문 없음).' : '검정고시·코딩 수업은 1:1 화상으로만 진행합니다.';
     }
-    var mv = modeVal();
     if (regionBox) {
-      regionBox.hidden = noVisit || !(mv === '방문' || mv === '상담 후 결정' || (!mv && regionPrefilled));
-      var need = mv === '방문';
+      regionBox.hidden = noVisit || !regionPrefilled;
       var rq = document.getElementById('cfRegionReq'), op = document.getElementById('cfRegionOpt');
-      if (rq) rq.hidden = !need;
-      if (op) op.hidden = need;
+      if (rq) rq.hidden = true;
+      if (op) op.hidden = false;
       if (regionBox.hidden) clearErr('region');
     }
   }
-  form.addEventListener('change', function (e) { if (e.target && e.target.name === 'lesson_mode') syncMode(); });
 
   /* [271차] 관심 과목 버튼(.cf-chip): 누르면 subject 칸에 과목을 넣고 빼기("수학, 영어") · 직접 입력과 함께 사용 · 버튼이 없으면 아무 일도 하지 않음 */
   var chips = form.querySelectorAll('.cf-chip[data-subject]');
@@ -629,6 +625,8 @@ window.addEventListener("load", function(){
       /* [679차] 일본어 페이지(/conversation/japanese/)에서 오면 '일본어' 버튼 선택 — 회화 종합(/conversation/)·직접 방문은 위 규칙 어디에도 해당하지 않아 선택하지 않음 · 중국어는 버튼만(자동 선택 없음) */
       if (!s && /^\/conversation\/japanese\/(?:index\.html)?$/.test(ref.pathname)) s = '일본어';
       /* [680차] 회화 종합의 '중국어 입문 상담 신청' 버튼 문구 일치 규칙 → [시안] 위 data-consult-subject 규칙으로 대체(삭제) */
+      /* [843차] 예전 회화 값(버튼 식별값·/english/·/conversation/japanese/ 규칙)은 글로벌회화로 선택하고 언어는 따로 기억 */
+      if (s && LEGACY_CONV[s]) { convLang = LEGACY_CONV[s]; s = '글로벌회화'; }
       if (!s || !form.querySelector('.cf-chip[data-subject="' + s + '"]')) return;
       f.subject.value = s;
       syncChips();
@@ -678,14 +676,16 @@ window.addEventListener("load", function(){
      · 학부모 기록 "(법정대리인 확인)" → "(만 14세 미만 시 법정대리인 동의)" · "동의: 수집·이용(고지 " 앞부분은 그대로(Make 필터 호환) */
   /* [406차] privacy.html 1번 수집 항목(상담 직전 내부 페이지 경로) 추가·시행일 2026-11-09 → '2026-11-09' · 앞부분 형식 그대로 */
   /* [454차] privacy.html 1번 자동 생성 항목(접수 경로)·브라우저 탭 임시 저장 안내 추가·시행일 2026-11-11 → '2026-11-11' */
-  var CONSENT_VERSION = '2026-12-30'; // [820차] privacy.html 12-30판(828 GA4 + 820 선택 항목 3개)
+  var CONSENT_VERSION = '2027-01-02'; // [843차] privacy.html 2027-01-02판(필수의 '방문수업 시 지역' 삭제·지역·희망 수업 방식 선택 명시) · 이전 '2026-12-30'(820) · 앞부분 '동의: 수집·이용(고지 ' 형식 그대로(Make 필터 호환)
   function buildMessage() {
     var who = f.applicant.value, note = who === '학부모' ? '(만 14세 미만 시 법정대리인 동의)' : who === '학생' ? '(만 14세 이상 확인)' : '';
     var base = '학교: ' + (f.school.value.trim() || '미입력') + ' / 신청자: ' + who + note + ' / 동의: 수집·이용(고지 ' + CONSENT_VERSION + '판)';
     /* [811차] 희망 선생님(선생님 소개 카드의 상담 버튼으로 온 경우만) — 첫 줄(동의 기록) 형식은 그대로 두고 다음 줄에 추가 */
     if (teacherPick) base += '\n희망 선생님: ' + (teacherPick.name ? safeLine(teacherPick.name, 10) + ' 선생님 ' : '') + '(' + teacherPick.id + ') · 수업 가능 여부 확인 필요';
     /* [820차] 선택 항목(입력한 것만) — 새 전송 필드 없이 message 한 줄씩 */
-    if (modeVal()) base += '\n희망 수업 방식: ' + safeLine(modeVal(), 20);
+    /* [843차] 수업 방식은 항상 한 줄: 체크 = '화상수업 희망' / 해제 = '미선택' · 예전 회화 버튼으로 온 경우 관심 언어 한 줄(글로벌회화를 고른 채일 때만) */
+    base += '\n희망 수업 방식: ' + (modeVal() || '미선택');
+    if (convLang && subjTokens().indexOf('글로벌회화') >= 0) base += '\n관심 회화 언어: ' + safeLine(convLang, 10);
     var times = f.contact_time ? Array.prototype.filter.call(f.contact_time.length ? f.contact_time : [f.contact_time], function (x) { return x.checked; }).map(function (x) { return x.value; }) : [];
     if (times.length) base += '\n연락받기 편한 시간: ' + safeLine(times.join(', '), 40);
     if (f.memo && f.memo.value.trim()) base += '\n문의 사항: ' + safeLine(f.memo.value, 300);
@@ -811,7 +811,7 @@ window.addEventListener("load", function(){
     clearAllErr(); /* [338차] 칸 아래 오류 안내도 초기화 */
     syncApplicant(); /* [269차] 신청자 선택이 초기화되면 확인 칸도 숨김 */
     syncChips(); /* [271차] 과목 버튼 선택 표시도 초기화 */
-    regionPrefilled = false; syncMode(); /* [820차] 수업 방식·지역 칸 초기 상태 */
+    regionPrefilled = false; convLang = ''; syncMode(); /* [820차] 수업 방식·지역 칸 초기 상태 · [843차] 예전 회화 언어 기억도 초기화 */
     var more = document.getElementById('cfMore'); if (more) more.open = false;
     if (ownChip) { f.subject.hidden = true; ownChip.setAttribute('aria-expanded', 'false'); }
     loadedAt = Date.now();
@@ -833,10 +833,7 @@ window.addEventListener("load", function(){
     if (!/^01[0-9]{8,9}$/.test(phone)) return fail(f.phone, '휴대폰번호를 정확히 입력해 주세요. (예: 010-1234-5678)');
     if (!f.grade.value) return fail(f.grade, '학생 학년을 선택해 주세요.');
     if (!f.subject.value.trim()) { revealSubject(false); return fail(f.subject, '희망 과목을 고르거나 입력해 주세요.'); } /* [820차] 숨긴 칸이면 보여 준 뒤 안내 */
-    if (modeVal() === '방문' && regionShown()) {
-      if (!region) return fail(f.region, '방문 수업 지역을 입력해 주세요. (예: 부산 해운대구 우동)');
-      if (!looksRegion(region)) return fail(f.region, '지역을 시·구(군)까지 입력해 주세요. 동까지 적어 주시면 방문수업 가능 여부를 더 빨리 확인해 드립니다. (예: 부산 해운대구 우동)');
-    }
+    /* [843차] 방문 선택지 삭제 → 지역 필수 확인(looksRegion)은 쓰지 않음(지역은 선택 · 미리 채운 값 그대로 전송) */
     if (!f.applicant.value) return fail(f.applicant, '신청하시는 분(학부모 · 학생 본인)을 선택해 주세요.');
     /* [269차] 만 14세 미만 학생 본인 신청 차단 · [820차] 나이 칸(cfAgeBox)이 없는 화면은 '학생 본인 (만 14세 이상)' 선택 자체를 확인으로 봄 */
     if (f.applicant.value === '학생' && f.age14) {

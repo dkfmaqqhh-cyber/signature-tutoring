@@ -538,19 +538,24 @@ window.addEventListener("load", function(){
   syncApplicant();
 
   /* [820차] 희망 수업 방식(선택, lesson_mode) ↔ 지역 칸
-     · 검정고시·코딩(화상 전용)과 영어회화·일본어·중국어·한국어(화상·전화)만 고르면 '방문' 버튼 숨김 · 회화가 하나라도 있으면 '전화' 버튼 표시
+     · 검정고시·코딩(화상 전용)과 영어회화·일본어·중국어(화상·전화)만 고르면 '방문' 버튼 숨김 · 회화가 하나라도 있으면 '전화' 버튼 표시
      · 지역 칸은 방문 가능 과목일 때 '방문'·'상담 후 결정'을 고르거나, 지역 페이지에서 지역이 미리 채워졌을 때만 보임 · '방문'이면 필수
-     · 숨겨진 지역은 보내지 않음(region = '미입력') · 수업 방식이 없는 예전 화면(.cf-mode 없음)에서는 아무 일도 하지 않음 */
+     · 숨겨진 지역은 보내지 않음(region = '미입력') · 수업 방식이 없는 예전 화면(.cf-mode 없음)에서는 아무 일도 하지 않음
+     [842차] '한국어·한글'은 방문·화상·전화 모두 가능(유아·예비초1 한글 방문 수업) → VISIT_AND_PHONE으로 분리
+     · '방문' 숨김 = 고른 과목이 모두 ONLINE_ONLY·PHONE_NO_VISIT일 때만(기존과 같음, 한국어·한글이 하나라도 있으면 방문 표시)
+     · '전화' 표시 = 고른 과목이 모두 화상·전화 가능 과목(ONLINE_ONLY·PHONE_NO_VISIT·VISIT_AND_PHONE)이고 그중 회화·한국어가 있을 때(교과가 섞이면 기존처럼 숨김) */
   var modeWrap = form.querySelector('.cf-mode'), regionBox = document.getElementById('cfRegionBox');
-  var ONLINE_ONLY = ['검정고시', '코딩'], PHONE_OK = ['영어회화', '일본어', '중국어', '한국어·한글'];
+  var ONLINE_ONLY = ['검정고시', '코딩'], PHONE_NO_VISIT = ['영어회화', '일본어', '중국어'], VISIT_AND_PHONE = ['한국어·한글'];
+  function inList(list) { return function (s) { return list.indexOf(s) >= 0; }; }
   var regionPrefilled = false;
   function modeVal() { return f.lesson_mode ? f.lesson_mode.value : ''; }
   function regionShown() { return !regionBox || !regionBox.hidden; }
   function syncMode() {
     if (!modeWrap) return;
     var t = f.subject.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-    var noVisit = t.length > 0 && t.every(function (s) { return ONLINE_ONLY.indexOf(s) >= 0 || PHONE_OK.indexOf(s) >= 0; });
-    var phone = noVisit && t.some(function (s) { return PHONE_OK.indexOf(s) >= 0; });
+    var noVisit = t.length > 0 && t.every(inList(ONLINE_ONLY.concat(PHONE_NO_VISIT)));
+    var phone = t.length > 0 && t.every(inList(ONLINE_ONLY.concat(PHONE_NO_VISIT, VISIT_AND_PHONE))) && t.some(inList(PHONE_NO_VISIT.concat(VISIT_AND_PHONE)));
+    var koOnly = t.length > 0 && t.every(inList(VISIT_AND_PHONE));
     var opts = modeWrap.querySelectorAll('label[data-mode]');
     for (var i = 0; i < opts.length; i++) {
       var m = opts[i].getAttribute('data-mode'), off = (m === '방문' && noVisit) || (m === '전화' && !phone);
@@ -558,7 +563,10 @@ window.addEventListener("load", function(){
       if (off) opts[i].querySelector('input').checked = false;
     }
     var hint = document.getElementById('cfModeHint');
-    if (hint) { hint.hidden = !noVisit; hint.textContent = phone ? '회화 수업은 화상·전화로 진행합니다 (방문 없음).' : '검정고시·코딩 수업은 1:1 화상으로만 진행합니다.'; }
+    if (hint) {
+      hint.hidden = !noVisit && !koOnly;
+      hint.textContent = koOnly ? '한국어·한글은 화상·방문·전화 상담이 가능합니다.' : phone ? '회화 수업은 화상·전화로 진행합니다 (방문 없음).' : '검정고시·코딩 수업은 1:1 화상으로만 진행합니다.';
+    }
     var mv = modeVal();
     if (regionBox) {
       regionBox.hidden = noVisit || !(mv === '방문' || mv === '상담 후 결정' || (!mv && regionPrefilled));

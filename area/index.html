@@ -186,7 +186,7 @@ else{var go=function(){requestAnimationFrame(function(){setTimeout(start,0);});}
   body.page-area .sig-float.rg-float { right: 8px; gap: 8px; }
   body.page-area .sig-float.rg-float a { width: 52px; height: 52px; gap: 3px; border-radius: 16px; font-size: 10.5px; }
   body.page-area .sig-float.rg-float svg { width: 16px; height: 16px; }
-  body.page-area main section:not(.ar-hero):not(#free-trial) > .container, body.page-area .rg-updated .container, body.page-area .site-footer .container { padding-right: 64px; } /* [623차] #free-trial(상담 박스)만 제외 — 1024px 이하에서 박스가 오른쪽 64px 좁아지던 문제 · 다른 섹션·푸터 여백은 유지 */
+  /* [844차] 본문 오른쪽 64px 예약 여백(202·623차) 삭제 — 818차 kakao-cta.css부터 1279px 이하에서는 고정 버튼이 화면 아래 가로 띠(본문 가림은 body 아래 여백으로 처리)라 오른쪽 자리가 비어 좌우 여백이 14px/78px로 어긋났음 · 오른쪽 세로 버튼이 나오는 1280px 이상은 이 규칙 밖이라 변화 없음 */
 }
 </style>
 <!-- [474-3차] 섹션 배경 그라데이션 흐름(이 페이지 전용 · 공용 css 미수정) — 밝은 섹션이 크림·흰색으로 번갈아 끊기던 것을
@@ -214,15 +214,12 @@ body.page-area-hub .ah-faq-more-grid { margin-top: 14px; }
    PC: 가로를 꽉 채워(cover) 양옆 사진이 보이고 가운데 여백 위에 제목·버튼 · 860px 이하: 오른쪽 사진 쪽으로 위치를 옮긴 뒤 밝은 아이보리 막을 덮어 글자 우선 */
 body.page-area-hub main .ar-hero { background-color: #FDFBF6 !important; background-image: url("../images/area/area-hub-hero.webp"), linear-gradient(180deg, #FDFBF6 0%, #FFF3EA 100%) !important; background-size: cover, auto !important; background-position: center 58%, 0 0 !important; background-repeat: no-repeat !important; }
 @media (max-width: 860px) { body.page-area-hub main .ar-hero { background-image: linear-gradient(rgba(253, 250, 244, 0.86), rgba(253, 250, 244, 0.86)), url("../images/area/area-hub-hero.webp"), linear-gradient(180deg, #FDFBF6 0%, #FFF3EA 100%) !important; background-size: auto, cover, auto !important; background-position: 0 0, 88% 58%, 0 0 !important; } }
-body.page-area-hub main #nationwide, body.page-area-hub main #why-signature { background: linear-gradient(180deg, #0E1C33 0%, #12294A 100%) !important; }
+body.page-area-hub main #why-signature { background: linear-gradient(180deg, #0E1C33 0%, #12294A 100%) !important; }
 body.page-area-hub main #classes { background: linear-gradient(180deg, #EAF6F1 0%, #EDF3FB 100%) !important; }
 body.page-area-hub main #regions { background: linear-gradient(180deg, #EDF3FB 0%, #FFFFFF 100%) !important; }
-/* 과외수업 소개: 단체 사진(배경 포함 이미지)이 원래 흰색→아이보리 배경에 맞춰져 있어 이 섹션만 원래 색 그대로(사진 테두리가 보이지 않게) */
-body.page-area-hub .ah-sj .page-hero.ah-sj-intro { border-bottom-color: transparent !important; }
 body.page-area-hub main #reasons { background: linear-gradient(180deg, #FFF9E8 0%, #FFF0E8 100%) !important; }
-body.page-area-hub main #by-grade .ar-grade-note { max-width: 860px; margin: 26px auto 0; color: #3a4556; font-size: 16px; line-height: 1.75; text-align: center; word-break: keep-all; } /* [633차] */
-@media (max-width: 640px) { body.page-area-hub main #by-grade .ar-grade-note { font-size: 15px; text-align: left; } }
-body.page-area-hub main #by-grade { background: linear-gradient(180deg, #FFF0E8 0%, #EAF6F1 100%) !important; }
+body.page-area-hub main .ex-gr .ar-grade-note { max-width: 860px; margin: 26px auto 0; color: #3a4556; font-size: 16px; line-height: 1.75; text-align: center; word-break: keep-all; } /* [633차] */
+@media (max-width: 640px) { body.page-area-hub main .ex-gr .ar-grade-note { font-size: 15px; text-align: left; } }
 body.page-area-hub main #topics { background: linear-gradient(180deg, #EAF6F1 0%, #EDF3FB 100%) !important; }
 body.page-area-hub main #teachers { background: linear-gradient(180deg, #EDF3FB 0%, #F2EEFA 100%) !important; }
 body.page-area-hub main #free-trial { background: linear-gradient(180deg, #FFF1E8 0%, #FFF8E2 100%) !important; }
@@ -351,143 +348,12 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 .ar-find-alias { display: block; color: #5b6472; font-size: 13.5px; font-weight: 600; }
 .ar-find-empty { margin: 10px 0 0; color: #3a4556; font-size: 15px; line-height: 1.6; word-break: keep-all; }
 .ar-find-empty a { display: inline-block; white-space: nowrap; color: #102a4b; font-weight: 800; text-decoration: underline; text-decoration-color: #f4c84a; text-underline-offset: 4px; }
-.ah-sj #nationwide p.ar-online-link { margin-top: 12px; }
-.ah-sj #nationwide .ar-online-link a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #f4c84a; font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
-.ah-sj #nationwide .ar-online-link a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px; }
+body.page-area-hub main .ex-gr .ar-grade-note a { display: inline-block; white-space: nowrap; color: #102a4b; font-weight: 800; text-decoration: underline; text-decoration-color: #f4c84a; text-underline-offset: 4px; } /* [844차] #nationwide 삭제 → 화상수업 링크를 학년별 안내 문장 끝으로 */
+body.page-area-hub main .ex-gr .ar-grade-note a:focus-visible { outline: 3px solid #102a4b; outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 520px) {
   .ar-find { margin-bottom: 20px; padding: 16px 14px 14px; border-radius: 16px; }
   .ar-find-btn { padding: 0 16px; }
   .ar-find-list a { padding: 10px 12px; }
-}
-</style>
-<style>/* [737차] 홈 SIGNATURE LEARNING SYSTEM(#learning-system) 4카드 영역을 /area/ 허브에 그대로 옮김 — 홈 index.html [721차]·[724차] 스타일 중 카드 영역 규칙만 복사(블랙 BEYOND TUTORING 배너·첫 로딩 미룸 제외)
-   · 이 섹션 안에서만 적용(공통 css/style.css 미수정) · 위아래 여백만 지역 허브 흐름에 맞게 조정(PC 84/88 · 모바일 56/60) · 홈 카드 문구·아이콘 바꿀 때 이 블록과 아래 [737차] 섹션도 같이 수정 */
-#learning-system { padding: 0; background: #F6F7FA; color: #14171f; overflow: hidden; }
-#learning-system .ls-main { padding: 84px 0 88px; }
-#learning-system .ls-head { max-width: 780px; margin: 0 auto 48px; text-align: center; }
-#learning-system .ls-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 13px; font-weight: 800; letter-spacing: .22em; color: #4b5160; }
-#learning-system .ls-kicker::before, #learning-system .ls-kicker::after { content: ""; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #7856D8, #347FD0, #278E6B, #BD7651); }
-#learning-system .ls-title { margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800; color: #101318; word-break: keep-all; }
-#learning-system .ls-sub { margin: 18px 0 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; color: #3f4554; font-weight: 500; word-break: keep-all; }
-#learning-system .ls-scope { margin: 14px auto 0; max-width: 620px; font-size: 15px; line-height: 1.7; color: #5d6372; word-break: keep-all; }
-#learning-system .ls-scope strong { color: #22262f; font-weight: 700; }
-#learning-system .ls-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-#learning-system .ls-card { --ac: #7856D8; --tint: #f1ecff; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 30px 22px 26px; border-radius: 22px; background: linear-gradient(180deg, var(--tint) 0, #fff 150px); box-shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 10px 28px rgba(20, 24, 40, .06); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
-#learning-system .ls-card.is-school { --ac: #347FD0; --tint: #e8f2fd; }
-#learning-system .ls-card.is-class { --ac: #278E6B; --tint: #e5f6ef; }
-#learning-system .ls-card.is-study { --ac: #BD7651; --tint: #fcefe7; }
-#learning-system .ls-ico { display: block; width: 104px; height: 104px; margin: 0 0 14px; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-#learning-system .ls-ico svg { display: block; width: 100%; height: 100%; overflow: visible; }
-#learning-system .ls-ico .ls-fl, #learning-system .ls-ico .ls-sh { transform-box: fill-box; transform-origin: center; }
-#learning-system .ls-step { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--ac); }
-#learning-system .ls-name { margin: 6px 0 0; font-size: 24px; line-height: 1.3; font-weight: 800; letter-spacing: -.03em; color: #101318; word-break: keep-all; }
-#learning-system .ls-lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; font-weight: 600; color: #3c4250; word-break: keep-all; }
-#learning-system .ls-stat { margin: 18px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-#learning-system .ls-num { position: relative; display: inline-block; isolation: isolate; font-size: 34px; line-height: 1.15; font-weight: 900; letter-spacing: -.03em; color: var(--ac); white-space: nowrap; }
-#learning-system .ls-mark::after { content: ""; position: absolute; z-index: -1; left: -6%; right: -6%; bottom: .06em; height: .34em; border-radius: 4px; background: var(--tint); transform-origin: left center; }
-#learning-system .ls-num-note { font-size: 13.5px; font-weight: 600; color: #646a79; word-break: keep-all; }
-#learning-system .ls-list { list-style: none; width: 100%; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid #edeff4; display: grid; gap: 8px; }
-#learning-system .ls-list li { font-size: 15px; line-height: 1.5; color: #3c4250; word-break: keep-all; }
-#learning-system .ls-list b { font-weight: 800; color: #101318; }
-/* [724차] 온라인독서실 카드 회원 혜택 강조(블랙·화이트·라임, 움직임 없음) */
-#learning-system .ls-perk { width: 100%; margin: 16px 0 0; padding: 14px 12px 13px; border-radius: 14px; background: #090909; text-align: center; line-height: 1.45; }
-#learning-system .ls-perk span { display: block; font-size: 13.5px; font-weight: 600; color: #fff; }
-#learning-system .ls-perk strong { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: #BEFF63; word-break: keep-all; }
-@media (max-width: 640px) {
-  #learning-system .ls-perk { margin-top: 14px; padding: 12px 8px 11px; border-radius: 12px; }
-  #learning-system .ls-perk span { font-size: 12.5px; }
-  #learning-system .ls-perk strong { font-size: 14.5px; }
-}
-#learning-system .ls-list .ls-count { display: inline-block; width: 3ch; font-variant-numeric: tabular-nums; text-align: center; color: var(--ac); }
-#learning-system .ls-note { margin: 28px auto 0; max-width: 760px; text-align: center; font-size: 14px; line-height: 1.7; color: #6b7180; word-break: keep-all; }
-#learning-system .ls-links { margin: 14px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
-#learning-system .ls-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #2b3140; }
-#learning-system .ls-links a span { margin-left: 6px; transition: transform .25s ease; }
-#learning-system .ls-links a:focus-visible { outline: 3px solid #347FD0; outline-offset: 3px; }
-/* 마우스 기기에서만 호버(터치 후 남는 호버 방지) */
-@media (hover: hover) and (pointer: fine) {
-  #learning-system .ls-card:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(20, 24, 40, .04), 0 22px 44px rgba(20, 24, 40, .11); }
-  #learning-system .ls-card:hover .ls-ico { transform: scale(1.06); }
-  #learning-system .ls-links a:hover { color: #101318; }
-  #learning-system .ls-links a:hover span { transform: translateX(3px); }
-}
-
-/* 등장 효과 — 스크립트가 .ls-anim을 붙였을 때만(그 전·실패 시 완성 화면) */
-#learning-system.ls-anim .ls-rv { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-#learning-system.ls-anim .ls-rv.is-in { opacity: 1; transform: none; }
-#learning-system.ls-anim .ls-card { opacity: 0; transform: translateY(26px) scale(.96); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
-#learning-system.ls-anim .ls-grid:not(.is-done) .ls-card { transition-delay: calc(var(--i) * .15s); }
-#learning-system.ls-anim .ls-grid.is-in .ls-card { opacity: 1; transform: none; }
-@media (hover: hover) and (pointer: fine) { #learning-system.ls-anim .ls-grid.is-done .ls-card:hover { transform: translateY(-5px); } }
-#learning-system.ls-anim .ls-grid.is-in .ls-pop { animation: lsPop .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .15s + .5s) both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-wipe { animation: lsWipe 1s ease calc(var(--i) * .15s + .5s) both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-mark::after { animation: lsMark .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .15s + .75s) both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-mark { animation: lsBeat .7s ease calc(var(--i) * .15s + .55s) both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-ico .ls-fl { animation: lsFloat 3.4s ease-in-out calc(var(--i) * .45s + 1s) 3; }
-#learning-system.ls-anim .ls-grid.is-in .ls-ico .ls-sh { animation: lsShadow 3.4s ease-in-out calc(var(--i) * .45s + 1s) 3; }
-#learning-system.ls-anim .ls-grid:not(.is-vis) .ls-ico * { animation-play-state: paused !important; }
-#learning-system.ls-anim .ls-grid.is-in .ls-needle { animation: lsNeedle 1.8s cubic-bezier(.3, .7, .3, 1) .55s both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-bar { animation: lsBar .9s cubic-bezier(.2, .7, .2, 1) both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-bar.b1 { animation-delay: .75s; }
-#learning-system.ls-anim .ls-grid.is-in .ls-bar.b2 { animation-delay: .87s; }
-#learning-system.ls-anim .ls-grid.is-in .ls-bar.b3 { animation-delay: .99s; }
-#learning-system.ls-anim .ls-grid.is-in .ls-bubble { animation: lsPopIn .6s cubic-bezier(.3, 1.4, .5, 1) 1.05s both; }
-#learning-system.ls-anim .ls-grid.is-in .ls-dot { animation: lsType 1.2s ease-in-out 1.2s 3; }
-#learning-system.ls-anim .ls-grid.is-in .ls-dot.d2 { animation-delay: 1.4s; }
-#learning-system.ls-anim .ls-grid.is-in .ls-dot.d3 { animation-delay: 1.6s; }
-#learning-system .ls-needle { transform-box: view-box; transform-origin: 60px 55px; }
-#learning-system .ls-bar { transform-box: fill-box; transform-origin: center bottom; }
-#learning-system .ls-bubble { transform-box: fill-box; transform-origin: left bottom; }
-@keyframes lsPop { 0% { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.1); } 100% { transform: scale(1); } }
-@keyframes lsWipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
-@keyframes lsMark { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes lsBeat { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes lsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes lsShadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.86); } }
-@keyframes lsNeedle { 0% { transform: rotate(-38deg); } 45% { transform: rotate(14deg); } 75% { transform: rotate(-5deg); } 100% { transform: rotate(0); } }
-@keyframes lsBar { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
-@keyframes lsPopIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
-@keyframes lsType { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-#learning-system .ls-sub, #learning-system .ls-scope, #learning-system .ls-lead, #learning-system .ls-list li, #learning-system .ls-note { text-wrap: balance; }
-/* PC 4열: 핵심 문구 2줄 높이 확보(강조 수치 높이 맞춤) */
-@media (min-width: 1025px) { #learning-system .ls-lead { min-height: 3.1em; } }
-/* 태블릿: 2×2 */
-@media (max-width: 1024px) {
-  #learning-system .ls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-}
-/* 모바일 */
-@media (max-width: 640px) {
-  #learning-system .ls-main { padding: 56px 0 60px; }
-  #learning-system .ls-head { margin-bottom: 32px; }
-  #learning-system .ls-kicker { font-size: 11.5px; letter-spacing: .16em; gap: 8px; }
-  #learning-system .ls-kicker::before, #learning-system .ls-kicker::after { width: 14px; }
-  #learning-system .ls-title { font-size: clamp(28px, 8.4vw, 34px); }
-  #learning-system .ls-sub { font-size: 16px; }
-  #learning-system .ls-scope { font-size: 14px; }
-  #learning-system .ls-grid { gap: 10px; }
-  #learning-system .ls-card { padding: 22px 12px 20px; border-radius: 18px; background: linear-gradient(180deg, var(--tint) 0, #fff 120px); }
-  #learning-system .ls-ico { width: 88px; height: 88px; margin-bottom: 10px; }
-  #learning-system .ls-step { font-size: 12px; }
-  #learning-system .ls-name { font-size: 20px; }
-  #learning-system .ls-lead { font-size: 14px; }
-  #learning-system .ls-stat { margin-top: 14px; }
-  #learning-system .ls-num { font-size: 28px; }
-  #learning-system .ls-num-note { font-size: 12.5px; }
-  #learning-system .ls-list { margin-top: 14px; padding-top: 12px; gap: 7px; }
-  #learning-system .ls-list li { font-size: 14px; }
-  #learning-system .ls-note { font-size: 13.5px; }
-  #learning-system .ls-links { flex-direction: column; align-items: center; }
-}
-/* 320px대: 카드 1열 */
-@media (max-width: 359px) {
-  #learning-system .ls-grid { grid-template-columns: minmax(0, 1fr); }
-  #learning-system .ls-card { padding: 24px 18px 22px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #learning-system .ls-card, #learning-system .ls-ico, #learning-system .ls-links a span { transition: none; }
-}
-@media print {
-  #learning-system.ls-anim .ls-rv, #learning-system.ls-anim .ls-card { opacity: 1; transform: none; }
 }
 </style>
 <style>
@@ -562,13 +428,34 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 #topics .ex-city-name:hover { text-decoration-color: #F4C542; }
 #topics .ex-city-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 /* 학년 */
-#topics .ex-grades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-#topics .ex-grade { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; border: 1px solid #DCE5EE; border-radius: 14px; background: #fff; }
-#topics .ex-grade strong { color: #10233F; font-size: 17px; font-weight: 900; }
-#topics .ex-grade-main { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: #10233F; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #E2C98F; }
-#topics .ex-grade-pick { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid #D6DEE8; border-radius: 999px; background: #F7F9FC; color: #10233F; font-size: 14px; font-weight: 800; text-decoration: none; }
-#topics .ex-grade-pick[hidden] { display: none; }
-#topics .ex-grade-pick:hover { border-color: #F4C542; background: #FFFCF0; }
+/* [844차] ③ 학년별 맞춤수업 이미지 카드(기존 .gr-card 색·이미지 그대로) · PC 4열 · 900px 이하 2열 · 카드 높이·아래 버튼 위치 통일 */
+#topics .ex-gr-lead { margin: -4px 0 14px; color: #465165; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+#topics .ex-gr .gr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; }
+#topics .ex-gr .gr-card { min-width: 0; padding: 12px 14px 16px; border-radius: 22px; box-shadow: 0 10px 22px rgba(16, 42, 75, 0.12); }
+#topics .ex-gr .gr-icon { max-width: 190px; }
+#topics .ex-gr .gr-card h4 { margin: 0 0 8px; color: #fff; font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; text-shadow: 0 2px 10px rgba(0, 20, 60, 0.22); }
+#topics .ex-gr .gr-sub { margin-bottom: 10px; font-size: 14px; }
+#topics .ex-gr .gr-card p { font-size: 14.5px; line-height: 1.6; }
+#topics .ex-gr-links { display: grid; gap: 6px; width: 100%; margin-top: auto; padding-top: 14px; }
+#topics .ex-gr-links a { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; box-sizing: border-box; padding: 6px 8px; border-radius: 12px; font-size: 14px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; word-break: keep-all; }
+#topics .ex-gr-links .ex-grade-main { background: #fff; color: #10233F; box-shadow: 0 4px 10px rgba(0, 20, 60, 0.12); }
+#topics .ex-gr-links .ex-grade-pick { border: 1.5px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.14); color: #fff; }
+#topics .ex-gr-links .ex-grade-pick[hidden] { display: none; }
+#topics .ex-gr-links .ex-grade-main:hover { box-shadow: inset 0 0 0 2px #F4C542; }
+#topics .ex-gr-links .ex-grade-pick:hover { background: rgba(255, 255, 255, 0.26); }
+#topics .ex-gr-links a:focus-visible { outline: 3px solid #F4C542; outline-offset: 2px; }
+#topics .ex-gr .ar-grade-note { margin-top: 16px; }
+#topics #by-grade { scroll-margin-top: 110px; } /* ③ 제목이 고정 헤더 아래 보이게(상자 안쪽 여백만큼 더) */
+@media (max-width: 900px) { #topics .ex-gr .gr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } #topics .ex-gr .gr-icon { max-width: 170px; } }
+@media (max-width: 640px) {
+  #topics .ex-gr .gr-card { padding: 8px 8px 12px; border-radius: 18px; }
+  #topics .ex-gr .gr-card h4 { font-size: 21px; margin-bottom: 6px; }
+  #topics .ex-gr .gr-sub { padding: 5px 8px; font-size: 12px; margin-bottom: 8px; }
+  #topics .ex-gr .gr-card p { font-size: 13px; line-height: 1.55; }
+  #topics .ex-gr-links { padding-top: 10px; }
+  #topics .ex-gr-links a { min-height: 38px; padding: 5px 6px; font-size: 12.5px; border-radius: 10px; }
+}
+@media (max-width: 360px) { #topics .ex-gr .gr-card p { font-size: 12.5px; } #topics .ex-gr-links a { font-size: 12px; padding: 5px 4px; } }
 @media (min-width: 901px) {
   #topics .ex-panels { grid-auto-flow: row dense; }
   #topics .ex-panel[open] { grid-column: 1 / -1; }
@@ -596,9 +483,6 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   #topics .ex-cities { grid-template-columns: 1fr; gap: 8px; }
   #topics .ex-city { grid-template-columns: 70px minmax(0, 1fr); align-items: center; padding: 8px 10px; }
   #topics .ex-city-name { flex-direction: column; gap: 0; font-size: 15px; line-height: 1.3; }
-  #topics .ex-grades { grid-template-columns: 1fr; gap: 8px; }
-  #topics .ex-grade { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px; }
-  #topics .ex-grade strong { width: 100%; font-size: 16px; }
 }
 @media (max-width: 374px) {
   #topics .ex-rows > li > a:not(.ex-gu), #topics .ex-city-links > a { font-size: 12.5px; }
@@ -687,139 +571,7 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
 
 <!-- [138차] '지역은 이렇게 세분화됩니다'(시·도→구·시·군→동→학년·과목 4단계) 섹션 삭제 — 지역 선택·지역+과목 찾기와 중복 -->
 
-<!-- [737차] SIGNATURE LEARNING SYSTEM — 홈 #learning-system 4카드(앱티핏·스쿨핏·1:1 교과수업·온라인독서실) 그대로 · NATIONWIDE 1:1(#nationwide) 바로 위
-     · 문구·아이콘·링크 정책 = 홈 [721차]·[724차] 그대로(앱티핏 링크 없음 · 온라인독서실 회원 혜택 문구 유지) · BEYOND TUTORING 배너 제외 · 스타일 head [737차] 블록 -->
-<section id="learning-system" aria-labelledby="lsTitle">
-  <div class="ls-main">
-    <div class="container">
-      <div class="ls-head ls-rv" data-ls-rv>
-        <h2 id="lsTitle" class="ls-title">과외, 수업만으로<br>끝나지 않습니다.</h2>
-        <p class="ls-sub">진로 탐색부터 학교별 내신 설계,<br>수업과 자기주도학습까지.</p>
-        <p class="ls-scope">초·중·고 학생의 <strong>학년별·과목별 1:1 교과수업</strong>을 중심으로, 학교별 시험 대비와 수업 후 공부 습관 관리까지 하나로 연결합니다.</p>
-      </div>
-      <ul class="ls-grid" data-ls-rv>
-        <li class="ls-card is-apti" style="--i:0">
-          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#8a6ae3"/></linearGradient><radialGradient id="lsA2" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe4ff"/></radialGradient><linearGradient id="lsA3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7ef2"/><stop offset="1" stop-color="#6844cf"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#7856D8" opacity=".16"/><g class="ls-fl"><circle cx="60" cy="60" r="41" fill="#6a4cc9"/><circle cx="60" cy="55" r="41" fill="url(#lsA1)"/><path d="M28 40a37 37 0 0 1 26-21" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="60" cy="55" r="31" fill="url(#lsA2)"/><g fill="#cbbcf6"><rect x="58" y="27.5" width="4" height="7" rx="2"/><rect x="58" y="75.5" width="4" height="7" rx="2"/><rect x="32.5" y="53" width="7" height="4" rx="2"/><rect x="80.5" y="53" width="7" height="4" rx="2"/></g><g class="ls-needle"><path d="M60 31l8.5 24h-17z" fill="url(#lsA3)"/><path d="M60 79l8.5-24h-17z" fill="#d9cdfa"/><path d="M60 31v24h-8.5z" fill="#fff" opacity=".28"/></g><circle cx="60" cy="55" r="5.5" fill="#fff" stroke="#7856D8" stroke-width="3"/><path d="M97 15l2.2 5.8 5.8 2.2-5.8 2.2L97 31l-2.2-5.8-5.8-2.2 5.8-2.2z" fill="#ffd27a"/></g></svg></span>
-          <p class="ls-step">01 · 진로 탐색</p>
-          <h3 class="ls-name">앱티핏</h3>
-          <p class="ls-lead">우리 아이에게 맞는 진로 찾기</p>
-          <p class="ls-stat"><strong class="ls-num ls-pop">TOP 5</strong><span class="ls-num-note">적성학과 추천</span></p>
-          <ul class="ls-list">
-            <li><b class="ls-count" data-to="139">139</b>개 학과 중 적성학과 추천</li>
-            <li><b>15~20분</b> AI 적성검사</li>
-            <li><b>3개월</b> 또는 <b>6개월</b>마다 재검사</li>
-          </ul>
-        </li>
-        <li class="ls-card is-school" style="--i:1">
-          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f0fd"/></linearGradient><linearGradient id="lsB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d2f8"/><stop offset="1" stop-color="#6aa6e6"/></linearGradient><linearGradient id="lsB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa4ee"/><stop offset="1" stop-color="#347FD0"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#347FD0" opacity=".16"/><g class="ls-fl"><rect x="30" y="14" width="58" height="80" rx="11" fill="#c4def9" transform="rotate(-7 59 54)"/><rect x="26" y="22" width="62" height="80" rx="11" fill="#2f6fb8" opacity=".2"/><rect x="24" y="18" width="62" height="80" rx="11" fill="url(#lsB1)" stroke="#cfe2f8"/><rect x="33" y="29" width="26" height="5" rx="2.5" fill="#347FD0"/><rect x="33" y="38" width="38" height="4" rx="2" fill="#d3e4f7"/><path d="M32 87.5h44" stroke="#d3e4f7" stroke-width="2" stroke-linecap="round"/><rect class="ls-bar b1" x="35" y="66" width="9" height="20" rx="3" fill="url(#lsB2)"/><rect class="ls-bar b2" x="48" y="56" width="9" height="30" rx="3" fill="url(#lsB2)"/><rect class="ls-bar b3" x="61" y="46" width="9" height="40" rx="3" fill="url(#lsB3)"/><circle cx="89" cy="78" r="17" fill="#2a63a6" opacity=".18"/><circle cx="88" cy="74" r="17" fill="#fff" stroke="#d6e7f9"/><circle cx="88" cy="74" r="11" fill="#d6e8fb"/><path d="M88 74V63a11 11 0 1 1-8.9 17.47z" fill="#347FD0"/><circle cx="88" cy="74" r="4.2" fill="#fff"/></g></svg></span>
-          <p class="ls-step">02 · 내신 설계</p>
-          <h3 class="ls-name">스쿨핏</h3>
-          <p class="ls-lead">우리 학교에 맞는 내신 학습 전략</p>
-          <p class="ls-stat"><strong class="ls-num ls-wipe">학교 맞춤</strong><span class="ls-num-note">학교별 리포트</span></p>
-          <ul class="ls-list">
-            <li>학교별 <b>평가계획</b> 및 <b>시험 범위</b></li>
-            <li><b>성적 분포</b> 및 <b>학기 일정</b></li>
-            <li>학교별 <b>학습 리포트</b></li>
-          </ul>
-        </li>
-        <li class="ls-card is-class" style="--i:2">
-          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsC1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4f0d8"/><stop offset="1" stop-color="#43b58c"/></linearGradient><linearGradient id="lsC2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcf5ea"/><stop offset="1" stop-color="#9fd9c1"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="30" ry="5" fill="#278E6B" opacity=".16"/><g class="ls-fl"><rect x="17" y="25" width="84" height="58" rx="12" fill="#1f7a5a" opacity=".22"/><rect x="15" y="20" width="84" height="58" rx="12" fill="url(#lsC1)"/><path d="M22 30a8 8 0 0 1 8-6h20" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".5"/><rect x="21" y="26" width="72" height="46" rx="8" fill="#f0fcf6"/><circle cx="41" cy="43" r="7" fill="#278E6B"/><path d="M29 66a12 11 0 0 1 24 0z" fill="#278E6B"/><circle cx="73" cy="45.5" r="6" fill="#7fd3b2"/><path d="M62.5 66a10.5 9.5 0 0 1 21 0z" fill="#7fd3b2"/><g class="ls-bubble"><rect x="50" y="28" width="18" height="11" rx="5.5" fill="#fff" stroke="#a6dfc8"/><circle cx="55" cy="33.5" r="1.4" fill="#278E6B"/><circle cx="59" cy="33.5" r="1.4" fill="#278E6B"/><circle cx="63" cy="33.5" r="1.4" fill="#278E6B"/></g><path d="M51 78h16l3 11H48z" fill="url(#lsC2)"/><rect x="39" y="88" width="40" height="6" rx="3" fill="#8fd0b6"/><circle cx="100" cy="23" r="11" fill="#1f7a5a" opacity=".18" transform="translate(1 3)"/><circle cx="100" cy="23" r="11" fill="#fff" stroke="#c6ecdc"/><path d="M95 23.2l3.4 3.4 6.4-6.6" stroke="#278E6B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg></span>
-          <p class="ls-step">03 · 내신 및 교과학습</p>
-          <h3 class="ls-name">1:1 교과수업</h3>
-          <p class="ls-lead">기초 개념부터 학교 내신 대비까지</p>
-          <p class="ls-stat"><strong class="ls-num ls-mark">주 2회</strong><span class="ls-num-note">기본 수업 기준</span></p>
-          <ul class="ls-list">
-            <li>학년별·과목별 맞춤 <b>내신 관리</b></li>
-            <li><b>개념 이해</b> 및 <b>문제 해결</b></li>
-            <li>1회 <b>60분</b> 기준</li>
-            <li><b>방문</b> 및 <b>실시간 화상수업</b></li>
-          </ul>
-        </li>
-        <li class="ls-card is-study" style="--i:3">
-          <span class="ls-ico" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="lsD1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcc6"/><stop offset="1" stop-color="#e49b74"/></linearGradient><linearGradient id="lsD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeee4"/><stop offset="1" stop-color="#efb898"/></linearGradient><linearGradient id="lsD3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbd9a"/><stop offset="1" stop-color="#BD7651"/></linearGradient></defs><ellipse class="ls-sh" cx="60" cy="108" rx="32" ry="5" fill="#BD7651" opacity=".18"/><g class="ls-fl"><rect x="18" y="38" width="66" height="46" rx="8" fill="#a35f3d" opacity=".18" transform="translate(2 4)"/><rect x="18" y="38" width="66" height="46" rx="8" fill="url(#lsD1)"/><rect x="23" y="43" width="56" height="36" rx="4" fill="#fff7f1"/><circle cx="51" cy="56" r="6" fill="#BD7651"/><path d="M41 72a10 9 0 0 1 20 0z" fill="#BD7651"/><rect x="34" y="72" width="34" height="3.5" rx="1.75" fill="#f1cbb1"/><path d="M10 86h82l-4.6 8.4a4 4 0 0 1-3.5 2.1H18.1a4 4 0 0 1-3.5-2.1z" fill="url(#lsD2)"/><rect x="44" y="87.5" width="14" height="2.4" rx="1.2" fill="#e3a585"/><rect x="66" y="17" width="40" height="28" rx="12" fill="#a35f3d" opacity=".2"/><path d="M76 40l-7 10 15-8z" fill="#c97f59"/><rect x="64" y="13" width="40" height="28" rx="12" fill="url(#lsD3)"/><path d="M70 18a8 8 0 0 1 6-3h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/><circle class="ls-dot" cx="74" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d2" cx="84" cy="27" r="3.2" fill="#fff"/><circle class="ls-dot d3" cx="94" cy="27" r="3.2" fill="#fff"/></g></svg></span>
-          <p class="ls-step">04 · 학습 습관</p>
-          <h3 class="ls-name">온라인독서실</h3>
-          <p class="ls-lead">수업이 없는 날까지 이어지는 학습 관리</p>
-          <p class="ls-stat"><strong class="ls-num ls-mark">주 2~5회</strong><span class="ls-num-note">수업 없는 날 자습</span></p>
-          <ul class="ls-list">
-            <li><b>Zoom</b> 온라인 자습</li>
-            <li>감독선생님 <b>1:1 채팅 관리</b></li>
-            <li><b>자기주도학습</b> 루틴 형성</li>
-          </ul>
-          <p class="ls-perk"><span>과외 수업 회원</span><strong>추가 비용 없이 이용</strong></p><!-- [724차] 운영자 확인 정책: 과외 수업 회원 추가 비용 없이 이용(아래 #online-study 618차 안내와 같은 뜻) · 비회원·앱티핏·스쿨핏·회화·코딩·검정고시로 확대 안내 금지 -->
-        </li>
-      </ul>
-      <p class="ls-note">이 학습관리 안내는 초·중·고 1:1 교과수업 기준입니다. 회화·코딩·검정고시 과정은 수업 구성이 다를 수 있으며, 서비스별 이용 방법은 상담에서 안내합니다.</p>
-            <p class="ls-links"><a href="../tutoring/#schoolfit">스쿨핏 학교 리포트 예시 보기<span aria-hidden="true">→</span></a><a href="#by-grade">학년별 1:1 수업 보기<span aria-hidden="true">→</span></a><a href="../#online-study">관리형 온라인독서실 자세히 보기<span aria-hidden="true">→</span></a></p><!-- [737차] 홈과 같은 연결: 스쿨핏 = /tutoring/#schoolfit · 학년별 = 이 페이지 #by-grade(학년별 맞춤수업) · 온라인독서실 = 홈 #online-study(이 페이지에 없음) -->
-    </div>
-  </div>
-</section>
-<script>/* [737차] 홈 [721차] 등장 효과 스크립트 그대로(이 페이지엔 상담 CTA 버튼 없음 → cta = null) · 동작 줄이기·IntersectionObserver 없음·오류 시 완성 화면 */
-(function () {
-  var sec = document.getElementById('learning-system');
-  if (!sec || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  try {
-    var grid = sec.querySelector('.ls-grid'), cta = null;
-    var counted = false;
-    function countUp() {
-      if (counted) return; counted = true;
-      var el = sec.querySelector('.ls-count'); if (!el) return;
-      var to = parseInt(el.getAttribute('data-to'), 10) || 0, t0 = 0, dur = 1300;
-      el.textContent = '0';
-      function step(t) {
-        if (!t0) t0 = t;
-        var p = Math.min(1, (t - t0) / dur);
-        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step); else el.textContent = String(to);
-      }
-      setTimeout(function () { requestAnimationFrame(step); }, 450);
-    }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        e.target.classList.add('is-in');
-        if (e.target === grid) { countUp(); setTimeout(function () { grid.classList.add('is-done'); }, 1500); }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
-    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cio.disconnect(); cta.classList.add('is-in'); } }); }, { threshold: 1 });
-    var vis = new IntersectionObserver(function (es) { es.forEach(function (e) { grid.classList.toggle('is-vis', e.isIntersecting); }); });
-    sec.classList.add('ls-anim');
-    Array.prototype.forEach.call(sec.querySelectorAll('[data-ls-rv]'), function (el) { io.observe(el); });
-    if (grid) vis.observe(grid);
-    if (cta) cio.observe(cta);
-  } catch (err) { sec.classList.remove('ls-anim'); }
-})();
-</script>
-
-<!-- [138차] 과외수업 원본 '전국 어디서나 1:1 수업 가능' — 지역과 과목으로 찾기 바로 아래로 이동(문구·디자인 원본 그대로 · 원본 CSS 범위용 감싸개 div.page-subject.ah-sj) -->
-<div class="page-subject ah-sj">
-<!-- 2. 핵심 장점: 전국 수업 (방문수업은 지역 확인 필요 → 화상수업 기준으로 전국 표현) -->
-<section class="sj-reach" id="nationwide" aria-labelledby="sjReachTitle">
-  <div class="container">
-    <div class="section-head center">
-      <h2 id="sjReachTitle">전국 어디서나 1:1 수업 가능</h2>
-      <p>지역과 학습 상황에 맞는 수업 방식을 상담해드립니다.</p>
-    </div>
-    <div class="sj-reach-grid">
-      <div class="sj-reach-item">
-        <strong>전국수업 가능</strong>
-        <p>수업 상담은 전국 어디서나 가능하며, 화상수업은 지역에 관계없이 전국에서 진행할 수 있습니다.</p>
-      </div>
-      <div class="sj-reach-item">
-        <strong>방문·화상 선택</strong>
-        <p>방문 가능 여부는 선생님 배정 상황에 따라 상담에서 안내합니다. 방문이 어려운 지역은 실시간 1:1 화상수업도 상담할 수 있습니다.</p><!-- [643차] 메인 FAQ·/tutoring/ #visit 확정 문구(선생님 배정 상황·방문 어려우면 화상)와 같은 범위 -->
-        <p class="ar-online-link"><a href="../tutoring/#online">실시간 1:1 화상수업 보기 <span aria-hidden="true">→</span></a></p><!-- [643차] /tutoring/ '실시간 화상수업' 카드(article#online)로 직접 이동 -->
-      </div>
-      <div class="sj-reach-item">
-        <strong>시범수업 진행</strong><!-- [64차] 무료수업 가능 → 시범수업 진행, 설명은 안내 문장만 남김 -->
-        <p>진행 방식과 조건은 상담 시 안내합니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-</div>
+<!-- [844차] '과외, 수업만으로 끝나지 않습니다.'(#learning-system, 앱티핏·스쿨핏·1:1 교과수업·온라인독서실 4카드) 삭제 — 같은 내용이 /tutoring/·홈에 있음 · 이 페이지 전용 스타일 블록·등장 효과 스크립트도 함께 삭제(공용 CSS·JS·이미지는 그대로) -->
 
 <!-- [113차] 과외마루 수업 안내 · [134차] '원어민·외국어' → '회화·외국어' · [138차] 빠른 선택(퀵메뉴)형으로 축소: 설명 2줄 이내(키워드는 태그 줄) · '과목별 수업 자세히 보기' 버튼 삭제(바로 아래 과외수업 콘텐츠가 이어짐) -->
 <section class="page-section sc-sec" id="classes" aria-labelledby="scTitle">
@@ -837,6 +589,159 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   </div>
 </section>
 
+<!-- [137차] 과외수업(/subject/) 실제 콘텐츠 이식 시작 ─ subject/index.html의 섹션·문구·이미지·카드 구조를 그대로 옮김(원본 파일은 보존)
+     · 감싸는 div.page-subject.ah-sj: 원본 CSS(.page-subject …)가 이 안에서만 적용되도록 범위 지정 · body.page-sj 전용 규칙은 css [137차] 블록에서 .ah-sj 범위로 복제
+     · 이미지 경로는 /area/와 /subject/가 같은 깊이라 원본 그대로(../images/…) · 대문 H1 → H2, breadcrumb 제거, 대문 이미지 eager → lazy
+     · 원본 FAQ 5개는 아래 /area/ FAQ에 통합(중복 1개 제외) -->
+<div class="page-subject ah-sj" id="subject-class">
+
+<!-- [93차] '수업 방식(LESSON MODE)' 섹션 삭제 -->
+
+<!-- 4. 성적이 오르지 않는 이유 ([94차] 학년별 맞춤수업 바로 위로 이동 · 내용 변경 없음) -->
+<section class="page-section soft" id="reasons"><!-- [94차] 배경 연한 베이지(soft) · 학년별은 흰 배경으로 교체해 베이지 연속 방지 -->
+  <div class="container">
+    <div class="section-head center">
+      <h2>성적이 오르지 않는 이유부터 확인합니다</h2>
+      <p>성적이 오르지 않는 데에는 학생마다 다른 이유가 있습니다. 먼저 그 원인을 확인하는 것에서 수업이 시작됩니다.</p>
+    </div>
+    <!-- [26차] 카드 구성: 이미지 → 제목 (카드 설명문 삭제). 이미지가 없으면 .sj-photo 영역은 자동으로 숨겨집니다(:empty).
+         이미지 삽입 방법: 각 .sj-photo 안의 주석을 지우고 <img src="../images/파일명.webp" alt="설명" loading="lazy" decoding="async"> 를 넣으세요.
+         이미지 기준: 광고 화보 느낌이 아닌 현실적인 학습 장면, 초등 고학년~고등학생, 책상·교재·노트 등 자연스러운 소품 -->
+    <div class="point-grid cols-4 sj-reason-grid">
+      <div class="point-card sj-reason-card">
+        <div class="sj-photo"><img src="../images/reason-basic.jpg" alt="개념서를 펼쳐 놓고 고민하는 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 58% 50%"></div>
+        <h3>기초 부족</h3>
+      </div>
+      <div class="point-card sj-reason-card">
+        <div class="sj-photo"><img src="../images/reason-method.jpg" alt="책을 펼쳐 두고 무엇부터 할지 막막해하는 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 45% 50%"></div>
+        <h3>공부 방법을 모름</h3>
+      </div>
+      <div class="point-card sj-reason-card">
+        <div class="sj-photo"><img src="../images/reason-confidence.jpg" alt="시험지를 바라보며 위축된 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
+        <h3>자신감 저하</h3>
+      </div>
+      <div class="point-card sj-reason-card">
+        <div class="sj-photo"><img src="../images/reason-repeat.jpg" alt="문제집을 반복해서 풀고 있는 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 55% 50%"></div>
+        <h3>반복 암기·문제풀이 위주</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [54차] 선생님 안내 (왼쪽 소개 + 오른쪽 프로필 카드 · [59차] 코딩·검정고시 추가 6개 자동 슬라이드 · [60차] 버튼 삭제, '성적이 오르지 않는 이유' 바로 아래로 이동)
+     · 사진은 기존 '예시 이미지'(images/teacher-*.webp) 임시 사용. 실제 사진·이름·전공·경력 확정 시 각 카드의 주석 표시 위치만 교체
+     · 확인되지 않은 학력·경력은 넣지 않음 (지도 분야·수업 포인트만 표기) -->
+<section class="page-section soft" id="teachers"><!-- [61차] 배경 연한 베이지(soft) -->
+  <div class="container tch-layout">
+    <div class="tch-intro-col">
+      <h2>선생님 안내</h2>
+      <p class="tch-lead">학생의 과목과 학습 목표에 맞춰 전문 선생님을 안내합니다.</p>
+      <ul class="tch-keys">
+        <li>맞춤형 수업</li>
+        <li>맞춤형 피드백</li>
+        <li>체계적인 학습</li>
+        <li>자기주도 학습</li>
+      </ul>
+      <p class="tch-photo-note" style="margin:18px 0 0;color:#4B5563;font-size:14.5px;line-height:1.65;word-break:keep-all">※ 선생님 이미지는 수업 분야를 안내하기 위한 예시이며, 실제 배정 선생님은 상담을 통해 안내드립니다.</p><!-- [735차] 예시 이미지 화면 고지(주석에만 있던 안내) -->
+    </div>
+    <!-- [59차] 카드 6개 가로 슬라이드 (PC 4장 · 태블릿/모바일 2장 노출, 자동 넘김 + 좌우 버튼) -->
+    <div class="tch-grid tch-track" id="tchTrack">
+      <article class="tch-card">
+        <span class="tch-subject">영어</span>
+        <div class="tch-photo"><img src="../images/teacher-english.webp" alt="영어 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
+        <div class="tch-body">
+          <strong class="tch-name">김** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
+          <span class="tch-field">영어 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
+          <span class="tch-point">내신·수능 영어</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
+          <p class="tch-intro">학생별 취약 유형을 분석해 수업합니다.</p>
+        </div>
+      </article>      <article class="tch-card">
+        <span class="tch-subject">수학</span>
+        <div class="tch-photo"><img src="../images/teacher-math.webp" alt="수학 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
+        <div class="tch-body">
+          <strong class="tch-name">박** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
+          <span class="tch-field">수학 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
+          <span class="tch-point">개념·풀이 과정 점검</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
+          <p class="tch-intro">풀이 순서를 함께 정리하며 수업합니다.</p>
+        </div>
+      </article>      <article class="tch-card">
+        <span class="tch-subject">국어</span>
+        <div class="tch-photo"><img src="../images/teacher-korean.webp" alt="국어 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
+        <div class="tch-body">
+          <strong class="tch-name">이** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
+          <span class="tch-field">국어 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
+          <span class="tch-point">독해·문법·서술형</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
+          <p class="tch-intro">글의 구조를 읽는 힘을 길러 줍니다.</p>
+        </div>
+      </article>      <article class="tch-card">
+        <span class="tch-subject">과학</span>
+        <div class="tch-photo"><img src="../images/teacher-science.webp" alt="과학 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
+        <div class="tch-body">
+          <strong class="tch-name">최** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
+          <span class="tch-field">과학 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
+          <span class="tch-point">원리 이해·자료 해석</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
+          <p class="tch-intro">개념의 원리부터 차근차근 설명합니다.</p>
+        </div>
+      </article>
+      <article class="tch-card">
+        <span class="tch-subject">코딩</span>
+        <div class="tch-photo"><img src="../images/teacher-coding.webp" alt="코딩 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
+        <div class="tch-body">
+          <strong class="tch-name">정** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
+          <span class="tch-field">코딩 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
+          <span class="tch-point">파이썬·자바 기초</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
+          <p class="tch-intro">실습하며 코드를 함께 완성합니다.</p>
+        </div>
+      </article>
+      <article class="tch-card">
+        <span class="tch-subject">검정고시</span>
+        <div class="tch-photo"><img src="../images/teacher-geomjeong.webp" alt="검정고시 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
+        <div class="tch-body">
+          <strong class="tch-name">한** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
+          <span class="tch-field">검정고시 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
+          <span class="tch-point">과목별 개념 정리</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
+          <p class="tch-intro">기초부터 차근차근 시험을 준비합니다.</p>
+        </div>
+      </article>    </div>
+  </div>
+</section>
+
+<!-- [84차] 'REAL RESULTS(실제 수업으로 확인한 학습 변화)' 섹션은 통합 1:1수업 페이지(tutoring/index.html)로 이동 -->
+<!-- [52차] 10. 1:1 맞춤 전문과외를 선택해야 하는 3가지 이유 (기존 '검증된 선생님의 1:1 맞춤수업' 자리 교체 · 리스트형 · 아이콘 + 핵심 문장) -->
+<section class="page-section wy-section" id="why-signature">
+  <div class="container">
+    <div class="section-head center">
+      <h2>1:1 맞춤 전문과외를 선택해야 하는 3가지 이유</h2>
+    </div>
+    <!-- [92차] 3가지 이유: 네이비 강조 섹션 + 흰 카드 3개(큰 숫자 01/02/03 · 기존 아이콘은 보조로 작게) -->
+    <ol class="wy-grid">
+      <li class="wy-card is-1">
+        <span class="wy-num">01</span>
+        <span class="wy-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="18" cy="16" r="7"/><path d="M5 40c0-8 6-13 13-13s13 5 13 13"/><path d="M31 22l4 4 8-9"/></svg></span>
+        <h3>나에게 꼭 맞는 한 분의 선생님</h3>
+        <strong class="wy-key">학년별·교과별·수준별 맞춤 과외</strong>
+        <p>학생의 학년과 현재 수준, 필요한 과목과 목표에 맞춰 1:1 수업 방향을 설계합니다.</p>
+      </li>
+      <li class="wy-card is-2">
+        <span class="wy-num">02</span>
+        <span class="wy-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6 4 15l20 9 20-9z"/><path d="M12 19v9c0 4 6 7 12 7s12-3 12-7v-9"/><path d="M44 15v11"/><circle cx="36" cy="36" r="6"/><path d="M33.5 36l2 2 3.5-4"/></svg></span>
+        <h3>맞춤 선생님 안내</h3>
+        <strong class="wy-key">학년·과목·현재 수준 확인</strong>
+        <p>학생의 학년·과목·현재 수준과 원하는 수업 조건을 확인한 뒤 수업 방향과 선생님을 안내합니다.</p>
+      </li>
+      <li class="wy-card is-3">
+        <span class="wy-num">03</span>
+        <span class="wy-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4"/><path d="M17 15l2.5 2.5L24 13M17 25l2.5 2.5L24 23M17 35l2.5 2.5L24 33"/><path d="M28 16h4M28 26h4M28 36h4"/></svg></span>
+        <h3>맞춤형 교사 배정</h3>
+        <strong class="wy-key">상담 → 모의테스트 → 1:1 맞춤 커리큘럼</strong>
+        <p>학생의 현재 수준과 목표를 확인한 후 맞춤형 선생님과 수업 방향을 설계합니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+</div><!-- [844차] 과외수업 이식 감싸개(#subject-class) 닫음 — 지역 선택·지역과 과목은 원래처럼 감싸개(.ah-sj) 밖(디자인 그대로) -->
+
+<!-- [844차] 최종 배치: 대문 → 학습관리 4카드 → 수업 안내 → 성적 이유 → 학년별 → 선생님 → 3가지 이유 → 지역 선택(#regions) → 지역과 과목(#topics) → 시범수업 상담 → 특별수업 → FAQ → 하단 상담 · 섹션 그대로 이동(복제 없음) · '전국 어디서나 1:1 수업 가능'(#nationwide)·'학년과 수준에 맞춰 설계하는 1:1 맞춤수업'(.ah-sj-intro) 삭제 -->
 <!-- [474-2차] SELECT AREA(#regions)는 SUBJECT TUTORING(아래 과외수업 이식 감싸개) 바로 위 · AREA + SUBJECT(#topics)는 OUR TEACHERS 바로 앞 그대로 -->
 <!-- 2. 대표 지역 선택 (최상위 허브: /area/{시도}/ → {구·시·군}/ → {과목·학년}/)
      ※ [127차] 17개 시·도 카드 모두 실제 페이지로 연결됨 (비활성 카드 없음) -->
@@ -883,99 +788,6 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
     <p class="gr-school-find"><a href="../school/">학교별 내신과외 찾기 <span aria-hidden="true">→</span></a></p><!-- [771차] 학교 탐색(/school/) 연결 · 스타일 = css/style.css .gr-school-find -->
   </div>
 </section>
-
-<!-- [137차] 과외수업(/subject/) 실제 콘텐츠 이식 시작 ─ subject/index.html의 섹션·문구·이미지·카드 구조를 그대로 옮김(원본 파일은 보존)
-     · 감싸는 div.page-subject.ah-sj: 원본 CSS(.page-subject …)가 이 안에서만 적용되도록 범위 지정 · body.page-sj 전용 규칙은 css [137차] 블록에서 .ah-sj 범위로 복제
-     · 이미지 경로는 /area/와 /subject/가 같은 깊이라 원본 그대로(../images/…) · 대문 H1 → H2, breadcrumb 제거, 대문 이미지 eager → lazy
-     · 원본 FAQ 5개는 아래 /area/ FAQ에 통합(중복 1개 제외) -->
-<div class="page-subject ah-sj" id="subject-class">
-
-<section class="page-hero no-visual ah-sj-intro" aria-labelledby="ahSjTitle">
-  <div class="container page-hero-inner">
-    <div>
-      
-      <h2 id="ahSjTitle" class="ah-sj-h1">학년과 수준에 맞춰 설계하는 <em>1:1 맞춤수업</em></h2>
-      <p class="page-lead">학생의 학년과 현재 학습 수준을 확인해 수학·영어·국어·과학·한국사 등 학생에게 필요한 과목의 학습 방향을 설계하고 지도합니다.</p>
-      <div class="page-actions">
-        <a href="../consult.html" class="btn-navy">모의수업 신청</a>
-      </div>
-    </div>
-    <!-- [31차] 대문 이미지: 단체사진(images/teacher-group.png)으로 교체 (PC 55:45 배치, 모바일은 문구·버튼 아래) -->
-    <div class="sj-hero-visual is-group"><img src="../images/teacher-group.webp" alt="과외마루 선생님들" width="1000" height="750" loading="lazy" decoding="async"></div>
-  </div>
-</section>
-
-<!-- [93차] '수업 방식(LESSON MODE)' 섹션 삭제 -->
-
-<!-- 4. 성적이 오르지 않는 이유 ([94차] 학년별 맞춤수업 바로 위로 이동 · 내용 변경 없음) -->
-<section class="page-section soft" id="reasons"><!-- [94차] 배경 연한 베이지(soft) · 학년별은 흰 배경으로 교체해 베이지 연속 방지 -->
-  <div class="container">
-    <div class="section-head center">
-      <h2>성적이 오르지 않는 이유부터 확인합니다</h2>
-      <p>성적이 오르지 않는 데에는 학생마다 다른 이유가 있습니다. 먼저 그 원인을 확인하는 것에서 수업이 시작됩니다.</p>
-    </div>
-    <!-- [26차] 카드 구성: 이미지 → 제목 (카드 설명문 삭제). 이미지가 없으면 .sj-photo 영역은 자동으로 숨겨집니다(:empty).
-         이미지 삽입 방법: 각 .sj-photo 안의 주석을 지우고 <img src="../images/파일명.webp" alt="설명" loading="lazy" decoding="async"> 를 넣으세요.
-         이미지 기준: 광고 화보 느낌이 아닌 현실적인 학습 장면, 초등 고학년~고등학생, 책상·교재·노트 등 자연스러운 소품 -->
-    <div class="point-grid cols-4 sj-reason-grid">
-      <div class="point-card sj-reason-card">
-        <div class="sj-photo"><img src="../images/reason-basic.jpg" alt="개념서를 펼쳐 놓고 고민하는 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 58% 50%"></div>
-        <h3>기초 부족</h3>
-      </div>
-      <div class="point-card sj-reason-card">
-        <div class="sj-photo"><img src="../images/reason-method.jpg" alt="책을 펼쳐 두고 무엇부터 할지 막막해하는 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 45% 50%"></div>
-        <h3>공부 방법을 모름</h3>
-      </div>
-      <div class="point-card sj-reason-card">
-        <div class="sj-photo"><img src="../images/reason-confidence.jpg" alt="시험지를 바라보며 위축된 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
-        <h3>자신감 저하</h3>
-      </div>
-      <div class="point-card sj-reason-card">
-        <div class="sj-photo"><img src="../images/reason-repeat.jpg" alt="문제집을 반복해서 풀고 있는 학생" width="764" height="508" loading="lazy" decoding="async" style="object-position: 55% 50%"></div>
-        <h3>반복 암기·문제풀이 위주</h3>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8. 학년별 맞춤수업 ([25.5차] 링크 제거 → 정보 표시용 카드 · [26차] 컬러 카드 + 3D 아이콘(images/grade-*.png, 레퍼런스 이미지에서 잘라냄)) -->
-<section class="page-section" id="by-grade">
-  <div class="container">
-    <div class="section-head center">
-      <h2>학년별 맞춤수업</h2>
-      <p>학년과 대상에 따라 수업에서 중요하게 보는 부분이 다릅니다.</p>
-    </div>
-    <div class="gr-grid">
-      <div class="gr-card">
-        <span class="gr-icon"><img src="../images/grade-elementary.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
-        <h3>초등</h3>
-        <strong class="gr-sub">기초 개념과 공부 습관</strong>
-        <p>기초 개념과 공부 습관을 차근차근 다지는 1:1 수업</p>
-      </div>
-      <div class="gr-card">
-        <span class="gr-icon"><img src="../images/grade-middle.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
-        <h3>중학생</h3>
-        <strong class="gr-sub">학교 진도와 첫 내신 준비</strong>
-        <p>학교 진도와 첫 내신을 준비하는 1:1 수업</p>
-      </div>
-      <div class="gr-card">
-        <span class="gr-icon"><img src="../images/grade-high.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
-        <h3>고등학생</h3>
-        <strong class="gr-sub">내신·수능·특목고 맞춤수업</strong>
-        <p>내신과 학습 목표에 맞춰 계획하는 1:1 수업. 특목고 · 과학고 · 외고 맞춤수업</p>
-      </div>
-      <div class="gr-card">
-        <span class="gr-icon"><img src="../images/grade-senior.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
-        <h3>시니어수업</h3>
-        <strong class="gr-sub">목표와 수준에 맞춘 1:1 수업</strong>
-        <p>학습 목적과 현재 수준을 상담에서 확인한 뒤, 가능한 1:1 수업 방향을 안내합니다.</p>
-      </div>
-    </div>
-    <p class="ar-grade-note">국제학교·특목고 재학생도 거주 지역과 희망 과목을 알려 주시면 1:1 수업을 상담할 수 있습니다. 방문 가능 여부는 선생님 배정 상황에 따라 상담에서 확인해 안내드리며, 방문이 어려운 지역이라면 화상수업도 함께 안내드립니다.</p><!-- [633차] 방문 조건 = 메인 FAQ '어떤 지역에서 방문과외가 가능한가요?' 확정 답변 -->
-  </div>
-</section>
-
-</div><!-- [474차] 과외수업 이식 감싸개(#subject-class)를 여기서 닫음 — 아래 지역+과목 영역은 원래처럼 감싸개(.ah-sj) 밖에 둠(디자인 그대로) -->
 
 <!-- [110차] 3. 지역 + 과목으로 찾기
      [302차] 비활성 칩(서울 단위 과목 페이지는 없음)·'준비 중입니다' 삭제 → 실제 있는 구·시·군 과목·학년 페이지로 연결(새 페이지 없음)
@@ -1460,130 +1272,51 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
         <li class="ex-city"><a class="ex-city-name" href="gyeongnam/changwon/">창원시<small>경남</small></a><span class="ex-city-links"><a href="gyeongnam/changwon/korean/">국어</a><a href="gyeongnam/changwon/english/">영어</a><a href="gyeongnam/changwon/math/">수학</a><a href="gyeongnam/changwon/science/">과학</a><a href="gyeongnam/changwon/social/">사회</a></span></li>
       </ul>
     </div>
+    <!-- [844차] ③ '학년으로 찾기' 텍스트 카드 3개 → 기존 학년별 맞춤수업(#by-grade) 이미지 카드 4개로 통합(섹션은 삭제·이 자리로 이동, 복제 없음)
+         · 카드 안 링크 = 기존 텍스트 카드의 수업 안내(../grade/*.html)·지역별 학년 필터(.ex-grade-pick, 스크립트가 있을 때만 보임) 그대로 · 카드 전체 링크 없음(중첩 없음)
+         · 카드 CSS는 .page-subject.ah-sj 범위 규칙이라 같은 감싸개 사용 · id="by-grade"(③ 제목)는 학습관리 영역 '학년별 1:1 수업 보기'(#by-grade) 연결용으로 유지 -->
     <div class="ex-block" id="ex-grades">
-      <h3 class="ex-h3"><span class="ex-num" aria-hidden="true">3</span>학년으로 찾기</h3>
-      <ul class="ex-grades">
-        <li class="ex-grade is-elementary"><strong>초등학생</strong><a class="ex-grade-main" href="../grade/elementary.html">초등학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="elementary" hidden>지역별 초등 페이지 보기</a></li>
-        <li class="ex-grade is-middle"><strong>중학생</strong><a class="ex-grade-main" href="../grade/middle.html">중학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="middle" hidden>지역별 중등 페이지 보기</a></li>
-        <li class="ex-grade is-high"><strong>고등학생</strong><a class="ex-grade-main" href="../grade/high.html">고등학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="high" hidden>지역별 고등 페이지 보기</a></li>
-      </ul>
+      <h3 class="ex-h3" id="by-grade"><span class="ex-num" aria-hidden="true">3</span>학년별 맞춤수업</h3>
+      <p class="ex-gr-lead">학년과 대상에 따라 수업에서 중요하게 보는 부분이 다릅니다.</p>
+      <div class="page-subject ah-sj ex-gr">
+        <div class="gr-grid">
+          <div class="gr-card is-elementary">
+            <span class="gr-icon"><img src="../images/grade-elementary.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
+            <h4>초등</h4>
+            <strong class="gr-sub">기초 개념과 공부 습관</strong>
+            <p>기초 개념과 공부 습관을 차근차근 다지는 1:1 수업</p>
+            <div class="ex-gr-links"><a class="ex-grade-main" href="../grade/elementary.html">초등학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="elementary" hidden>지역별 초등 페이지 보기</a></div>
+          </div>
+          <div class="gr-card is-middle">
+            <span class="gr-icon"><img src="../images/grade-middle.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
+            <h4>중학생</h4>
+            <strong class="gr-sub">학교 진도와 첫 내신 준비</strong>
+            <p>학교 진도와 첫 내신을 준비하는 1:1 수업</p>
+            <div class="ex-gr-links"><a class="ex-grade-main" href="../grade/middle.html">중학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="middle" hidden>지역별 중등 페이지 보기</a></div>
+          </div>
+          <div class="gr-card is-high">
+            <span class="gr-icon"><img src="../images/grade-high.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
+            <h4>고등학생</h4>
+            <strong class="gr-sub">내신·수능·특목고 맞춤수업</strong>
+            <p>내신과 학습 목표에 맞춰 계획하는 1:1 수업. 특목고 · 과학고 · 외고 맞춤수업</p>
+            <div class="ex-gr-links"><a class="ex-grade-main" href="../grade/high.html">고등학생 수업 안내 <span aria-hidden="true">→</span></a><a class="ex-grade-pick" href="#ex-pick" data-k="high" hidden>지역별 고등 페이지 보기</a></div>
+          </div>
+          <div class="gr-card is-senior">
+            <span class="gr-icon"><img src="../images/grade-senior.png" alt="" width="320" height="297" loading="lazy" decoding="async"></span>
+            <h4>시니어수업</h4>
+            <strong class="gr-sub">목표와 수준에 맞춘 1:1 수업</strong>
+            <p>학습 목적과 현재 수준을 상담에서 확인한 뒤, 가능한 1:1 수업 방향을 안내합니다.</p>
+            <!-- 시니어: 기존에도 연결 링크 없음(지역별 시니어 페이지 없음) → 링크 추가 안 함 -->
+          </div>
+        </div>
+        <p class="ar-grade-note">국제학교·특목고 재학생도 거주 지역과 희망 과목을 알려 주시면 1:1 수업을 상담할 수 있습니다. 방문 가능 여부는 선생님 배정 상황에 따라 상담에서 확인해 안내드리며, 방문이 어려운 지역이라면 화상수업도 함께 안내드립니다. <a href="../tutoring/#online">실시간 1:1 화상수업 보기 <span aria-hidden="true">→</span></a></p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- [474차] 과외수업 이식 감싸개 다시 열기(원본 CSS 범위 div.page-subject.ah-sj · id는 위 첫 감싸개에만 · 감싸개 자체는 색·글꼴 변수만 있어 여백 변화 없음) -->
+<!-- [844차] 감싸개 다시 열기(원본 CSS 범위 div.page-subject.ah-sj — #free-trial 스타일이 .ah-sj 안에서만 적용 · 감싸개 자체는 여백 없음) -->
 <div class="page-subject ah-sj">
-<!-- [54차] 선생님 안내 (왼쪽 소개 + 오른쪽 프로필 카드 · [59차] 코딩·검정고시 추가 6개 자동 슬라이드 · [60차] 버튼 삭제, '성적이 오르지 않는 이유' 바로 아래로 이동)
-     · 사진은 기존 '예시 이미지'(images/teacher-*.webp) 임시 사용. 실제 사진·이름·전공·경력 확정 시 각 카드의 주석 표시 위치만 교체
-     · 확인되지 않은 학력·경력은 넣지 않음 (지도 분야·수업 포인트만 표기) -->
-<section class="page-section soft" id="teachers"><!-- [61차] 배경 연한 베이지(soft) -->
-  <div class="container tch-layout">
-    <div class="tch-intro-col">
-      <h2>선생님 안내</h2>
-      <p class="tch-lead">학생의 과목과 학습 목표에 맞춰 전문 선생님을 안내합니다.</p>
-      <ul class="tch-keys">
-        <li>맞춤형 수업</li>
-        <li>맞춤형 피드백</li>
-        <li>체계적인 학습</li>
-        <li>자기주도 학습</li>
-      </ul>
-      <p class="tch-photo-note" style="margin:18px 0 0;color:#4B5563;font-size:14.5px;line-height:1.65;word-break:keep-all">※ 선생님 이미지는 수업 분야를 안내하기 위한 예시이며, 실제 배정 선생님은 상담을 통해 안내드립니다.</p><!-- [735차] 예시 이미지 화면 고지(주석에만 있던 안내) -->
-    </div>
-    <!-- [59차] 카드 6개 가로 슬라이드 (PC 4장 · 태블릿/모바일 2장 노출, 자동 넘김 + 좌우 버튼) -->
-    <div class="tch-grid tch-track" id="tchTrack">
-      <article class="tch-card">
-        <span class="tch-subject">영어</span>
-        <div class="tch-photo"><img src="../images/teacher-english.webp" alt="영어 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
-        <div class="tch-body">
-          <strong class="tch-name">김** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
-          <span class="tch-field">영어 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
-          <span class="tch-point">내신·수능 영어</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
-          <p class="tch-intro">학생별 취약 유형을 분석해 수업합니다.</p>
-        </div>
-      </article>      <article class="tch-card">
-        <span class="tch-subject">수학</span>
-        <div class="tch-photo"><img src="../images/teacher-math.webp" alt="수학 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
-        <div class="tch-body">
-          <strong class="tch-name">박** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
-          <span class="tch-field">수학 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
-          <span class="tch-point">개념·풀이 과정 점검</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
-          <p class="tch-intro">풀이 순서를 함께 정리하며 수업합니다.</p>
-        </div>
-      </article>      <article class="tch-card">
-        <span class="tch-subject">국어</span>
-        <div class="tch-photo"><img src="../images/teacher-korean.webp" alt="국어 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
-        <div class="tch-body">
-          <strong class="tch-name">이** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
-          <span class="tch-field">국어 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
-          <span class="tch-point">독해·문법·서술형</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
-          <p class="tch-intro">글의 구조를 읽는 힘을 길러 줍니다.</p>
-        </div>
-      </article>      <article class="tch-card">
-        <span class="tch-subject">과학</span>
-        <div class="tch-photo"><img src="../images/teacher-science.webp" alt="과학 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
-        <div class="tch-body">
-          <strong class="tch-name">최** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
-          <span class="tch-field">과학 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
-          <span class="tch-point">원리 이해·자료 해석</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
-          <p class="tch-intro">개념의 원리부터 차근차근 설명합니다.</p>
-        </div>
-      </article>
-      <article class="tch-card">
-        <span class="tch-subject">코딩</span>
-        <div class="tch-photo"><img src="../images/teacher-coding.webp" alt="코딩 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
-        <div class="tch-body">
-          <strong class="tch-name">정** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
-          <span class="tch-field">코딩 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
-          <span class="tch-point">파이썬·자바 기초</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
-          <p class="tch-intro">실습하며 코드를 함께 완성합니다.</p>
-        </div>
-      </article>
-      <article class="tch-card">
-        <span class="tch-subject">검정고시</span>
-        <div class="tch-photo"><img src="../images/teacher-geomjeong.webp" alt="검정고시 선생님 예시 이미지" loading="lazy" decoding="async"></div><!-- 사진 교체: 실제 선생님 사진 파일로 src 변경 -->
-        <div class="tch-body">
-          <strong class="tch-name">한** 선생님</strong><!-- 이름 교체 (익명 표기 유지 권장) -->
-          <span class="tch-field">검정고시 지도</span><!-- 지도 분야 / 전공 (실제 정보 확정 시 교체) -->
-          <span class="tch-point">과목별 개념 정리</span><!-- 경력·수업 포인트 (실제 정보 확정 시 교체) -->
-          <p class="tch-intro">기초부터 차근차근 시험을 준비합니다.</p>
-        </div>
-      </article>    </div>
-  </div>
-</section>
-
-<!-- [84차] 'REAL RESULTS(실제 수업으로 확인한 학습 변화)' 섹션은 통합 1:1수업 페이지(tutoring/index.html)로 이동 -->
-<!-- [52차] 10. 1:1 맞춤 전문과외를 선택해야 하는 3가지 이유 (기존 '검증된 선생님의 1:1 맞춤수업' 자리 교체 · 리스트형 · 아이콘 + 핵심 문장) -->
-<section class="page-section wy-section" id="why-signature">
-  <div class="container">
-    <div class="section-head center">
-      <h2>1:1 맞춤 전문과외를 선택해야 하는 3가지 이유</h2>
-    </div>
-    <!-- [92차] 3가지 이유: 네이비 강조 섹션 + 흰 카드 3개(큰 숫자 01/02/03 · 기존 아이콘은 보조로 작게) -->
-    <ol class="wy-grid">
-      <li class="wy-card is-1">
-        <span class="wy-num">01</span>
-        <span class="wy-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="18" cy="16" r="7"/><path d="M5 40c0-8 6-13 13-13s13 5 13 13"/><path d="M31 22l4 4 8-9"/></svg></span>
-        <h3>나에게 꼭 맞는 한 분의 선생님</h3>
-        <strong class="wy-key">학년별·교과별·수준별 맞춤 과외</strong>
-        <p>학생의 학년과 현재 수준, 필요한 과목과 목표에 맞춰 1:1 수업 방향을 설계합니다.</p>
-      </li>
-      <li class="wy-card is-2">
-        <span class="wy-num">02</span>
-        <span class="wy-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6 4 15l20 9 20-9z"/><path d="M12 19v9c0 4 6 7 12 7s12-3 12-7v-9"/><path d="M44 15v11"/><circle cx="36" cy="36" r="6"/><path d="M33.5 36l2 2 3.5-4"/></svg></span>
-        <h3>맞춤 선생님 안내</h3>
-        <strong class="wy-key">학년·과목·현재 수준 확인</strong>
-        <p>학생의 학년·과목·현재 수준과 원하는 수업 조건을 확인한 뒤 수업 방향과 선생님을 안내합니다.</p>
-      </li>
-      <li class="wy-card is-3">
-        <span class="wy-num">03</span>
-        <span class="wy-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4"/><path d="M17 15l2.5 2.5L24 13M17 25l2.5 2.5L24 23M17 35l2.5 2.5L24 33"/><path d="M28 16h4M28 26h4M28 36h4"/></svg></span>
-        <h3>맞춤형 교사 배정</h3>
-        <strong class="wy-key">상담 → 모의테스트 → 1:1 맞춤 커리큘럼</strong>
-        <p>학생의 현재 수준과 목표를 확인한 후 맞춤형 선생님과 수업 방향을 설계합니다.</p>
-      </li>
-    </ol>
-  </div>
-</section>
 
 <!-- [83차] '수업은 이렇게 진행됩니다(PROCESS)' 섹션 삭제 (통합 1:1수업 페이지와 중복) -->
 
@@ -2418,6 +2151,22 @@ html.tb-html { scroll-padding-bottom: calc(var(--tb-sp, 0px) + 16px); } /* 키�
   step.hidden = false;
   var m = /^#ex-([a-z]+)$/.exec(location.hash);
   if (m && document.getElementById('ex-' + m[1]) && m[1] !== 'pick' && m[1] !== 'cities' && m[1] !== 'grades') openSido(m[1], false);
+})();
+</script>
+<script>/* [844차] 주소 #앵커(#regions·#topics 등)로 바로 들어올 때: 바로 위 3가지 이유(#why-signature)가 글꼴 적용 뒤 줄어들어 목적지가 어긋남 → 글꼴·페이지 로드 뒤 한 번 다시 맞춤(사용자가 먼저 스크롤하면 안 함) */
+(function () {
+  var h = location.hash.slice(1), moved = false;
+  if (!h) return;
+  function mark() { moved = true; }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, mark, { once: true, passive: true }); });
+  function fix() {
+    if (moved) return;
+    var el; try { el = document.getElementById(decodeURIComponent(h)); } catch (e) { return; }
+    if (!el) return;
+    var want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (Math.abs(el.getBoundingClientRect().top - want) > 8) el.scrollIntoView();
+  }
+  addEventListener('load', function () { setTimeout(fix, 50); (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(fix, 100); }); setTimeout(fix, 1500); });
 })();
 </script>
 </body>

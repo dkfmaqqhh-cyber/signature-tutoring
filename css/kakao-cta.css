@@ -39,6 +39,20 @@ body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-kakao svg, body:not(#cu787):n
   body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-consult { flex-grow: 1.3; }
   body:not(#cu787):not(#cu787b) .sig-float.rgf3 a + a:not(.sf-kakao) { box-shadow: none; }
   body:not(#cu787):not(#cu787b) .sig-float.rgf3 .rgf-phone { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .18); }
+  /* [847차] 키보드 Tab으로 본문·푸터를 이동하는 동안(:focus-visible)만 아래 상담 띠를 화면 밖으로 내려 포커스된 링크가 띠 밑에 가려지지 않게
+     · 마우스·터치 클릭은 :focus-visible이 아니라 평소 화면 그대로 · 띠는 숨기지 않고 내리기만 해 Tab으로 띠에 닿으면 다시 올라옴
+     · 대상: 시·도 대문 · 구·시·군 대문 · 지역 과목(학년 vz297·학교·/area/는 제외) · 되돌리기: 이 규칙 2개 삭제 */
+  body.page-area.page-region:not(.page-subarea):not(.page-subject) > .sig-float.rgf3,
+  body.page-gu-hub > .sig-float.rgf3,
+  body.page-subarea.page-subject:not(.vz297) > .sig-float.rgf3 { transition: transform .2s ease; }
+  body.page-area.page-region:not(.page-subarea):not(.page-subject):has(:is(main, .site-footer) :focus-visible) > .sig-float.rgf3,
+  body.page-gu-hub:has(:is(main, .site-footer) :focus-visible) > .sig-float.rgf3,
+  body.page-subarea.page-subject:not(.vz297):has(:is(main, .site-footer) :focus-visible) > .sig-float.rgf3 { transform: translateY(calc(100% + 8px)); }
+}
+@media (max-width: 1279px) and (prefers-reduced-motion: reduce) {
+  body.page-area.page-region:not(.page-subarea):not(.page-subject) > .sig-float.rgf3,
+  body.page-gu-hub > .sig-float.rgf3,
+  body.page-subarea.page-subject:not(.vz297) > .sig-float.rgf3 { transition: none; }
 }
 /* 좁은 모바일: 아이콘 위·글자 아래 2단(높이는 그대로 56px) → 320px에서도 글자 안 잘림 */
 @media (max-width: 480px) {
